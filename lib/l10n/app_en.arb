@@ -1,0 +1,290 @@
+{
+  "@@locale": "en",
+  "brand": "ROIDNET",
+  "settings": "Settings",
+  "arabic": "العربية",
+  "english": "English",
+  "language": "Language",
+  "appearance": "Appearance",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "privacy": "App privacy",
+  "terms": "Terms and disclaimer",
+  "developer": "Made by RoidNet",
+  "fullTerms": "Open RoidNet terms in a browser",
+  "portfolioPrivacy": "Open the general RoidNet policy in a browser",
+  "cannotOpen": "Could not open the link.",
+  "cancel": "Cancel",
+  "done": "Done",
+  "next": "Next",
+  "back": "Back",
+  "save": "Save",
+  "close": "Close",
+  "tryAgain": "Try again",
+  "delete": "Remove",
+  "ourApps": "Our other apps",
+  "contact": "Contact us",
+  "whatsappCta": "Message us on WhatsApp",
+  "version": "Version {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeTitle": "Help your child find their words",
+  "welcomeBody": "A speech and language coach for parents. Milestones by age, 200 play-based activities that need nothing special, and a tracker for every new word.",
+  "childNameLabel": "Your child's name",
+  "childNameHint": "For example: Adam",
+  "birthLabel": "Date of birth",
+  "birthHint": "Used to pick the right age band",
+  "bilingualLabel": "Two languages at home",
+  "bilingualHint": "Adds bilingual activities and advice",
+  "startButton": "Start",
+  "skipForNow": "Not now",
+  "homeEyebrow": "TODAY WITH {name}",
+  "@homeEyebrow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTitle": "Three things to do today",
+  "homeIntro": "Pick one now. Each takes a few minutes and fits into what you are already doing.",
+  "planEmpty": "No activities for this age band yet.",
+  "planDone": "All three done today. Come back tomorrow.",
+  "activityMinutes": "{n} min",
+  "@activityMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "goalListening": "Listening",
+  "goalUnderstanding": "Understanding",
+  "goalFirstwords": "First words",
+  "goalSounds": "Speech sounds",
+  "goalPhrases": "Sentences",
+  "goalConversation": "Conversation",
+  "goalBilingual": "Two languages",
+  "markDone": "Mark as done",
+  "doneToday": "Done today",
+  "wordsLogged": "{n} words logged",
+  "@wordsLogged": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wordOfDay": "Word of the day",
+  "addWord": "Add a word",
+  "wordHint": "What did your child say?",
+  "wordListTitle": "Your child's words",
+  "wordEmpty": "No words yet. Add the first one when it comes.",
+  "wordCount": "{n} of {limit} free",
+  "@wordCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestedTitle": "Words children learn first",
+  "addSuggested": "Add",
+  "catPeople": "People",
+  "catFood": "Food and drink",
+  "catAnimals": "Animals",
+  "catBody": "Body",
+  "catToys": "Toys",
+  "catHome": "Home",
+  "catActions": "Action words",
+  "catDescribing": "Describing",
+  "catOutside": "Outside",
+  "catNumbers": "Numbers",
+  "catColors": "Colours",
+  "milestonesTitle": "Milestones",
+  "milestonesIntro": "Tick what your child does already. Every child is different, and a late skill is not a diagnosis.",
+  "milestonesProgress": "{done} of {total} ticked",
+  "@milestonesProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "redFlagsCta": "When to ask a professional",
+  "redFlagsTitle": "Talk to a professional if",
+  "redFlagsIntro": "These signs are worth a check with a speech and language therapist or your child's doctor. Asking early is never wrong.",
+  "redFlagsFooter": "This app is a guide for parents, not a medical tool. Only a qualified professional can assess a child.",
+  "activitiesTitle": "Activities",
+  "activitiesIntro": "Everyday play, built around what you already do. Filter by age or by what you want to grow.",
+  "filterAge": "Age",
+  "filterGoal": "Goal",
+  "allAges": "All ages",
+  "allGoals": "Everything",
+  "activityWhy": "Why it works",
+  "activitySteps": "How to do it",
+  "activityTip": "One tip",
+  "activityDoneLabel": "You marked this done on {date}",
+  "@activityDoneLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lockedTitle": "The full library is part of Pro",
+  "lockedBody": "{n} activities in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.",
+  "@lockedBody": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "unlockPro": "Open Pro",
+  "watchAd": "Watch an ad to open 24 hours",
+  "adLoading": "Loading the ad",
+  "adFailed": "The ad is not ready. Try again in a minute.",
+  "rewardedDismissed": "The ad was closed before it finished.",
+  "rewardedConfirmTitle": "Watch a short ad?",
+  "rewardedConfirmBody": "The full library opens for 24 hours on this device.",
+  "watchNow": "Watch",
+  "proLockedNote": "Your plan stays free: three activities a day, all milestones and the word tracker.",
+  "band0_6": "0 to 6 months",
+  "band6_12": "6 to 12 months",
+  "band12_18": "12 to 18 months",
+  "band18_24": "18 to 24 months",
+  "band2_3": "2 to 3 years",
+  "band3_4": "3 to 4 years",
+  "childProfile": "Child profile",
+  "childName": "Name",
+  "childAge": "Age",
+  "editChild": "Edit",
+  "ageMonths": "{n} months",
+  "@ageMonths": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ageYears": "{y} years {m} months",
+  "@ageYears": {
+    "placeholders": {
+      "y": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTitle": "Daily reminder",
+  "reminderBody": "One short nudge to do one activity with your child.",
+  "reminderOn": "Reminder on at {time}",
+  "@reminderOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderOff": "Reminder off",
+  "reminderDenied": "Notifications are turned off for this app in the system settings.",
+  "proTitle": "Pro",
+  "proBody": "The full activity library, unlimited words and the weekly report.",
+  "restore": "Restore purchases",
+  "restoreDone": "Purchases restored.",
+  "restoreNone": "Nothing to restore on this account.",
+  "purchaseUnavailable": "The store is not reachable right now.",
+  "planWeekly": "Weekly",
+  "planMonthly": "Monthly",
+  "planYearly": "Yearly",
+  "planYearlyDiscount": "Yearly, first year",
+  "planLifetime": "Lifetime",
+  "planLifetimeDiscount": "Lifetime, launch price",
+  "planPerWeek": "per week",
+  "planPerMonth": "per month",
+  "planPerYear": "per year",
+  "planOnce": "one time",
+  "benefitLibrary": "All 200 activities, every age band",
+  "benefitWords": "Unlimited words and the word report",
+  "benefitAds": "Remove all ads",
+  "benefitDevices": "Restore on your other devices",
+  "termsNote": "Subscriptions renew automatically until cancelled. Manage or cancel in your store account.",
+  "homeTab": "Today",
+  "activitiesTab": "Activities",
+  "milestonesTab": "Milestones",
+  "wordsTab": "Words",
+  "dayTipTitle": "Talk tip",
+  "dayTipBody": "Narrate what you are doing in short sentences. Your child needs to hear the words while the action happens.",
+  "addWordCta": "Log it",
+  "wordSaved": "Saved.",
+  "wordDuplicate": "That word is already in the list.",
+  "emptyWord": "Write the word first.",
+  "weekReport": "This week",
+  "wordsThisWeek": "{n} new words this week",
+  "@wordsThisWeek": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "streakDays": "{n} day streak",
+  "@streakDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "activityOfDay": "Suggested now",
+  "redFlagsHeader": "Worth a check",
+  "medicalNote": "Not medical advice",
+  "noResults": "Nothing matches this filter.",
+  "searchHint": "Search activities",
+  "settingsTab": "Settings",
+  "proActive": "Pro is active",
+  "wordsAll": "All words",
+  "progressTitle": "Progress",
+  "activitiesDone": "{n} activities done",
+  "@activitiesDone": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "firstYearNote": "Birth date is used only to choose age bands and stays on this device.",
+  "rateApp": "Rate this app",
+  "adLabel": "Ad",
+  "continueFree": "Continue with the free plan",
+  "discountTitle": "One more thing",
+  "discountBody": "This price is for the first year only. It renews at the regular yearly price unless you cancel.",
+  "planAutoRenew": "Renews automatically",
+  "planOneTime": "One payment",
+  "proBilling": "Payment goes through your store account. Cancel any time in the store settings.",
+  "proBuy": "Continue",
+  "proError": "The purchase did not go through. Try again in a moment.",
+  "restorePurchases": "Restore purchases",
+  "rewardedFailed": "The ad did not finish. Nothing was unlocked.",
+  "unitTasks": "activities",
+  "unitMinutes": "minutes",
+  "unitRooms": "words",
+  "privacyBody": "This app keeps everything on your phone. The child's name, birth date, the activities you tick, the milestones you check and the words you log are stored in the app's own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google's own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.",
+  "termsBody": "This app is a guide for parents and carers. It is not a medical device and it does not diagnose anything. Milestones are general guidance: children develop at different speeds, and only a qualified professional can assess a child.\n\nThe activities are suggestions for everyday play. You stay responsible for supervising your child, for the safety of the objects you use and for choosing activities that suit your child.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay. Nothing in this app is a promise of a particular result.",
+  "watchAdUnlock": "Unlock the library for 24 hours"
+}

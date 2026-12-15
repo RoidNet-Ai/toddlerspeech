@@ -1,0 +1,879 @@
+{
+ "categories": [
+  {
+   "id": "people"
+  },
+  {
+   "id": "food"
+  },
+  {
+   "id": "animals"
+  },
+  {
+   "id": "body"
+  },
+  {
+   "id": "toys"
+  },
+  {
+   "id": "home"
+  },
+  {
+   "id": "actions"
+  },
+  {
+   "id": "describing"
+  },
+  {
+   "id": "outside"
+  },
+  {
+   "id": "numbers"
+  },
+  {
+   "id": "colors"
+  }
+ ],
+ "words": [
+  {
+   "id": "w001",
+   "cat": "people",
+   "en": "mama",
+   "ar": "ماما"
+  },
+  {
+   "id": "w002",
+   "cat": "people",
+   "en": "dada",
+   "ar": "دادا"
+  },
+  {
+   "id": "w003",
+   "cat": "people",
+   "en": "baby",
+   "ar": "بيبي"
+  },
+  {
+   "id": "w004",
+   "cat": "people",
+   "en": "grandma",
+   "ar": "جدة"
+  },
+  {
+   "id": "w005",
+   "cat": "people",
+   "en": "grandpa",
+   "ar": "جدو"
+  },
+  {
+   "id": "w006",
+   "cat": "people",
+   "en": "bye",
+   "ar": "باي"
+  },
+  {
+   "id": "w007",
+   "cat": "people",
+   "en": "hi",
+   "ar": "هاي"
+  },
+  {
+   "id": "w008",
+   "cat": "people",
+   "en": "me",
+   "ar": "أنا"
+  },
+  {
+   "id": "w009",
+   "cat": "people",
+   "en": "you",
+   "ar": "أنت"
+  },
+  {
+   "id": "w010",
+   "cat": "food",
+   "en": "milk",
+   "ar": "حليب"
+  },
+  {
+   "id": "w011",
+   "cat": "food",
+   "en": "water",
+   "ar": "ماء"
+  },
+  {
+   "id": "w012",
+   "cat": "food",
+   "en": "juice",
+   "ar": "عصير"
+  },
+  {
+   "id": "w013",
+   "cat": "food",
+   "en": "banana",
+   "ar": "موز"
+  },
+  {
+   "id": "w014",
+   "cat": "food",
+   "en": "apple",
+   "ar": "تفاحة"
+  },
+  {
+   "id": "w015",
+   "cat": "food",
+   "en": "bread",
+   "ar": "خبز"
+  },
+  {
+   "id": "w016",
+   "cat": "food",
+   "en": "egg",
+   "ar": "بيضة"
+  },
+  {
+   "id": "w017",
+   "cat": "food",
+   "en": "cheese",
+   "ar": "جبن"
+  },
+  {
+   "id": "w018",
+   "cat": "food",
+   "en": "rice",
+   "ar": "أرز"
+  },
+  {
+   "id": "w019",
+   "cat": "food",
+   "en": "cookie",
+   "ar": "بسكويت"
+  },
+  {
+   "id": "w020",
+   "cat": "food",
+   "en": "more",
+   "ar": "المزيد"
+  },
+  {
+   "id": "w021",
+   "cat": "food",
+   "en": "yum",
+   "ar": "لذيذ"
+  },
+  {
+   "id": "w022",
+   "cat": "food",
+   "en": "spoon",
+   "ar": "ملعقة"
+  },
+  {
+   "id": "w023",
+   "cat": "food",
+   "en": "cup",
+   "ar": "كوب"
+  },
+  {
+   "id": "w024",
+   "cat": "food",
+   "en": "bottle",
+   "ar": "رضّاعة"
+  },
+  {
+   "id": "w025",
+   "cat": "animals",
+   "en": "dog",
+   "ar": "كلب"
+  },
+  {
+   "id": "w026",
+   "cat": "animals",
+   "en": "cat",
+   "ar": "قطة"
+  },
+  {
+   "id": "w027",
+   "cat": "animals",
+   "en": "bird",
+   "ar": "عصفور"
+  },
+  {
+   "id": "w028",
+   "cat": "animals",
+   "en": "fish",
+   "ar": "سمكة"
+  },
+  {
+   "id": "w029",
+   "cat": "animals",
+   "en": "cow",
+   "ar": "بقرة"
+  },
+  {
+   "id": "w030",
+   "cat": "animals",
+   "en": "duck",
+   "ar": "بطة"
+  },
+  {
+   "id": "w031",
+   "cat": "animals",
+   "en": "horse",
+   "ar": "حصان"
+  },
+  {
+   "id": "w032",
+   "cat": "animals",
+   "en": "sheep",
+   "ar": "خروف"
+  },
+  {
+   "id": "w033",
+   "cat": "animals",
+   "en": "lion",
+   "ar": "أسد"
+  },
+  {
+   "id": "w034",
+   "cat": "animals",
+   "en": "bear",
+   "ar": "دب"
+  },
+  {
+   "id": "w035",
+   "cat": "animals",
+   "en": "rabbit",
+   "ar": "أرنب"
+  },
+  {
+   "id": "w036",
+   "cat": "animals",
+   "en": "frog",
+   "ar": "ضفدع"
+  },
+  {
+   "id": "w037",
+   "cat": "animals",
+   "en": "bee",
+   "ar": "نحلة"
+  },
+  {
+   "id": "w038",
+   "cat": "animals",
+   "en": "ant",
+   "ar": "نملة"
+  },
+  {
+   "id": "w039",
+   "cat": "animals",
+   "en": "elephant",
+   "ar": "فيل"
+  },
+  {
+   "id": "w040",
+   "cat": "body",
+   "en": "nose",
+   "ar": "أنف"
+  },
+  {
+   "id": "w041",
+   "cat": "body",
+   "en": "eye",
+   "ar": "عين"
+  },
+  {
+   "id": "w042",
+   "cat": "body",
+   "en": "ear",
+   "ar": "أذن"
+  },
+  {
+   "id": "w043",
+   "cat": "body",
+   "en": "mouth",
+   "ar": "فم"
+  },
+  {
+   "id": "w044",
+   "cat": "body",
+   "en": "hand",
+   "ar": "يد"
+  },
+  {
+   "id": "w045",
+   "cat": "body",
+   "en": "foot",
+   "ar": "قدم"
+  },
+  {
+   "id": "w046",
+   "cat": "body",
+   "en": "hair",
+   "ar": "شعر"
+  },
+  {
+   "id": "w047",
+   "cat": "body",
+   "en": "teeth",
+   "ar": "أسنان"
+  },
+  {
+   "id": "w048",
+   "cat": "body",
+   "en": "tummy",
+   "ar": "بطن"
+  },
+  {
+   "id": "w049",
+   "cat": "body",
+   "en": "toe",
+   "ar": "إصبع قدم"
+  },
+  {
+   "id": "w050",
+   "cat": "toys",
+   "en": "ball",
+   "ar": "كرة"
+  },
+  {
+   "id": "w051",
+   "cat": "toys",
+   "en": "book",
+   "ar": "كتاب"
+  },
+  {
+   "id": "w052",
+   "cat": "toys",
+   "en": "block",
+   "ar": "مكعب"
+  },
+  {
+   "id": "w053",
+   "cat": "toys",
+   "en": "doll",
+   "ar": "دمية"
+  },
+  {
+   "id": "w054",
+   "cat": "toys",
+   "en": "car",
+   "ar": "سيارة"
+  },
+  {
+   "id": "w055",
+   "cat": "toys",
+   "en": "train",
+   "ar": "قطار"
+  },
+  {
+   "id": "w056",
+   "cat": "toys",
+   "en": "balloon",
+   "ar": "بالون"
+  },
+  {
+   "id": "w057",
+   "cat": "toys",
+   "en": "puzzle",
+   "ar": "أحجية"
+  },
+  {
+   "id": "w058",
+   "cat": "toys",
+   "en": "teddy",
+   "ar": "دبدوب"
+  },
+  {
+   "id": "w059",
+   "cat": "toys",
+   "en": "bike",
+   "ar": "دراجة"
+  },
+  {
+   "id": "w060",
+   "cat": "home",
+   "en": "door",
+   "ar": "باب"
+  },
+  {
+   "id": "w061",
+   "cat": "home",
+   "en": "chair",
+   "ar": "كرسي"
+  },
+  {
+   "id": "w062",
+   "cat": "home",
+   "en": "table",
+   "ar": "طاولة"
+  },
+  {
+   "id": "w063",
+   "cat": "home",
+   "en": "bed",
+   "ar": "سرير"
+  },
+  {
+   "id": "w064",
+   "cat": "home",
+   "en": "light",
+   "ar": "ضوء"
+  },
+  {
+   "id": "w065",
+   "cat": "home",
+   "en": "bath",
+   "ar": "حمام"
+  },
+  {
+   "id": "w066",
+   "cat": "home",
+   "en": "soap",
+   "ar": "صابون"
+  },
+  {
+   "id": "w067",
+   "cat": "home",
+   "en": "towel",
+   "ar": "منشفة"
+  },
+  {
+   "id": "w068",
+   "cat": "home",
+   "en": "blanket",
+   "ar": "بطانية"
+  },
+  {
+   "id": "w069",
+   "cat": "home",
+   "en": "pillow",
+   "ar": "وسادة"
+  },
+  {
+   "id": "w070",
+   "cat": "home",
+   "en": "brush",
+   "ar": "فرشاة"
+  },
+  {
+   "id": "w071",
+   "cat": "home",
+   "en": "shoe",
+   "ar": "حذاء"
+  },
+  {
+   "id": "w072",
+   "cat": "home",
+   "en": "hat",
+   "ar": "قبعة"
+  },
+  {
+   "id": "w073",
+   "cat": "home",
+   "en": "sock",
+   "ar": "جورب"
+  },
+  {
+   "id": "w074",
+   "cat": "home",
+   "en": "coat",
+   "ar": "معطف"
+  },
+  {
+   "id": "w075",
+   "cat": "actions",
+   "en": "up",
+   "ar": "فوق"
+  },
+  {
+   "id": "w076",
+   "cat": "actions",
+   "en": "down",
+   "ar": "تحت"
+  },
+  {
+   "id": "w077",
+   "cat": "actions",
+   "en": "open",
+   "ar": "افتح"
+  },
+  {
+   "id": "w078",
+   "cat": "actions",
+   "en": "close",
+   "ar": "أغلق"
+  },
+  {
+   "id": "w079",
+   "cat": "actions",
+   "en": "go",
+   "ar": "اذهب"
+  },
+  {
+   "id": "w080",
+   "cat": "actions",
+   "en": "stop",
+   "ar": "توقف"
+  },
+  {
+   "id": "w081",
+   "cat": "actions",
+   "en": "eat",
+   "ar": "كل"
+  },
+  {
+   "id": "w082",
+   "cat": "actions",
+   "en": "drink",
+   "ar": "اشرب"
+  },
+  {
+   "id": "w083",
+   "cat": "actions",
+   "en": "sleep",
+   "ar": "نم"
+  },
+  {
+   "id": "w084",
+   "cat": "actions",
+   "en": "wash",
+   "ar": "اغسل"
+  },
+  {
+   "id": "w085",
+   "cat": "actions",
+   "en": "give",
+   "ar": "أعط"
+  },
+  {
+   "id": "w086",
+   "cat": "actions",
+   "en": "look",
+   "ar": "انظر"
+  },
+  {
+   "id": "w087",
+   "cat": "actions",
+   "en": "come",
+   "ar": "تعال"
+  },
+  {
+   "id": "w088",
+   "cat": "actions",
+   "en": "sit",
+   "ar": "اجلس"
+  },
+  {
+   "id": "w089",
+   "cat": "actions",
+   "en": "walk",
+   "ar": "امشِ"
+  },
+  {
+   "id": "w090",
+   "cat": "actions",
+   "en": "run",
+   "ar": "اجرِ"
+  },
+  {
+   "id": "w091",
+   "cat": "actions",
+   "en": "hug",
+   "ar": "حضن"
+  },
+  {
+   "id": "w092",
+   "cat": "actions",
+   "en": "kiss",
+   "ar": "قبلة"
+  },
+  {
+   "id": "w093",
+   "cat": "actions",
+   "en": "help",
+   "ar": "مساعدة"
+  },
+  {
+   "id": "w094",
+   "cat": "actions",
+   "en": "again",
+   "ar": "مرة أخرى"
+  },
+  {
+   "id": "w095",
+   "cat": "actions",
+   "en": "all done",
+   "ar": "انتهيت"
+  },
+  {
+   "id": "w096",
+   "cat": "actions",
+   "en": "no",
+   "ar": "لا"
+  },
+  {
+   "id": "w097",
+   "cat": "actions",
+   "en": "yes",
+   "ar": "نعم"
+  },
+  {
+   "id": "w098",
+   "cat": "actions",
+   "en": "please",
+   "ar": "من فضلك"
+  },
+  {
+   "id": "w099",
+   "cat": "actions",
+   "en": "thank you",
+   "ar": "شكراً"
+  },
+  {
+   "id": "w100",
+   "cat": "describing",
+   "en": "big",
+   "ar": "كبير"
+  },
+  {
+   "id": "w101",
+   "cat": "describing",
+   "en": "small",
+   "ar": "صغير"
+  },
+  {
+   "id": "w102",
+   "cat": "describing",
+   "en": "hot",
+   "ar": "ساخن"
+  },
+  {
+   "id": "w103",
+   "cat": "describing",
+   "en": "cold",
+   "ar": "بارد"
+  },
+  {
+   "id": "w104",
+   "cat": "describing",
+   "en": "wet",
+   "ar": "مبلل"
+  },
+  {
+   "id": "w105",
+   "cat": "describing",
+   "en": "dirty",
+   "ar": "متسخ"
+  },
+  {
+   "id": "w106",
+   "cat": "describing",
+   "en": "clean",
+   "ar": "نظيف"
+  },
+  {
+   "id": "w107",
+   "cat": "describing",
+   "en": "happy",
+   "ar": "سعيد"
+  },
+  {
+   "id": "w108",
+   "cat": "describing",
+   "en": "sad",
+   "ar": "حزين"
+  },
+  {
+   "id": "w109",
+   "cat": "describing",
+   "en": "tired",
+   "ar": "تعبان"
+  },
+  {
+   "id": "w110",
+   "cat": "describing",
+   "en": "hungry",
+   "ar": "جائع"
+  },
+  {
+   "id": "w111",
+   "cat": "describing",
+   "en": "loud",
+   "ar": "عالي"
+  },
+  {
+   "id": "w112",
+   "cat": "describing",
+   "en": "quiet",
+   "ar": "هادئ"
+  },
+  {
+   "id": "w113",
+   "cat": "describing",
+   "en": "soft",
+   "ar": "ناعم"
+  },
+  {
+   "id": "w114",
+   "cat": "describing",
+   "en": "yucky",
+   "ar": "مقرف"
+  },
+  {
+   "id": "w115",
+   "cat": "outside",
+   "en": "sun",
+   "ar": "شمس"
+  },
+  {
+   "id": "w116",
+   "cat": "outside",
+   "en": "moon",
+   "ar": "قمر"
+  },
+  {
+   "id": "w117",
+   "cat": "outside",
+   "en": "star",
+   "ar": "نجمة"
+  },
+  {
+   "id": "w118",
+   "cat": "outside",
+   "en": "tree",
+   "ar": "شجرة"
+  },
+  {
+   "id": "w119",
+   "cat": "outside",
+   "en": "flower",
+   "ar": "زهرة"
+  },
+  {
+   "id": "w120",
+   "cat": "outside",
+   "en": "rain",
+   "ar": "مطر"
+  },
+  {
+   "id": "w121",
+   "cat": "outside",
+   "en": "car",
+   "ar": "سيارة"
+  },
+  {
+   "id": "w122",
+   "cat": "outside",
+   "en": "bus",
+   "ar": "باص"
+  },
+  {
+   "id": "w123",
+   "cat": "outside",
+   "en": "plane",
+   "ar": "طائرة"
+  },
+  {
+   "id": "w124",
+   "cat": "outside",
+   "en": "boat",
+   "ar": "قارب"
+  },
+  {
+   "id": "w125",
+   "cat": "outside",
+   "en": "rock",
+   "ar": "حجر"
+  },
+  {
+   "id": "w126",
+   "cat": "outside",
+   "en": "leaf",
+   "ar": "ورقة"
+  },
+  {
+   "id": "w127",
+   "cat": "outside",
+   "en": "grass",
+   "ar": "عشب"
+  },
+  {
+   "id": "w128",
+   "cat": "outside",
+   "en": "puddle",
+   "ar": "بِركة"
+  },
+  {
+   "id": "w129",
+   "cat": "outside",
+   "en": "park",
+   "ar": "حديقة"
+  },
+  {
+   "id": "w130",
+   "cat": "numbers",
+   "en": "one",
+   "ar": "واحد"
+  },
+  {
+   "id": "w131",
+   "cat": "numbers",
+   "en": "two",
+   "ar": "اثنان"
+  },
+  {
+   "id": "w132",
+   "cat": "numbers",
+   "en": "three",
+   "ar": "ثلاثة"
+  },
+  {
+   "id": "w133",
+   "cat": "numbers",
+   "en": "four",
+   "ar": "أربعة"
+  },
+  {
+   "id": "w134",
+   "cat": "numbers",
+   "en": "five",
+   "ar": "خمسة"
+  },
+  {
+   "id": "w135",
+   "cat": "colors",
+   "en": "red",
+   "ar": "أحمر"
+  },
+  {
+   "id": "w136",
+   "cat": "colors",
+   "en": "blue",
+   "ar": "أزرق"
+  },
+  {
+   "id": "w137",
+   "cat": "colors",
+   "en": "yellow",
+   "ar": "أصفر"
+  },
+  {
+   "id": "w138",
+   "cat": "colors",
+   "en": "green",
+   "ar": "أخضر"
+  },
+  {
+   "id": "w139",
+   "cat": "colors",
+   "en": "black",
+   "ar": "أسود"
+  },
+  {
+   "id": "w140",
+   "cat": "colors",
+   "en": "white",
+   "ar": "أبيض"
+  }
+ ]
+}

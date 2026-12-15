@@ -1,0 +1,29 @@
+{
+ "locales": ["en", "ar"],
+ "min_coverage": 1.0,
+ "sources": [
+  {
+   "kind": "json",
+   "path": "assets/activities.json",
+   "neutral": ["id", "band", "goal", "min"],
+   "fields": [
+    {"name": "title", "style": "map"},
+    {"name": "why", "style": "map"},
+    {"name": "steps", "style": "map"},
+    {"name": "tip", "style": "map"}
+   ]
+  },
+  {
+   "kind": "json",
+   "path": "assets/milestones.json",
+   "neutral": ["id", "band", "source"],
+   "fields": [{"name": "text", "style": "sidecar", "keys": {"en": "en", "ar": "ar"}}]
+  },
+  {
+   "kind": "json",
+   "path": "assets/firstwords.json",
+   "neutral": ["id", "cat"],
+   "fields": [{"name": "word", "style": "sidecar", "keys": {"en": "en", "ar": "ar"}}]
+  }
+ ]
+}

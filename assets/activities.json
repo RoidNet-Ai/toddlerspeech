@@ -1,0 +1,6054 @@
+{
+ "version": 1,
+ "bands": [
+  {
+   "id": "b0_6",
+   "months": 0
+  },
+  {
+   "id": "b6_12",
+   "months": 6
+  },
+  {
+   "id": "b12_18",
+   "months": 12
+  },
+  {
+   "id": "b18_24",
+   "months": 18
+  },
+  {
+   "id": "b2_3",
+   "months": 24
+  },
+  {
+   "id": "b3_4",
+   "months": 36
+  }
+ ],
+ "goals": [
+  {
+   "id": "listening"
+  },
+  {
+   "id": "understanding"
+  },
+  {
+   "id": "firstwords"
+  },
+  {
+   "id": "sounds"
+  },
+  {
+   "id": "phrases"
+  },
+  {
+   "id": "conversation"
+  },
+  {
+   "id": "bilingual"
+  }
+ ],
+ "activities": [
+  {
+   "id": "a001",
+   "band": "b0_6",
+   "goal": "listening",
+   "min": 3,
+   "title": {
+    "en": "Narrate the nappy change",
+    "ar": "احكِ ما تفعله أثناء تغيير الحفاض"
+   },
+   "why": {
+    "en": "Hearing your voice tied to an action is the first language lesson.",
+    "ar": "سماع صوتك مرتبطاً بفعل واضح هو أول درس لغوي."
+   },
+   "steps": {
+    "en": [
+     "Say what you are doing, one short sentence at a time.",
+     "Pause after each sentence and look at your baby.",
+     "Repeat the same three words every time."
+    ],
+    "ar": [
+     "قل ما تفعله بجملة قصيرة واحدة في كل مرة.",
+     "توقّف بعد كل جملة وانظر إلى طفلك.",
+     "كرّر الكلمات الثلاث نفسها في كل مرة."
+    ]
+   },
+   "tip": {
+    "en": "Same words, same order, every change.",
+    "ar": "نفس الكلمات بنفس الترتيب في كل تغيير."
+   }
+  },
+  {
+   "id": "a002",
+   "band": "b0_6",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Face-to-face cooing",
+    "ar": "مناغاة وجهاً لوجه"
+   },
+   "why": {
+    "en": "Turn-taking starts as a game of sounds, long before words.",
+    "ar": "تبادل الأدوار يبدأ لعبة أصوات قبل الكلمات بوقت طويل."
+   },
+   "steps": {
+    "en": [
+     "Bring your face about 30 cm from your baby.",
+     "Copy the sound your baby makes, then wait.",
+     "When they answer, copy again and add one new sound."
+    ],
+    "ar": [
+     "قرّب وجهك نحو 30 سم من وجه طفلك.",
+     "قلّد الصوت الذي يصدره ثم انتظر.",
+     "حين يجيب، قلّد مرة أخرى وأضف صوتاً جديداً."
+    ]
+   },
+   "tip": {
+    "en": "Waiting is the lesson; do not fill the silence.",
+    "ar": "الانتظار هو الدرس، لا تملأ الصمت."
+   }
+  },
+  {
+   "id": "a003",
+   "band": "b0_6",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Sing with a pause",
+    "ar": "غنِّ مع وقفة"
+   },
+   "why": {
+    "en": "A pause in a familiar song teaches your baby to expect a turn.",
+    "ar": "الوقفة في أغنية مألوفة تعلّم طفلك أن يتوقع دوره."
+   },
+   "steps": {
+    "en": [
+     "Sing a short song you know well.",
+     "Stop before the last word and look expectant.",
+     "Say the word yourself, then sing it again."
+    ],
+    "ar": [
+     "غنِّ أغنية قصيرة تعرفها جيداً.",
+     "توقّف قبل الكلمة الأخيرة وانظر إليه بترقّب.",
+     "قل الكلمة بنفسك ثم أكمل الغناء."
+    ]
+   },
+   "tip": {
+    "en": "Use the same song for two weeks.",
+    "ar": "استخدم الأغنية نفسها لأسبوعين."
+   }
+  },
+  {
+   "id": "a004",
+   "band": "b0_6",
+   "goal": "understanding",
+   "min": 4,
+   "title": {
+    "en": "Name everything you touch",
+    "ar": "سمِّ كل شيء تلمسه"
+   },
+   "why": {
+    "en": "Words attach to objects only when they arrive together.",
+    "ar": "الكلمات ترتبط بالأشياء فقط عندما تصل معها."
+   },
+   "steps": {
+    "en": [
+     "Hold an object close and say its name twice.",
+     "Move it slowly and say the name again.",
+     "Give it to your baby and repeat the name."
+    ],
+    "ar": [
+     "أمسك شيئاً قريباً وقل اسمه مرتين.",
+     "حرّكه ببطء وقل الاسم مرة أخرى.",
+     "أعطه لطفلك وكرّر الاسم."
+    ]
+   },
+   "tip": {
+    "en": "One or two objects at a time, never a pile.",
+    "ar": "شيء أو شيئان في المرة، لا كومة."
+   }
+  },
+  {
+   "id": "a005",
+   "band": "b0_6",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Black-and-white book time",
+    "ar": "وقت الكتاب الأبيض والأسود"
+   },
+   "why": {
+    "en": "High contrast holds attention, so the words land on a watching face.",
+    "ar": "التباين العالي يجذب الانتباه فتصل الكلمات إلى وجه منتبه."
+   },
+   "steps": {
+    "en": [
+     "Open a high-contrast picture book.",
+     "Point and name each picture once.",
+     "Let your baby look, then turn the page slowly."
+    ],
+    "ar": [
+     "افتح كتاباً مصوراً عالي التباين.",
+     "أشر إلى كل صورة وسمِّها مرة.",
+     "دع طفلك ينظر ثم اقلب الصفحة ببطء."
+    ]
+   },
+   "tip": {
+    "en": "Three pages are enough at this age.",
+    "ar": "ثلاث صفحات تكفي في هذا العمر."
+   }
+  },
+  {
+   "id": "a006",
+   "band": "b0_6",
+   "goal": "conversation",
+   "min": 4,
+   "title": {
+    "en": "Mirror talk",
+    "ar": "الكلام أمام المرآة"
+   },
+   "why": {
+    "en": "Seeing your mouth while hearing the sound strengthens both channels.",
+    "ar": "رؤية فمك مع سماع الصوت تقوّي القناتين."
+   },
+   "steps": {
+    "en": [
+     "Sit with your baby in front of a mirror.",
+     "Say a sound slowly and point to your mouth.",
+     "Name your baby's face parts in the mirror."
+    ],
+    "ar": [
+     "اجلس مع طفلك أمام مرآة.",
+     "قل صوتاً ببطء وأشر إلى فمك.",
+     "سمِّ أجزاء وجه طفلك في المرآة."
+    ]
+   },
+   "tip": {
+    "en": "Slow mouth movements are easier to copy.",
+    "ar": "حركات الفم البطيئة أسهل في التقليد."
+   }
+  },
+  {
+   "id": "a007",
+   "band": "b0_6",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Where is that sound?",
+    "ar": "من أين يأتي الصوت؟"
+   },
+   "why": {
+    "en": "Turning to a voice is the first sign that listening works.",
+    "ar": "الالتفات إلى الصوت أول دليل على أن السمع يعمل."
+   },
+   "steps": {
+    "en": [
+     "Stand out of sight and call your baby's name softly.",
+     "Wait for the head to turn.",
+     "Appear, smile, and say the name again."
+    ],
+    "ar": [
+     "قف بعيداً عن مجال الرؤية ونادِ اسم طفلك بهدوء.",
+     "انتظر حتى يلتفت.",
+     "اظهر وابتسم وكرّر الاسم."
+    ]
+   },
+   "tip": {
+    "en": "Use a soft voice, never a loud one.",
+    "ar": "استخدم صوتاً هادئاً، لا عالياً."
+   }
+  },
+  {
+   "id": "a008",
+   "band": "b0_6",
+   "goal": "sounds",
+   "min": 3,
+   "title": {
+    "en": "Copy the babble",
+    "ar": "قلّد المناغاة"
+   },
+   "why": {
+    "en": "Copying shows your baby that sounds are worth repeating.",
+    "ar": "التقليد يُظهر لطفلك أن الأصوات تستحق التكرار."
+   },
+   "steps": {
+    "en": [
+     "Wait for a babble sound.",
+     "Copy it back exactly.",
+     "Add one more of the same sound."
+    ],
+    "ar": [
+     "انتظر صوت مناغاة.",
+     "قلّده تماماً.",
+     "أضف صوتاً آخر من النوع نفسه."
+    ]
+   },
+   "tip": {
+    "en": "Exact copying beats clever replies.",
+    "ar": "التقليد الدقيق أفضل من ردود ذكية."
+   }
+  },
+  {
+   "id": "a009",
+   "band": "b0_6",
+   "goal": "understanding",
+   "min": 4,
+   "title": {
+    "en": "The daily tour",
+    "ar": "الجولة اليومية"
+   },
+   "why": {
+    "en": "Walking and naming builds a map of words for the same rooms.",
+    "ar": "المشي والتسمية يبنيان خريطة كلمات للغرف نفسها."
+   },
+   "steps": {
+    "en": [
+     "Carry your baby through two rooms.",
+     "Name three things in each room.",
+     "Do the same route every day."
+    ],
+    "ar": [
+     "احمل طفلك في غرفتين.",
+     "سمِّ ثلاثة أشياء في كل غرفة.",
+     "كرّر المسار نفسه كل يوم."
+    ]
+   },
+   "tip": {
+    "en": "Same route, same words, growing vocabulary.",
+    "ar": "نفس المسار ونفس الكلمات، والمفردات تنمو."
+   }
+  },
+  {
+   "id": "a010",
+   "band": "b0_6",
+   "goal": "conversation",
+   "min": 3,
+   "title": {
+    "en": "Peekaboo with words",
+    "ar": "الاستخفاء بالكلمات"
+   },
+   "why": {
+    "en": "The game teaches that a person and a word come back.",
+    "ar": "اللعبة تعلّم أن الشخص والكلمة يعودان."
+   },
+   "steps": {
+    "en": [
+     "Cover your face and ask where you are.",
+     "Reveal and say your name clearly.",
+     "Repeat five times, same words."
+    ],
+    "ar": [
+     "غطِّ وجهك واسأل أين أنت.",
+     "اكشف وقل اسمك بوضوح.",
+     "كرّر خمس مرات بنفس الكلمات."
+    ]
+   },
+   "tip": {
+    "en": "Stop while it is still fun.",
+    "ar": "توقّف قبل أن يفقد الحماس."
+   }
+  },
+  {
+   "id": "a011",
+   "band": "b0_6",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Tummy time chat",
+    "ar": "حديث وقت البطن"
+   },
+   "why": {
+    "en": "A calm body on the floor listens longer than a held one.",
+    "ar": "الجسم الهادئ على الأرض يستمع أطول من المحمول."
+   },
+   "steps": {
+    "en": [
+     "Place your baby on their tummy on a firm mat.",
+     "Lie down so your faces are level.",
+     "Talk in short sentences for a minute, then rest."
+    ],
+    "ar": [
+     "ضع طفلك على بطنه على بساط صلب.",
+     "استلقِ بحيث يتساوى وجهكما.",
+     "تحدّث بجمل قصيرة دقيقة ثم استرح."
+    ]
+   },
+   "tip": {
+    "en": "Two short rounds beat one long one.",
+    "ar": "جولتان قصيرتان أفضل من واحدة طويلة."
+   }
+  },
+  {
+   "id": "a012",
+   "band": "b0_6",
+   "goal": "understanding",
+   "min": 4,
+   "title": {
+    "en": "Name the body parts",
+    "ar": "سمِّ أجزاء الجسم"
+   },
+   "why": {
+    "en": "Body words are the easiest first words to understand.",
+    "ar": "كلمات الجسم أسهل الكلمات فهماً في البداية."
+   },
+   "steps": {
+    "en": [
+     "Touch your nose and say nose.",
+     "Touch your baby's nose and say it again.",
+     "Do three parts only."
+    ],
+    "ar": [
+     "المس أنفك وقل أنف.",
+     "المس أنف طفلك وقلها مرة أخرى.",
+     "اكتفِ بثلاثة أجزاء فقط."
+    ]
+   },
+   "tip": {
+    "en": "Three parts a week is plenty.",
+    "ar": "ثلاثة أجزاء في الأسبوع تكفي."
+   }
+  },
+  {
+   "id": "a013",
+   "band": "b0_6",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Animal sounds game",
+    "ar": "لعبة أصوات الحيوانات"
+   },
+   "why": {
+    "en": "Sounds are easier to copy than words, so they come first.",
+    "ar": "الأصوات أسهل في التقليد من الكلمات، لذا تأتي أولاً."
+   },
+   "steps": {
+    "en": [
+     "Show a picture of a cow.",
+     "Make the sound twice.",
+     "Pause and wait for any sound back."
+    ],
+    "ar": [
+     "أرِ صورة بقرة.",
+     "أصدر صوتها مرتين.",
+     "توقّف وانتظر أي صوت منه."
+    ]
+   },
+   "tip": {
+    "en": "Two animals per session.",
+    "ar": "حيوانان في كل جلسة."
+   }
+  },
+  {
+   "id": "a014",
+   "band": "b0_6",
+   "goal": "conversation",
+   "min": 3,
+   "title": {
+    "en": "Good morning talk",
+    "ar": "حديث الصباح"
+   },
+   "why": {
+    "en": "A fixed greeting gives the same words at the same moment daily.",
+    "ar": "تحية ثابتة تعطي الكلمات نفسها في اللحظة نفسها يومياً."
+   },
+   "steps": {
+    "en": [
+     "When your baby wakes, greet them by name.",
+     "Say good morning and one thing about today.",
+     "Repeat the same greeting every morning."
+    ],
+    "ar": [
+     "حين يستيقظ طفلك، حيّه باسمه.",
+     "قل صباح الخير وشيئاً واحداً عن اليوم.",
+     "كرّر التحية نفسها كل صباح."
+    ]
+   },
+   "tip": {
+    "en": "Routine words stick first.",
+    "ar": "كلمات الروتين تثبت أولاً."
+   }
+  },
+  {
+   "id": "a015",
+   "band": "b0_6",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Read the same book daily",
+    "ar": "اقرأ الكتاب نفسه يومياً"
+   },
+   "why": {
+    "en": "Repetition turns a story into a predictable script.",
+    "ar": "التكرار يحوّل القصة إلى نص متوقع."
+   },
+   "steps": {
+    "en": [
+     "Choose one short board book.",
+     "Read it at the same time each day.",
+     "Point to the same picture each time."
+    ],
+    "ar": [
+     "اختر كتاباً مقوّى قصيراً واحداً.",
+     "اقرأه في الوقت نفسه كل يوم.",
+     "أشر إلى الصورة نفسها في كل مرة."
+    ]
+   },
+   "tip": {
+    "en": "One book for a week, not five for a day.",
+    "ar": "كتاب واحد لأسبوع، لا خمسة في يوم."
+   }
+  },
+  {
+   "id": "a016",
+   "band": "b0_6",
+   "goal": "understanding",
+   "min": 4,
+   "title": {
+    "en": "Yes and no by tone",
+    "ar": "نعم ولا بالنبرة"
+   },
+   "why": {
+    "en": "Tone carries meaning before words do.",
+    "ar": "النبرة تحمل المعنى قبل الكلمات."
+   },
+   "steps": {
+    "en": [
+     "Say a warm yes when your baby is content.",
+     "Say a flat no when they reach something unsafe.",
+     "Keep the same two tones every time."
+    ],
+    "ar": [
+     "قل نعم بحرارة حين يكون طفلك مرتاحاً.",
+     "قل لا بنبرة مسطحة حين يمد يده لشيء خطر.",
+     "حافظ على النبرتين نفسيهما كل مرة."
+    ]
+   },
+   "tip": {
+    "en": "Never shout; the tone is the message.",
+    "ar": "لا تصرخ، النبرة هي الرسالة."
+   }
+  },
+  {
+   "id": "a017",
+   "band": "b0_6",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Raspberry practice",
+    "ar": "تدريب صوت الشفتين"
+   },
+   "why": {
+    "en": "Lip sounds are the building blocks of b, p and m.",
+    "ar": "أصوات الشفتين أساس حروف الباء والميم."
+   },
+   "steps": {
+    "en": [
+     "Make a lip raspberry close to your baby.",
+     "Wait for a copy.",
+     "Repeat three times, then stop."
+    ],
+    "ar": [
+     "أصدر صوت شفتين قريباً من طفلك.",
+     "انتظر تقليداً.",
+     "كرّر ثلاث مرات ثم توقّف."
+    ]
+   },
+   "tip": {
+    "en": "Funny beats correct here.",
+    "ar": "المضحك أهم من الصحيح هنا."
+   }
+  },
+  {
+   "id": "a018",
+   "band": "b0_6",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Two-voice story",
+    "ar": "قصة بصوتين"
+   },
+   "why": {
+    "en": "Different voices for characters teach the ear to separate speakers.",
+    "ar": "أصوات مختلفة للشخصيات تعلّم الأذن التمييز بين المتحدثين."
+   },
+   "steps": {
+    "en": [
+     "Pick a book with two characters.",
+     "Use a high voice for one, a low voice for the other.",
+     "Keep the same voices every time you read it."
+    ],
+    "ar": [
+     "اختر كتاباً فيه شخصيتان.",
+     "استخدم صوتاً عالياً لواحدة ومنخفضاً للأخرى.",
+     "حافظ على الأصوات نفسها في كل قراءة."
+    ]
+   },
+   "tip": {
+    "en": "Two voices, not five.",
+    "ar": "صوتان لا خمسة."
+   }
+  },
+  {
+   "id": "a019",
+   "band": "b0_6",
+   "goal": "conversation",
+   "min": 3,
+   "title": {
+    "en": "Wait for the smile",
+    "ar": "انتظر الابتسامة"
+   },
+   "why": {
+    "en": "Early conversation is a look, a sound and a pause.",
+    "ar": "الحوار المبكر نظرة وصوت ووقفة."
+   },
+   "steps": {
+    "en": [
+     "Smile and say one word.",
+     "Wait three full seconds.",
+     "Answer whatever comes back as if it were a reply."
+    ],
+    "ar": [
+     "ابتسم وقل كلمة واحدة.",
+     "انتظر ثلاث ثوانٍ كاملة.",
+     "أجب على ما يأتي كأنه رد."
+    ]
+   },
+   "tip": {
+    "en": "Three seconds feels long, so count.",
+    "ar": "ثلاث ثوانٍ تبدو طويلة، لذا عُدّها."
+   }
+  },
+  {
+   "id": "a020",
+   "band": "b0_6",
+   "goal": "understanding",
+   "min": 4,
+   "title": {
+    "en": "Two objects, one word",
+    "ar": "شيئان وكلمة واحدة"
+   },
+   "why": {
+    "en": "Choosing between two things is the first test of understanding.",
+    "ar": "الاختيار بين شيئين أول اختبار للفهم."
+   },
+   "steps": {
+    "en": [
+     "Hold up two toys and name each once.",
+     "Ask for one by name.",
+     "Guide the hand if needed and praise."
+    ],
+    "ar": [
+     "ارفع لعبتين وسمِّ كل واحدة مرة.",
+     "اطلب واحدة بالاسم.",
+     "وجّه اليد إن لزم وامدح."
+    ]
+   },
+   "tip": {
+    "en": "Two choices, never three.",
+    "ar": "خياران فقط، لا ثلاثة."
+   }
+  },
+  {
+   "id": "a021",
+   "band": "b6_12",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Point and name",
+    "ar": "أشر وسمِّ"
+   },
+   "why": {
+    "en": "Pointing plus a name is how babies learn that words label things.",
+    "ar": "الإشارة مع الاسم تعلّم الطفل أن الكلمات تدل على الأشياء."
+   },
+   "steps": {
+    "en": [
+     "Point to a familiar object and name it.",
+     "Wait for your baby to look at it.",
+     "Praise, then move to a second object."
+    ],
+    "ar": [
+     "أشر إلى شيء مألوف وسمِّه.",
+     "انتظر أن ينظر طفلك إليه.",
+     "امدحه ثم انتقل إلى شيء ثانٍ."
+    ]
+   },
+   "tip": {
+    "en": "Follow their eyes, not your plan.",
+    "ar": "اتبع عينيه لا خطتك."
+   }
+  },
+  {
+   "id": "a022",
+   "band": "b6_12",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "Say it, then wait",
+    "ar": "قل الكلمة ثم انتظر"
+   },
+   "why": {
+    "en": "A word offered and a pause is the strongest prompt for a first word.",
+    "ar": "كلمة تُقال مع وقفة أقوى حافز للكلمة الأولى."
+   },
+   "steps": {
+    "en": [
+     "Hold the item your child wants and name it.",
+     "Wait five seconds without repeating.",
+     "Accept any sound close to the word."
+    ],
+    "ar": [
+     "أمسك الشيء الذي يريده طفلك وسمِّه.",
+     "انتظر خمس ثوانٍ دون تكرار.",
+     "اقبل أي صوت قريب من الكلمة."
+    ]
+   },
+   "tip": {
+    "en": "Do not say it five times; wait instead.",
+    "ar": "لا تكرّرها خمس مرات، بل انتظر."
+   }
+  },
+  {
+   "id": "a023",
+   "band": "b6_12",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Name the sound outside",
+    "ar": "سمِّ الأصوات في الخارج"
+   },
+   "why": {
+    "en": "Naming a sound teaches listening with attention.",
+    "ar": "تسمية الصوت تعلّم الإنصات بانتباه."
+   },
+   "steps": {
+    "en": [
+     "Sit outside or by a window.",
+     "When a sound comes, say what it is.",
+     "Point toward it and say listen."
+    ],
+    "ar": [
+     "اجلس في الخارج أو قرب نافذة.",
+     "عند كل صوت، قل ما هو.",
+     "أشر نحو مصدره وقل اسمع."
+    ]
+   },
+   "tip": {
+    "en": "Two sounds per outing is enough.",
+    "ar": "صوتان في كل خروج يكفيان."
+   }
+  },
+  {
+   "id": "a024",
+   "band": "b6_12",
+   "goal": "conversation",
+   "min": 4,
+   "title": {
+    "en": "Where is it? game",
+    "ar": "لعبة أين هو؟"
+   },
+   "why": {
+    "en": "Hiding and finding teaches object names plus the question form.",
+    "ar": "الإخفاء والإيجاد يعلّمان أسماء الأشياء وصيغة السؤال."
+   },
+   "steps": {
+    "en": [
+     "Hide a toy under a cloth while your child watches.",
+     "Ask where it is and lift the cloth.",
+     "Say the name with delight, then hide it again."
+    ],
+    "ar": [
+     "أخفِ لعبة تحت قماشة أمام طفلك.",
+     "اسأل أين هي ثم ارفع القماشة.",
+     "قل الاسم بفرح ثم أخفها مرة أخرى."
+    ]
+   },
+   "tip": {
+    "en": "Let them lift the cloth, not you.",
+    "ar": "دعه هو يرفع القماشة."
+   }
+  },
+  {
+   "id": "a025",
+   "band": "b6_12",
+   "goal": "understanding",
+   "min": 4,
+   "title": {
+    "en": "Simple instructions",
+    "ar": "تعليمات بسيطة"
+   },
+   "why": {
+    "en": "One-step instructions show that words can direct action.",
+    "ar": "التعليمات من خطوة واحدة تُظهر أن الكلمات توجّه الفعل."
+   },
+   "steps": {
+    "en": [
+     "Say give me the ball, with your hand out.",
+     "Wait and help only if needed.",
+     "Then say put it in the box."
+    ],
+    "ar": [
+     "قل أعطني الكرة ومدّ يدك.",
+     "انتظر وساعد فقط إن لزم.",
+     "ثم قل ضعها في الصندوق."
+    ]
+   },
+   "tip": {
+    "en": "One step, one object, one verb.",
+    "ar": "خطوة واحدة وشيء واحد وفعل واحد."
+   }
+  },
+  {
+   "id": "a026",
+   "band": "b6_12",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Sound shopping",
+    "ar": "تسوّق الأصوات"
+   },
+   "why": {
+    "en": "Hunting for a sound sharpens the ear for speech sounds.",
+    "ar": "البحث عن صوت يحدّ من أذن الطفل لأصوات الكلام."
+   },
+   "steps": {
+    "en": [
+     "Choose one sound, such as sss.",
+     "Walk the room and find things with that sound.",
+     "Say each name and stretch the sound."
+    ],
+    "ar": [
+     "اختر صوتاً واحداً مثل سسس.",
+     "امشِ في الغرفة وابحث عن أشياء فيه.",
+     "قل كل اسم ومدّ الصوت."
+    ]
+   },
+   "tip": {
+    "en": "One sound a day, not a lesson.",
+    "ar": "صوت واحد في اليوم، لا درس كامل."
+   }
+  },
+  {
+   "id": "a027",
+   "band": "b6_12",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "The word basket",
+    "ar": "سلة الكلمات"
+   },
+   "why": {
+    "en": "A small set of favourite objects gets named again and again.",
+    "ar": "مجموعة صغيرة من الأشياء المفضلة تُسمّى مراراً."
+   },
+   "steps": {
+    "en": [
+     "Put five favourite items in a basket.",
+     "Take one out, name it, hand it over.",
+     "Repeat with the same five all week."
+    ],
+    "ar": [
+     "ضع خمسة أشياء مفضلة في سلة.",
+     "أخرج واحداً وسمِّه وأعطه له.",
+     "كرّر مع الخمسة نفسها طوال الأسبوع."
+    ]
+   },
+   "tip": {
+    "en": "Five items, one week.",
+    "ar": "خمسة أشياء لأسبوع واحد."
+   }
+  },
+  {
+   "id": "a028",
+   "band": "b6_12",
+   "goal": "conversation",
+   "min": 4,
+   "title": {
+    "en": "Copy the clap",
+    "ar": "قلّد التصفيق"
+   },
+   "why": {
+    "en": "Copying actions prepares copying sounds and then words.",
+    "ar": "تقليد الحركات يهيّئ لتقليد الأصوات ثم الكلمات."
+   },
+   "steps": {
+    "en": [
+     "Clap twice and say clap clap.",
+     "Wait for a copy, then clap once.",
+     "Add a new action, such as tapping the table."
+    ],
+    "ar": [
+     "صفّق مرتين وقل صفق صفق.",
+     "انتظر التقليد ثم صفّق مرة.",
+     "أضف حركة جديدة مثل الطرق على الطاولة."
+    ]
+   },
+   "tip": {
+    "en": "Two actions per game.",
+    "ar": "حركتان في كل لعبة."
+   }
+  },
+  {
+   "id": "a029",
+   "band": "b6_12",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Name the food",
+    "ar": "سمِّ الطعام"
+   },
+   "why": {
+    "en": "Meals repeat daily, so food words arrive with real need.",
+    "ar": "الوجبات تتكرر يومياً فكلمات الطعام تأتي مع حاجة حقيقية."
+   },
+   "steps": {
+    "en": [
+     "Show the food before serving it.",
+     "Name it twice, then give a small taste.",
+     "Ask do you want more and wait."
+    ],
+    "ar": [
+     "أرِ الطعام قبل تقديمه.",
+     "سمِّه مرتين ثم أعطه قطعة صغيرة.",
+     "اسأل هل تريد المزيد وانتظر."
+    ]
+   },
+   "tip": {
+    "en": "Name only what is on the plate.",
+    "ar": "سمِّ فقط ما في الطبق."
+   }
+  },
+  {
+   "id": "a030",
+   "band": "b6_12",
+   "goal": "understanding",
+   "min": 4,
+   "title": {
+    "en": "In and out",
+    "ar": "داخل وخارج"
+   },
+   "why": {
+    "en": "Place words are understood early and used for years.",
+    "ar": "كلمات المكان تُفهم مبكراً وتُستخدم سنوات."
+   },
+   "steps": {
+    "en": [
+     "Put a block in a cup and say in.",
+     "Take it out and say out.",
+     "Let your child do it while you say the word."
+    ],
+    "ar": [
+     "ضع مكعباً في كوب وقل داخل.",
+     "أخرجه وقل خارج.",
+     "دع طفلك يفعلها وأنت تقول الكلمة."
+    ]
+   },
+   "tip": {
+    "en": "Two words, repeated, not five.",
+    "ar": "كلمتان مكررتان، لا خمس."
+   }
+  },
+  {
+   "id": "a031",
+   "band": "b6_12",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "Animal names and sounds",
+    "ar": "أسماء الحيوانات وأصواتها"
+   },
+   "why": {
+    "en": "Animals are interesting, so the names get copied fast.",
+    "ar": "الحيوانات مثيرة للاهتمام فتقلَّد أسماؤها بسرعة."
+   },
+   "steps": {
+    "en": [
+     "Show three animal pictures.",
+     "Name each animal and its sound.",
+     "Ask which one and wait for a point or a sound."
+    ],
+    "ar": [
+     "أرِ ثلاث صور حيوانات.",
+     "سمِّ كل حيوان وصوته.",
+     "اسأل أيهم ثم انتظر إشارة أو صوتاً."
+    ]
+   },
+   "tip": {
+    "en": "Three animals a week.",
+    "ar": "ثلاثة حيوانات في الأسبوع."
+   }
+  },
+  {
+   "id": "a032",
+   "band": "b6_12",
+   "goal": "conversation",
+   "min": 4,
+   "title": {
+    "en": "Bath time words",
+    "ar": "كلمات وقت الحمام"
+   },
+   "why": {
+    "en": "A daily routine gives the same words in the same order.",
+    "ar": "الروتين اليومي يعطي الكلمات نفسها بالترتيب نفسه."
+   },
+   "steps": {
+    "en": [
+     "Name three bath items as you use them.",
+     "Ask for one item by name.",
+     "Say finished at the end, every time."
+    ],
+    "ar": [
+     "سمِّ ثلاثة أشياء في الحمام أثناء استخدامها.",
+     "اطلب شيئاً واحداً بالاسم.",
+     "قل انتهينا في النهاية في كل مرة."
+    ]
+   },
+   "tip": {
+    "en": "Finished is a word worth teaching early.",
+    "ar": "كلمة انتهينا تستحق التعليم مبكراً."
+   }
+  },
+  {
+   "id": "a033",
+   "band": "b6_12",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Two-step follow",
+    "ar": "اتباع خطوتين"
+   },
+   "why": {
+    "en": "Two steps show that language can carry a sequence.",
+    "ar": "الخطوتان تُظهران أن اللغة تحمل تسلسلاً."
+   },
+   "steps": {
+    "en": [
+     "Ask for the cup, then put it on the table.",
+     "Do it once together.",
+     "Repeat with the same two steps, then praise."
+    ],
+    "ar": [
+     "اطلب الكوب ثم ضعه على الطاولة.",
+     "افعلها معه مرة واحدة.",
+     "كرّر بالخطوتين نفسيهما ثم امدح."
+    ]
+   },
+   "tip": {
+    "en": "Do not add a third step yet.",
+    "ar": "لا تضف خطوة ثالثة بعد."
+   }
+  },
+  {
+   "id": "a034",
+   "band": "b6_12",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Song with actions",
+    "ar": "أغنية مع حركات"
+   },
+   "why": {
+    "en": "Action songs tie words to movement, which helps recall.",
+    "ar": "أغاني الحركة تربط الكلمات بالحركة فتساعد التذكر."
+   },
+   "steps": {
+    "en": [
+     "Choose one action song and keep it for the week.",
+     "Do the action slowly as you sing.",
+     "Pause before the action word and wait."
+    ],
+    "ar": [
+     "اختر أغنية حركة واحدة لاسبوع.",
+     "اعمل الحركة ببطء أثناء الغناء.",
+     "توقّف قبل كلمة الحركة وانتظر."
+    ]
+   },
+   "tip": {
+    "en": "One song, seven days.",
+    "ar": "أغنية واحدة لسبعة أيام."
+   }
+  },
+  {
+   "id": "a035",
+   "band": "b6_12",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Blow and pop",
+    "ar": "انفخ وفرقع"
+   },
+   "why": {
+    "en": "Breath control builds the muscles used for speech sounds.",
+    "ar": "التحكم بالنفس يبني عضلات أصوات الكلام."
+   },
+   "steps": {
+    "en": [
+     "Blow bubbles and say blow.",
+     "Pop one with a finger and say pop.",
+     "Let your child try both."
+    ],
+    "ar": [
+     "انفخ فقاعات وقل انفخ.",
+     "فرقع واحدة بإصبعك وقل فرقع.",
+     "دع طفلك يجرب الاثنين."
+    ]
+   },
+   "tip": {
+    "en": "Ten bubbles, then stop.",
+    "ar": "عشر فقاعات ثم توقّف."
+   }
+  },
+  {
+   "id": "a036",
+   "band": "b6_12",
+   "goal": "conversation",
+   "min": 4,
+   "title": {
+    "en": "Phone play",
+    "ar": "لعب الهاتف"
+   },
+   "why": {
+    "en": "Pretend talking shows that words travel between people.",
+    "ar": "الكلام التمثيلي يُظهر أن الكلمات تنتقل بين الناس."
+   },
+   "steps": {
+    "en": [
+     "Use a toy phone or your hand.",
+     "Say hello, then hold it to your child's ear.",
+     "Ask a simple question and wait."
+    ],
+    "ar": [
+     "استخدم هاتفاً لعبة أو يدك.",
+     "قل ألو ثم ضعه على أذن طفلك.",
+     "اسأل سؤالاً بسيطاً وانتظر."
+    ]
+   },
+   "tip": {
+    "en": "Model first, then hand over.",
+    "ar": "مثّل أولاً ثم أعطه الدور."
+   }
+  },
+  {
+   "id": "a037",
+   "band": "b6_12",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "More and finished",
+    "ar": "المزيد وانتهينا"
+   },
+   "why": {
+    "en": "Two words that carry real need are learned fastest.",
+    "ar": "كلمتان تحملان حاجة حقيقية تُتعلَّم أسرع."
+   },
+   "steps": {
+    "en": [
+     "Give a little of a favourite food.",
+     "Say more and give another piece.",
+     "At the end say finished and put the plate away."
+    ],
+    "ar": [
+     "أعطِ قليلاً من طعام مفضل.",
+     "قل المزيد وأعطِ قطعة أخرى.",
+     "في النهاية قل انتهينا وارفع الطبق."
+    ]
+   },
+   "tip": {
+    "en": "Use these two words all week, everywhere.",
+    "ar": "استخدم الكلمتين طوال الأسبوع في كل مكان."
+   }
+  },
+  {
+   "id": "a038",
+   "band": "b6_12",
+   "goal": "understanding",
+   "min": 4,
+   "title": {
+    "en": "Big and small",
+    "ar": "كبير وصغير"
+   },
+   "why": {
+    "en": "Opposites build comparison words early.",
+    "ar": "الأضداد تبني كلمات المقارنة مبكراً."
+   },
+   "steps": {
+    "en": [
+     "Show two balls, one big and one small.",
+     "Say big ball, small ball.",
+     "Ask for the big one and wait."
+    ],
+    "ar": [
+     "أرِ كرتين واحدة كبيرة وأخرى صغيرة.",
+     "قل كرة كبيرة وكرة صغيرة.",
+     "اطلب الكبيرة وانتظر."
+    ]
+   },
+   "tip": {
+    "en": "One pair of opposites a week.",
+    "ar": "زوج أضداد واحد في الأسبوع."
+   }
+  },
+  {
+   "id": "a039",
+   "band": "b6_12",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Story with a prop",
+    "ar": "قصة مع مجسم"
+   },
+   "why": {
+    "en": "A prop makes the story's words physical and repeatable.",
+    "ar": "المجسم يجعل كلمات القصة ملموسة وقابلة للتكرار."
+   },
+   "steps": {
+    "en": [
+     "Choose a story with one object, such as a bear.",
+     "Hold the bear when its name is said.",
+     "Let your child hold it for the next page."
+    ],
+    "ar": [
+     "اختر قصة فيها شيء واحد مثل دب.",
+     "ارفع الدب عند ذكر اسمه.",
+     "دع طفلك يمسكه في الصفحة التالية."
+    ]
+   },
+   "tip": {
+    "en": "One prop is enough.",
+    "ar": "مجسم واحد يكفي."
+   }
+  },
+  {
+   "id": "a040",
+   "band": "b6_12",
+   "goal": "conversation",
+   "min": 4,
+   "title": {
+    "en": "Goodnight list",
+    "ar": "قائمة تصبح على خير"
+   },
+   "why": {
+    "en": "A fixed bedtime list adds words without any effort.",
+    "ar": "قائمة نوم ثابتة تضيف كلمات دون جهد."
+   },
+   "steps": {
+    "en": [
+     "Name three things you say goodnight to.",
+     "Say goodnight to each one in the same order.",
+     "Ask your child to point to the last one."
+    ],
+    "ar": [
+     "سمِّ ثلاثة أشياء تقول لها تصبح على خير.",
+     "قلها بالترتيب نفسه كل ليلة.",
+     "اطلب من طفلك الإشارة إلى الأخير."
+    ]
+   },
+   "tip": {
+    "en": "Same three, same order.",
+    "ar": "نفس الثلاثة بنفس الترتيب."
+   }
+  },
+  {
+   "id": "a041",
+   "band": "b12_18",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "Name it as they point",
+    "ar": "سمِّ ما يشير إليه"
+   },
+   "why": {
+    "en": "Naming what your child points at turns a gesture into a word.",
+    "ar": "تسمية ما يشير إليه طفلك تحوّل الإشارة إلى كلمة."
+   },
+   "steps": {
+    "en": [
+     "When they point, say the name at once.",
+     "Add one detail, such as big or hot.",
+     "Hand it over while you repeat the word."
+    ],
+    "ar": [
+     "حين يشير، قل الاسم فوراً.",
+     "أضف تفصيلاً مثل كبير أو ساخن.",
+     "أعطه الشيء مع تكرار الكلمة."
+    ]
+   },
+   "tip": {
+    "en": "Point first, talk second, give third.",
+    "ar": "أشر أولاً ثم تكلم ثم أعط."
+   }
+  },
+  {
+   "id": "a042",
+   "band": "b12_18",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Two-part errands",
+    "ar": "مهمتان بخطوتين"
+   },
+   "why": {
+    "en": "Errands inside the house teach listening for a purpose.",
+    "ar": "المهام داخل البيت تعلّم الإنصات لغرض."
+   },
+   "steps": {
+    "en": [
+     "Ask for the ball, then bring it to me.",
+     "Repeat the same two steps twice.",
+     "Add a new object only after it works."
+    ],
+    "ar": [
+     "اطلب الكرة ثم أعطني إياها.",
+     "كرّر الخطوتين مرتين.",
+     "أضف شيئاً جديداً بعد نجاحها."
+    ]
+   },
+   "tip": {
+    "en": "Praise the doing, not the word.",
+    "ar": "امدح الفعل لا الكلمة."
+   }
+  },
+  {
+   "id": "a043",
+   "band": "b12_18",
+   "goal": "conversation",
+   "min": 4,
+   "title": {
+    "en": "Turn-taking ball",
+    "ar": "كرة تبادل الأدوار"
+   },
+   "why": {
+    "en": "Rolling a ball back and forth rehearses the rhythm of talk.",
+    "ar": "دحرجة الكرة ذهاباً وإياباً تدرّب إيقاع الحوار."
+   },
+   "steps": {
+    "en": [
+     "Roll the ball and say my turn.",
+     "When it comes back say your turn.",
+     "Keep the same two phrases."
+    ],
+    "ar": [
+     "دحرج الكرة وقل دوري.",
+     "حين تعود قل دورك.",
+     "حافظ على العبارتين نفسيهما."
+    ]
+   },
+   "tip": {
+    "en": "Two phrases only.",
+    "ar": "عبارتان فقط."
+   }
+  },
+  {
+   "id": "a044",
+   "band": "b12_18",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "Sound of the day",
+    "ar": "صوت اليوم"
+   },
+   "why": {
+    "en": "One repeated sound becomes a word faster than many at once.",
+    "ar": "صوت واحد متكرر يصبح كلمة أسرع من أصوات كثيرة."
+   },
+   "steps": {
+    "en": [
+     "Choose a sound such as mmm.",
+     "Name three things that start with it.",
+     "Say them again at lunch."
+    ],
+    "ar": [
+     "اختر صوتاً مثل ميم.",
+     "سمِّ ثلاثة أشياء تبدأ به.",
+     "قلها مرة أخرى على الغداء."
+    ]
+   },
+   "tip": {
+    "en": "One sound for two days.",
+    "ar": "صوت واحد ليومين."
+   }
+  },
+  {
+   "id": "a045",
+   "band": "b12_18",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Animal sound hunt",
+    "ar": "مطاردة أصوات الحيوانات"
+   },
+   "why": {
+    "en": "Copying animal sounds trains the mouth for real words.",
+    "ar": "تقليد أصوات الحيوانات يدرّب الفم على كلمات حقيقية."
+   },
+   "steps": {
+    "en": [
+     "Make one animal sound and wait.",
+     "Copy whatever comes back and add one more.",
+     "Switch animals after three rounds."
+    ],
+    "ar": [
+     "أصدر صوت حيوان وانتظر.",
+     "قلّد ما يأتي وأضف صوتاً آخر.",
+     "بدّل الحيوان بعد ثلاث جولات."
+    ]
+   },
+   "tip": {
+    "en": "Copy the attempt, not the ideal.",
+    "ar": "قلّد المحاولة لا الكمال."
+   }
+  },
+  {
+   "id": "a046",
+   "band": "b12_18",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Body part game",
+    "ar": "لعبة أجزاء الجسم"
+   },
+   "why": {
+    "en": "Naming body parts gives fast, checkable comprehension.",
+    "ar": "تسمية أجزاء الجسم تعطي فهماً سريعاً وقابلاً للتحقق."
+   },
+   "steps": {
+    "en": [
+     "Ask where is your nose.",
+     "Point to yours if they hesitate.",
+     "Add one new part each day."
+    ],
+    "ar": [
+     "اسأل أين أنفك.",
+     "أشر إلى أنفك إن تردد.",
+     "أضف جزءاً جديداً كل يوم."
+    ]
+   },
+   "tip": {
+    "en": "Ask, do not quiz.",
+    "ar": "اسأل ولا تمتحن."
+   }
+  },
+  {
+   "id": "a047",
+   "band": "b12_18",
+   "goal": "conversation",
+   "min": 5,
+   "title": {
+    "en": "Copy their words back",
+    "ar": "أعد كلمات طفلك"
+   },
+   "why": {
+    "en": "Repeating a child's word correctly confirms it without correcting.",
+    "ar": "إعادة كلمة الطفل صحيحة تؤكدها دون تصحيح."
+   },
+   "steps": {
+    "en": [
+     "When they say a word, say it back clearly.",
+     "Add one word, such as yes, ball.",
+     "Do not ask them to repeat."
+    ],
+    "ar": [
+     "حين يقول كلمة، أعدها بوضوح.",
+     "أضف كلمة مثل نعم، كرة.",
+     "لا تطلب منه التكرار."
+    ]
+   },
+   "tip": {
+    "en": "Recast, never correct.",
+    "ar": "أعد الصياغة ولا تصحّح."
+   }
+  },
+  {
+   "id": "a048",
+   "band": "b12_18",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "Book with one word a page",
+    "ar": "كتاب بكلمة في كل صفحة"
+   },
+   "why": {
+    "en": "One word a page keeps the target small enough to learn.",
+    "ar": "كلمة واحدة في الصفحة تجعل الهدف صغيراً قابلاً للتعلم."
+   },
+   "steps": {
+    "en": [
+     "Read the word, point to the picture.",
+     "Wait for a sound or a point.",
+     "Turn the page and repeat."
+    ],
+    "ar": [
+     "اقرأ الكلمة وأشر إلى الصورة.",
+     "انتظر صوتاً أو إشارة.",
+     "اقلب الصفحة وكرّر."
+    ]
+   },
+   "tip": {
+    "en": "Same book for three days.",
+    "ar": "الكتاب نفسه لثلاثة أيام."
+   }
+  },
+  {
+   "id": "a049",
+   "band": "b12_18",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Kitchen sounds",
+    "ar": "أصوات المطبخ"
+   },
+   "why": {
+    "en": "Real sounds with a name teach listening in noise.",
+    "ar": "أصوات حقيقية مع اسم تعلّم الإنصات وسط الضجيج."
+   },
+   "steps": {
+    "en": [
+     "Name three kitchen sounds as they happen.",
+     "Ask what is that when one starts.",
+     "Wait, then answer yourself."
+    ],
+    "ar": [
+     "سمِّ ثلاثة أصوات في المطبخ عند حدوثها.",
+     "اسأل ما هذا حين يبدأ صوت.",
+     "انتظر ثم أجب بنفسك."
+    ]
+   },
+   "tip": {
+    "en": "Three sounds, same three all week.",
+    "ar": "ثلاثة أصوات، نفسها كل أسبوع."
+   }
+  },
+  {
+   "id": "a050",
+   "band": "b12_18",
+   "goal": "conversation",
+   "min": 4,
+   "title": {
+    "en": "Choices at snack",
+    "ar": "خيارات وقت الوجبة"
+   },
+   "why": {
+    "en": "A real choice forces a word or a point with meaning.",
+    "ar": "الخيار الحقيقي يفرض كلمة أو إشارة ذات معنى."
+   },
+   "steps": {
+    "en": [
+     "Hold two snacks and name both.",
+     "Ask which one and wait.",
+     "Give it and repeat the name."
+    ],
+    "ar": [
+     "أمسك وجبتين وسمِّ الاثنتين.",
+     "اسأل أي واحدة وانتظر.",
+     "أعطها وكرّر الاسم."
+    ]
+   },
+   "tip": {
+    "en": "Never offer what you will refuse.",
+    "ar": "لا تعرض ما سترفضه."
+   }
+  },
+  {
+   "id": "a051",
+   "band": "b12_18",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Where does it go?",
+    "ar": "أين مكانه؟"
+   },
+   "why": {
+    "en": "Sorting by place adds prepositions to everyday words.",
+    "ar": "الفرز حسب المكان يضيف حروف الجر إلى كلمات اليوم."
+   },
+   "steps": {
+    "en": [
+     "Take three items and three places.",
+     "Say shoes go here, cup goes there.",
+     "Let your child place each item."
+    ],
+    "ar": [
+     "خذ ثلاثة أشياء وثلاثة أماكن.",
+     "قل الحذاء هنا والكوب هناك.",
+     "دع طفلك يضع كل شيء."
+    ]
+   },
+   "tip": {
+    "en": "Three items, three places.",
+    "ar": "ثلاثة أشياء وثلاثة أماكن."
+   }
+  },
+  {
+   "id": "a052",
+   "band": "b12_18",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "Family photo names",
+    "ar": "أسماء العائلة في الصور"
+   },
+   "why": {
+    "en": "People's names are the highest-value words at this age.",
+    "ar": "أسماء الناس أعلى الكلمات قيمة في هذا العمر."
+   },
+   "steps": {
+    "en": [
+     "Show four family photos one by one.",
+     "Name each person and point.",
+     "Ask where is grandma and wait."
+    ],
+    "ar": [
+     "أرِ أربع صور عائلية واحدة تلو الأخرى.",
+     "سمِّ كل شخص وأشر.",
+     "اسأل أين جدتك وانتظر."
+    ]
+   },
+   "tip": {
+    "en": "Four faces, not the whole album.",
+    "ar": "أربعة وجوه لا الألبوم كله."
+   }
+  },
+  {
+   "id": "a053",
+   "band": "b12_18",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Straw and bubbles",
+    "ar": "المصاصة والفقاعات"
+   },
+   "why": {
+    "en": "Sucking and blowing strengthen the mouth for later sounds.",
+    "ar": "المص والنفخ يقوّيان الفم لأصوات لاحقة."
+   },
+   "steps": {
+    "en": [
+     "Drink water through a straw together.",
+     "Blow bubbles in the cup.",
+     "Say the sound each action makes."
+    ],
+    "ar": [
+     "اشربا الماء بالمصاصة معاً.",
+     "انفخ فقاعات في الكوب.",
+     "قل الصوت الذي يصنعه كل فعل."
+    ]
+   },
+   "tip": {
+    "en": "Water only, never juice.",
+    "ar": "ماء فقط لا عصير."
+   }
+  },
+  {
+   "id": "a054",
+   "band": "b12_18",
+   "goal": "conversation",
+   "min": 5,
+   "title": {
+    "en": "Describe the bath",
+    "ar": "صف وقت الحمام"
+   },
+   "why": {
+    "en": "Narrating a routine adds verbs, not just nouns.",
+    "ar": "سرد الروتين يضيف أفعالاً لا أسماء فقط."
+   },
+   "steps": {
+    "en": [
+     "Say what you are doing as you do it.",
+     "Use the same verbs each night.",
+     "Ask one question and answer it yourself."
+    ],
+    "ar": [
+     "قل ما تفعله أثناء فعله.",
+     "استخدم الأفعال نفسها كل ليلة.",
+     "اسأل سؤالاً وأجب عنه بنفسك."
+    ]
+   },
+   "tip": {
+    "en": "Verbs first: pour, wash, dry.",
+    "ar": "الأفعال أولاً: اسكب، اغسل، جفف."
+   }
+  },
+  {
+   "id": "a055",
+   "band": "b12_18",
+   "goal": "understanding",
+   "min": 4,
+   "title": {
+    "en": "One, two, three",
+    "ar": "واحد اثنان ثلاثة"
+   },
+   "why": {
+    "en": "Counting words appear early and support later number language.",
+    "ar": "كلمات العد تظهر مبكراً وتدعم لغة الأرقام لاحقاً."
+   },
+   "steps": {
+    "en": [
+     "Count three steps as you climb them.",
+     "Count three blocks as you stack.",
+     "Keep the same three numbers."
+    ],
+    "ar": [
+     "عُدّ ثلاث درجات أثناء الصعود.",
+     "عُدّ ثلاثة مكعبات أثناء الترتيب.",
+     "حافظ على الأرقام الثلاثة نفسها."
+    ]
+   },
+   "tip": {
+    "en": "Stop at three for weeks.",
+    "ar": "توقّف عند ثلاثة لأسابيع."
+   }
+  },
+  {
+   "id": "a056",
+   "band": "b12_18",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Rhyme time",
+    "ar": "وقت القوافي"
+   },
+   "why": {
+    "en": "Rhyme trains the ear to hear word parts.",
+    "ar": "القافية تدرّب الأذن على سماع أجزاء الكلمة."
+   },
+   "steps": {
+    "en": [
+     "Say two rhyming words, such as cat and hat.",
+     "Repeat them twice, slowly.",
+     "Ask your child to clap when they rhyme."
+    ],
+    "ar": [
+     "قل كلمتين متقافيتين مثل قط وربط.",
+     "كرّرهما مرتين ببطء.",
+     "اطلب التصفيق عند سماع القافية."
+    ]
+   },
+   "tip": {
+    "en": "Two pairs a day.",
+    "ar": "زوجان في اليوم."
+   }
+  },
+  {
+   "id": "a057",
+   "band": "b12_18",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "The word of the week",
+    "ar": "كلمة الأسبوع"
+   },
+   "why": {
+    "en": "One target word used everywhere is learned in days.",
+    "ar": "كلمة واحدة مستخدمة في كل مكان تُتعلَّم في أيام."
+   },
+   "steps": {
+    "en": [
+     "Pick a word your child needs, such as up.",
+     "Use it twenty times today in real moments.",
+     "Say it, then wait, then help."
+    ],
+    "ar": [
+     "اختر كلمة يحتاجها طفلك مثل فوق.",
+     "استخدمها عشرين مرة اليوم في مواقف حقيقية.",
+     "قلها ثم انتظر ثم ساعد."
+    ]
+   },
+   "tip": {
+    "en": "Twenty real uses beat one drill.",
+    "ar": "عشرون استخداماً حقيقياً أفضل من تمرين."
+   }
+  },
+  {
+   "id": "a058",
+   "band": "b12_18",
+   "goal": "conversation",
+   "min": 4,
+   "title": {
+    "en": "Knock and open",
+    "ar": "اطرق وافتح"
+   },
+   "why": {
+    "en": "A tiny script with two turns teaches conversational rules.",
+    "ar": "نص صغير بدورين يعلّم قواعد الحوار."
+   },
+   "steps": {
+    "en": [
+     "Knock on the door and say knock knock.",
+     "Open it and say hello.",
+     "Let your child knock next."
+    ],
+    "ar": [
+     "اطرق الباب وقل طق طق.",
+     "افتح وقل ألو.",
+     "دع طفلك يطرق بعدك."
+    ]
+   },
+   "tip": {
+    "en": "Keep the same two lines.",
+    "ar": "حافظ على السطرين نفسيهما."
+   }
+  },
+  {
+   "id": "a059",
+   "band": "b12_18",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Follow the picture",
+    "ar": "اتبع الصورة"
+   },
+   "why": {
+    "en": "Matching a spoken word to a picture proves real understanding.",
+    "ar": "مطابقة الكلمة بالصورة تثبت فهماً حقيقياً."
+   },
+   "steps": {
+    "en": [
+     "Lay out four pictures.",
+     "Say one name and ask for it.",
+     "Increase to six pictures next week."
+    ],
+    "ar": [
+     "افرش أربع صور.",
+     "قل اسماً واحداً واطلبه.",
+     "زد إلى ست صور الأسبوع القادم."
+    ]
+   },
+   "tip": {
+    "en": "Four pictures first, six later.",
+    "ar": "أربع صور أولاً وست لاحقاً."
+   }
+  },
+  {
+   "id": "a060",
+   "band": "b12_18",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Whisper game",
+    "ar": "لعبة الهمس"
+   },
+   "why": {
+    "en": "Whispering makes a child listen closely.",
+    "ar": "الهمس يجعل الطفل ينصت بتركيز."
+   },
+   "steps": {
+    "en": [
+     "Whisper a word close to the ear.",
+     "Ask them to find that object.",
+     "Praise any attempt to repeat it."
+    ],
+    "ar": [
+     "اهمس بكلمة قريباً من الأذن.",
+     "اطلب إحضار ذلك الشيء.",
+     "امدح أي محاولة للتكرار."
+    ]
+   },
+   "tip": {
+    "en": "Whisper, never shout.",
+    "ar": "اهمس ولا تصرخ."
+   }
+  },
+  {
+   "id": "a061",
+   "band": "b18_24",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "Two-word combinations",
+    "ar": "تركيب كلمتين"
+   },
+   "why": {
+    "en": "Joining two words is the step before sentences.",
+    "ar": "ضم كلمتين خطوة قبل الجمل."
+   },
+   "steps": {
+    "en": [
+     "Model two words: more milk, big ball.",
+     "Pause so your child can copy.",
+     "Praise any two-word attempt, even imperfect."
+    ],
+    "ar": [
+     "مثّل بكلمتين: حليب أكثر، كرة كبيرة.",
+     "توقّف ليقلّد طفلك.",
+     "امدح أي محاولة بكلمتين ولو ناقصة."
+    ]
+   },
+   "tip": {
+    "en": "Add one word to what they already say.",
+    "ar": "أضف كلمة واحدة لما يقوله بالفعل."
+   }
+  },
+  {
+   "id": "a062",
+   "band": "b18_24",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Choose the right one",
+    "ar": "اختر الصحيح"
+   },
+   "why": {
+    "en": "Choosing between similar words shows careful listening.",
+    "ar": "الاختيار بين كلمات متشابهة يُظهر إنصاتاً دقيقاً."
+   },
+   "steps": {
+    "en": [
+     "Put two similar items out, such as a cup and a cap.",
+     "Ask for one by name.",
+     "Switch roles and let them ask."
+    ],
+    "ar": [
+     "ضع شيئين متشابهين مثل كوب وقبعة.",
+     "اطلب واحداً بالاسم.",
+     "بدّلا الدور ودعه يسأل."
+    ]
+   },
+   "tip": {
+    "en": "Similar sounds, not identical.",
+    "ar": "أصوات متشابهة لا متطابقة."
+   }
+  },
+  {
+   "id": "a063",
+   "band": "b18_24",
+   "goal": "conversation",
+   "min": 5,
+   "title": {
+    "en": "Ask why back",
+    "ar": "اسأل لماذا"
+   },
+   "why": {
+    "en": "Answering a why teaches explanation, not just naming.",
+    "ar": "الإجابة على لماذا تعلّم التفسير لا التسمية."
+   },
+   "steps": {
+    "en": [
+     "When your child asks, answer in one short sentence.",
+     "Then ask a why question back.",
+     "Accept any answer and extend it."
+    ],
+    "ar": [
+     "حين يسأل طفلك، أجب بجملة قصيرة.",
+     "ثم اسأله لماذا.",
+     "اقبل أي إجابة ووسّعها."
+    ]
+   },
+   "tip": {
+    "en": "One sentence, then stop.",
+    "ar": "جملة واحدة ثم توقّف."
+   }
+  },
+  {
+   "id": "a064",
+   "band": "b18_24",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "Verb of the day",
+    "ar": "فعل اليوم"
+   },
+   "why": {
+    "en": "Verbs unlock sentences; nouns alone stall at labels.",
+    "ar": "الأفعال تفتح الجمل، والأسماء وحدها تتوقف عند التسمية."
+   },
+   "steps": {
+    "en": [
+     "Choose a verb such as open.",
+     "Do it and say it five times today.",
+     "Ask your child to do it and say it."
+    ],
+    "ar": [
+     "اختر فعلاً مثل افتح.",
+     "افعله وقله خمس مرات اليوم.",
+     "اطلب من طفلك فعله وقوله."
+    ]
+   },
+   "tip": {
+    "en": "Verbs first thing in the morning.",
+    "ar": "الأفعال أول الصباح."
+   }
+  },
+  {
+   "id": "a065",
+   "band": "b18_24",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Beginning sound basket",
+    "ar": "سلة الصوت الأول"
+   },
+   "why": {
+    "en": "Hearing the first sound is the base of reading later.",
+    "ar": "سماع الصوت الأول أساس القراءة لاحقاً."
+   },
+   "steps": {
+    "en": [
+     "Put three items starting with the same sound in a basket.",
+     "Name them, stressing the first sound.",
+     "Ask for one by sound: the b one."
+    ],
+    "ar": [
+     "ضع ثلاثة أشياء تبدأ بالصوت نفسه في سلة.",
+     "سمِّها مع تشديد الصوت الأول.",
+     "اطلب واحداً بالصوت: ذو الباء."
+    ]
+   },
+   "tip": {
+    "en": "Three items, one sound.",
+    "ar": "ثلاثة أشياء وصوت واحد."
+   }
+  },
+  {
+   "id": "a066",
+   "band": "b18_24",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Pretend cooking",
+    "ar": "طبخ تمثيلي"
+   },
+   "why": {
+    "en": "Pretend play uses more language than any toy.",
+    "ar": "اللعب التمثيلي يستخدم لغة أكثر من أي لعبة."
+   },
+   "steps": {
+    "en": [
+     "Set out a bowl, spoon and three play foods.",
+     "Narrate what you cook and ask what is next.",
+     "Let your child give you an instruction."
+    ],
+    "ar": [
+     "جهّز وعاء وملعقة وثلاثة أطعمة لعبة.",
+     "احكِ ما تطبخه واسأل عن الخطوة التالية.",
+     "دع طفلك يعطيك تعليمة."
+    ]
+   },
+   "tip": {
+    "en": "Follow their script, not yours.",
+    "ar": "اتبع نصه لا نصك."
+   }
+  },
+  {
+   "id": "a067",
+   "band": "b18_24",
+   "goal": "conversation",
+   "min": 4,
+   "title": {
+    "en": "Phone call to grandma",
+    "ar": "مكالمة مع الجدة"
+   },
+   "why": {
+    "en": "Talking without seeing a face is harder and worth practising.",
+    "ar": "الكلام دون رؤية الوجه أصعب ويستحق التدريب."
+   },
+   "steps": {
+    "en": [
+     "Call a familiar person together.",
+     "Prompt with one question at a time.",
+     "End with a clear goodbye."
+    ],
+    "ar": [
+     "اتصل بشخص مألوف معاً.",
+     "لقّنه سؤالاً واحداً في كل مرة.",
+     "أنهِ بسلام واضح."
+    ]
+   },
+   "tip": {
+    "en": "Two minutes is a full call.",
+    "ar": "دقيقتان مكالمة كاملة."
+   }
+  },
+  {
+   "id": "a068",
+   "band": "b18_24",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "Name the feelings",
+    "ar": "سمِّ المشاعر"
+   },
+   "why": {
+    "en": "Naming a feeling lowers frustration and grows vocabulary.",
+    "ar": "تسمية الشعور تقلل الإحباط وتنمي المفردات."
+   },
+   "steps": {
+    "en": [
+     "When a feeling shows, name it in one word.",
+     "Add a cause: sad because the block fell.",
+     "Offer a word to use next time."
+    ],
+    "ar": [
+     "حين يظهر شعور، سمِّه بكلمة.",
+     "أضف سبباً: حزين لأن المكعب وقع.",
+     "اعرض كلمة يستخدمها في المرة القادمة."
+    ]
+   },
+   "tip": {
+    "en": "Name it, do not lecture.",
+    "ar": "سمِّه ولا تحاضر."
+   }
+  },
+  {
+   "id": "a069",
+   "band": "b18_24",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Story questions",
+    "ar": "أسئلة القصة"
+   },
+   "why": {
+    "en": "One question per page builds comprehension, not just listening.",
+    "ar": "سؤال في كل صفحة يبني الفهم لا السماع فقط."
+   },
+   "steps": {
+    "en": [
+     "Read one page.",
+     "Ask one who or where question.",
+     "Answer together if needed."
+    ],
+    "ar": [
+     "اقرأ صفحة واحدة.",
+     "اسأل سؤالاً واحداً: من أو أين.",
+     "أجبا معاً إن لزم."
+    ]
+   },
+   "tip": {
+    "en": "One question, not five.",
+    "ar": "سؤال واحد لا خمسة."
+   }
+  },
+  {
+   "id": "a070",
+   "band": "b18_24",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Two choices, three words",
+    "ar": "خياران وثلاث كلمات"
+   },
+   "why": {
+    "en": "Longer options stretch attention while staying simple.",
+    "ar": "خيارات أطول توسّع الانتباه مع بقائها بسيطة."
+   },
+   "steps": {
+    "en": [
+     "Offer two options with three words each.",
+     "Wait for a full choice.",
+     "Repeat the choice back in a sentence."
+    ],
+    "ar": [
+     "اعرض خيارين بثلاث كلمات لكل منهما.",
+     "انتظر اختياراً كاملاً.",
+     "أعد الاختيار في جملة."
+    ]
+   },
+   "tip": {
+    "en": "Repeat their choice as a sentence.",
+    "ar": "أعد اختياره في جملة."
+   }
+  },
+  {
+   "id": "a071",
+   "band": "b18_24",
+   "goal": "conversation",
+   "min": 4,
+   "title": {
+    "en": "Sing and stop",
+    "ar": "غنِّ وتوقّف"
+   },
+   "why": {
+    "en": "Stopping mid-song invites a word from your child.",
+    "ar": "التوقف في منتصف الأغنية يدعو طفلك إلى كلمة."
+   },
+   "steps": {
+    "en": [
+     "Sing a song your child knows.",
+     "Stop at the same word every time.",
+     "Wait, then finish together."
+    ],
+    "ar": [
+     "غنِّ أغنية يعرفها طفلك.",
+     "توقّف عند الكلمة نفسها كل مرة.",
+     "انتظر ثم أكملوا معاً."
+    ]
+   },
+   "tip": {
+    "en": "Same stop point, every time.",
+    "ar": "نفس نقطة التوقف كل مرة."
+   }
+  },
+  {
+   "id": "a072",
+   "band": "b18_24",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "Label the room",
+    "ar": "سمِّ الغرفة"
+   },
+   "why": {
+    "en": "Familiar places hold the words a child uses most.",
+    "ar": "الأماكن المألوفة تحمل الكلمات التي يستخدمها الطفل أكثر."
+   },
+   "steps": {
+    "en": [
+     "Pick one room and name five things.",
+     "Ask for two of them.",
+     "Add two new things tomorrow."
+    ],
+    "ar": [
+     "اختر غرفة وسمِّ خمسة أشياء.",
+     "اطلب اثنين منها.",
+     "أضف شيئين جديدين غداً."
+    ]
+   },
+   "tip": {
+    "en": "Five at a time, never ten.",
+    "ar": "خمسة في المرة لا عشرة."
+   }
+  },
+  {
+   "id": "a073",
+   "band": "b18_24",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Clap the syllables",
+    "ar": "صفّق المقاطع"
+   },
+   "why": {
+    "en": "Breaking words into parts helps pronunciation and reading.",
+    "ar": "تقسيم الكلمات إلى أجزاء يساعد النطق والقراءة."
+   },
+   "steps": {
+    "en": [
+     "Clap once per part of a two-part word.",
+     "Say the word as you clap.",
+     "Let your child clap with you."
+    ],
+    "ar": [
+     "صفّق مرة لكل مقطع في كلمة من مقطعين.",
+     "قل الكلمة أثناء التصفيق.",
+     "دع طفلك يصفّق معك."
+    ]
+   },
+   "tip": {
+    "en": "Two-part words only.",
+    "ar": "كلمات من مقطعين فقط."
+   }
+  },
+  {
+   "id": "a074",
+   "band": "b18_24",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Give me two",
+    "ar": "أعطني اثنين"
+   },
+   "why": {
+    "en": "Number words plus objects make counting real.",
+    "ar": "كلمات العدد مع الأشياء تجعل العد حقيقياً."
+   },
+   "steps": {
+    "en": [
+     "Ask for two blocks, holding up two fingers.",
+     "Count them together as you take them.",
+     "Ask for one, then three."
+    ],
+    "ar": [
+     "اطلب مكعبين مع رفع إصبعين.",
+     "عُدّا معاً أثناء الأخذ.",
+     "اطلب واحداً ثم ثلاثة."
+    ]
+   },
+   "tip": {
+    "en": "Numbers up to three only.",
+    "ar": "أرقام حتى ثلاثة فقط."
+   }
+  },
+  {
+   "id": "a075",
+   "band": "b18_24",
+   "goal": "conversation",
+   "min": 5,
+   "title": {
+    "en": "Describe the walk",
+    "ar": "صف المشوار"
+   },
+   "why": {
+    "en": "Talking about what is not present builds real vocabulary.",
+    "ar": "الكلام عن غير الموجود يبني مفردات حقيقية."
+   },
+   "steps": {
+    "en": [
+     "Walk outside for five minutes.",
+     "Name what you see in short phrases.",
+     "On the way back, recall three things."
+    ],
+    "ar": [
+     "امشِ خارجاً خمس دقائق.",
+     "سمِّ ما ترى بعبارات قصيرة.",
+     "في العودة استرجعا ثلاثة أشياء."
+    ]
+   },
+   "tip": {
+    "en": "Recall is the lesson.",
+    "ar": "الاسترجاع هو الدرس."
+   }
+  },
+  {
+   "id": "a076",
+   "band": "b18_24",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "The naming jar",
+    "ar": "جرة الأسماء"
+   },
+   "why": {
+    "en": "Pulling a name from a jar makes naming a game, not a test.",
+    "ar": "سحب اسم من جرة يجعل التسمية لعبة لا اختباراً."
+   },
+   "steps": {
+    "en": [
+     "Put five small objects in a jar.",
+     "Take one out and name it together.",
+     "Ask your child to say it before you do."
+    ],
+    "ar": [
+     "ضع خمسة أشياء صغيرة في جرة.",
+     "أخرج واحداً وسمِّياه معاً.",
+     "اطلب من طفلك قولها قبلك."
+    ]
+   },
+   "tip": {
+    "en": "Let them shake the jar.",
+    "ar": "دعه يهز الجرة."
+   }
+  },
+  {
+   "id": "a077",
+   "band": "b18_24",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Simon says, two steps",
+    "ar": "قال سايمون بخطوتين"
+   },
+   "why": {
+    "en": "A listening game adds fun to following instructions.",
+    "ar": "لعبة إنصات تضيف متعة لاتباع التعليمات."
+   },
+   "steps": {
+    "en": [
+     "Say touch your nose and clap.",
+     "Do it together the first time.",
+     "Then let your child give the instruction."
+    ],
+    "ar": [
+     "قل المس أنفك وصفّق.",
+     "افعلها معاً في المرة الأولى.",
+     "ثم دع طفلك يعطي التعليمة."
+    ]
+   },
+   "tip": {
+    "en": "Two actions, no tricks.",
+    "ar": "حركتان بلا خدع."
+   }
+  },
+  {
+   "id": "a078",
+   "band": "b18_24",
+   "goal": "understanding",
+   "min": 4,
+   "title": {
+    "en": "Hot and cold",
+    "ar": "ساخن وبارد"
+   },
+   "why": {
+    "en": "Safety words are learned fast because they matter.",
+    "ar": "كلمات السلامة تُتعلَّم سريعاً لأنها مهمة."
+   },
+   "steps": {
+    "en": [
+     "Show a warm cup and say hot, no touch.",
+     "Show ice and say cold.",
+     "Repeat both in the kitchen daily."
+    ],
+    "ar": [
+     "أرِ كوباً دافئاً وقل ساخن لا تلمس.",
+     "أرِ الثلج وقل بارد.",
+     "كرّر الكلمتين في المطبخ يومياً."
+    ]
+   },
+   "tip": {
+    "en": "Say it before the hand moves.",
+    "ar": "قلها قبل أن تتحرك اليد."
+   }
+  },
+  {
+   "id": "a079",
+   "band": "b18_24",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Mirror mouth shapes",
+    "ar": "أشكال الفم في المرآة"
+   },
+   "why": {
+    "en": "Watching the mouth helps a child fix unclear sounds.",
+    "ar": "مراقبة الفم تساعد الطفل على تصحيح صوت غير واضح."
+   },
+   "steps": {
+    "en": [
+     "Sit at a mirror and say a sound slowly.",
+     "Point to your mouth and ask them to copy.",
+     "Pick one sound per day."
+    ],
+    "ar": [
+     "اجلس أمام مرآة وقل صوتاً ببطء.",
+     "أشر إلى فمك واطلب التقليد.",
+     "اختر صوتاً واحداً في اليوم."
+    ]
+   },
+   "tip": {
+    "en": "One sound, many tries.",
+    "ar": "صوت واحد ومحاولات كثيرة."
+   }
+  },
+  {
+   "id": "a080",
+   "band": "b18_24",
+   "goal": "conversation",
+   "min": 5,
+   "title": {
+    "en": "Tell it again",
+    "ar": "احكها مرة أخرى"
+   },
+   "why": {
+    "en": "Retelling a small event is early narrative skill.",
+    "ar": "إعادة سرد حدث صغير مهارة سردية مبكرة."
+   },
+   "steps": {
+    "en": [
+     "After an outing, say what happened in three lines.",
+     "Ask what happened first.",
+     "Let your child add one detail."
+    ],
+    "ar": [
+     "بعد الخروج، احكِ ما حدث في ثلاثة أسطر.",
+     "اسأل ما حدث أولاً.",
+     "دع طفلك يضيف تفصيلاً واحداً."
+    ]
+   },
+   "tip": {
+    "en": "Three lines, then stop.",
+    "ar": "ثلاثة أسطر ثم توقّف."
+   }
+  },
+  {
+   "id": "a081",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Expand every sentence",
+    "ar": "وسّع كل جملة"
+   },
+   "why": {
+    "en": "Adding one word to what a child says grows grammar without drills.",
+    "ar": "إضافة كلمة إلى ما يقوله الطفل تنمي القواعد دون تمارين."
+   },
+   "steps": {
+    "en": [
+     "When your child says two words, answer with three.",
+     "Keep their words and add one: big red ball.",
+     "Pause, then continue the play."
+    ],
+    "ar": [
+     "حين يقول طفلك كلمتين، أجب بثلاث.",
+     "احتفظ بكلماته وأضف واحدة: كرة حمراء كبيرة.",
+     "توقّف ثم أكمل اللعب."
+    ]
+   },
+   "tip": {
+    "en": "One added word, never three.",
+    "ar": "كلمة مضافة واحدة لا ثلاث."
+   }
+  },
+  {
+   "id": "a082",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Three-question interview",
+    "ar": "مقابلة بثلاثة أسئلة"
+   },
+   "why": {
+    "en": "Open questions train a child to produce sentences, not labels.",
+    "ar": "الأسئلة المفتوحة تدرّب الطفل على الجمل لا التسمية."
+   },
+   "steps": {
+    "en": [
+     "Ask what, then who, then where.",
+     "Wait for a full answer each time.",
+     "Repeat their answer as a sentence."
+    ],
+    "ar": [
+     "اسأل ماذا ثم من ثم أين.",
+     "انتظر إجابة كاملة في كل مرة.",
+     "أعد إجابته في جملة."
+    ]
+   },
+   "tip": {
+    "en": "Three questions, then stop.",
+    "ar": "ثلاثة أسئلة ثم توقّف."
+   }
+  },
+  {
+   "id": "a083",
+   "band": "b2_3",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Fix one sound only",
+    "ar": "صحّح صوتاً واحداً فقط"
+   },
+   "why": {
+    "en": "Correcting everything at once discourages talking.",
+    "ar": "تصحيح كل شيء دفعة واحدة يثبط الكلام."
+   },
+   "steps": {
+    "en": [
+     "Pick the sound you hear most often wrong.",
+     "Say the word correctly once, then move on.",
+     "Never ask for a repeat more than twice."
+    ],
+    "ar": [
+     "اختر الصوت الأكثر خطأً.",
+     "قل الكلمة صحيحة مرة ثم تابع.",
+     "لا تطلب التكرار أكثر من مرتين."
+    ]
+   },
+   "tip": {
+    "en": "One sound a week.",
+    "ar": "صوت واحد في الأسبوع."
+   }
+  },
+  {
+   "id": "a084",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Story retell with pictures",
+    "ar": "إعادة القصة بالصور"
+   },
+   "why": {
+    "en": "Retelling builds sentence order and memory together.",
+    "ar": "إعادة السرد تبني ترتيب الجمل والذاكرة معاً."
+   },
+   "steps": {
+    "en": [
+     "Read a short story twice.",
+     "Lay out three pictures from it.",
+     "Ask what happened first, next, last."
+    ],
+    "ar": [
+     "اقرأ قصة قصيرة مرتين.",
+     "افرش ثلاث صور منها.",
+     "اسأل ما حدث أولاً ثم بعدها ثم أخيراً."
+    ]
+   },
+   "tip": {
+    "en": "Three pictures are enough.",
+    "ar": "ثلاث صور تكفي."
+   }
+  },
+  {
+   "id": "a085",
+   "band": "b2_3",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Why questions at bath",
+    "ar": "أسئلة لماذا في الحمام"
+   },
+   "why": {
+    "en": "Explaining a routine builds cause and effect language.",
+    "ar": "شرح الروتين يبني لغة السبب والنتيجة."
+   },
+   "steps": {
+    "en": [
+     "Ask why we wash our hands.",
+     "Offer two possible answers.",
+     "Accept either and add a reason."
+    ],
+    "ar": [
+     "اسأل لماذا نغسل أيدينا.",
+     "اعرض إجابتين محتملتين.",
+     "اقبل أياً منهما وأضف سبباً."
+    ]
+   },
+   "tip": {
+    "en": "Two options, then a reason.",
+    "ar": "خياران ثم سبب."
+   }
+  },
+  {
+   "id": "a086",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Play the shop",
+    "ar": "العبا الدكان"
+   },
+   "why": {
+    "en": "Role play forces requests, questions and answers.",
+    "ar": "لعب الأدوار يفرض الطلبات والأسئلة والأجوبة."
+   },
+   "steps": {
+    "en": [
+     "Set up three items and a bag.",
+     "Take turns being buyer and seller.",
+     "Use the same four phrases every time."
+    ],
+    "ar": [
+     "جهّز ثلاثة أشياء وكيساً.",
+     "تبادلا دور المشتري والبائع.",
+     "استخدما العبارات الأربع نفسها كل مرة."
+    ]
+   },
+   "tip": {
+    "en": "Four phrases, repeated.",
+    "ar": "أربع عبارات مكررة."
+   }
+  },
+  {
+   "id": "a087",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 5,
+   "title": {
+    "en": "Describe the picture",
+    "ar": "صف الصورة"
+   },
+   "why": {
+    "en": "Describing a still picture produces longer sentences.",
+    "ar": "وصف صورة ثابتة ينتج جملاً أطول."
+   },
+   "steps": {
+    "en": [
+     "Choose a busy picture.",
+     "Ask who is here and what are they doing.",
+     "Write down one sentence your child says."
+    ],
+    "ar": [
+     "اختر صورة مزدحمة.",
+     "اسأل من هنا وماذا يفعلون.",
+     "اكتب جملة واحدة يقولها طفلك."
+    ]
+   },
+   "tip": {
+    "en": "Keep their exact words.",
+    "ar": "احتفظ بكلماته كما هي."
+   }
+  },
+  {
+   "id": "a088",
+   "band": "b2_3",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Three-step mission",
+    "ar": "مهمة بثلاث خطوات"
+   },
+   "why": {
+    "en": "Three steps test working memory and listening at once.",
+    "ar": "ثلاث خطوات تختبر الذاكرة العاملة والإنصات معاً."
+   },
+   "steps": {
+    "en": [
+     "Give three steps with one object each.",
+     "Repeat once, then let them go.",
+     "Praise the order, not the speed."
+    ],
+    "ar": [
+     "أعطِ ثلاث خطوات لكل منها شيء واحد.",
+     "كرّر مرة ثم دعه ينفذ.",
+     "امدح الترتيب لا السرعة."
+    ]
+   },
+   "tip": {
+    "en": "Three steps, one repetition.",
+    "ar": "ثلاث خطوات وتكرار واحد."
+   }
+  },
+  {
+   "id": "a089",
+   "band": "b2_3",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Sound sorting",
+    "ar": "فرز الأصوات"
+   },
+   "why": {
+    "en": "Sorting by first sound prepares reading.",
+    "ar": "الفرز بالصوت الأول يهيّئ للقراءة."
+   },
+   "steps": {
+    "en": [
+     "Take two sounds, such as s and m.",
+     "Put four items on the table.",
+     "Sort together, saying each name."
+    ],
+    "ar": [
+     "خذ صوتين مثل س وم.",
+     "ضع أربعة أشياء على الطاولة.",
+     "افرزا معاً مع قول كل اسم."
+    ]
+   },
+   "tip": {
+    "en": "Two sounds, four items.",
+    "ar": "صوتان وأربعة أشياء."
+   }
+  },
+  {
+   "id": "a090",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Talk about tomorrow",
+    "ar": "تحدث عن الغد"
+   },
+   "why": {
+    "en": "Future talk builds time words and planning language.",
+    "ar": "الكلام عن المستقبل يبني كلمات الزمن ولغة التخطيط."
+   },
+   "steps": {
+    "en": [
+     "At bedtime, name two things happening tomorrow.",
+     "Ask what they want to do first.",
+     "Repeat the plan in the morning."
+    ],
+    "ar": [
+     "عند النوم، سمِّ شيئين سيحدثان غداً.",
+     "اسأل ماذا يريد أن يفعل أولاً.",
+     "أعد الخطة في الصباح."
+    ]
+   },
+   "tip": {
+    "en": "Two things, no long list.",
+    "ar": "شيئان بلا قائمة طويلة."
+   }
+  },
+  {
+   "id": "a091",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 5,
+   "title": {
+    "en": "The because game",
+    "ar": "لعبة لأن"
+   },
+   "why": {
+    "en": "Because is the hinge of all reasoning language.",
+    "ar": "لأن هي مفصل لغة الاستدلال كلها."
+   },
+   "steps": {
+    "en": [
+     "Say a sentence and add because.",
+     "Model it three times in play.",
+     "Ask why and wait for a because."
+    ],
+    "ar": [
+     "قل جملة وأضف لأن.",
+     "مثّلها ثلاث مرات في اللعب.",
+     "اسأل لماذا وانتظر جواباً بـ لأن."
+    ]
+   },
+   "tip": {
+    "en": "Model before asking.",
+    "ar": "مثّل قبل أن تسأل."
+   }
+  },
+  {
+   "id": "a092",
+   "band": "b2_3",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Sort by colour and size",
+    "ar": "افرز باللون والحجم"
+   },
+   "why": {
+    "en": "Two-attribute sorting teaches comparison words.",
+    "ar": "الفرز بصفين يعلّم كلمات المقارنة."
+   },
+   "steps": {
+    "en": [
+     "Give six objects of two colours and two sizes.",
+     "Ask for big red first.",
+     "Then ask for small blue."
+    ],
+    "ar": [
+     "أعطِ ستة أشياء بلونين وحجمين.",
+     "اطلب الكبير الأحمر أولاً.",
+     "ثم اطلب الصغير الأزرق."
+    ]
+   },
+   "tip": {
+    "en": "Two attributes, not three.",
+    "ar": "صفتان لا ثلاث."
+   }
+  },
+  {
+   "id": "a093",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Feelings check-in",
+    "ar": "سؤال عن الشعور"
+   },
+   "why": {
+    "en": "A daily feelings talk grows emotional vocabulary.",
+    "ar": "حديث يومي عن المشاعر ينمي مفردات عاطفية."
+   },
+   "steps": {
+    "en": [
+     "Ask how they feel and give three options.",
+     "Ask what made them feel that way.",
+     "Share your own feeling too."
+    ],
+    "ar": [
+     "اسأل كيف يشعر واعرض ثلاثة خيارات.",
+     "اسأل ما الذي جعله يشعر بذلك.",
+     "شاركه شعورك أنت أيضاً."
+    ]
+   },
+   "tip": {
+    "en": "Share yours first.",
+    "ar": "شاركه شعورك أولاً."
+   }
+  },
+  {
+   "id": "a094",
+   "band": "b2_3",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Tongue twister light",
+    "ar": "جملة صعبة بسيطة"
+   },
+   "why": {
+    "en": "Repeating a playful phrase improves articulation.",
+    "ar": "تكرار عبارة مرحة يحسّن النطق."
+   },
+   "steps": {
+    "en": [
+     "Say a short funny phrase slowly.",
+     "Repeat it three times together.",
+     "Speed up only when it is clear."
+    ],
+    "ar": [
+     "قل عبارة قصيرة مضحكة ببطء.",
+     "كرّروها ثلاث مرات معاً.",
+     "أسرعوا فقط عندما تكون واضحة."
+    ]
+   },
+   "tip": {
+    "en": "Slow is the point.",
+    "ar": "البطء هو الهدف."
+   }
+  },
+  {
+   "id": "a095",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 5,
+   "title": {
+    "en": "Cooking instructions",
+    "ar": "تعليمات الطبخ"
+   },
+   "why": {
+    "en": "Giving instructions uses verbs in sequence.",
+    "ar": "إعطاء التعليمات يستخدم أفعالاً متسلسلة."
+   },
+   "steps": {
+    "en": [
+     "Cook something simple together.",
+     "Ask your child to tell you the next step.",
+     "Follow their instruction exactly."
+    ],
+    "ar": [
+     "اطبخا شيئاً بسيطاً معاً.",
+     "اطلب من طفلك أن يقول الخطوة التالية.",
+     "نفّذ تعليمته بدقة."
+    ]
+   },
+   "tip": {
+    "en": "Follow their order, even if wrong.",
+    "ar": "اتبع ترتيبه حتى لو كان خطأ."
+   }
+  },
+  {
+   "id": "a096",
+   "band": "b2_3",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Preposition hunt",
+    "ar": "بحث حروف المكان"
+   },
+   "why": {
+    "en": "Place words are needed for every instruction at school.",
+    "ar": "كلمات المكان لازمة لكل تعليمة في المدرسة."
+   },
+   "steps": {
+    "en": [
+     "Hide a toy and describe where: under the chair.",
+     "Ask your child to hide it and tell you.",
+     "Use four prepositions only."
+    ],
+    "ar": [
+     "أخفِ لعبة وصف مكانها: تحت الكرسي.",
+     "اطلب منه إخفاءها وإخبارك.",
+     "استخدم أربعة حروف مكان فقط."
+    ]
+   },
+   "tip": {
+    "en": "Four prepositions, repeated.",
+    "ar": "أربعة حروف مكررة."
+   }
+  },
+  {
+   "id": "a097",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Phone call practice",
+    "ar": "تدريب المكالمة"
+   },
+   "why": {
+    "en": "A phone call removes gestures, so words must do the work.",
+    "ar": "المكالمة تلغي الإشارات فتقوم الكلمات بالعمل."
+   },
+   "steps": {
+    "en": [
+     "Call a relative with a known topic.",
+     "Give your child one question to ask.",
+     "Ask them what the person said."
+    ],
+    "ar": [
+     "اتصل بقريب بموضوع معروف.",
+     "أعطِ طفلك سؤالاً واحداً يسأله.",
+     "اسأله ماذا قال الشخص."
+    ]
+   },
+   "tip": {
+    "en": "One question per call.",
+    "ar": "سؤال واحد في كل مكالمة."
+   }
+  },
+  {
+   "id": "a098",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 5,
+   "title": {
+    "en": "Build a sentence with cards",
+    "ar": "ابنِ جملة بالبطاقات"
+   },
+   "why": {
+    "en": "Seeing words as parts makes sentence building concrete.",
+    "ar": "رؤية الكلمات كأجزاء تجعل بناء الجملة ملموساً."
+   },
+   "steps": {
+    "en": [
+     "Make three cards: who, does, what.",
+     "Build one sentence together.",
+     "Ask your child to build a funny one."
+    ],
+    "ar": [
+     "اصنع ثلاث بطاقات: من، يفعل، ماذا.",
+     "ابنيا جملة واحدة معاً.",
+     "اطلب منه بناء جملة مضحكة."
+    ]
+   },
+   "tip": {
+    "en": "Three cards only.",
+    "ar": "ثلاث بطاقات فقط."
+   }
+  },
+  {
+   "id": "a099",
+   "band": "b2_3",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Story with a missing word",
+    "ar": "قصة بكلمة ناقصة"
+   },
+   "why": {
+    "en": "Filling a gap keeps a child listening to the end.",
+    "ar": "ملء الفراغ يبقي الطفل منصتاً حتى النهاية."
+   },
+   "steps": {
+    "en": [
+     "Read a familiar story.",
+     "Pause before a repeated word.",
+     "Let your child fill it in."
+    ],
+    "ar": [
+     "اقرأ قصة مألوفة.",
+     "توقّف قبل كلمة متكررة.",
+     "دع طفلك يكملها."
+    ]
+   },
+   "tip": {
+    "en": "Pause at the same words each time.",
+    "ar": "توقّف عند الكلمات نفسها كل مرة."
+   }
+  },
+  {
+   "id": "a100",
+   "band": "b2_3",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Loud and soft voices",
+    "ar": "صوت عالٍ وهادئ"
+   },
+   "why": {
+    "en": "Voice control is part of clear speech.",
+    "ar": "التحكم بالصوت جزء من وضوح الكلام."
+   },
+   "steps": {
+    "en": [
+     "Say a word in a loud voice, then a whisper.",
+     "Ask your child to copy both.",
+     "Use the whisper for a secret word."
+    ],
+    "ar": [
+     "قل كلمة بصوت عالٍ ثم همساً.",
+     "اطلب تقليد الاثنين.",
+     "استخدم الهمس لكلمة سرية."
+    ]
+   },
+   "tip": {
+    "en": "Two levels only.",
+    "ar": "مستويان فقط."
+   }
+  },
+  {
+   "id": "a101",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Ten things in the bag",
+    "ar": "عشرة أشياء في الحقيبة"
+   },
+   "why": {
+    "en": "Naming many items in one theme builds word networks.",
+    "ar": "تسمية أشياء كثيرة في موضوع واحد تبني شبكات كلمات."
+   },
+   "steps": {
+    "en": [
+     "Fill a bag with ten themed items.",
+     "Take them out and name each.",
+     "Ask for three by name without looking."
+    ],
+    "ar": [
+     "املأ حقيبة بعشرة أشياء من موضوع واحد.",
+     "أخرجها وسمِّ كل واحدة.",
+     "اطلب ثلاثة بالاسم دون نظر."
+    ]
+   },
+   "tip": {
+    "en": "One theme per bag.",
+    "ar": "موضوع واحد لكل حقيبة."
+   }
+  },
+  {
+   "id": "a102",
+   "band": "b2_3",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Same and different",
+    "ar": "مثل ومختلف"
+   },
+   "why": {
+    "en": "Comparing objects teaches describing and reasoning.",
+    "ar": "مقارنة الأشياء تعلّم الوصف والاستدلال."
+   },
+   "steps": {
+    "en": [
+     "Show two items and ask what is the same.",
+     "Ask what is different.",
+     "Do three pairs."
+    ],
+    "ar": [
+     "أرِ شيئين واسأل ما المتشابه.",
+     "اسأل ما المختلف.",
+     "افعل ثلاثة أزواج."
+    ]
+   },
+   "tip": {
+    "en": "Three pairs, then stop.",
+    "ar": "ثلاثة أزواج ثم توقّف."
+   }
+  },
+  {
+   "id": "a103",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 5,
+   "title": {
+    "en": "Tell me about your day",
+    "ar": "احكِ لي عن يومك"
+   },
+   "why": {
+    "en": "A daily narrative habit builds story grammar.",
+    "ar": "عادة السرد اليومي تبني بنية القصة."
+   },
+   "steps": {
+    "en": [
+     "Ask for one thing that was fun.",
+     "Ask what happened before it.",
+     "Ask how it ended."
+    ],
+    "ar": [
+     "اسأل عن شيء واحد كان ممتعاً.",
+     "اسأل ما حدث قبله.",
+     "اسأل كيف انتهى."
+    ]
+   },
+   "tip": {
+    "en": "Three parts: start, middle, end.",
+    "ar": "ثلاثة أجزاء: بداية ووسط ونهاية."
+   }
+  },
+  {
+   "id": "a104",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 5,
+   "title": {
+    "en": "Pretend doctor",
+    "ar": "طبيب تمثيلي"
+   },
+   "why": {
+    "en": "Role play with a script produces longer sentences.",
+    "ar": "لعب الأدوار بنص ينتج جملاً أطول."
+   },
+   "steps": {
+    "en": [
+     "Set up a toy doctor kit.",
+     "Model: what hurts, open your mouth.",
+     "Let your child be the doctor next."
+    ],
+    "ar": [
+     "جهّز حقيبة طبيب لعبة.",
+     "مثّل: أين يؤلم، افتح فمك.",
+     "دع طفلك يكون الطبيب بعدك."
+    ]
+   },
+   "tip": {
+    "en": "Same four lines each time.",
+    "ar": "نفس الأسطر الأربعة كل مرة."
+   }
+  },
+  {
+   "id": "a105",
+   "band": "b2_3",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Musical freeze",
+    "ar": "تجمّد مع الموسيقى"
+   },
+   "why": {
+    "en": "Stopping on a signal trains attention and inhibition.",
+    "ar": "التوقف عند إشارة يدرّب الانتباه وكف الاستجابة."
+   },
+   "steps": {
+    "en": [
+     "Play music and dance.",
+     "Stop the music and freeze.",
+     "Say the word freeze every time."
+    ],
+    "ar": [
+     "شغّل الموسيقى وارقصا.",
+     "أوقف الموسيقى وتجمّدا.",
+     "قل كلمة تجمّد في كل مرة."
+    ]
+   },
+   "tip": {
+    "en": "One signal word.",
+    "ar": "كلمة إشارة واحدة."
+   }
+  },
+  {
+   "id": "a106",
+   "band": "b2_3",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Rhyme pairs from memory",
+    "ar": "أزواج القوافي من الذاكرة"
+   },
+   "why": {
+    "en": "Producing a rhyme is harder and more useful than hearing one.",
+    "ar": "إنتاج قافية أصعب وأفيد من سماعها."
+   },
+   "steps": {
+    "en": [
+     "Say a word and give one rhyme.",
+     "Ask for another rhyme.",
+     "Accept made-up words that rhyme."
+    ],
+    "ar": [
+     "قل كلمة وأعطِ قافية.",
+     "اطلب قافية أخرى.",
+     "اقبل كلمات مخترعة تتقافى."
+    ]
+   },
+   "tip": {
+    "en": "Made-up rhymes count.",
+    "ar": "القوافي المخترعة تُحتسب."
+   }
+  },
+  {
+   "id": "a107",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Story with a problem",
+    "ar": "قصة فيها مشكلة"
+   },
+   "why": {
+    "en": "Solving a story problem produces reasoning sentences.",
+    "ar": "حل مشكلة في قصة ينتج جملاً استدلالية."
+   },
+   "steps": {
+    "en": [
+     "Tell a short story where something goes wrong.",
+     "Ask what the character should do.",
+     "Ask why that would help."
+    ],
+    "ar": [
+     "احكِ قصة قصيرة يحدث فيها خطأ.",
+     "اسأل ماذا يجب أن تفعل الشخصية.",
+     "اسأل لماذا سيساعد ذلك."
+    ]
+   },
+   "tip": {
+    "en": "One problem per story.",
+    "ar": "مشكلة واحدة في القصة."
+   }
+  },
+  {
+   "id": "a108",
+   "band": "b2_3",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Follow a recipe",
+    "ar": "اتبع وصفة"
+   },
+   "why": {
+    "en": "Sequencing words appear in every recipe.",
+    "ar": "كلمات التسلسل تظهر في كل وصفة."
+   },
+   "steps": {
+    "en": [
+     "Choose a three-step recipe.",
+     "Read one step at a time.",
+     "Ask what comes next."
+    ],
+    "ar": [
+     "اختر وصفة بثلاث خطوات.",
+     "اقرأ خطوة واحدة في كل مرة.",
+     "اسأل ما التالي."
+    ]
+   },
+   "tip": {
+    "en": "Three steps only.",
+    "ar": "ثلاث خطوات فقط."
+   }
+  },
+  {
+   "id": "a109",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 5,
+   "title": {
+    "en": "Guess what I am",
+    "ar": "خمّن ما أنا"
+   },
+   "why": {
+    "en": "Describing clues teaches flexible word choice.",
+    "ar": "وصف الأدلة يعلّم اختيار الكلمات بمرونة."
+   },
+   "steps": {
+    "en": [
+     "Describe an animal in three clues.",
+     "Let your child guess.",
+     "Swap roles."
+    ],
+    "ar": [
+     "صف حيواناً بثلاثة أدلة.",
+     "دع طفلك يخمن.",
+     "بدّلا الدور."
+    ]
+   },
+   "tip": {
+    "en": "Three clues, no more.",
+    "ar": "ثلاثة أدلة لا أكثر."
+   }
+  },
+  {
+   "id": "a110",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 5,
+   "title": {
+    "en": "Add a word to the story",
+    "ar": "أضف كلمة إلى القصة"
+   },
+   "why": {
+    "en": "Co-creating a story makes grammar active.",
+    "ar": "إنشاء قصة معاً يجعل القواعد نشطة."
+   },
+   "steps": {
+    "en": [
+     "Start a story with one sentence.",
+     "Ask your child for the next word or line.",
+     "Repeat their line and continue."
+    ],
+    "ar": [
+     "ابدأ قصة بجملة واحدة.",
+     "اطلب من طفلك الكلمة أو السطر التالي.",
+     "أعد سطره وأكمل."
+    ]
+   },
+   "tip": {
+    "en": "Accept the first idea.",
+    "ar": "اقبل الفكرة الأولى."
+   }
+  },
+  {
+   "id": "a111",
+   "band": "b2_3",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Copy the rhythm",
+    "ar": "قلّد الإيقاع"
+   },
+   "why": {
+    "en": "Rhythm practice supports syllable stress in speech.",
+    "ar": "تدريب الإيقاع يدعم نبرة المقاطع في الكلام."
+   },
+   "steps": {
+    "en": [
+     "Tap a pattern on the table.",
+     "Ask your child to copy it.",
+     "Say a word with the same beat."
+    ],
+    "ar": [
+     "اطرق نمطاً على الطاولة.",
+     "اطلب تقليده.",
+     "قل كلمة بالنبض نفسه."
+    ]
+   },
+   "tip": {
+    "en": "Two beats, then three.",
+    "ar": "نبضتان ثم ثلاث."
+   }
+  },
+  {
+   "id": "a112",
+   "band": "b2_3",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Whose is it?",
+    "ar": "لمن هذا؟"
+   },
+   "why": {
+    "en": "Possession words are used every day at nursery.",
+    "ar": "كلمات الملكية تُستخدم يومياً في الحضانة."
+   },
+   "steps": {
+    "en": [
+     "Sort three items by owner.",
+     "Say this is mum's, this is mine.",
+     "Ask whose this is."
+    ],
+    "ar": [
+     "افرز ثلاثة أشياء حسب صاحبها.",
+     "قل هذا لأمي وهذا لي.",
+     "اسأل لمن هذا."
+    ]
+   },
+   "tip": {
+    "en": "Three owners only.",
+    "ar": "ثلاثة أصحاب فقط."
+   }
+  },
+  {
+   "id": "a113",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "The two-minute talk",
+    "ar": "حديث الدقيقتين"
+   },
+   "why": {
+    "en": "Staying on one topic is a skill that needs practice.",
+    "ar": "البقاء في موضوع واحد مهارة تحتاج تدريباً."
+   },
+   "steps": {
+    "en": [
+     "Choose one topic, such as cars.",
+     "Ask three questions about it.",
+     "Stop when interest drops."
+    ],
+    "ar": [
+     "اختر موضوعاً واحداً مثل السيارات.",
+     "اسأل ثلاثة أسئلة عنه.",
+     "توقّف عند تراجع الاهتمام."
+    ]
+   },
+   "tip": {
+    "en": "One topic per talk.",
+    "ar": "موضوع واحد في كل حديث."
+   }
+  },
+  {
+   "id": "a114",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 5,
+   "title": {
+    "en": "Request politely",
+    "ar": "اطلب بلطف"
+   },
+   "why": {
+    "en": "Social phrases are part of language, not decoration.",
+    "ar": "العبارات الاجتماعية جزء من اللغة لا زينة."
+   },
+   "steps": {
+    "en": [
+     "Model may I have some water.",
+     "Ask your child to request the same way.",
+     "Give the item only after the phrase."
+    ],
+    "ar": [
+     "مثّل: هل يمكنني الحصول على ماء.",
+     "اطلب منه الطلب بالطريقة نفسها.",
+     "أعطِ الشيء بعد العبارة فقط."
+    ]
+   },
+   "tip": {
+    "en": "Keep the phrase short.",
+    "ar": "اجعل العبارة قصيرة."
+   }
+  },
+  {
+   "id": "a115",
+   "band": "b2_3",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Sound of footsteps",
+    "ar": "صوت الخطوات"
+   },
+   "why": {
+    "en": "Listening games build auditory attention for school.",
+    "ar": "ألعاب الإنصات تبني الانتباه السمعي للمدرسة."
+   },
+   "steps": {
+    "en": [
+     "Close eyes and listen to footsteps.",
+     "Guess who is walking.",
+     "Name loud and quiet steps."
+    ],
+    "ar": [
+     "أغمضا العينين واستمعا للخطوات.",
+     "خمّن من يمشي.",
+     "سمِّ الخطوات العالية والهادئة."
+    ]
+   },
+   "tip": {
+    "en": "Eyes closed for ten seconds.",
+    "ar": "عشر ثوانٍ بعينين مغمضتين."
+   }
+  },
+  {
+   "id": "a116",
+   "band": "b2_3",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Word chain",
+    "ar": "سلسلة الكلمات"
+   },
+   "why": {
+    "en": "Chaining by last sound trains sound analysis.",
+    "ar": "التسلسل بالصوت الأخير يدرّب تحليل الأصوات."
+   },
+   "steps": {
+    "en": [
+     "Say a word.",
+     "Your child says a word starting with its last sound.",
+     "Take turns for six words."
+    ],
+    "ar": [
+     "قل كلمة.",
+     "يقول طفلك كلمة تبدأ بصوتها الأخير.",
+     "تبادلا الدور لست كلمات."
+    ]
+   },
+   "tip": {
+    "en": "Six words, then stop.",
+    "ar": "ست كلمات ثم توقّف."
+   }
+  },
+  {
+   "id": "a117",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Explain the picture",
+    "ar": "اشرح الصورة"
+   },
+   "why": {
+    "en": "Explaining, not naming, is the next language step.",
+    "ar": "الشرح لا التسمية هو الخطوة اللغوية التالية."
+   },
+   "steps": {
+    "en": [
+     "Show a picture of people doing something.",
+     "Ask what is happening and why.",
+     "Ask what happens next."
+    ],
+    "ar": [
+     "أرِ صورة لأناس يفعلون شيئاً.",
+     "اسأل ماذا يحدث ولماذا.",
+     "اسأل ماذا سيحدث بعد ذلك."
+    ]
+   },
+   "tip": {
+    "en": "Three questions in order.",
+    "ar": "ثلاثة أسئلة بالترتيب."
+   }
+  },
+  {
+   "id": "a118",
+   "band": "b2_3",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Opposites pairs",
+    "ar": "أزواج الأضداد"
+   },
+   "why": {
+    "en": "Opposites double vocabulary with one lesson.",
+    "ar": "الأضداد تضاعف المفردات بدرس واحد."
+   },
+   "steps": {
+    "en": [
+     "Show big and small, hot and cold.",
+     "Ask for the opposite of each.",
+     "Play with three pairs only."
+    ],
+    "ar": [
+     "أرِ كبيراً وصغيراً وساخناً وبارداً.",
+     "اطلب الضد في كل مرة.",
+     "العب بثلاثة أزواج فقط."
+    ]
+   },
+   "tip": {
+    "en": "Three pairs a day.",
+    "ar": "ثلاثة أزواج في اليوم."
+   }
+  },
+  {
+   "id": "a119",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 5,
+   "title": {
+    "en": "Ask for help properly",
+    "ar": "اطلب المساعدة"
+   },
+   "why": {
+    "en": "A clear request reduces frustration for years.",
+    "ar": "طلب واضح يقلل الإحباط لسنوات."
+   },
+   "steps": {
+    "en": [
+     "Model help me please with the object named.",
+     "Wait before helping.",
+     "Praise the asking, not the task."
+    ],
+    "ar": [
+     "مثّل: ساعدني من فضلك مع ذكر الشيء.",
+     "انتظر قبل المساعدة.",
+     "امدح الطلب لا المهمة."
+    ]
+   },
+   "tip": {
+    "en": "Wait longer than feels comfortable.",
+    "ar": "انتظر أطول مما يبدو مريحاً."
+   }
+  },
+  {
+   "id": "a120",
+   "band": "b2_3",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Say it in the car",
+    "ar": "قلها في السيارة"
+   },
+   "why": {
+    "en": "Short car games get daily repetitions without effort.",
+    "ar": "ألعاب السيارة القصيرة تعطي تكراراً يومياً دون جهد."
+   },
+   "steps": {
+    "en": [
+     "Pick one sound for the trip.",
+     "Name things outside starting with it.",
+     "Count how many you find."
+    ],
+    "ar": [
+     "اختر صوتاً واحداً للرحلة.",
+     "سمِّ أشياء خارجاً تبدأ به.",
+     "عُدّا كم وجدتما."
+    ]
+   },
+   "tip": {
+    "en": "One sound per trip.",
+    "ar": "صوت واحد في كل رحلة."
+   }
+  },
+  {
+   "id": "a121",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 8,
+   "title": {
+    "en": "Tell a story with a beginning",
+    "ar": "احكِ قصة ببداية"
+   },
+   "why": {
+    "en": "Stories with a start, middle and end are the base of school writing.",
+    "ar": "القصص ببداية ووسط ونهاية أساس الكتابة المدرسية."
+   },
+   "steps": {
+    "en": [
+     "Ask for a story about something real.",
+     "Prompt: who, where, what happened.",
+     "Ask how it ended."
+    ],
+    "ar": [
+     "اطلب قصة عن شيء حقيقي.",
+     "ذكّره: من، أين، ماذا حدث.",
+     "اسأل كيف انتهت."
+    ]
+   },
+   "tip": {
+    "en": "Write it down and read it back.",
+    "ar": "اكتبها واقرأها عليه."
+   }
+  },
+  {
+   "id": "a122",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 6,
+   "title": {
+    "en": "S and sh sorting",
+    "ar": "فرز س وش"
+   },
+   "why": {
+    "en": "Similar sounds are the last to become clear.",
+    "ar": "الأصوات المتشابهة آخر ما يتضح."
+   },
+   "steps": {
+    "en": [
+     "Say sock and shoe slowly.",
+     "Show four pictures of each.",
+     "Sort them by the first sound."
+    ],
+    "ar": [
+     "قل جورب وحذاء ببطء.",
+     "أرِ أربع صور لكل منهما.",
+     "افرزا حسب الصوت الأول."
+    ]
+   },
+   "tip": {
+    "en": "Exaggerate the sound, not the volume.",
+    "ar": "شدّد الصوت لا ارتفاعه."
+   }
+  },
+  {
+   "id": "a123",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Because, but, so",
+    "ar": "لأن، لكن، لذلك"
+   },
+   "why": {
+    "en": "Three connectors turn short sentences into reasoning.",
+    "ar": "ثلاثة روابط تحول الجمل القصيرة إلى استدلال."
+   },
+   "steps": {
+    "en": [
+     "Model one sentence with because.",
+     "Model one with but.",
+     "Ask for one with so."
+    ],
+    "ar": [
+     "مثّل جملة بـ لأن.",
+     "مثّل جملة بـ لكن.",
+     "اطلب جملة بـ لذلك."
+    ]
+   },
+   "tip": {
+    "en": "One connector a day.",
+    "ar": "رابط واحد في اليوم."
+   }
+  },
+  {
+   "id": "a124",
+   "band": "b3_4",
+   "goal": "understanding",
+   "min": 6,
+   "title": {
+    "en": "Two instructions at once",
+    "ar": "تعليمتان معاً"
+   },
+   "why": {
+    "en": "Holding two instructions is the classroom norm.",
+    "ar": "حفظ تعليمتين هو الوضع الطبيعي في الصف."
+   },
+   "steps": {
+    "en": [
+     "Give two instructions in one sentence.",
+     "Ask your child to repeat them before acting.",
+     "Praise the repeat."
+    ],
+    "ar": [
+     "أعطِ تعليمتين في جملة واحدة.",
+     "اطلب تكرارهما قبل التنفيذ.",
+     "امدح التكرار."
+    ]
+   },
+   "tip": {
+    "en": "Repeat first, act second.",
+    "ar": "كرّر أولاً ثم نفّذ."
+   }
+  },
+  {
+   "id": "a125",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 8,
+   "title": {
+    "en": "Explain a game to someone",
+    "ar": "اشرح لعبة لشخص"
+   },
+   "why": {
+    "en": "Explaining rules is language at its most demanding.",
+    "ar": "شرح القواعد هو اللغة في أصعب صورها."
+   },
+   "steps": {
+    "en": [
+     "Play a simple game together.",
+     "Ask your child to explain it to a relative.",
+     "Prompt the order: first, then, you win if."
+    ],
+    "ar": [
+     "العبا لعبة بسيطة.",
+     "اطلب منه شرحها لقريب.",
+     "لقّنه الترتيب: أولاً، ثم، تفوز إذا."
+    ]
+   },
+   "tip": {
+    "en": "Three steps in the explanation.",
+    "ar": "ثلاث خطوات في الشرح."
+   }
+  },
+  {
+   "id": "a126",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 6,
+   "title": {
+    "en": "Clap the syllables in names",
+    "ar": "صفّق مقاطع الأسماء"
+   },
+   "why": {
+    "en": "Syllable work makes long words easier to say.",
+    "ar": "تدريب المقاطع يسهّل الكلمات الطويلة."
+   },
+   "steps": {
+    "en": [
+     "Clap the parts of three names.",
+     "Ask your child to clap yours.",
+     "Try one long word together."
+    ],
+    "ar": [
+     "صفّق أجزاء ثلاثة أسماء.",
+     "اطلب تصفيق اسمك.",
+     "جربا كلمة طويلة معاً."
+    ]
+   },
+   "tip": {
+    "en": "Names first, then words.",
+    "ar": "الأسماء أولاً ثم الكلمات."
+   }
+  },
+  {
+   "id": "a127",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Ten-sentence story",
+    "ar": "قصة بعشر جمل"
+   },
+   "why": {
+    "en": "Length with order is the skill that precedes writing.",
+    "ar": "الطول مع الترتيب مهارة تسبق الكتابة."
+   },
+   "steps": {
+    "en": [
+     "Take turns adding one sentence.",
+     "Keep a clear order: first, then, after.",
+     "Retell it the next day."
+    ],
+    "ar": [
+     "تبادلا إضافة جملة واحدة.",
+     "حافظا على ترتيب: أولاً ثم بعد.",
+     "أعيدا سردها في اليوم التالي."
+    ]
+   },
+   "tip": {
+    "en": "Retelling next day is the test.",
+    "ar": "إعادة السرد غداً هي الاختبار."
+   }
+  },
+  {
+   "id": "a128",
+   "band": "b3_4",
+   "goal": "understanding",
+   "min": 6,
+   "title": {
+    "en": "Sort into three groups",
+    "ar": "افرز في ثلاث مجموعات"
+   },
+   "why": {
+    "en": "Grouping words by meaning builds categories for reading.",
+    "ar": "تجميع الكلمات بالمعنى يبني فئات للقراءة."
+   },
+   "steps": {
+    "en": [
+     "Give nine pictures from three categories.",
+     "Name the groups together.",
+     "Sort and name each item as it is placed."
+    ],
+    "ar": [
+     "أعطِ تسع صور من ثلاث فئات.",
+     "سمّيا المجموعات معاً.",
+     "افرزا وسمّيا كل عنصر عند وضعه."
+    ]
+   },
+   "tip": {
+    "en": "Three groups, nine items.",
+    "ar": "ثلاث مجموعات وتسعة عناصر."
+   }
+  },
+  {
+   "id": "a129",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Ask me a question",
+    "ar": "اسألني سؤالاً"
+   },
+   "why": {
+    "en": "Forming questions is harder than answering them.",
+    "ar": "تكوين الأسئلة أصعب من الإجابة عنها."
+   },
+   "steps": {
+    "en": [
+     "Model three question forms.",
+     "Ask your child to question you for a minute.",
+     "Answer fully, then swap."
+    ],
+    "ar": [
+     "مثّل ثلاثة أشكال للسؤال.",
+     "اطلب منه سؤالك دقيقة.",
+     "أجب بإسهاب ثم بدّلا."
+    ]
+   },
+   "tip": {
+    "en": "One minute each way.",
+    "ar": "دقيقة لكل جهة."
+   }
+  },
+  {
+   "id": "a130",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 6,
+   "title": {
+    "en": "R and l practice",
+    "ar": "تدريب الراء واللام"
+   },
+   "why": {
+    "en": "These two sounds are often confused until five.",
+    "ar": "هذان الصوتان يُخلطان حتى الخامسة غالباً."
+   },
+   "steps": {
+    "en": [
+     "Say three words with r, then three with l.",
+     "Ask for a repeat once.",
+     "Play a game naming things with r."
+    ],
+    "ar": [
+     "قل ثلاث كلمات بالراء ثم ثلاثاً باللام.",
+     "اطلب تكراراً واحداً.",
+     "العبا لعبة تسمية أشياء بالراء."
+    ]
+   },
+   "tip": {
+    "en": "Never correct more than twice.",
+    "ar": "لا تصحح أكثر من مرتين."
+   }
+  },
+  {
+   "id": "a131",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Describe a person",
+    "ar": "صف شخصاً"
+   },
+   "why": {
+    "en": "Describing needs adjectives, order and detail.",
+    "ar": "الوصف يحتاج صفات وترتيباً وتفصيلاً."
+   },
+   "steps": {
+    "en": [
+     "Describe a family member in three sentences.",
+     "Ask your child to describe another.",
+     "Ask one follow-up question."
+    ],
+    "ar": [
+     "صف فرداً من العائلة بثلاث جمل.",
+     "اطلب منه وصف آخر.",
+     "اسأل سؤال متابعة واحداً."
+    ]
+   },
+   "tip": {
+    "en": "Three sentences, no prompts.",
+    "ar": "ثلاث جمل بلا تلقين."
+   }
+  },
+  {
+   "id": "a132",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 8,
+   "title": {
+    "en": "The why chain",
+    "ar": "سلسلة لماذا"
+   },
+   "why": {
+    "en": "Following a why chain builds reasoning stamina.",
+    "ar": "اتباع سلسلة لماذا يبني قدرة الاستدلال."
+   },
+   "steps": {
+    "en": [
+     "Start with a question about the world.",
+     "Answer, then ask why again.",
+     "Continue for four rounds."
+    ],
+    "ar": [
+     "ابدأ بسؤال عن العالم.",
+     "أجب ثم اسأل لماذا مرة أخرى.",
+     "أكمل أربع جولات."
+    ]
+   },
+   "tip": {
+    "en": "Stop at four rounds.",
+    "ar": "توقّف عند أربع جولات."
+   }
+  },
+  {
+   "id": "a133",
+   "band": "b3_4",
+   "goal": "understanding",
+   "min": 6,
+   "title": {
+    "en": "Following a story without pictures",
+    "ar": "قصة بلا صور"
+   },
+   "why": {
+    "en": "Listening without pictures builds comprehension from words alone.",
+    "ar": "الإنصات بلا صور يبني الفهم من الكلمات وحدها."
+   },
+   "steps": {
+    "en": [
+     "Tell a two-minute story with no pictures.",
+     "Ask two questions about it.",
+     "Retell it together."
+    ],
+    "ar": [
+     "احكِ قصة دقيقتين بلا صور.",
+     "اسأل سؤالين عنها.",
+     "أعيدا سردها معاً."
+    ]
+   },
+   "tip": {
+    "en": "Two questions, then stop.",
+    "ar": "سؤالان ثم توقّف."
+   }
+  },
+  {
+   "id": "a134",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "First sound hunt at the shop",
+    "ar": "صيد الصوت الأول في الدكان"
+   },
+   "why": {
+    "en": "Real places give many items with the same sound.",
+    "ar": "الأماكن الحقيقية تعطي أشياء كثيرة بالصوت نفسه."
+   },
+   "steps": {
+    "en": [
+     "Choose one sound before going in.",
+     "Find three items with that sound.",
+     "Say each name, stressing the sound."
+    ],
+    "ar": [
+     "اختر صوتاً قبل الدخول.",
+     "ابحثا عن ثلاثة أشياء به.",
+     "قل كل اسم مع تشديد الصوت."
+    ]
+   },
+   "tip": {
+    "en": "Three items per trip.",
+    "ar": "ثلاثة أشياء في كل مرة."
+   }
+  },
+  {
+   "id": "a135",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Tell it to the family",
+    "ar": "احكها للعائلة"
+   },
+   "why": {
+    "en": "Speaking to an audience raises clarity and confidence.",
+    "ar": "الكلام أمام جمهور يرفع الوضوح والثقة."
+   },
+   "steps": {
+    "en": [
+     "Ask your child to tell one thing about the day.",
+     "Have them tell it at dinner to everyone.",
+     "Praise one specific detail."
+    ],
+    "ar": [
+     "اطلب منه قول شيء واحد عن يومه.",
+     "ليحكه على العشاء للجميع.",
+     "امدح تفصيلاً واحداً محدداً."
+    ]
+   },
+   "tip": {
+    "en": "One thing, not a speech.",
+    "ar": "شيء واحد لا خطاب."
+   }
+  },
+  {
+   "id": "a136",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Feelings with reasons",
+    "ar": "مشاعر مع أسباب"
+   },
+   "why": {
+    "en": "Naming a feeling and its cause is emotional literacy.",
+    "ar": "تسمية الشعور وسببه هي الثقافة العاطفية."
+   },
+   "steps": {
+    "en": [
+     "Ask how school was and why.",
+     "Model your own answer first.",
+     "Accept every feeling without judging."
+    ],
+    "ar": [
+     "اسأل كيف كان اليوم ولماذا.",
+     "مثّل إجابتك أنت أولاً.",
+     "اقبل كل شعور دون حكم."
+    ]
+   },
+   "tip": {
+    "en": "Model before asking.",
+    "ar": "مثّل قبل السؤال."
+   }
+  },
+  {
+   "id": "a137",
+   "band": "b3_4",
+   "goal": "understanding",
+   "min": 6,
+   "title": {
+    "en": "Guess the hidden object",
+    "ar": "خمّن الشيء المخفي"
+   },
+   "why": {
+    "en": "Reasoning from clues uses language and logic together.",
+    "ar": "الاستدلال من الأدلة يستخدم اللغة والمنطق معاً."
+   },
+   "steps": {
+    "en": [
+     "Hide an object and give three clues.",
+     "Your child asks yes or no questions.",
+     "They guess, then swap."
+    ],
+    "ar": [
+     "أخفِ شيئاً وأعطِ ثلاثة أدلة.",
+     "يسأل طفلك أسئلة بنعم أو لا.",
+     "يخمّن ثم يبدّل الدور."
+    ]
+   },
+   "tip": {
+    "en": "Yes or no questions only.",
+    "ar": "أسئلة بنعم أو لا فقط."
+   }
+  },
+  {
+   "id": "a138",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 6,
+   "title": {
+    "en": "Blend the sounds",
+    "ar": "ادمج الأصوات"
+   },
+   "why": {
+    "en": "Blending sounds is the step before reading words.",
+    "ar": "دمج الأصوات خطوة قبل قراءة الكلمات."
+   },
+   "steps": {
+    "en": [
+     "Say the sounds of a word slowly: c-a-t.",
+     "Ask what word it makes.",
+     "Do five words with three sounds."
+    ],
+    "ar": [
+     "قل أصوات كلمة ببطء: ق-ط.",
+     "اسأل ما الكلمة.",
+     "افعل خمس كلمات بثلاثة أصوات."
+    ]
+   },
+   "tip": {
+    "en": "Three sounds per word.",
+    "ar": "ثلاثة أصوات لكل كلمة."
+   }
+  },
+  {
+   "id": "a139",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Compare two things",
+    "ar": "قارن شيئين"
+   },
+   "why": {
+    "en": "Comparison language appears in every school subject.",
+    "ar": "لغة المقارنة تظهر في كل مادة دراسية."
+   },
+   "steps": {
+    "en": [
+     "Pick two toys and compare size and colour.",
+     "Ask which is bigger and why.",
+     "Ask which they prefer and why."
+    ],
+    "ar": [
+     "اختر لعبتين وقارن الحجم واللون.",
+     "اسأل أيهما أكبر ولماذا.",
+     "اسأل أيهما يفضل ولماذا."
+    ]
+   },
+   "tip": {
+    "en": "One comparison, one reason.",
+    "ar": "مقارنة واحدة وسبب واحد."
+   }
+  },
+  {
+   "id": "a140",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "The rule of the game",
+    "ar": "قانون اللعبة"
+   },
+   "why": {
+    "en": "Stating a rule teaches conditional language.",
+    "ar": "ذكر القانون يعلّم اللغة الشرطية."
+   },
+   "steps": {
+    "en": [
+     "Play a game with one clear rule.",
+     "Ask your child to say the rule.",
+     "Ask what happens if someone breaks it."
+    ],
+    "ar": [
+     "العبا لعبة بقانون واضح.",
+     "اطلب منه قول القانون.",
+     "اسأل ماذا يحدث إن خالفه أحد."
+    ]
+   },
+   "tip": {
+    "en": "One rule only.",
+    "ar": "قانون واحد فقط."
+   }
+  },
+  {
+   "id": "a141",
+   "band": "b3_4",
+   "goal": "understanding",
+   "min": 6,
+   "title": {
+    "en": "Morning plan out loud",
+    "ar": "خطة الصباح بصوت عالٍ"
+   },
+   "why": {
+    "en": "Saying a plan out loud builds sequencing and memory.",
+    "ar": "قول الخطة بصوت عالٍ يبني التسلسل والذاكرة."
+   },
+   "steps": {
+    "en": [
+     "Say the three morning steps out loud.",
+     "Ask your child to repeat them in order.",
+     "Check them off together as done."
+    ],
+    "ar": [
+     "قل خطوات الصباح الثلاث بصوت عالٍ.",
+     "اطلب تكرارها بالترتيب.",
+     "علّماها معاً عند الإنجاز."
+    ]
+   },
+   "tip": {
+    "en": "Same three steps every day.",
+    "ar": "نفس الخطوات الثلاث يومياً."
+   }
+  },
+  {
+   "id": "a142",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Word endings",
+    "ar": "نهايات الكلمات"
+   },
+   "why": {
+    "en": "Hearing endings matters for grammar and spelling.",
+    "ar": "سماع النهايات مهم للقواعد والإملاء."
+   },
+   "steps": {
+    "en": [
+     "Say walk, walked, walking.",
+     "Ask which one means now.",
+     "Do three verbs the same way."
+    ],
+    "ar": [
+     "قل يمشي، مشى، يمشون.",
+     "اسأل أيها يعني الآن.",
+     "افعل ثلاثة أفعال بالطريقة نفسها."
+    ]
+   },
+   "tip": {
+    "en": "Three verbs a day.",
+    "ar": "ثلاثة أفعال في اليوم."
+   }
+  },
+  {
+   "id": "a143",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Pretend phone call with a plan",
+    "ar": "مكالمة تمثيلية بخطة"
+   },
+   "why": {
+    "en": "Planning a call requires future and past language.",
+    "ar": "التخطيط لمكالمة يحتاج لغة المستقبل والماضي."
+   },
+   "steps": {
+    "en": [
+     "Agree what to ask and what to tell.",
+     "Make the call or pretend one.",
+     "Ask afterwards what was said."
+    ],
+    "ar": [
+     "اتفقا على ما تسألان وما تخبران.",
+     "أجريا المكالمة أو مثّلاها.",
+     "اسأل بعدها ماذا قيل."
+    ]
+   },
+   "tip": {
+    "en": "One question, one piece of news.",
+    "ar": "سؤال واحد وخبر واحد."
+   }
+  },
+  {
+   "id": "a144",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Retell a cartoon",
+    "ar": "أعد سرد كرتون"
+   },
+   "why": {
+    "en": "Retelling a watched story tests memory and order.",
+    "ar": "إعادة سرد قصة مشاهدة تختبر الذاكرة والترتيب."
+   },
+   "steps": {
+    "en": [
+     "Watch a five-minute cartoon together.",
+     "Ask what happened first and last.",
+     "Ask which part they liked and why."
+    ],
+    "ar": [
+     "شاهدا كرتوناً خمس دقائق.",
+     "اسأل ما حدث أولاً وآخراً.",
+     "اسأل أي جزء أعجبه ولماذا."
+    ]
+   },
+   "tip": {
+    "en": "Five minutes only.",
+    "ar": "خمس دقائق فقط."
+   }
+  },
+  {
+   "id": "a145",
+   "band": "b3_4",
+   "goal": "understanding",
+   "min": 6,
+   "title": {
+    "en": "Following a map",
+    "ar": "اتبع خريطة"
+   },
+   "why": {
+    "en": "Map language combines place words and instructions.",
+    "ar": "لغة الخريطة تجمع كلمات المكان والتعليمات."
+   },
+   "steps": {
+    "en": [
+     "Draw a simple map of the home.",
+     "Give a route: kitchen then bedroom.",
+     "Ask your child to give you a route."
+    ],
+    "ar": [
+     "ارسم خريطة بسيطة للبيت.",
+     "أعطِ مساراً: المطبخ ثم الغرفة.",
+     "اطلب منه إعطاءك مساراً."
+    ]
+   },
+   "tip": {
+    "en": "Two stops per route.",
+    "ar": "محطتان في كل مسار."
+   }
+  },
+  {
+   "id": "a146",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Count the sounds",
+    "ar": "عُدّ الأصوات"
+   },
+   "why": {
+    "en": "Counting sounds builds phonemic awareness.",
+    "ar": "عد الأصوات يبني الوعي الصوتي."
+   },
+   "steps": {
+    "en": [
+     "Say a three-sound word slowly.",
+     "Tap once per sound.",
+     "Ask how many taps."
+    ],
+    "ar": [
+     "قل كلمة بثلاثة أصوات ببطء.",
+     "اطرق مرة لكل صوت.",
+     "اسأل كم طرقاً."
+    ]
+   },
+   "tip": {
+    "en": "Three sounds only.",
+    "ar": "ثلاثة أصوات فقط."
+   }
+  },
+  {
+   "id": "a147",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Explain how something works",
+    "ar": "اشرح كيف يعمل شيء"
+   },
+   "why": {
+    "en": "Explaining a mechanism is early science language.",
+    "ar": "شرح آلية هو لغة علمية مبكرة."
+   },
+   "steps": {
+    "en": [
+     "Choose a simple object, such as a tap.",
+     "Ask how it works, step by step.",
+     "Add one word they did not use."
+    ],
+    "ar": [
+     "اختر شيئاً بسيطاً مثل الصنبور.",
+     "اسأل كيف يعمل خطوة بخطوة.",
+     "أضف كلمة لم يستخدمها."
+    ]
+   },
+   "tip": {
+    "en": "Ask, do not tell.",
+    "ar": "اسأل ولا تشرح."
+   }
+  },
+  {
+   "id": "a148",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Two minutes about a book",
+    "ar": "دقيقتان عن كتاب"
+   },
+   "why": {
+    "en": "Talking about a text is the base of reading comprehension.",
+    "ar": "الكلام عن نص أساس فهم المقروء."
+   },
+   "steps": {
+    "en": [
+     "Read a picture book together.",
+     "Ask what the character wanted.",
+     "Ask what they would have done."
+    ],
+    "ar": [
+     "اقرأ كتاباً مصوراً معاً.",
+     "اسأل ماذا أرادت الشخصية.",
+     "اسأل ماذا كان سيفعل هو."
+    ]
+   },
+   "tip": {
+    "en": "Two questions about the character.",
+    "ar": "سؤالان عن الشخصية."
+   }
+  },
+  {
+   "id": "a149",
+   "band": "b3_4",
+   "goal": "understanding",
+   "min": 6,
+   "title": {
+    "en": "Time words",
+    "ar": "كلمات الوقت"
+   },
+   "why": {
+    "en": "Time words organise every school day.",
+    "ar": "كلمات الوقت تنظم كل يوم دراسي."
+   },
+   "steps": {
+    "en": [
+     "Use before, after, later in real moments.",
+     "Ask what happens before bed.",
+     "Ask what happened after breakfast."
+    ],
+    "ar": [
+     "استخدم قبل وبعد ولاحقاً في مواقف حقيقية.",
+     "اسأل ماذا يحدث قبل النوم.",
+     "اسأل ماذا حدث بعد الفطور."
+    ]
+   },
+   "tip": {
+    "en": "Three time words a week.",
+    "ar": "ثلاث كلمات وقت في الأسبوع."
+   }
+  },
+  {
+   "id": "a150",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Rhyme challenge",
+    "ar": "تحدي القوافي"
+   },
+   "why": {
+    "en": "Producing rhymes on demand shows strong sound control.",
+    "ar": "إنتاج قوافٍ عند الطلب يُظهر تحكماً قوياً بالأصوات."
+   },
+   "steps": {
+    "en": [
+     "Say a word and ask for two rhymes.",
+     "Take turns for five words.",
+     "Allow nonsense words that rhyme."
+    ],
+    "ar": [
+     "قل كلمة واطلب قافيتين.",
+     "تبادلا الدور لخمس كلمات.",
+     "اسمح بكلمات غير ذات معنى تتقافى."
+    ]
+   },
+   "tip": {
+    "en": "Five words, two rhymes each.",
+    "ar": "خمس كلمات وقافيتان لكل منها."
+   }
+  },
+  {
+   "id": "a151",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Add detail to a sentence",
+    "ar": "أضف تفصيلاً للجملة"
+   },
+   "why": {
+    "en": "Adding detail is the core of descriptive writing.",
+    "ar": "إضافة التفصيل جوهر الكتابة الوصفية."
+   },
+   "steps": {
+    "en": [
+     "Say a plain sentence: the dog ran.",
+     "Ask where, how, and when.",
+     "Build a longer sentence together."
+    ],
+    "ar": [
+     "قل جملة بسيطة: جرى الكلب.",
+     "اسأل أين وكيف ومتى.",
+     "ابنيا جملة أطول معاً."
+    ]
+   },
+   "tip": {
+    "en": "One detail at a time.",
+    "ar": "تفصيل واحد في كل مرة."
+   }
+  },
+  {
+   "id": "a152",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Interview a grandparent",
+    "ar": "قابل جدك"
+   },
+   "why": {
+    "en": "Asking adults questions builds real conversation skills.",
+    "ar": "سؤال الكبار يبني مهارات حوار حقيقية."
+   },
+   "steps": {
+    "en": [
+     "Prepare two questions together.",
+     "Call or visit and ask them.",
+     "Ask your child what they learned."
+    ],
+    "ar": [
+     "جهّزا سؤالين معاً.",
+     "اتصلا أو زورا واسألا.",
+     "اسأل ماذا تعلم."
+    ]
+   },
+   "tip": {
+    "en": "Two questions only.",
+    "ar": "سؤالان فقط."
+   }
+  },
+  {
+   "id": "a153",
+   "band": "b3_4",
+   "goal": "understanding",
+   "min": 6,
+   "title": {
+    "en": "Sort by two rules",
+    "ar": "افرز بقاعدتين"
+   },
+   "why": {
+    "en": "Two rules at once trains flexible thinking.",
+    "ar": "قاعدتان معاً تدرّبان التفكير المرن."
+   },
+   "steps": {
+    "en": [
+     "Sort toys by colour and size together.",
+     "Ask which ones fit both rules.",
+     "Ask which fit only one."
+    ],
+    "ar": [
+     "افرزا الألعاب باللون والحجم.",
+     "اسأل أيها يحقق القاعدتين.",
+     "اسأل أيها يحقق واحدة فقط."
+    ]
+   },
+   "tip": {
+    "en": "Two rules, no more.",
+    "ar": "قاعدتان لا أكثر."
+   }
+  },
+  {
+   "id": "a154",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Say the opposite sound",
+    "ar": "قل الصوت المعاكس"
+   },
+   "why": {
+    "en": "Manipulating sounds is a strong reading predictor.",
+    "ar": "التلاعب بالأصوات مؤشر قوي للقراءة."
+   },
+   "steps": {
+    "en": [
+     "Say a word.",
+     "Change the first sound to make a new word.",
+     "Say both words and ask which is real."
+    ],
+    "ar": [
+     "قل كلمة.",
+     "غيّر الصوت الأول لتصنع كلمة جديدة.",
+     "قل الكلمتين واسأل أيها حقيقية."
+    ]
+   },
+   "tip": {
+    "en": "Real and made-up together.",
+    "ar": "حقيقية ومخترعة معاً."
+   }
+  },
+  {
+   "id": "a155",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Plan a small event",
+    "ar": "خطط لحدث صغير"
+   },
+   "why": {
+    "en": "Planning language is used for the rest of school life.",
+    "ar": "لغة التخطيط تُستخدم لبقية الحياة الدراسية."
+   },
+   "steps": {
+    "en": [
+     "Plan a picnic in four steps.",
+     "Write or draw the steps.",
+     "Follow the plan and check each step."
+    ],
+    "ar": [
+     "خططا لنزهة بأربع خطوات.",
+     "اكتبا أو ارسما الخطوات.",
+     "نفذا الخطة وتحققا من كل خطوة."
+    ]
+   },
+   "tip": {
+    "en": "Four steps, written or drawn.",
+    "ar": "أربع خطوات مكتوبة أو مرسومة."
+   }
+  },
+  {
+   "id": "a156",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "What would you do",
+    "ar": "ماذا كنت ستفعل"
+   },
+   "why": {
+    "en": "Hypothetical questions grow abstract language.",
+    "ar": "الأسئلة الافتراضية تنمي اللغة المجردة."
+   },
+   "steps": {
+    "en": [
+     "Ask one what if question.",
+     "Let them answer fully.",
+     "Ask why that choice."
+    ],
+    "ar": [
+     "اسأل سؤال ماذا لو واحداً.",
+     "دعه يجيب بالكامل.",
+     "اسأل لماذا هذا الاختيار."
+    ]
+   },
+   "tip": {
+    "en": "One what if per day.",
+    "ar": "سؤال ماذا لو واحد يومياً."
+   }
+  },
+  {
+   "id": "a157",
+   "band": "b3_4",
+   "goal": "understanding",
+   "min": 6,
+   "title": {
+    "en": "Follow a three-step recipe alone",
+    "ar": "اتبع وصفة بثلاث خطوات وحدك"
+   },
+   "why": {
+    "en": "Independent following of steps builds school readiness.",
+    "ar": "اتباع الخطوات باستقلال يبني الجاهزية المدرسية."
+   },
+   "steps": {
+    "en": [
+     "Choose a safe three-step task.",
+     "Read the steps once together.",
+     "Let your child do it alone."
+    ],
+    "ar": [
+     "اختر مهمة آمنة بثلاث خطوات.",
+     "اقرأ الخطوات مرة معاً.",
+     "دعه ينفذها وحده."
+    ]
+   },
+   "tip": {
+    "en": "Do not help unless asked.",
+    "ar": "لا تساعد إلا إذا طلب."
+   }
+  },
+  {
+   "id": "a158",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Word families",
+    "ar": "عائلات الكلمات"
+   },
+   "why": {
+    "en": "Word families teach spelling patterns by ear.",
+    "ar": "عائلات الكلمات تعلّم أنماط الإملاء بالأذن."
+   },
+   "steps": {
+    "en": [
+     "Say cat, hat, bat.",
+     "Ask what is the same in all three.",
+     "Add one more word to the family."
+    ],
+    "ar": [
+     "قل قط، ربط، خباط.",
+     "اسأل ما المشترك في الثلاث.",
+     "أضف كلمة أخرى للعائلة."
+    ]
+   },
+   "tip": {
+    "en": "Three words per family.",
+    "ar": "ثلاث كلمات لكل عائلة."
+   }
+  },
+  {
+   "id": "a159",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Describe the way home",
+    "ar": "صف طريق العودة"
+   },
+   "why": {
+    "en": "Describing a route needs order and landmarks.",
+    "ar": "وصف مسار يحتاج ترتيباً ومعالم."
+   },
+   "steps": {
+    "en": [
+     "On the way home, name three landmarks.",
+     "Ask your child to describe the route.",
+     "Prompt first, then, finally."
+    ],
+    "ar": [
+     "في طريق العودة، سمِّ ثلاث علامات.",
+     "اطلب منه وصف المسار.",
+     "لقّنه أولاً ثم بعدها أخيراً."
+    ]
+   },
+   "tip": {
+    "en": "Three landmarks.",
+    "ar": "ثلاث علامات."
+   }
+  },
+  {
+   "id": "a160",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Teach me something",
+    "ar": "علّمني شيئاً"
+   },
+   "why": {
+    "en": "Teaching forces clear, complete sentences.",
+    "ar": "التعليم يفرض جملاً واضحة وكاملة."
+   },
+   "steps": {
+    "en": [
+     "Ask your child to teach you one thing they know.",
+     "Ask two questions as a learner.",
+     "Thank them for one clear part."
+    ],
+    "ar": [
+     "اطلب منه تعليمك شيئاً يعرفه.",
+     "اسأل سؤالين كمتعلّم.",
+     "اشكره على جزء واضح."
+    ]
+   },
+   "tip": {
+    "en": "Be a real learner.",
+    "ar": "كن متعلماً حقيقياً."
+   }
+  },
+  {
+   "id": "a161",
+   "band": "b12_18",
+   "goal": "bilingual",
+   "min": 5,
+   "title": {
+    "en": "One parent, one language",
+    "ar": "لكل والد لغة"
+   },
+   "why": {
+    "en": "A steady split between languages stops them mixing.",
+    "ar": "التقسيم الثابت بين اللغتين يمنع الخلط."
+   },
+   "steps": {
+    "en": [
+     "Choose who speaks which language.",
+     "Keep that rule for months, not days.",
+     "Never translate word for word."
+    ],
+    "ar": [
+     "اختارا من يتحدث بأي لغة.",
+     "حافظا على القاعدة لأشهر لا أيام.",
+     "لا تترجما كلمة بكلمة."
+    ]
+   },
+   "tip": {
+    "en": "Consistency beats quantity.",
+    "ar": "الثبات أهم من الكمية."
+   }
+  },
+  {
+   "id": "a162",
+   "band": "b18_24",
+   "goal": "bilingual",
+   "min": 5,
+   "title": {
+    "en": "Same book, two languages",
+    "ar": "الكتاب نفسه بلغتين"
+   },
+   "why": {
+    "en": "The same story in both languages links vocabulary across them.",
+    "ar": "القصة نفسها بلغتين تربط المفردات بينهما."
+   },
+   "steps": {
+    "en": [
+     "Read the book in one language tonight.",
+     "Read it in the other tomorrow.",
+     "Ask for one word in each language."
+    ],
+    "ar": [
+     "اقرأ الكتاب بلغة الليلة.",
+     "اقرأه باللغة الأخرى غداً.",
+     "اطلب كلمة واحدة بكل لغة."
+    ]
+   },
+   "tip": {
+    "en": "Alternate days, not sentences.",
+    "ar": "بدّل الأيام لا الجمل."
+   }
+  },
+  {
+   "id": "a163",
+   "band": "b2_3",
+   "goal": "bilingual",
+   "min": 6,
+   "title": {
+    "en": "The kitchen language",
+    "ar": "لغة المطبخ"
+   },
+   "why": {
+    "en": "A language tied to one room is learned without pressure.",
+    "ar": "لغة مرتبطة بغرفة واحدة تُتعلَّم بلا ضغط."
+   },
+   "steps": {
+    "en": [
+     "Use one language only in the kitchen.",
+     "Name food and actions in it.",
+     "Do not correct; answer in that language."
+    ],
+    "ar": [
+     "استخدم لغة واحدة في المطبخ فقط.",
+     "سمِّ الطعام والأفعال بها.",
+     "لا تصحح، بل أجب بتلك اللغة."
+    ]
+   },
+   "tip": {
+    "en": "One room, one language.",
+    "ar": "غرفة واحدة ولغة واحدة."
+   }
+  },
+  {
+   "id": "a164",
+   "band": "b2_3",
+   "goal": "bilingual",
+   "min": 6,
+   "title": {
+    "en": "Songs in each language",
+    "ar": "أغانٍ بكل لغة"
+   },
+   "why": {
+    "en": "Music carries pronunciation and rhythm better than speech.",
+    "ar": "الموسيقى تحمل النطق والإيقاع أفضل من الكلام."
+   },
+   "steps": {
+    "en": [
+     "Pick one song per language.",
+     "Sing each at the same time daily.",
+     "Ask for a line from either song."
+    ],
+    "ar": [
+     "اختر أغنية لكل لغة.",
+     "غنِّ كل واحدة في وقتها يومياً.",
+     "اطلب سطراً من أي أغنية."
+    ]
+   },
+   "tip": {
+    "en": "Two songs, no more.",
+    "ar": "أغنيتان لا أكثر."
+   }
+  },
+  {
+   "id": "a165",
+   "band": "b3_4",
+   "goal": "bilingual",
+   "min": 6,
+   "title": {
+    "en": "Translate a simple request",
+    "ar": "ترجم طلباً بسيطاً"
+   },
+   "why": {
+    "en": "Switching between languages on purpose builds control.",
+    "ar": "التبديل المقصود بين اللغتين يبني التحكم."
+   },
+   "steps": {
+    "en": [
+     "Say a request in one language.",
+     "Ask for it in the other.",
+     "Use only requests the child knows."
+    ],
+    "ar": [
+     "قل طلباً بلغة.",
+     "اطلب ترجمته للغة الأخرى.",
+     "استخدم طلبات يعرفها الطفل."
+    ]
+   },
+   "tip": {
+    "en": "Known phrases only.",
+    "ar": "عبارات معروفة فقط."
+   }
+  },
+  {
+   "id": "a166",
+   "band": "b3_4",
+   "goal": "bilingual",
+   "min": 6,
+   "title": {
+    "en": "Who speaks what",
+    "ar": "من يتكلم ماذا"
+   },
+   "why": {
+    "en": "Knowing who uses which language prevents refusal.",
+    "ar": "معرفة من يستخدم أي لغة تمنع الرفض."
+   },
+   "steps": {
+    "en": [
+     "Name three people and their language.",
+     "Ask who to use which language with.",
+     "Praise every attempt in the second language."
+    ],
+    "ar": [
+     "سمِّ ثلاثة أشخاص ولغة كل منهم.",
+     "اسأل من يتحدث بأي لغة.",
+     "امدح كل محاولة باللغة الثانية."
+    ]
+   },
+   "tip": {
+    "en": "Never shame a mix-up.",
+    "ar": "لا تخجل الطفل من خطأ."
+   }
+  },
+  {
+   "id": "a167",
+   "band": "b3_4",
+   "goal": "bilingual",
+   "min": 5,
+   "title": {
+    "en": "Word of the day in two languages",
+    "ar": "كلمة اليوم بلغتين"
+   },
+   "why": {
+    "en": "A daily pair builds parallel vocabulary steadily.",
+    "ar": "زوج يومي يبني مفردات متوازية بثبات."
+   },
+   "steps": {
+    "en": [
+     "Pick one object word.",
+     "Say it in both languages three times today.",
+     "Ask for both at bedtime."
+    ],
+    "ar": [
+     "اختر كلمة لشيء واحد.",
+     "قلها بلغتين ثلاث مرات اليوم.",
+     "اطلب الاثنتين عند النوم."
+    ]
+   },
+   "tip": {
+    "en": "One pair a day.",
+    "ar": "زوج واحد في اليوم."
+   }
+  },
+  {
+   "id": "a168",
+   "band": "b18_24",
+   "goal": "bilingual",
+   "min": 5,
+   "title": {
+    "en": "Name the family in both",
+    "ar": "سمِّ العائلة باللغتين"
+   },
+   "why": {
+    "en": "Family names in both languages are used daily.",
+    "ar": "أسماء العائلة بلغتين تُستخدم يومياً."
+   },
+   "steps": {
+    "en": [
+     "Point to photos and name each person in both languages.",
+     "Ask for one name in the second language.",
+     "Repeat daily for a week."
+    ],
+    "ar": [
+     "أشر إلى الصور وسمِّ كل شخص بلغتين.",
+     "اطلب اسماً واحداً باللغة الثانية.",
+     "كرّر يومياً لأسبوع."
+    ]
+   },
+   "tip": {
+    "en": "Four people only.",
+    "ar": "أربعة أشخاص فقط."
+   }
+  },
+  {
+   "id": "a169",
+   "band": "b2_3",
+   "goal": "bilingual",
+   "min": 6,
+   "title": {
+    "en": "The story in the second language",
+    "ar": "القصة باللغة الثانية"
+   },
+   "why": {
+    "en": "Stories give the second language a familiar structure.",
+    "ar": "القصص تعطي اللغة الثانية بنية مألوفة."
+   },
+   "steps": {
+    "en": [
+     "Tell a story the child already knows.",
+     "Tell it in the second language, simply.",
+     "Use the same pictures as before."
+    ],
+    "ar": [
+     "احكِ قصة يعرفها الطفل.",
+     "احكها باللغة الثانية ببساطة.",
+     "استخدم الصور نفسها."
+    ]
+   },
+   "tip": {
+    "en": "Familiar story, new language.",
+    "ar": "قصة مألوفة بلغة جديدة."
+   }
+  },
+  {
+   "id": "a170",
+   "band": "b3_4",
+   "goal": "bilingual",
+   "min": 6,
+   "title": {
+    "en": "Count in both languages",
+    "ar": "عُدّ بلغتين"
+   },
+   "why": {
+    "en": "Numbers are the easiest bridge between two languages.",
+    "ar": "الأرقام أسهل جسر بين لغتين."
+   },
+   "steps": {
+    "en": [
+     "Count to five in one language.",
+     "Count to five in the other.",
+     "Count objects together in both."
+    ],
+    "ar": [
+     "عُدّ إلى خمسة بلغة.",
+     "عُدّ إلى خمسة باللغة الأخرى.",
+     "عُدّا الأشياء معاً بلغتين."
+    ]
+   },
+   "tip": {
+    "en": "Up to five only.",
+    "ar": "حتى خمسة فقط."
+   }
+  },
+  {
+   "id": "a171",
+   "band": "b2_3",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Sound of the week chart",
+    "ar": "جدول صوت الأسبوع"
+   },
+   "why": {
+    "en": "A visible sound target keeps practice going all week.",
+    "ar": "هدف صوتي مرئي يُبقي التدريب طوال الأسبوع."
+   },
+   "steps": {
+    "en": [
+     "Write one letter on a card.",
+     "Add a sticker each time you find its sound.",
+     "Count the stickers on Friday."
+    ],
+    "ar": [
+     "اكتب حرفاً واحداً على بطاقة.",
+     "أضف ملصقاً كل مرة تجد صوته.",
+     "عُدّ الملصقات يوم الجمعة."
+    ]
+   },
+   "tip": {
+    "en": "One letter a week.",
+    "ar": "حرف واحد في الأسبوع."
+   }
+  },
+  {
+   "id": "a172",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 6,
+   "title": {
+    "en": "Three-sound words",
+    "ar": "كلمات بثلاثة أصوات"
+   },
+   "why": {
+    "en": "Three-sound words are the first words a child can spell.",
+    "ar": "كلمات ثلاثة أصوات أول ما يستطيع الطفل تهجئته."
+   },
+   "steps": {
+    "en": [
+     "Say a three-sound word slowly.",
+     "Ask your child to say each sound.",
+     "Write the sounds down together."
+    ],
+    "ar": [
+     "قل كلمة بثلاثة أصوات ببطء.",
+     "اطلب قول كل صوت.",
+     "اكتبا الأصوات معاً."
+    ]
+   },
+   "tip": {
+    "en": "Two words a session.",
+    "ar": "كلمتان في الجلسة."
+   }
+  },
+  {
+   "id": "a173",
+   "band": "b2_3",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Naming the first letter",
+    "ar": "تسمية الحرف الأول"
+   },
+   "why": {
+    "en": "Letter names plus sounds prepare reading.",
+    "ar": "أسماء الحروف وأصواتها تهيّئ للقراءة."
+   },
+   "steps": {
+    "en": [
+     "Show the first letter of your child's name.",
+     "Say the letter and its sound.",
+     "Find two words starting with it."
+    ],
+    "ar": [
+     "أرِ الحرف الأول من اسم طفلك.",
+     "قل الحرف وصوته.",
+     "ابحثا عن كلمتين تبدأان به."
+    ]
+   },
+   "tip": {
+    "en": "One letter a day.",
+    "ar": "حرف واحد في اليوم."
+   }
+  },
+  {
+   "id": "a174",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 6,
+   "title": {
+    "en": "Slow and fast speech",
+    "ar": "كلام بطيء وسريع"
+   },
+   "why": {
+    "en": "Control over speed improves clarity in real talk.",
+    "ar": "التحكم بالسرعة يحسّن الوضوح في الكلام الحقيقي."
+   },
+   "steps": {
+    "en": [
+     "Say a sentence very slowly.",
+     "Say it fast.",
+     "Ask which was easier to understand."
+    ],
+    "ar": [
+     "قل جملة ببطء شديد.",
+     "قلها بسرعة.",
+     "اسأل أيها كان أسهل للفهم."
+    ]
+   },
+   "tip": {
+    "en": "Two speeds, one sentence.",
+    "ar": "سرعتان وجملة واحدة."
+   }
+  },
+  {
+   "id": "a175",
+   "band": "b2_3",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Find the odd word",
+    "ar": "اعثر على الكلمة المختلفة"
+   },
+   "why": {
+    "en": "Spotting the different sound sharpens discrimination.",
+    "ar": "اكتشاف الصوت المختلف يحدّ من التمييز السمعي."
+   },
+   "steps": {
+    "en": [
+     "Say three words where two rhyme.",
+     "Ask which one is different.",
+     "Do five sets."
+    ],
+    "ar": [
+     "قل ثلاث كلمات اثنتان تتقافيان.",
+     "اسأل أيها مختلف.",
+     "افعل خمس مجموعات."
+    ]
+   },
+   "tip": {
+    "en": "Five sets, then stop.",
+    "ar": "خمس مجموعات ثم توقّف."
+   }
+  },
+  {
+   "id": "a176",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 6,
+   "title": {
+    "en": "Blend two sounds into a word",
+    "ar": "ادمج صوتين في كلمة"
+   },
+   "why": {
+    "en": "Blending is the bridge from sounds to reading.",
+    "ar": "الدمج جسر من الأصوات إلى القراءة."
+   },
+   "steps": {
+    "en": [
+     "Say two sounds with a pause: b-ee.",
+     "Ask what word it makes.",
+     "Do five two-sound words."
+    ],
+    "ar": [
+     "قل صوتين بوقفة: ب-ي.",
+     "اسأل ما الكلمة.",
+     "افعل خمس كلمات بصوتين."
+    ]
+   },
+   "tip": {
+    "en": "Two sounds first.",
+    "ar": "صوتان أولاً."
+   }
+  },
+  {
+   "id": "a177",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 5,
+   "title": {
+    "en": "Repeat after the clap",
+    "ar": "كرّر بعد التصفيق"
+   },
+   "why": {
+    "en": "Repeating a pattern trains short-term sound memory.",
+    "ar": "تكرار نمط يدرّب ذاكرة الأصوات القصيرة."
+   },
+   "steps": {
+    "en": [
+     "Clap a rhythm of four beats.",
+     "Ask your child to repeat it exactly.",
+     "Add one beat when it is easy."
+    ],
+    "ar": [
+     "صفّق إيقاعاً من أربع نبضات.",
+     "اطلب تكراره بدقة.",
+     "أضف نبضة عند السهولة."
+    ]
+   },
+   "tip": {
+    "en": "Four beats maximum.",
+    "ar": "أربع نبضات كحد أقصى."
+   }
+  },
+  {
+   "id": "a178",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Describe the weather",
+    "ar": "صف الطقس"
+   },
+   "why": {
+    "en": "Weather talk gives daily adjective practice.",
+    "ar": "حديث الطقس يعطي تدريباً يومياً على الصفات."
+   },
+   "steps": {
+    "en": [
+     "Look out and say two words about the weather.",
+     "Ask your child for two more.",
+     "Compare with yesterday."
+    ],
+    "ar": [
+     "انظر خارجاً وقل كلمتين عن الطقس.",
+     "اطلب كلمتين أخريين.",
+     "قارن مع الأمس."
+    ]
+   },
+   "tip": {
+    "en": "Two words, then compare.",
+    "ar": "كلمتان ثم مقارنة."
+   }
+  },
+  {
+   "id": "a179",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Ask for a turn",
+    "ar": "اطلب دورك"
+   },
+   "why": {
+    "en": "Turn-taking phrases prevent most playground conflict.",
+    "ar": "عبارات تبادل الدور تمنع معظم خلافات اللعب."
+   },
+   "steps": {
+    "en": [
+     "Model my turn please.",
+     "Practise during a game at home.",
+     "Praise every use during play."
+    ],
+    "ar": [
+     "مثّل: دوري من فضلك.",
+     "تدرّبا في لعبة بالبيت.",
+     "امدح كل استخدام أثناء اللعب."
+    ]
+   },
+   "tip": {
+    "en": "One phrase, many days.",
+    "ar": "عبارة واحدة لأيام كثيرة."
+   }
+  },
+  {
+   "id": "a180",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Explain a mistake",
+    "ar": "اشرح خطأ"
+   },
+   "why": {
+    "en": "Explaining what went wrong is a lifelong skill.",
+    "ar": "شرح ما حدث خطأ مهارة للحياة."
+   },
+   "steps": {
+    "en": [
+     "When something spills, ask what happened.",
+     "Ask what to do now.",
+     "Ask how to stop it next time."
+    ],
+    "ar": [
+     "حين ينسكب شيء، اسأل ماذا حدث.",
+     "اسأل ما نفعل الآن.",
+     "اسأل كيف نمنعه في المرة القادمة."
+    ]
+   },
+   "tip": {
+    "en": "No blame, only order.",
+    "ar": "بلا لوم، ترتيب فقط."
+   }
+  },
+  {
+   "id": "a181",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Join two sentences",
+    "ar": "اجمع جملتين"
+   },
+   "why": {
+    "en": "Joining sentences is the base of paragraph writing.",
+    "ar": "جمع الجمل أساس كتابة الفقرة."
+   },
+   "steps": {
+    "en": [
+     "Say two short sentences.",
+     "Join them with and or because.",
+     "Ask your child to join two of their own."
+    ],
+    "ar": [
+     "قل جملتين قصيرتين.",
+     "اجمعهما بـ و أو لأن.",
+     "اطلب جمع جملتين من عنده."
+    ]
+   },
+   "tip": {
+    "en": "One connector at a time.",
+    "ar": "رابط واحد في كل مرة."
+   }
+  },
+  {
+   "id": "a182",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 5,
+   "title": {
+    "en": "Name what you hear",
+    "ar": "سمِّ ما تسمع"
+   },
+   "why": {
+    "en": "Turning sound into words grows vocabulary fast.",
+    "ar": "تحويل الصوت إلى كلمات ينمي المفردات سريعاً."
+   },
+   "steps": {
+    "en": [
+     "Pause and listen for ten seconds.",
+     "Name two sounds you hear.",
+     "Ask your child for one more."
+    ],
+    "ar": [
+     "توقّفا واستمعا عشر ثوانٍ.",
+     "سمِّ صوتين تسمعهما.",
+     "اطلب صوتاً آخر منه."
+    ]
+   },
+   "tip": {
+    "en": "Two sounds each.",
+    "ar": "صوتان لكل واحد."
+   }
+  },
+  {
+   "id": "a183",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 8,
+   "title": {
+    "en": "Guess the story ending",
+    "ar": "خمّن نهاية القصة"
+   },
+   "why": {
+    "en": "Predicting an ending builds inference, the core of reading.",
+    "ar": "توقع النهاية يبني الاستنتاج، جوهر القراءة."
+   },
+   "steps": {
+    "en": [
+     "Read most of a story.",
+     "Ask what will happen next.",
+     "Read the end and compare."
+    ],
+    "ar": [
+     "اقرأ معظم القصة.",
+     "اسأل ماذا سيحدث بعد ذلك.",
+     "اقرأ النهاية وقارنا."
+    ]
+   },
+   "tip": {
+    "en": "Ask before turning the page.",
+    "ar": "اسأل قبل قلب الصفحة."
+   }
+  },
+  {
+   "id": "a184",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Two truths and a story",
+    "ar": "حقيقتان وقصة"
+   },
+   "why": {
+    "en": "Telling an invented line trains flexible language.",
+    "ar": "قول سطر مخترع يدرّب لغة مرنة."
+   },
+   "steps": {
+    "en": [
+     "Say two true things about your day.",
+     "Ask your child to add one made-up thing.",
+     "Guess which one was invented."
+    ],
+    "ar": [
+     "قل شيئين حقيقيين عن يومك.",
+     "اطلب إضافة شيء مخترع.",
+     "خمّن أيها مخترع."
+    ]
+   },
+   "tip": {
+    "en": "Keep it light and quick.",
+    "ar": "اجعله خفيفاً وسريعاً."
+   }
+  },
+  {
+   "id": "a185",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Tell me three things about",
+    "ar": "قل لي ثلاثة عن"
+   },
+   "why": {
+    "en": "Three-part answers train organised talking.",
+    "ar": "إجابات من ثلاثة أجزاء تدرّب الكلام المنظم."
+   },
+   "steps": {
+    "en": [
+     "Choose a topic the child loves.",
+     "Ask for three things about it.",
+     "Ask which is the best one."
+    ],
+    "ar": [
+     "اختر موضوعاً يحبه الطفل.",
+     "اطلب ثلاثة أشياء عنه.",
+     "اسأل أيها الأفضل."
+    ]
+   },
+   "tip": {
+    "en": "Three things, then stop.",
+    "ar": "ثلاثة أشياء ثم توقّف."
+   }
+  },
+  {
+   "id": "a186",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Describe the day in order",
+    "ar": "صف اليوم بالترتيب"
+   },
+   "why": {
+    "en": "Ordered narration is the backbone of school recounts.",
+    "ar": "السرد المرتب عمود فقري لسرد المدرسة."
+   },
+   "steps": {
+    "en": [
+     "Name three moments of the day in order.",
+     "Ask your child to add one between them.",
+     "Retell the whole day together."
+    ],
+    "ar": [
+     "سمِّ ثلاث لحظات من اليوم بالترتيب.",
+     "اطلب إضافة لحظة بينها.",
+     "أعيدا سرد اليوم كله."
+    ]
+   },
+   "tip": {
+    "en": "First, then, finally.",
+    "ar": "أولاً ثم أخيراً."
+   }
+  },
+  {
+   "id": "a187",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 5,
+   "title": {
+    "en": "Say goodbye properly",
+    "ar": "ودّع بطريقة صحيحة"
+   },
+   "why": {
+    "en": "Social routines are language children are judged on.",
+    "ar": "الروتين الاجتماعي لغة يُحكم بها على الطفل."
+   },
+   "steps": {
+    "en": [
+     "Model goodbye with a name and a thank you.",
+     "Practise before leaving a place.",
+     "Praise the full phrase."
+    ],
+    "ar": [
+     "مثّل الوداع مع اسم وشكر.",
+     "تدرّبا قبل مغادرة مكان.",
+     "امدح العبارة كاملة."
+    ]
+   },
+   "tip": {
+    "en": "Name plus one word.",
+    "ar": "اسم وكلمة واحدة."
+   }
+  },
+  {
+   "id": "a188",
+   "band": "b3_4",
+   "goal": "understanding",
+   "min": 6,
+   "title": {
+    "en": "What does that word mean",
+    "ar": "ماذا تعني هذه الكلمة"
+   },
+   "why": {
+    "en": "Asking about words teaches children to keep asking.",
+    "ar": "السؤال عن الكلمات يعلّم الطفل مواصلة السؤال."
+   },
+   "steps": {
+    "en": [
+     "When a new word appears, define it in one line.",
+     "Use it twice that day.",
+     "Ask your child to use it once."
+    ],
+    "ar": [
+     "حين تظهر كلمة جديدة، عرّفها بسطر.",
+     "استخدمها مرتين في اليوم.",
+     "اطلب استخدامها مرة."
+    ]
+   },
+   "tip": {
+    "en": "One line, two uses.",
+    "ar": "سطر واحد واستخدمان."
+   }
+  },
+  {
+   "id": "a189",
+   "band": "b2_3",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Name the category",
+    "ar": "سمِّ الفئة"
+   },
+   "why": {
+    "en": "Categories organise vocabulary for recall.",
+    "ar": "الفئات تنظم المفردات للاسترجاع."
+   },
+   "steps": {
+    "en": [
+     "Show three fruits and ask what they are.",
+     "Add one vegetable and ask which is different.",
+     "Do three groups."
+    ],
+    "ar": [
+     "أرِ ثلاث فواكه واسأل ما هي.",
+     "أضف خضاراً واسأل أيها مختلف.",
+     "افعل ثلاث مجموعات."
+    ]
+   },
+   "tip": {
+    "en": "Three groups a day.",
+    "ar": "ثلاث مجموعات في اليوم."
+   }
+  },
+  {
+   "id": "a190",
+   "band": "b3_4",
+   "goal": "understanding",
+   "min": 6,
+   "title": {
+    "en": "Predict the weather",
+    "ar": "توقع الطقس"
+   },
+   "why": {
+    "en": "Predicting uses evidence and language together.",
+    "ar": "التوقع يستخدم الدليل واللغة معاً."
+   },
+   "steps": {
+    "en": [
+     "Look at the sky together.",
+     "Ask what the weather will do.",
+     "Check later and compare."
+    ],
+    "ar": [
+     "انظرا إلى السماء معاً.",
+     "اسأل ماذا سيفعل الطقس.",
+     "تحققا لاحقاً وقارنا."
+    ]
+   },
+   "tip": {
+    "en": "Predict, then check.",
+    "ar": "توقّع ثم تحقق."
+   }
+  },
+  {
+   "id": "a191",
+   "band": "b2_3",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Follow the leader talk",
+    "ar": "اتبع القائد في الكلام"
+   },
+   "why": {
+    "en": "Copying a leader's words builds attention and articulation.",
+    "ar": "تقليد كلمات القائد يبني الانتباه والنطق."
+   },
+   "steps": {
+    "en": [
+     "You say a short phrase; your child repeats.",
+     "Swap roles.",
+     "Increase to five words only."
+    ],
+    "ar": [
+     "قل عبارة قصيرة ويكررها طفلك.",
+     "بدّلا الدور.",
+     "زد إلى خمس كلمات فقط."
+    ]
+   },
+   "tip": {
+    "en": "Five words maximum.",
+    "ar": "خمس كلمات كحد أقصى."
+   }
+  },
+  {
+   "id": "a192",
+   "band": "b3_4",
+   "goal": "listening",
+   "min": 6,
+   "title": {
+    "en": "Two-minute listening story",
+    "ar": "قصة إنصات دقيقتين"
+   },
+   "why": {
+    "en": "Sustained listening is the skill school demands first.",
+    "ar": "الإنصات المستمر أول مهارة تطلبها المدرسة."
+   },
+   "steps": {
+    "en": [
+     "Tell a two-minute story without pictures.",
+     "Ask three questions after it.",
+     "Tell it again if answers were missed."
+    ],
+    "ar": [
+     "احكِ قصة دقيقتين بلا صور.",
+     "اسأل ثلاثة أسئلة بعدها.",
+     "أعد الحكي إن فاتت الإجابات."
+    ]
+   },
+   "tip": {
+    "en": "Same story twice a week.",
+    "ar": "القصة نفسها مرتين أسبوعياً."
+   }
+  },
+  {
+   "id": "a193",
+   "band": "b2_3",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Listen for one word",
+    "ar": "استمع لكلمة واحدة"
+   },
+   "why": {
+    "en": "Listening for a target word trains selective attention.",
+    "ar": "الإنصات لكلمة هدف يدرّب الانتباه الانتقائي."
+   },
+   "steps": {
+    "en": [
+     "Choose a word such as dog.",
+     "Read a short book.",
+     "Your child claps when hearing it."
+    ],
+    "ar": [
+     "اختر كلمة مثل كلب.",
+     "اقرأ كتاباً قصيراً.",
+     "يصفّق طفلك عند سماعها."
+    ]
+   },
+   "tip": {
+    "en": "One target word.",
+    "ar": "كلمة هدف واحدة."
+   }
+  },
+  {
+   "id": "a194",
+   "band": "b3_4",
+   "goal": "listening",
+   "min": 6,
+   "title": {
+    "en": "Repeat the instruction back",
+    "ar": "أعد التعليمة"
+   },
+   "why": {
+    "en": "Repeating before acting prevents most misunderstandings.",
+    "ar": "التكرار قبل التنفيذ يمنع معظم سوء الفهم."
+   },
+   "steps": {
+    "en": [
+     "Give one instruction of six words.",
+     "Ask your child to repeat it first.",
+     "Then let them act."
+    ],
+    "ar": [
+     "أعطِ تعليمة من ست كلمات.",
+     "اطلب تكرارها أولاً.",
+     "ثم دعه ينفذ."
+    ]
+   },
+   "tip": {
+    "en": "Repeat, then act.",
+    "ar": "كرّر ثم نفّذ."
+   }
+  },
+  {
+   "id": "a195",
+   "band": "b2_3",
+   "goal": "understanding",
+   "min": 5,
+   "title": {
+    "en": "Match the sound to the picture",
+    "ar": "طابق الصوت بالصورة"
+   },
+   "why": {
+    "en": "Matching sounds to pictures is early phonics.",
+    "ar": "مطابقة الأصوات بالصور صوتيات مبكرة."
+   },
+   "steps": {
+    "en": [
+     "Lay out four pictures.",
+     "Say a first sound only.",
+     "Ask which picture starts with it."
+    ],
+    "ar": [
+     "افرش أربع صور.",
+     "قل الصوت الأول فقط.",
+     "اسأل أي صورة تبدأ به."
+    ]
+   },
+   "tip": {
+    "en": "Four pictures, one sound.",
+    "ar": "أربع صور وصوت واحد."
+   }
+  },
+  {
+   "id": "a196",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Add a reason to a request",
+    "ar": "أضف سبباً للطلب"
+   },
+   "why": {
+    "en": "A reason turns a demand into a conversation.",
+    "ar": "السبب يحوّل الطلب إلى حوار."
+   },
+   "steps": {
+    "en": [
+     "Model can I have water because I am thirsty.",
+     "Ask your child to add because to a request.",
+     "Accept any reason that fits."
+    ],
+    "ar": [
+     "مثّل: أعطني ماء لأنني عطشان.",
+     "اطلب إضافة لأن إلى طلب.",
+     "اقبل أي سبب مناسب."
+    ]
+   },
+   "tip": {
+    "en": "One reason is enough.",
+    "ar": "سبب واحد يكفي."
+   }
+  },
+  {
+   "id": "a197",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "Tell a joke and explain it",
+    "ar": "احكِ نكتة واشرحها"
+   },
+   "why": {
+    "en": "Explaining humour shows advanced language understanding.",
+    "ar": "شرح الفكاهة يُظهر فهماً لغوياً متقدماً."
+   },
+   "steps": {
+    "en": [
+     "Tell a simple joke.",
+     "Ask why it is funny.",
+     "Accept any explanation and add one word."
+    ],
+    "ar": [
+     "احكِ نكتة بسيطة.",
+     "اسأل لماذا هي مضحكة.",
+     "اقبل أي تفسير وأضف كلمة."
+    ]
+   },
+   "tip": {
+    "en": "One joke a day.",
+    "ar": "نكتة واحدة في اليوم."
+   }
+  },
+  {
+   "id": "a198",
+   "band": "b3_4",
+   "goal": "understanding",
+   "min": 6,
+   "title": {
+    "en": "Follow instructions with a mistake",
+    "ar": "اتبع تعليمة فيها خطأ"
+   },
+   "why": {
+    "en": "Spotting a wrong instruction shows real comprehension.",
+    "ar": "اكتشاف تعليمة خاطئة يُظهر فهماً حقيقياً."
+   },
+   "steps": {
+    "en": [
+     "Give an instruction that is slightly wrong.",
+     "Ask if it makes sense.",
+     "Ask for the right version."
+    ],
+    "ar": [
+     "أعطِ تعليمة فيها خطأ بسيط.",
+     "اسأل هل هي منطقية.",
+     "اطلب النسخة الصحيحة."
+    ]
+   },
+   "tip": {
+    "en": "One wrong instruction per day.",
+    "ar": "تعليمة خاطئة واحدة يومياً."
+   }
+  },
+  {
+   "id": "a199",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 5,
+   "title": {
+    "en": "Two-minute tidy talk",
+    "ar": "حديث الترتيب"
+   },
+   "why": {
+    "en": "Narrating a task adds verbs while it gets done.",
+    "ar": "سرد المهمة يضيف أفعالاً أثناء إنجازها."
+   },
+   "steps": {
+    "en": [
+     "Tidy three toys together.",
+     "Say what you pick up and where it goes.",
+     "Ask your child to say the next one."
+    ],
+    "ar": [
+     "رتّبا ثلاث ألعاب معاً.",
+     "قل ما ترفعه وأين يوضع.",
+     "اطلب قول التالي."
+    ]
+   },
+   "tip": {
+    "en": "Three items only.",
+    "ar": "ثلاثة أشياء فقط."
+   }
+  },
+  {
+   "id": "a200",
+   "band": "b3_4",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Retell a story to a listener",
+    "ar": "أعد سرد قصة لمستمع"
+   },
+   "why": {
+    "en": "Retelling to a new listener is the strongest language test.",
+    "ar": "إعادة السرد لمستمع جديد أقوى اختبار لغوي."
+   },
+   "steps": {
+    "en": [
+     "Read a story in the morning.",
+     "Ask for a retell to a relative in the evening.",
+     "Prompt only with what happened next."
+    ],
+    "ar": [
+     "اقرأ قصة صباحاً.",
+     "اطلب إعادة سرد لقريب مساءً.",
+     "لقّنه فقط بـ ماذا حدث بعد ذلك."
+    ]
+   },
+   "tip": {
+    "en": "No prompts unless stuck.",
+    "ar": "لا تلقين إلا عند التوقف."
+   }
+  }
+ ]
+}

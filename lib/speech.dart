@@ -1,0 +1,328 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show AssetBundle;
+
+/// The app's data and its pure rules. Nothing here touches a widget, so the
+/// whole of it is testable from `flutter test`.
+
+const _bands = <String>['b0_6', 'b6_12', 'b12_18', 'b18_24', 'b2_3', 'b3_4'];
+
+/// The age band a child belongs to, from their age in whole months.
+/// 24 months is the first day of the 2-to-3 band, and 36 the 3-to-4 one.
+String bandForMonths(int months) {
+  if (months < 0) return _bands.first;
+  if (months < 6) return 'b0_6';
+  if (months < 12) return 'b6_12';
+  if (months < 18) return 'b12_18';
+  if (months < 24) return 'b18_24';
+  if (months < 36) return 'b2_3';
+  return 'b3_4';
+}
+
+/// Whole months between a birth date and a day, counted on the calendar so a
+/// child born on the 31st is not a month older on the 1st.
+int monthsBetween(DateTime birth, DateTime now) {
+  var months = (now.year - birth.year) * 12 + (now.month - birth.month);
+  if (now.day < birth.day) months -= 1;
+  return months < 0 ? 0 : months;
+}
+
+/// Days since the epoch, the app's day counter for streaks and rotation.
+int dayNumber(DateTime day) =>
+    DateTime(day.year, day.month, day.day).difference(DateTime(1970)).inDays;
+
+class Activity {
+  const Activity({
+    required this.id,
+    required this.band,
+    required this.goal,
+    required this.minutes,
+    required this.title,
+    required this.why,
+    required this.steps,
+    required this.tip,
+  });
+
+  final String id, band, goal;
+  final int minutes;
+  final Map<String, String> title, why, tip;
+  final Map<String, List<String>> steps;
+
+  String titleIn(String locale) => title[locale] ?? title['en']!;
+  String whyIn(String locale) => why[locale] ?? why['en']!;
+  String tipIn(String locale) => tip[locale] ?? tip['en']!;
+  List<String> stepsIn(String locale) => steps[locale] ?? steps['en']!;
+
+  factory Activity.fromJson(Map<String, dynamic> json) => Activity(
+    id: json['id'] as String,
+    band: json['band'] as String,
+    goal: json['goal'] as String,
+    minutes: json['min'] as int,
+    title: _text(json['title']),
+    why: _text(json['why']),
+    steps: _lines(json['steps']),
+    tip: _text(json['tip']),
+  );
+}
+
+class Milestone {
+  const Milestone({required this.id, required this.band, required this.en, required this.ar});
+  final String id, band, en, ar;
+  String text(String locale) => locale == 'ar' ? ar : en;
+  factory Milestone.fromJson(Map<String, dynamic> j, String band) => Milestone(
+    id: j['id'] as String,
+    band: band,
+    en: j['en'] as String,
+    ar: j['ar'] as String,
+  );
+}
+
+class MilestoneGroup {
+  const MilestoneGroup({required this.band, required this.items});
+  final String band;
+  final List<Milestone> items;
+}
+
+class RedFlag {
+  const RedFlag({required this.id, required this.en, required this.ar});
+  final String id, en, ar;
+  String text(String locale) => locale == 'ar' ? ar : en;
+}
+
+class WordSuggestion {
+  const WordSuggestion({required this.id, required this.cat, required this.en, required this.ar});
+  final String id, cat, en, ar;
+  String text(String locale) => locale == 'ar' ? ar : en;
+}
+
+class Content {
+  const Content({
+    required this.activities,
+    required this.groups,
+    required this.flags,
+    required this.words,
+  });
+
+  final List<Activity> activities;
+  final List<MilestoneGroup> groups;
+  final List<RedFlag> flags;
+  final List<WordSuggestion> words;
+
+  List<Milestone> get milestones =>
+      [for (final g in groups) ...g.items];
+
+  List<Activity> inBand(String band) =>
+      [for (final a in activities) if (a.band == band) a];
+
+  static Future<Content> load(AssetBundle bundle) async {
+    final activities = jsonDecode(await bundle.loadString('assets/activities.json'))
+        as Map<String, dynamic>;
+    final milestones = jsonDecode(await bundle.loadString('assets/milestones.json'))
+        as Map<String, dynamic>;
+    final words = jsonDecode(await bundle.loadString('assets/firstwords.json'))
+        as Map<String, dynamic>;
+    return Content(
+      activities: [
+        for (final a in (activities['activities'] as List))
+          Activity.fromJson(a as Map<String, dynamic>),
+      ],
+      groups: [
+        for (final g in (milestones['groups'] as List))
+          MilestoneGroup(
+            band: (g as Map<String, dynamic>)['band'] as String,
+            items: [
+              for (final m in (g['items'] as List))
+                Milestone.fromJson(m as Map<String, dynamic>, g['band'] as String),
+            ],
+          ),
+      ],
+      flags: [
+        for (final f in (milestones['redFlags'] as List))
+          RedFlag(
+            id: (f as Map<String, dynamic>)['id'] as String,
+            en: f['en'] as String,
+            ar: f['ar'] as String,
+          ),
+      ],
+      words: [
+        for (final w in (words['words'] as List))
+          WordSuggestion(
+            id: (w as Map<String, dynamic>)['id'] as String,
+            cat: w['cat'] as String,
+            en: w['en'] as String,
+            ar: w['ar'] as String,
+          ),
+      ],
+    );
+  }
+}
+
+Map<String, String> _text(Object? value) {
+  final map = value as Map<String, dynamic>;
+  return {
+    for (final entry in map.entries) entry.key: entry.value as String,
+  };
+}
+
+Map<String, List<String>> _lines(Object? value) {
+  final map = value as Map<String, dynamic>;
+  return {
+    for (final entry in map.entries)
+      entry.key: [for (final line in entry.value as List) line as String],
+  };
+}
+
+/// Three activities for the day: the same three all day, a different three
+/// tomorrow, and none repeated before the band has been walked once.
+List<Activity> todayPlan(
+  List<Activity> bandActivities, {
+  required int day,
+  int size = 3,
+}) {
+  if (bandActivities.isEmpty) return const [];
+  final take = size > bandActivities.length ? bandActivities.length : size;
+  final start = (day * take) % bandActivities.length;
+  return [
+    for (var i = 0; i < take; i++) bandActivities[(start + i) % bandActivities.length],
+  ];
+}
+
+class LoggedWord {
+  const LoggedWord({required this.word, required this.day});
+  final String word;
+  final int day;
+
+  Map<String, dynamic> toJson() => {'w': word, 'd': day};
+  factory LoggedWord.fromJson(Map<String, dynamic> j) =>
+      LoggedWord(word: j['w'] as String, day: j['d'] as int);
+}
+
+class SpeechState {
+  const SpeechState({
+    this.childName = '',
+    this.birth,
+    this.bilingual = false,
+    this.onboarded = false,
+    this.done = const {},
+    this.doneOn = const {},
+    this.checked = const {},
+    this.words = const [],
+    this.streak = 0,
+    this.lastDay = 0,
+    this.activitiesDone = 0,
+  });
+
+  final String childName;
+  final DateTime? birth;
+  final bool bilingual;
+  final bool onboarded;
+  final Set<String> done;
+  final Map<String, int> doneOn;
+  final Set<String> checked;
+  final List<LoggedWord> words;
+  final int streak;
+  final int lastDay;
+  final int activitiesDone;
+
+  int months(DateTime now) =>
+      birth == null ? 12 : monthsBetween(birth!, now);
+  String band(DateTime now) => bandForMonths(months(now));
+
+  bool doneToday(String id, DateTime now) =>
+      doneOn[id] == dayNumber(now);
+
+  int wordsThisWeek(DateTime now) {
+    final cutoff = dayNumber(now) - 6;
+    return words.where((w) => w.day >= cutoff).length;
+  }
+
+  SpeechState copyWith({
+    String? childName,
+    DateTime? birth,
+    bool? bilingual,
+    bool? onboarded,
+    Set<String>? done,
+    Map<String, int>? doneOn,
+    Set<String>? checked,
+    List<LoggedWord>? words,
+    int? streak,
+    int? lastDay,
+    int? activitiesDone,
+  }) => SpeechState(
+    childName: childName ?? this.childName,
+    birth: birth ?? this.birth,
+    bilingual: bilingual ?? this.bilingual,
+    onboarded: onboarded ?? this.onboarded,
+    done: done ?? this.done,
+    doneOn: doneOn ?? this.doneOn,
+    checked: checked ?? this.checked,
+    words: words ?? this.words,
+    streak: streak ?? this.streak,
+    lastDay: lastDay ?? this.lastDay,
+    activitiesDone: activitiesDone ?? this.activitiesDone,
+  );
+
+  String encode() => jsonEncode({
+    'name': childName,
+    'birth': birth?.toIso8601String(),
+    'bilingual': bilingual,
+    'onboarded': onboarded,
+    'done': done.toList(),
+    'doneOn': doneOn,
+    'checked': checked.toList(),
+    'words': [for (final w in words) w.toJson()],
+    'streak': streak,
+    'lastDay': lastDay,
+    'activitiesDone': activitiesDone,
+  });
+
+  factory SpeechState.decode(String raw) {
+    final j = jsonDecode(raw) as Map<String, dynamic>;
+    final birth = j['birth'] as String?;
+    return SpeechState(
+      childName: j['name'] as String? ?? '',
+      birth: birth == null ? null : DateTime.tryParse(birth),
+      bilingual: j['bilingual'] as bool? ?? false,
+      onboarded: j['onboarded'] as bool? ?? false,
+      done: {...(j['done'] as List? ?? const []).cast<String>()},
+      doneOn: {
+        for (final e in (j['doneOn'] as Map? ?? const {}).entries)
+          e.key as String: e.value as int,
+      },
+      checked: {...(j['checked'] as List? ?? const []).cast<String>()},
+      words: [
+        for (final w in (j['words'] as List? ?? const []))
+          LoggedWord.fromJson(w as Map<String, dynamic>),
+      ],
+      streak: j['streak'] as int? ?? 0,
+      lastDay: j['lastDay'] as int? ?? 0,
+      activitiesDone: j['activitiesDone'] as int? ?? 0,
+    );
+  }
+
+  /// Marking an activity done moves the streak: one day later continues it,
+  /// the same day keeps it, a gap restarts it at one.
+  SpeechState withActivityDone(String id, DateTime now) {
+    final today = dayNumber(now);
+    final nextStreak = lastDay == today
+        ? (streak == 0 ? 1 : streak)
+        : (lastDay == today - 1 ? streak + 1 : 1);
+    return copyWith(
+      done: {...done, id},
+      doneOn: {...doneOn, id: today},
+      streak: nextStreak,
+      lastDay: today,
+      activitiesDone: activitiesDone + 1,
+    );
+  }
+
+  SpeechState withMilestone(String id, bool value) => copyWith(
+    checked: value ? {...checked, id} : ({...checked}..remove(id)),
+  );
+
+  SpeechState withWord(String word, DateTime now) =>
+      copyWith(words: [...words, LoggedWord(word: word.trim(), day: dayNumber(now))]);
+}
+
+/// The band list, in the order the app shows it.
+List<String> get bandOrder => List.unmodifiable(_bands);

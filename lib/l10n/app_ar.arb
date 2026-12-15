@@ -1,0 +1,290 @@
+{
+  "@@locale": "ar",
+  "brand": "ROIDNET",
+  "settings": "الإعدادات",
+  "arabic": "العربية",
+  "english": "English",
+  "language": "اللغة",
+  "appearance": "المظهر",
+  "system": "النظام",
+  "light": "فاتح",
+  "dark": "داكن",
+  "privacy": "خصوصية التطبيق",
+  "terms": "الشروط وإخلاء المسؤولية",
+  "developer": "من RoidNet",
+  "fullTerms": "افتح شروط RoidNet في المتصفح",
+  "portfolioPrivacy": "افتح سياسة RoidNet العامة في المتصفح",
+  "cannotOpen": "تعذر فتح الرابط.",
+  "cancel": "إلغاء",
+  "done": "تم",
+  "next": "التالي",
+  "back": "رجوع",
+  "save": "حفظ",
+  "close": "إغلاق",
+  "tryAgain": "حاول مرة أخرى",
+  "delete": "إزالة",
+  "ourApps": "تطبيقاتنا الأخرى",
+  "contact": "تواصل معنا",
+  "whatsappCta": "راسلنا على واتساب",
+  "version": "الإصدار {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeTitle": "ساعد طفلك على أول كلماته",
+  "welcomeBody": "مدرّب لغة وكلام للوالدين. مراحل بحسب العمر، و200 نشاط باللعب لا يحتاج أدوات خاصة، وسجل لكل كلمة جديدة.",
+  "childNameLabel": "اسم طفلك",
+  "childNameHint": "مثال: آدم",
+  "birthLabel": "تاريخ الميلاد",
+  "birthHint": "يُستخدم لاختيار المرحلة العمرية",
+  "bilingualLabel": "لغتان في البيت",
+  "bilingualHint": "يضيف أنشطة ونصائح للغتين",
+  "startButton": "ابدأ",
+  "skipForNow": "ليس الآن",
+  "homeEyebrow": "اليوم مع {name}",
+  "@homeEyebrow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTitle": "ثلاثة أشياء اليوم",
+  "homeIntro": "اختر واحداً الآن. كل واحد يحتاج دقائق ويتناسب مع ما تفعله أصلاً.",
+  "planEmpty": "لا توجد أنشطة لهذه المرحلة بعد.",
+  "planDone": "أنجزت الثلاثة اليوم. عد غداً.",
+  "activityMinutes": "{n} دقيقة",
+  "@activityMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "goalListening": "الإنصات",
+  "goalUnderstanding": "الفهم",
+  "goalFirstwords": "أول الكلمات",
+  "goalSounds": "أصوات الكلام",
+  "goalPhrases": "الجمل",
+  "goalConversation": "الحوار",
+  "goalBilingual": "لغتان",
+  "markDone": "أنهيت النشاط",
+  "doneToday": "أُنجز اليوم",
+  "wordsLogged": "{n} كلمة مسجلة",
+  "@wordsLogged": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wordOfDay": "كلمة اليوم",
+  "addWord": "أضف كلمة",
+  "wordHint": "ماذا قال طفلك؟",
+  "wordListTitle": "كلمات طفلك",
+  "wordEmpty": "لا كلمات بعد. أضف الأولى عندما تسمعها.",
+  "wordCount": "{n} من {limit} مجاناً",
+  "@wordCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestedTitle": "الكلمات التي يتعلمها الأطفال أولاً",
+  "addSuggested": "أضف",
+  "catPeople": "الناس",
+  "catFood": "الطعام والشراب",
+  "catAnimals": "الحيوانات",
+  "catBody": "الجسم",
+  "catToys": "الألعاب",
+  "catHome": "البيت",
+  "catActions": "كلمات الفعل",
+  "catDescribing": "الصفات",
+  "catOutside": "الخارج",
+  "catNumbers": "الأرقام",
+  "catColors": "الألوان",
+  "milestonesTitle": "المراحل",
+  "milestonesIntro": "علّم ما يفعله طفلك بالفعل. كل طفل مختلف، وتأخر مهارة ليس تشخيصاً.",
+  "milestonesProgress": "{done} من {total} مُعلَّمة",
+  "@milestonesProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "redFlagsCta": "متى تسأل مختصاً",
+  "redFlagsTitle": "تحدث مع مختص إذا",
+  "redFlagsIntro": "هذه العلامات تستحق مراجعة أخصائي نطق ولغة أو طبيب طفلك. السؤال المبكر لا يضر أبداً.",
+  "redFlagsFooter": "هذا التطبيق دليل للوالدين لا أداة طبية. التقييم الحقيقي يقوم به مختص مؤهل فقط.",
+  "activitiesTitle": "الأنشطة",
+  "activitiesIntro": "لعب يومي مبني على ما تفعله أصلاً. صفِّ حسب العمر أو حسب المهارة التي تريد تنميتها.",
+  "filterAge": "العمر",
+  "filterGoal": "الهدف",
+  "allAges": "كل الأعمار",
+  "allGoals": "الكل",
+  "activityWhy": "لماذا يفيد",
+  "activitySteps": "كيف تفعله",
+  "activityTip": "نصيحة واحدة",
+  "activityDoneLabel": "أنجزت هذا في {date}",
+  "@activityDoneLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lockedTitle": "المكتبة الكاملة ضمن برو",
+  "lockedBody": "{n} نشاطاً في هذه المرحلة، وأخرى للأعمار الأكبر. افتحها، أو شاهد إعلاناً قصيراً لفتح المكتبة 24 ساعة.",
+  "@lockedBody": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "unlockPro": "افتح برو",
+  "watchAd": "شاهد إعلاناً لفتح 24 ساعة",
+  "adLoading": "جارٍ تحميل الإعلان",
+  "adFailed": "الإعلان غير جاهز. حاول بعد دقيقة.",
+  "rewardedDismissed": "أُغلق الإعلان قبل انتهائه.",
+  "rewardedConfirmTitle": "تشاهد إعلاناً قصيراً؟",
+  "rewardedConfirmBody": "تُفتح المكتبة الكاملة 24 ساعة على هذا الجهاز.",
+  "watchNow": "شاهد",
+  "proLockedNote": "خطتك تبقى مجانية: ثلاثة أنشطة يومياً وكل المراحل وسجل الكلمات.",
+  "band0_6": "0 إلى 6 أشهر",
+  "band6_12": "6 إلى 12 شهراً",
+  "band12_18": "12 إلى 18 شهراً",
+  "band18_24": "18 إلى 24 شهراً",
+  "band2_3": "سنتان إلى 3 سنوات",
+  "band3_4": "3 إلى 4 سنوات",
+  "childProfile": "ملف الطفل",
+  "childName": "الاسم",
+  "childAge": "العمر",
+  "editChild": "تعديل",
+  "ageMonths": "{n} شهراً",
+  "@ageMonths": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ageYears": "{y} سنة و{m} شهراً",
+  "@ageYears": {
+    "placeholders": {
+      "y": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTitle": "تذكير يومي",
+  "reminderBody": "تنبيه قصير لفعل نشاط واحد مع طفلك.",
+  "reminderOn": "التذكير مفعّل عند {time}",
+  "@reminderOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderOff": "التذكير متوقف",
+  "reminderDenied": "الإشعارات مغلقة لهذا التطبيق في إعدادات النظام.",
+  "proTitle": "برو",
+  "proBody": "المكتبة الكاملة وأنشطة غير محدودة وتقرير أسبوعي.",
+  "restore": "استعادة المشتريات",
+  "restoreDone": "تمت استعادة المشتريات.",
+  "restoreNone": "لا شيء للاستعادة في هذا الحساب.",
+  "purchaseUnavailable": "المتجر غير متاح الآن.",
+  "planWeekly": "أسبوعي",
+  "planMonthly": "شهري",
+  "planYearly": "سنوي",
+  "planYearlyDiscount": "سنوي للسنة الأولى",
+  "planLifetime": "مدى الحياة",
+  "planLifetimeDiscount": "مدى الحياة بسعر الإطلاق",
+  "planPerWeek": "في الأسبوع",
+  "planPerMonth": "في الشهر",
+  "planPerYear": "في السنة",
+  "planOnce": "مرة واحدة",
+  "benefitLibrary": "كل الأنشطة الـ200 ولكل الأعمار",
+  "benefitWords": "كلمات بلا حد وتقرير الكلمات",
+  "benefitAds": "إزالة كل الإعلانات",
+  "benefitDevices": "الاستعادة على أجهزتك الأخرى",
+  "termsNote": "تتجدد الاشتراكات تلقائياً حتى الإلغاء. يمكنك الإدارة أو الإلغاء من حساب المتجر.",
+  "homeTab": "اليوم",
+  "activitiesTab": "الأنشطة",
+  "milestonesTab": "المراحل",
+  "wordsTab": "الكلمات",
+  "dayTipTitle": "نصيحة اليوم",
+  "dayTipBody": "احكِ ما تفعله بجمل قصيرة. طفلك يحتاج سماع الكلمات أثناء حدوث الفعل.",
+  "addWordCta": "سجّلها",
+  "wordSaved": "تم الحفظ.",
+  "wordDuplicate": "هذه الكلمة موجودة بالفعل.",
+  "emptyWord": "اكتب الكلمة أولاً.",
+  "weekReport": "هذا الأسبوع",
+  "wordsThisWeek": "{n} كلمة جديدة هذا الأسبوع",
+  "@wordsThisWeek": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "streakDays": "{n} يوم متتابع",
+  "@streakDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "activityOfDay": "مقترح الآن",
+  "redFlagsHeader": "يستحق مراجعة",
+  "medicalNote": "ليس استشارة طبية",
+  "noResults": "لا شيء يطابق هذا التصفية.",
+  "searchHint": "ابحث في الأنشطة",
+  "settingsTab": "الإعدادات",
+  "proActive": "برو مفعّل",
+  "wordsAll": "كل الكلمات",
+  "progressTitle": "التقدم",
+  "activitiesDone": "{n} نشاطاً منجزاً",
+  "@activitiesDone": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "firstYearNote": "تاريخ الميلاد يُستخدم فقط لاختيار المرحلة العمرية ويبقى على هذا الجهاز.",
+  "rateApp": "قيّم التطبيق",
+  "adLabel": "إعلان",
+  "continueFree": "تابع بالخطة المجانية",
+  "discountTitle": "شيء أخير",
+  "discountBody": "هذا السعر للسنة الأولى فقط، ويتجدد بالسعر السنوي العادي ما لم تُلغِ الاشتراك.",
+  "planAutoRenew": "يتجدد تلقائياً",
+  "planOneTime": "دفعة واحدة",
+  "proBilling": "الدفع يتم عبر حساب المتجر. يمكنك الإلغاء في أي وقت من إعدادات المتجر.",
+  "proBuy": "متابعة",
+  "proError": "لم تكتمل عملية الشراء. حاول بعد قليل.",
+  "restorePurchases": "استعادة المشتريات",
+  "rewardedFailed": "لم يكتمل الإعلان ولم يُفتح شيء.",
+  "unitTasks": "نشاطاً",
+  "unitMinutes": "دقيقة",
+  "unitRooms": "كلمة",
+  "privacyBody": "كل شيء في هذا التطبيق يبقى على هاتفك. اسم الطفل وتاريخ ميلاده والأنشطة التي تُعلّمها والمراحل والكلمات المسجلة تُخزَّن في مساحة التطبيق على هذا الجهاز. لا يوجد نظام حسابات ولا نستلم هذه البيانات.\n\nيعرض التطبيق إعلانات عبر Google AdMob، وقد تستخدم AdMob معرّفاً للجهاز لاختيار الإعلان وقياسه وفق سياسة خصوصية Google. شراء برو يزيل كل الإعلانات. التطبيق لا يطلب موقعك ولا جهات اتصالك ولا الكاميرا ولا الميكروفون.\n\nإذا راسلتنا نرى رسالتك فقط. حذف التطبيق يحذف كل ما خزّنه على الجهاز.",
+  "termsBody": "هذا التطبيق دليل للوالدين ومقدمي الرعاية، وليس جهازاً طبياً ولا يشخّص أي حالة. المراحل إرشاد عام: الأطفال يتطورون بسرعات مختلفة، والتقييم الحقيقي يقوم به مختص مؤهل فقط.\n\nالأنشطة اقتراحات للعب اليومي، وتبقى مسؤولاً عن مراقبة طفلك وعن سلامة الأشياء المستخدمة وعن اختيار ما يناسب طفلك.\n\nيُباع برو عبر Google Play أو App Store. الاشتراكات تتجدد تلقائياً حتى الإلغاء، ويمكنك الإلغاء من حساب المتجر. الأسعار تظهر في المتجر قبل الدفع. لا شيء في هذا التطبيق وعد بنتيجة معينة.",
+  "watchAdUnlock": "افتح المكتبة 24 ساعة"
+}
