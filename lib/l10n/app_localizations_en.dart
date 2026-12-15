@@ -351,6 +351,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get band3_4 => '3 to 4 years';
 
   @override
+  String msMonthsBand(int from, int to) {
+    return '$from to $to months';
+  }
+
+  @override
   String get childProfile => 'Child profile';
 
   @override

@@ -224,6 +224,17 @@ String goalLabel(BuildContext c, String goal) => switch (goal) {
   _ => goal,
 };
 
+/// Milestone bands carry a month range (m0_3 .. m36_48) and need their own
+/// label; the activity bands stop at three years.
+String msBandLabel(BuildContext c, String band) {
+  final range = band.replaceFirst('m', '').split('_');
+  if (range.length != 2) return c.l.band3_4;
+  final from = int.tryParse(range[0]);
+  final to = int.tryParse(range[1]);
+  if (from == null || to == null) return c.l.band3_4;
+  return c.l.msMonthsBand(from, to);
+}
+
 String bandLabel(BuildContext c, String band) => switch (band) {
   'b0_6' => c.l.band0_6,
   'b6_12' => c.l.band6_12,
@@ -1038,7 +1049,7 @@ class MilestonesTab extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.only(top: 8, bottom: 4),
             child: Text(
-              bandLabel(context, group.band),
+              msBandLabel(context, group.band),
               style: theme.textTheme.titleMedium!.copyWith(
                 color: theme.colorScheme.primary,
               ),

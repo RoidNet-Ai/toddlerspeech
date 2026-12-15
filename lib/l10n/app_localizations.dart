@@ -731,6 +731,12 @@ abstract class AppLocalizations {
   /// **'3 to 4 years'**
   String get band3_4;
 
+  /// No description provided for @msMonthsBand.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to} months'**
+  String msMonthsBand(int from, int to);
+
   /// No description provided for @childProfile.
   ///
   /// In en, this message translates to:

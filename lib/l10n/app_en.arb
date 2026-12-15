@@ -168,6 +168,8 @@
   "band18_24": "18 to 24 months",
   "band2_3": "2 to 3 years",
   "band3_4": "3 to 4 years",
+  "msMonthsBand": "{from} to {to} months",
+  "@msMonthsBand": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "childProfile": "Child profile",
   "childName": "Name",
   "childAge": "Age",

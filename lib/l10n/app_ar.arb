@@ -168,6 +168,8 @@
   "band18_24": "18 إلى 24 شهراً",
   "band2_3": "سنتان إلى 3 سنوات",
   "band3_4": "3 إلى 4 سنوات",
+  "msMonthsBand": "{from} إلى {to} شهراً",
+  "@msMonthsBand": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "childProfile": "ملف الطفل",
   "childName": "الاسم",
   "childAge": "العمر",
