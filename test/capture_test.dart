@@ -1,0 +1,161 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:toddlerspeech/l10n/app_localizations.dart';
+import 'package:toddlerspeech/main.dart';
+import 'package:toddlerspeech/speech.dart';
+import 'package:toddlerspeech/ui_shared.dart';
+
+/// Renders the app's own screens through its real widget tree and writes them
+/// as PNGs. The store art places these files inside its frames, so a frame can
+/// never show a picture of the app that the app does not actually draw.
+///
+/// Run with: flutter test --update-goldens test/capture_test.dart
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    await _loadFont('NotoLatin', ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf']);
+    await _loadFont('Almarai', [
+      'Almarai-Regular.ttf',
+      'Almarai-Bold.ttf',
+      'Almarai-ExtraBold.ttf',
+    ]);
+    await _loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
+  });
+
+  final seed = SpeechState(
+    childName: 'Adam',
+    birth: DateTime.now().subtract(const Duration(days: 430)),
+    bilingual: true,
+    onboarded: true,
+    done: const {'a003', 'a011', 'a019'},
+    doneOn: {'a003': 3, 'a011': 2, 'a019': 1},
+    checked: const {'m0501', 'm0502', 'm0503'},
+    words: [
+      for (var i = 0; i < 9; i++)
+        LoggedWord(
+          word: ['mama', 'ball', 'more', 'dog', 'up', 'water'][i % 6],
+          day: i,
+        ),
+    ],
+    streak: 6,
+    lastDay: 3,
+    activitiesDone: 12,
+  );
+
+  for (final locale in ['en', 'ar']) {
+    testWidgets('captures the app screens in $locale', (tester) async {
+      tester.view.physicalSize = const Size(1320, 3000);
+      tester.view.devicePixelRatio = 3.0;
+      addTearDown(tester.view.reset);
+
+      final content = await Content.load(_FileBundle());
+
+      final shots = <(String, Widget)>[
+        ('today', const Shell(tab: 0)),
+        ('activities', const Shell(tab: 1)),
+        ('milestones', const Shell(tab: 2)),
+        ('words', const Shell(tab: 3)),
+        ('settings', const Shell(tab: 4)),
+        ('flags', const RedFlagsPage()),
+        ('detail', ActivityPage(id: _childActivity(content))),
+      ];
+
+      for (final (name, screen) in shots) {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              speechProvider.overrideWith(() => _Seeded(seed)),
+              languageProvider.overrideWith(() => _FixedLanguage(locale)),
+              contentProvider.overrideWith((ref) async => content),
+            ],
+            // A fresh key per shot, so each screen builds its own State
+            // instead of the previous shot's Shell being reused.
+            child: _Frame(key: ValueKey('${name}_$locale'), locale: locale, child: screen),
+          ),
+        );
+        // Two pumps: one for the async content provider, one to lay it out.
+        // No pumpAndSettle here: the ad bar keeps a retry timer alive.
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/${name}_$locale.png'),
+        );
+      }
+
+      // Tear the tree down and let the ads SDK's init timeout expire, so no
+      // timer outlives the test.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 30));
+    });
+  }
+}
+
+class _Seeded extends SpeechNotifier {
+  _Seeded(this.seed);
+  final SpeechState seed;
+  @override
+  SpeechState build() => seed;
+}
+
+class _FixedLanguage extends AppLanguage {
+  _FixedLanguage(this.code);
+  final String code;
+  @override
+  String build() => code;
+}
+
+class _Frame extends StatelessWidget {
+  const _Frame({super.key, required this.locale, required this.child});
+  final String locale;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    locale: Locale(locale),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    theme: buildTheme(Brightness.light, arabic: locale == 'ar'),
+    home: child,
+  );
+}
+
+/// Reads the app's own asset JSON from the package directory. `rootBundle`
+/// never answers inside `flutter test`, and the data is the same file.
+class _FileBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async =>
+      ByteData.sublistView(File(key).readAsBytesSync());
+
+  // Overridden because the inherited loadString hands large assets to an
+  // isolate, and an isolate's result never arrives inside the fake-async
+  // zone a widget test runs in.
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async =>
+      File(key).readAsStringSync();
+}
+
+/// An activity in the child's own band, so the detail screen shows the plan
+/// a family on the free tier actually sees.
+String _childActivity(Content content) {
+  final band = content.inBand('7-12m');
+  return (band.isEmpty ? content.activities : band).first.id;
+}
+
+Future<void> _loadFont(String family, List<String> files) async {
+  final loader = FontLoader(family);
+  for (final file in files) {
+    final path = 'assets/fonts/$file';
+    if (!File(path).existsSync()) continue;
+    loader.addFont(
+      Future.value(ByteData.sublistView(File(path).readAsBytesSync())),
+    );
+  }
+  await loader.load();
+}

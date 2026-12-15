@@ -291,7 +291,7 @@ class _ShellState extends ConsumerState<Shell> {
           IconButton(
             tooltip: l.settings,
             icon: const Icon(Icons.settings_outlined),
-            onPressed: () => setState(() => _tab = 3),
+            onPressed: () => setState(() => _tab = 4),
           ),
         ],
       ),
@@ -304,6 +304,7 @@ class _ShellState extends ConsumerState<Shell> {
             TodayTab(content: data),
             ActivitiesTab(content: data),
             MilestonesTab(content: data),
+            const WordsTab(),
             const SettingsTab(),
           ],
         ),
@@ -313,7 +314,9 @@ class _ShellState extends ConsumerState<Shell> {
         children: [
           const BannerAdBar(),
           NavigationBar(
-            selectedIndex: _tab,
+            // Settings is opened from the app bar and has no destination of
+            // its own, so the bar keeps a valid index while it is showing.
+            selectedIndex: _tab < 4 ? _tab : 0,
             onDestinationSelected: (i) => setState(() => _tab = i),
             destinations: [
               NavigationDestination(
