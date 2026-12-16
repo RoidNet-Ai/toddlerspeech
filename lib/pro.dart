@@ -41,9 +41,10 @@ List<StoreBenefit> _benefitsFor(int? activities) => <StoreBenefit>[
     en: 'Unlimited words and the word report',
     ar: 'كلمات بلا حد وتقرير الكلمات',
   ),
+  StoreBenefit(en: 'Remove all ads', ar: 'إزالة كل الإعلانات'),
   StoreBenefit(
-    en: 'Remove all ads, and restore on your other devices.',
-    ar: 'إزالة كل الإعلانات، مع الاستعادة على أجهزتك الأخرى.',
+    en: 'Restore on your other devices',
+    ar: 'الاستعادة على أجهزتك الأخرى',
   ),
 ];
 
@@ -274,7 +275,7 @@ Future<bool?> _openOffer(
   return Navigator.of(context).push<bool>(
     MaterialPageRoute<bool>(
       builder: (_) =>
-          _ProPage(offers: offers, zoneId: zoneId, isDiscount: isDiscount),
+          ProPage(offers: offers, zoneId: zoneId, isDiscount: isDiscount),
     ),
   );
 }
@@ -315,14 +316,25 @@ String planLabel(BuildContext context, String id) {
     'pro_yearly_discount' => l.planYearlyDiscount,
     'pro_lifetime' => l.planLifetime,
     'pro_lifetime_discount' => l.planLifetimeDiscount,
-    _ => id,
+    // A store product id the app does not know yet should still read as a
+    // plan, never as a raw product id, because that is what a parent sees.
+    _ => id.contains('lifetime')
+        ? l.planLifetime
+        : id.contains('week')
+        ? l.planWeekly
+        : id.contains('month')
+        ? l.planMonthly
+        : id.contains('year')
+        ? l.planYearly
+        : id,
   };
 }
 
 bool isSubscription(String id) => !id.contains('lifetime');
 
-class _ProPage extends ConsumerStatefulWidget {
-  const _ProPage({
+class ProPage extends ConsumerStatefulWidget {
+  const ProPage({
+    super.key,
     required this.offers,
     this.zoneId,
     this.isDiscount = false,
@@ -331,10 +343,10 @@ class _ProPage extends ConsumerStatefulWidget {
   final String? zoneId;
   final bool isDiscount;
   @override
-  ConsumerState<_ProPage> createState() => _ProPageState();
+  ConsumerState<ProPage> createState() => _ProPageState();
 }
 
-class _ProPageState extends ConsumerState<_ProPage> {
+class _ProPageState extends ConsumerState<ProPage> {
   bool opening = false;
   String? selectedId;
 

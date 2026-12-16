@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toddlerspeech/l10n/app_localizations.dart';
 import 'package:toddlerspeech/main.dart';
+import 'package:toddlerspeech/pro.dart';
 import 'package:toddlerspeech/speech.dart';
 import 'package:toddlerspeech/ui_shared.dart';
 
@@ -81,6 +82,27 @@ void main() {
         ('welcome', const Onboarding()),
         ('terms', const PolicyPage(terms: true)),
         ('detail', ActivityPage(id: _childActivity(content))),
+        // The paywall is the other screen a parent reads before paying, so it
+        // is captured with real offers rather than left to be judged by eye.
+        (
+          'pro',
+          ProPage(
+            offers: [
+              StoreOffer(
+                id: 'pro_yearly',
+                price: r'$19.99',
+                benefits: const [],
+                openPurchase: () async {},
+              ),
+              StoreOffer(
+                id: 'pro_monthly',
+                price: r'$3.99',
+                benefits: const [],
+                openPurchase: () async {},
+              ),
+            ],
+          ),
+        ),
       ];
 
       for (final (name, screen) in shots) {
