@@ -142,8 +142,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planDone => 'All three done today. Come back tomorrow.';
 
   @override
-  String activityMinutes(String n) {
-    return '$n min';
+  String activityMinutes(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n min',
+      one: '1 min',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -174,8 +180,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get doneToday => 'Done today';
 
   @override
-  String wordsLogged(String n) {
-    return '$n words logged';
+  String wordsLogged(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n words logged',
+      one: '1 word logged',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -194,8 +206,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wordEmpty => 'No words yet. Add the first one when it comes.';
 
   @override
-  String wordCount(String n, String limit) {
-    return '$n of $limit free';
+  String wordCount(num n, num limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n of $limit free',
+      one: '1 of $limit free',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -300,8 +318,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockedTitle => 'The full library is part of Pro';
 
   @override
-  String lockedBody(String n) {
-    return '$n activities in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.';
+  String lockedBody(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n activities in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.',
+      one:
+          '1 activity in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -381,13 +407,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editChild => 'Edit';
 
   @override
-  String ageMonths(String n) {
-    return '$n months';
+  String ageMonths(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n months',
+      one: '1 month',
+    );
+    return '$_temp0';
   }
 
   @override
-  String ageYears(String y, String m) {
-    return '$y years $m months';
+  String ageYears(num y, num m) {
+    String _temp0 = intl.Intl.pluralLogic(
+      y,
+      locale: localeName,
+      other: '$y years',
+      one: '1 year',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      m,
+      locale: localeName,
+      other: '$m months',
+      one: '1 month',
+    );
+    return '$_temp0 $_temp1';
   }
 
   @override
@@ -511,13 +555,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weekReport => 'This week';
 
   @override
-  String wordsThisWeek(String n) {
-    return '$n new words this week';
+  String wordsThisWeek(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n new words this week',
+      one: '1 new word this week',
+    );
+    return '$_temp0';
   }
 
   @override
-  String streakDays(String n) {
-    return '$n day streak';
+  String streakDays(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days in a row',
+      one: '1 day in a row',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -548,8 +604,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressTitle => 'Progress';
 
   @override
-  String activitiesDone(String n) {
-    return '$n activities done';
+  String activitiesDone(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n activities done',
+      one: '1 activity done',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -617,4 +679,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextStep => 'Next step';
+
+  @override
+  String get todayPlanTitle => 'Today\'s plan';
+
+  @override
+  String planProgress(Object done, Object total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get wordsTitle => 'Your child\'s words';
 }

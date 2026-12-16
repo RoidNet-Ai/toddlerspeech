@@ -63,11 +63,11 @@
   "homeIntro": "Pick one now. Each takes a few minutes and fits into what you are already doing.",
   "planEmpty": "No activities for this age band yet.",
   "planDone": "All three done today. Come back tomorrow.",
-  "activityMinutes": "{n} min",
+  "activityMinutes": "{n, plural, =1{1 min} other{{n} min}}",
   "@activityMinutes": {
     "placeholders": {
       "n": {
-        "type": "String"
+        "type": "num"
       }
     }
   },
@@ -80,11 +80,11 @@
   "goalBilingual": "Two languages",
   "markDone": "Mark as done",
   "doneToday": "Done today",
-  "wordsLogged": "{n} words logged",
+  "wordsLogged": "{n, plural, =1{1 word logged} other{{n} words logged}}",
   "@wordsLogged": {
     "placeholders": {
       "n": {
-        "type": "String"
+        "type": "num"
       }
     }
   },
@@ -93,14 +93,14 @@
   "wordHint": "What did your child say?",
   "wordListTitle": "Your child's words",
   "wordEmpty": "No words yet. Add the first one when it comes.",
-  "wordCount": "{n} of {limit} free",
+  "wordCount": "{n, plural, =1{1 of {limit} free} other{{n} of {limit} free}}",
   "@wordCount": {
     "placeholders": {
       "n": {
-        "type": "String"
+        "type": "num"
       },
       "limit": {
-        "type": "String"
+        "type": "num"
       }
     }
   },
@@ -152,11 +152,11 @@
     }
   },
   "lockedTitle": "The full library is part of Pro",
-  "lockedBody": "{n} activities in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.",
+  "lockedBody": "{n, plural, =1{1 activity in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.} other{{n} activities in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.}}",
   "@lockedBody": {
     "placeholders": {
       "n": {
-        "type": "String"
+        "type": "num"
       }
     }
   },
@@ -194,22 +194,22 @@
   "childName": "Name",
   "childAge": "Age",
   "editChild": "Edit",
-  "ageMonths": "{n} months",
+  "ageMonths": "{n, plural, =1{1 month} other{{n} months}}",
   "@ageMonths": {
     "placeholders": {
       "n": {
-        "type": "String"
+        "type": "num"
       }
     }
   },
-  "ageYears": "{y} years {m} months",
+  "ageYears": "{y, plural, =1{1 year} other{{y} years}} {m, plural, =1{1 month} other{{m} months}}",
   "@ageYears": {
     "placeholders": {
       "y": {
-        "type": "String"
+        "type": "num"
       },
       "m": {
-        "type": "String"
+        "type": "num"
       }
     }
   },
@@ -264,19 +264,19 @@
   "wordDuplicate": "That word is already in the list.",
   "emptyWord": "Write the word first.",
   "weekReport": "This week",
-  "wordsThisWeek": "{n} new words this week",
+  "wordsThisWeek": "{n, plural, =1{1 new word this week} other{{n} new words this week}}",
   "@wordsThisWeek": {
     "placeholders": {
       "n": {
-        "type": "String"
+        "type": "num"
       }
     }
   },
-  "streakDays": "{n} day streak",
+  "streakDays": "{n, plural, =1{1 day in a row} other{{n} days in a row}}",
   "@streakDays": {
     "placeholders": {
       "n": {
-        "type": "String"
+        "type": "num"
       }
     }
   },
@@ -289,11 +289,11 @@
   "proActive": "Pro is active",
   "wordsAll": "All words",
   "progressTitle": "Progress",
-  "activitiesDone": "{n} activities done",
+  "activitiesDone": "{n, plural, =1{1 activity done} other{{n} activities done}}",
   "@activitiesDone": {
     "placeholders": {
       "n": {
-        "type": "String"
+        "type": "num"
       }
     }
   },
@@ -316,5 +316,8 @@
   "privacyBody": "This app keeps everything on your phone. The child's name, birth date, the activities you tick, the milestones you check and the words you log are stored in the app's own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google's own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.",
   "termsBody": "This app is a guide for parents and carers. It is not a medical device and it does not diagnose anything. Milestones are general guidance: children develop at different speeds, and only a qualified professional can assess a child.\n\nThe activities are suggestions for everyday play. You stay responsible for supervising your child, for the safety of the objects you use and for choosing activities that suit your child.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay. Nothing in this app is a promise of a particular result.",
   "watchAdUnlock": "Unlock the library for 24 hours",
-  "nextStep": "Next step"
+  "nextStep": "Next step",
+  "todayPlanTitle": "Today's plan",
+  "planProgress": "{done} of {total} done",
+  "wordsTitle": "Your child's words"
 }

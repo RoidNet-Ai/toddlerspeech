@@ -258,8 +258,8 @@ String bandLabel(BuildContext c, String band) => switch (band) {
 };
 
 String ageLabel(BuildContext c, int months) {
-  if (months < 24) return c.l.ageMonths(c.num(months));
-  return c.l.ageYears(c.num(months ~/ 12), c.num(months % 12));
+  if (months < 24) return c.l.ageMonths(months);
+  return c.l.ageYears(months ~/ 12, months % 12);
 }
 
 String categoryLabel(BuildContext c, String cat) => switch (cat) {
@@ -535,6 +535,8 @@ class TodayTab extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 16),
+        // Two blocks, not one: the ring counts today's three, the words count
+        // the week. Side by side they read as one contradicting number.
         Card(
           child: Padding(
             padding: const EdgeInsets.all(18),
@@ -546,15 +548,53 @@ class TodayTab extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Text(l.todayPlanTitle, style: theme.textTheme.titleMedium),
+                      const SizedBox(height: 4),
                       Text(
-                        l.wordsLogged('${state.words.length}'),
-                        style: theme.textTheme.titleMedium,
+                        l.planProgress(doneCount, plan.length),
+                        style: theme.textTheme.bodyMedium!.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(l.wordsThisWeek('${state.wordsThisWeek(now)}')),
-                      const SizedBox(height: 4),
-                      Text(l.streakDays('${state.streak}')),
                     ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          color: theme.colorScheme.secondaryContainer,
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.wordsTitle,
+                  style: theme.textTheme.titleMedium!.copyWith(
+                    color: theme.colorScheme.onSecondaryContainer,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l.wordsLogged(state.words.length),
+                  style: theme.textTheme.headlineSmall!.copyWith(
+                    color: theme.colorScheme.onSecondaryContainer,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  l.wordsThisWeek(state.wordsThisWeek(now)),
+                  style: theme.textTheme.bodyMedium!.copyWith(
+                    color: theme.colorScheme.onSecondaryContainer,
+                  ),
+                ),
+                Text(
+                  l.streakDays(state.streak),
+                  style: theme.textTheme.bodyMedium!.copyWith(
+                    color: theme.colorScheme.onSecondaryContainer,
                   ),
                 ),
               ],
@@ -691,7 +731,7 @@ class _ActivityTile extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       '${goalLabel(context, activity.goal)} · '
-                      '${context.l.activityMinutes('${activity.minutes}')}',
+                      '${context.l.activityMinutes(activity.minutes)}',
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
@@ -1028,7 +1068,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
           const SizedBox(height: 6),
           Text(
             '${bandLabel(context, activity.band)} · '
-            '${l.activityMinutes('${activity.minutes}')}',
+            '${l.activityMinutes(activity.minutes)}',
             style: theme.textTheme.bodyMedium!.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -1086,7 +1126,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
           _Section(title: l.activityTip, body: activity.tipIn(locale)),
           const SizedBox(height: 12),
           if (locked) ...[
-            Text(l.lockedBody('${content.inBand(activity.band).length}')),
+            Text(l.lockedBody(content.inBand(activity.band).length)),
             const SizedBox(height: 12),
             FilledButton(
               onPressed: () => openProOffer(context, ref),
@@ -1397,8 +1437,8 @@ class _WordsTabState extends ConsumerState<WordsTab> {
         const SizedBox(height: 6),
         Text(
           pro
-              ? l.wordsLogged('${state.words.length}')
-              : l.wordCount('${state.words.length}', '${IAPConfig.freeWords}'),
+              ? l.wordsLogged(state.words.length)
+              : l.wordCount(state.words.length, IAPConfig.freeWords),
           style: theme.textTheme.bodyLarge!.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),

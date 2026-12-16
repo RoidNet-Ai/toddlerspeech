@@ -36,7 +36,10 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
-          theme: ThemeData(colorSchemeSeed: const Color(0xFF6C4FD8)),
+          theme: ThemeData(
+            fontFamily: 'NotoLatin',
+            colorSchemeSeed: const Color(0xFF6C4FD8),
+          ),
           home: ColoredBox(
             color: Colors.white,
             child: Wrap(
@@ -54,7 +57,14 @@ void main() {
                             child: ActivityArt(name: name, size: cell - 16),
                           ),
                         ),
-                        Text(name, style: const TextStyle(fontFamily: 'NotoLatin', fontSize: 15)),
+                        Text(
+                          name,
+                          style: const TextStyle(
+                            fontFamily: 'NotoLatin',
+                            fontSize: 15,
+                            color: Colors.black,
+                          ),
+                        ),
                       ],
                     ),
                   ),

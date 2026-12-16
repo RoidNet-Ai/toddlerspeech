@@ -350,8 +350,8 @@ abstract class AppLocalizations {
   /// No description provided for @activityMinutes.
   ///
   /// In en, this message translates to:
-  /// **'{n} min'**
-  String activityMinutes(String n);
+  /// **'{n, plural, =1{1 min} other{{n} min}}'**
+  String activityMinutes(num n);
 
   /// No description provided for @goalListening.
   ///
@@ -410,8 +410,8 @@ abstract class AppLocalizations {
   /// No description provided for @wordsLogged.
   ///
   /// In en, this message translates to:
-  /// **'{n} words logged'**
-  String wordsLogged(String n);
+  /// **'{n, plural, =1{1 word logged} other{{n} words logged}}'**
+  String wordsLogged(num n);
 
   /// No description provided for @wordOfDay.
   ///
@@ -446,8 +446,8 @@ abstract class AppLocalizations {
   /// No description provided for @wordCount.
   ///
   /// In en, this message translates to:
-  /// **'{n} of {limit} free'**
-  String wordCount(String n, String limit);
+  /// **'{n, plural, =1{1 of {limit} free} other{{n} of {limit} free}}'**
+  String wordCount(num n, num limit);
 
   /// No description provided for @suggestedTitle.
   ///
@@ -638,8 +638,8 @@ abstract class AppLocalizations {
   /// No description provided for @lockedBody.
   ///
   /// In en, this message translates to:
-  /// **'{n} activities in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.'**
-  String lockedBody(String n);
+  /// **'{n, plural, =1{1 activity in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.} other{{n} activities in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.}}'**
+  String lockedBody(num n);
 
   /// No description provided for @unlockPro.
   ///
@@ -788,14 +788,14 @@ abstract class AppLocalizations {
   /// No description provided for @ageMonths.
   ///
   /// In en, this message translates to:
-  /// **'{n} months'**
-  String ageMonths(String n);
+  /// **'{n, plural, =1{1 month} other{{n} months}}'**
+  String ageMonths(num n);
 
   /// No description provided for @ageYears.
   ///
   /// In en, this message translates to:
-  /// **'{y} years {m} months'**
-  String ageYears(String y, String m);
+  /// **'{y, plural, =1{1 year} other{{y} years}} {m, plural, =1{1 month} other{{m} months}}'**
+  String ageYears(num y, num m);
 
   /// No description provided for @reminderTitle.
   ///
@@ -1022,14 +1022,14 @@ abstract class AppLocalizations {
   /// No description provided for @wordsThisWeek.
   ///
   /// In en, this message translates to:
-  /// **'{n} new words this week'**
-  String wordsThisWeek(String n);
+  /// **'{n, plural, =1{1 new word this week} other{{n} new words this week}}'**
+  String wordsThisWeek(num n);
 
   /// No description provided for @streakDays.
   ///
   /// In en, this message translates to:
-  /// **'{n} day streak'**
-  String streakDays(String n);
+  /// **'{n, plural, =1{1 day in a row} other{{n} days in a row}}'**
+  String streakDays(num n);
 
   /// No description provided for @activityOfDay.
   ///
@@ -1088,8 +1088,8 @@ abstract class AppLocalizations {
   /// No description provided for @activitiesDone.
   ///
   /// In en, this message translates to:
-  /// **'{n} activities done'**
-  String activitiesDone(String n);
+  /// **'{n, plural, =1{1 activity done} other{{n} activities done}}'**
+  String activitiesDone(num n);
 
   /// No description provided for @firstYearNote.
   ///
@@ -1210,6 +1210,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next step'**
   String get nextStep;
+
+  /// No description provided for @todayPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s plan'**
+  String get todayPlanTitle;
+
+  /// No description provided for @planProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String planProgress(Object done, Object total);
+
+  /// No description provided for @wordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your child\'s words'**
+  String get wordsTitle;
 }
 
 class _AppLocalizationsDelegate

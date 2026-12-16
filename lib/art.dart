@@ -769,16 +769,28 @@ void _sHat(_P p) {
 }
 
 void _sNappy(_P p) {
-  p.shape(p.poly([.24, .30, .76, .30, .72, .82, .28, .82]));
-  p.shape(p.poly([.14, .26, .30, .22, .34, .34, .18, .38]), fill: p.light);
-  p.shape(p.poly([.86, .26, .70, .22, .66, .34, .82, .38]), fill: p.light);
+  // A nappy, not a bucket: two tabs that fold over the hips, sides that pinch
+  // in at the leg openings, and a wider seat below.
+  final cloth = Path()
+    ..moveTo(p.o(.22, .30).dx, p.o(.22, .30).dy)
+    ..lineTo(p.o(.78, .30).dx, p.o(.78, .30).dy)
+    ..cubicTo(p.o(.78, .52).dx, p.o(.78, .52).dy, p.o(.66, .58).dx, p.o(.66, .58).dy, p.o(.68, .66).dx, p.o(.68, .66).dy)
+    ..cubicTo(p.o(.70, .82).dx, p.o(.70, .82).dy, p.o(.60, .90).dx, p.o(.60, .90).dy, p.o(.50, .90).dx, p.o(.50, .90).dy)
+    ..cubicTo(p.o(.40, .90).dx, p.o(.40, .90).dy, p.o(.30, .82).dx, p.o(.30, .82).dy, p.o(.32, .66).dx, p.o(.32, .66).dy)
+    ..cubicTo(p.o(.34, .58).dx, p.o(.34, .58).dy, p.o(.22, .52).dx, p.o(.22, .52).dy, p.o(.22, .30).dx, p.o(.22, .30).dy)
+    ..close();
+  p.shape(cloth);
+  p.shape(p.poly([.22, .28, .06, .34, .08, .46, .24, .42]), fill: p.light);
+  p.shape(p.poly([.78, .28, .94, .34, .92, .46, .76, .42]), fill: p.light);
+  p.plainDisc(.15, .37, .025, fill: Colors.white);
+  p.plainDisc(.85, .37, .025, fill: Colors.white);
   p.c.drawRect(
-    Rect.fromLTWH(p.o(.28, .52).dx, p.o(.28, .52).dy, p.d(.44), p.d(.10)),
+    Rect.fromLTWH(p.o(.22, .30).dx, p.o(.22, .30).dy, p.d(.56), p.d(.09)),
     p.white,
   );
-  p.line(.28, .52, .72, .52, w: 3);
-  p.line(.28, .62, .72, .62, w: 3);
-  p.plainDisc(.5, .74, .035, fill: Colors.white);
+  p.line(.22, .30, .78, .30, w: 3);
+  p.line(.22, .39, .78, .39, w: 3);
+  p.arc(.5, .70, .10, 200, 340, w: 3.4, color: Colors.white);
 }
 
 void _sZip(_P p) {
