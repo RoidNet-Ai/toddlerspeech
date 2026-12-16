@@ -3337,6 +3337,68 @@
       "art": "music"
     },
     {
+      "band": "b12_18",
+      "goal": "listening",
+      "min": 4,
+      "art": "shop",
+      "title": {
+        "en": "The shop round the corner",
+        "ar": "الدكان القريب"
+      },
+      "why": {
+        "en": "Naming three things in a shop gives a toddler words that come back every week.",
+        "ar": "تسمية ثلاثة أشياء في الدكان تعطي الطفل كلمات تتكرر كل أسبوع."
+      },
+      "steps": {
+        "en": [
+          "Before you go in, name the three things you need.",
+          "In the shop, point and say the same three words.",
+          "On the way home, ask what did we buy?"
+        ],
+        "ar": [
+          "قبل الدخول، سمِّ الأشياء الثلاثة التي تحتاجها.",
+          "في الدكان، أشر وقل الكلمات الثلاث نفسها.",
+          "في طريق العودة، اسأل: ماذا اشترينا؟"
+        ]
+      },
+      "tip": {
+        "en": "The same shop each week, so the words have a home.",
+        "ar": "نفس الدكان كل أسبوع، ليكون للكلمات مكان."
+      },
+      "id": "a273"
+    },
+    {
+      "band": "b12_18",
+      "goal": "listening",
+      "min": 3,
+      "art": "bug",
+      "title": {
+        "en": "Find the ant",
+        "ar": "ابحث عن النملة"
+      },
+      "why": {
+        "en": "Looking for something small teaches a toddler to focus, which is what listening needs.",
+        "ar": "البحث عن شيء صغير يعلّم الطفل التركيز، وهذا ما يحتاجه الإصغاء."
+      },
+      "steps": {
+        "en": [
+          "Find an ant outside and crouch to watch it.",
+          "Say ant, and wait for them to look.",
+          "Follow it with a finger and say where did it go?"
+        ],
+        "ar": [
+          "اعثر على نملة في الخارج وانحنِ لمراقبتها.",
+          "قل: نملة، وانتظر أن ينظر.",
+          "تابعها بإصبعك وقل: أين ذهبت؟"
+        ]
+      },
+      "tip": {
+        "en": "One insect, a long look, few words.",
+        "ar": "حشرة واحدة، نظرة طويلة، كلمات قليلة."
+      },
+      "id": "a288"
+    },
+    {
       "id": "a042",
       "band": "b12_18",
       "goal": "understanding",
@@ -3490,6 +3552,347 @@
         "ar": "أربع صور أولاً وست لاحقاً."
       },
       "art": "photo"
+    },
+    {
+      "band": "b12_18",
+      "goal": "understanding",
+      "min": 3,
+      "art": "shoe",
+      "title": {
+        "en": "Bring me your shoes",
+        "ar": "أحضر لي حذاءك"
+      },
+      "why": {
+        "en": "A one-word errand with a real object is the first instruction a toddler can complete alone.",
+        "ar": "مهمة بكلمة واحدة وشيء حقيقي أول تعليمات يستطيع الطفل إتمامها وحده."
+      },
+      "steps": {
+        "en": [
+          "Put the shoes where they can see them.",
+          "Say shoes, please, and point.",
+          "Praise the bringing, not the word."
+        ],
+        "ar": [
+          "ضع الحذاء حيث يراه.",
+          "قل: الحذاء، لو سمحت، وأشر.",
+          "امدح الإحضار، لا الكلمة."
+        ]
+      },
+      "tip": {
+        "en": "One object, one word; two objects makes it a test.",
+        "ar": "شيء واحد وكلمة واحدة؛ شيئان يحوّلانها إلى اختبار."
+      },
+      "id": "a267"
+    },
+    {
+      "band": "b12_18",
+      "goal": "understanding",
+      "min": 3,
+      "art": "hat",
+      "title": {
+        "en": "Hat on the head",
+        "ar": "القبعة على الرأس"
+      },
+      "why": {
+        "en": "Putting a thing on the right body part shows a toddler understands the word, not just the object.",
+        "ar": "وضع الشيء على العضو الصحيح يبيّن أن الطفل فهم الكلمة لا الشيء فقط."
+      },
+      "steps": {
+        "en": [
+          "Put the hat on your head and say head.",
+          "Hand it over and ask hat on head.",
+          "If it lands wrong, name where it went and let them try again."
+        ],
+        "ar": [
+          "ضع القبعة على رأسك وقل: رأس.",
+          "أعطها له واطلب: القبعة على الرأس.",
+          "إن وقعت في غير مكانها، سمِّ المكان ودعه يحاول مرة أخرى."
+        ]
+      },
+      "tip": {
+        "en": "Wrong is useful; say where it went instead of correcting.",
+        "ar": "الخطأ مفيد؛ سمِّ أين ذهبت بدل أن تصحح."
+      },
+      "id": "a271"
+    },
+    {
+      "band": "b12_18",
+      "goal": "understanding",
+      "min": 3,
+      "art": "stairs",
+      "title": {
+        "en": "Up the stairs, down the stairs",
+        "ar": "فوق الدرج، وتحت الدرج"
+      },
+      "why": {
+        "en": "A daily climb is the safest place to teach up and down with the body.",
+        "ar": "الصعود اليومي أكثر مكان آمن لتعليم فوق وتحت بالجسم."
+      },
+      "steps": {
+        "en": [
+          "At the bottom, say up, and climb together holding hands.",
+          "At the top, say we are up.",
+          "Going down, say down, and count two steps."
+        ],
+        "ar": [
+          "في الأسفل، قل: فوق، واصعدا معاً ويدك في يده.",
+          "في الأعلى، قل: صرنا فوق.",
+          "في النزول، قل: تحت، واعدّا درجتين."
+        ]
+      },
+      "tip": {
+        "en": "The handrail and your hand, every time, without exception.",
+        "ar": "الدرابزين ويدك، في كل مرة، بلا استثناء."
+      },
+      "id": "a276"
+    },
+    {
+      "band": "b12_18",
+      "goal": "understanding",
+      "min": 4,
+      "art": "home",
+      "title": {
+        "en": "Walk to the kitchen",
+        "ar": "امشِ إلى المطبخ"
+      },
+      "why": {
+        "en": "Walking to a named room proves a toddler understands a word without pointing.",
+        "ar": "المشي إلى غرفة مسماة يثبت أن الطفل فهم الكلمة دون إشارة."
+      },
+      "steps": {
+        "en": [
+          "Say let us go to the kitchen, and walk there.",
+          "Name the kitchen when you arrive.",
+          "Next time, say it and wait to see if they lead."
+        ],
+        "ar": [
+          "قل: هيا إلى المطبخ، وامشِ إليه.",
+          "سمِّ المطبخ حين تصل.",
+          "في المرة التالية، قل الكلمة وانتظر: هل يقود هو؟"
+        ]
+      },
+      "tip": {
+        "en": "Only two rooms at first, kitchen and bedroom.",
+        "ar": "غرفتان فقط في البداية، المطبخ وغرفة النوم."
+      },
+      "id": "a279"
+    },
+    {
+      "band": "b12_18",
+      "goal": "understanding",
+      "min": 3,
+      "art": "tunnel",
+      "title": {
+        "en": "Through the tunnel",
+        "ar": "من النفق إلى الجهة الأخرى"
+      },
+      "why": {
+        "en": "Crawling through something teaches in, through and out with the whole body.",
+        "ar": "الزحف عبر شيء يعلّم داخل وعبر وخارج بالجسم كله."
+      },
+      "steps": {
+        "en": [
+          "Hold the tunnel up and say through.",
+          "Let them crawl while you say in, through, out.",
+          "Meet them at the other end and clap."
+        ],
+        "ar": [
+          "ارفع النفق وقل: عبر.",
+          "دعه يزحف وأنت تقول: داخل، عبر، خارج.",
+          "قابله في الطرف الآخر وصفّق."
+        ]
+      },
+      "tip": {
+        "en": "Say the word as their body does it, not before.",
+        "ar": "قل الكلمة مع فعل الجسم، لا قبله."
+      },
+      "id": "a282"
+    },
+    {
+      "band": "b12_18",
+      "goal": "understanding",
+      "min": 3,
+      "art": "basket",
+      "title": {
+        "en": "Empty it, then fill it",
+        "ar": "أفرغها، ثم املأها"
+      },
+      "why": {
+        "en": "Emptying and filling is the job a toddler wants, and it comes with two words.",
+        "ar": "الإفراغ والملء هو العمل الذي يريده الطفل، ويأتي معه بكلمتين."
+      },
+      "steps": {
+        "en": [
+          "Turn the basket over and say empty.",
+          "Put things back in and say full.",
+          "Let them tip it out again themselves."
+        ],
+        "ar": [
+          "اقلب السلة وقل: فارغة.",
+          "أعد الأشياء وقل: ممتلئة.",
+          "دعه يقلبها بنفسه مرة أخرى."
+        ]
+      },
+      "tip": {
+        "en": "Say the word at the moment the basket changes, not before.",
+        "ar": "قل الكلمة لحظة تغيّر السلة، لا قبلها."
+      },
+      "id": "a283"
+    },
+    {
+      "band": "b12_18",
+      "goal": "understanding",
+      "min": 3,
+      "art": "trousers",
+      "title": {
+        "en": "One leg, two legs",
+        "ar": "رِجل واحدة، رجلان"
+      },
+      "why": {
+        "en": "Getting dressed counts the body, which is where numbers start to mean something.",
+        "ar": "ارتداء الملابس يعدّ الجسم، وهنا تبدأ الأرقام تعني شيئاً."
+      },
+      "steps": {
+        "en": [
+          "Say one leg as you put the first foot in.",
+          "Say two legs as you put the second in.",
+          "Ask how many legs and hold up two fingers."
+        ],
+        "ar": [
+          "قل: رِجل واحدة، وأنت تدخل القدم الأولى.",
+          "قل: رجلان، وأنت تدخل الثانية.",
+          "اسأل: كم رجلاً؟ وارفع إصبعين."
+        ]
+      },
+      "tip": {
+        "en": "The same count every morning, without rushing.",
+        "ar": "نفس العد كل صباح، دون استعجال."
+      },
+      "id": "a286"
+    },
+    {
+      "band": "b12_18",
+      "goal": "understanding",
+      "min": 4,
+      "art": "sandbox",
+      "title": {
+        "en": "Dig, pour, pat",
+        "ar": "احفر، صبّ، اضغط"
+      },
+      "why": {
+        "en": "Three actions in a sandbox give three verbs a toddler can do on request.",
+        "ar": "ثلاث حركات في الرمل تعطي الطفل ثلاثة أفعال يستطيع فعلها بالطلب."
+      },
+      "steps": {
+        "en": [
+          "Dig with a hand and say dig.",
+          "Pour sand into a cup and say pour.",
+          "Pat it flat and say pat."
+        ],
+        "ar": [
+          "احفر بيدك وقل: احفر.",
+          "صبّ الرمل في كوب وقل: صبّ.",
+          "اضغطه وقل: اضغط."
+        ]
+      },
+      "tip": {
+        "en": "Three verbs, in the same order, every visit.",
+        "ar": "ثلاثة أفعال، بنفس الترتيب، في كل زيارة."
+      },
+      "id": "a291"
+    },
+    {
+      "band": "b12_18",
+      "goal": "understanding",
+      "min": 2,
+      "art": "lamp",
+      "title": {
+        "en": "Light on, light off",
+        "ar": "الضوء مفتوح، الضوء مغلق"
+      },
+      "why": {
+        "en": "A switch a toddler can work themselves makes the word worth learning.",
+        "ar": "المفتاح الذي يستطيع الطفل تشغيله بنفسه يجعل الكلمة تستحق التعلم."
+      },
+      "steps": {
+        "en": [
+          "Turn the light on and say on.",
+          "Turn it off and say off.",
+          "Lift them to the switch and let them do it."
+        ],
+        "ar": [
+          "أضئ المصباح وقل: مفتوح.",
+          "أطفئه وقل: مغلق.",
+          "ارفعه إلى المفتاح ودعه يفعلها."
+        ]
+      },
+      "tip": {
+        "en": "Do it at dusk, when the change is easy to see.",
+        "ar": "افعلها عند الغروب، حين يكون التغيير واضحاً."
+      },
+      "id": "a294"
+    },
+    {
+      "band": "b12_18",
+      "goal": "understanding",
+      "min": 4,
+      "art": "slide",
+      "title": {
+        "en": "Up the steps, down the slide",
+        "ar": "فوق الدرج، وتحت على الزحليقة"
+      },
+      "why": {
+        "en": "A playground has a fixed order of words, which makes it a good place to learn them.",
+        "ar": "الملعب له ترتيب ثابت من الكلمات، وهذا يجعله مكاناً جيداً لتعلمها."
+      },
+      "steps": {
+        "en": [
+          "At the steps, say up.",
+          "At the top, say wait.",
+          "Going down, say down, and clap at the bottom."
+        ],
+        "ar": [
+          "عند الدرج، قل: فوق.",
+          "في الأعلى، قل: انتظر.",
+          "في النزول، قل: تحت، وصفّق في الأسفل."
+        ]
+      },
+      "tip": {
+        "en": "Wait at the top every time, so wait means something.",
+        "ar": "انتظر في الأعلى في كل مرة، لتعني كلمة انتظر شيئاً."
+      },
+      "id": "a295"
+    },
+    {
+      "band": "b12_18",
+      "goal": "understanding",
+      "min": 2,
+      "art": "glasses",
+      "title": {
+        "en": "Glasses on, glasses off",
+        "ar": "النظارة فوق، النظارة تحت"
+      },
+      "why": {
+        "en": "A routine with one object and two words is enough for a whole lesson at this age.",
+        "ar": "روتين بشيء واحد وكلمتين يكفي لدرس كامل في هذا العمر."
+      },
+      "steps": {
+        "en": [
+          "Put the glasses on and say on.",
+          "Take them off and say off.",
+          "Hand them over and let them try."
+        ],
+        "ar": [
+          "ضع النظارة وقل: فوق.",
+          "انزعها وقل: تحت.",
+          "أعطها له ودعه يحاول."
+        ]
+      },
+      "tip": {
+        "en": "Use sunglasses or frames without lenses if you wear yours for seeing.",
+        "ar": "استخدم نظارة شمسية أو إطاراً بلا زجاج إن كنت تحتاج نظارتك."
+      },
+      "id": "a298"
     },
     {
       "id": "a041",
@@ -3647,6 +4050,223 @@
       "art": "calendar"
     },
     {
+      "band": "b12_18",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "cup",
+      "title": {
+        "en": "The cup goes here",
+        "ar": "الكوب مكانه هنا"
+      },
+      "why": {
+        "en": "A word about where something goes is easier to learn than a word about what it is.",
+        "ar": "الكلمة التي تصف أين يذهب الشيء أسهل من الكلمة التي تصف ما هو."
+      },
+      "steps": {
+        "en": [
+          "Put the cup on the table and say on.",
+          "Put it under the table and say under.",
+          "Hand it to them and ask where does it go?"
+        ],
+        "ar": [
+          "ضع الكوب على الطاولة وقل: على.",
+          "ضعه تحت الطاولة وقل: تحت.",
+          "أعطه الكوب واسأل: أين مكانه؟"
+        ]
+      },
+      "tip": {
+        "en": "Only two positions in one game.",
+        "ar": "موضعان فقط في اللعبة الواحدة."
+      },
+      "id": "a268"
+    },
+    {
+      "band": "b12_18",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "cat",
+      "title": {
+        "en": "Cat, come here",
+        "ar": "يا قطة، تعالي"
+      },
+      "why": {
+        "en": "Talking to a pet gives a toddler a reason to say a name out loud.",
+        "ar": "الكلام مع حيوان أليف يمنح الطفل سبباً لقول اسم بصوت عالٍ."
+      },
+      "steps": {
+        "en": [
+          "Call the cat by name and wait.",
+          "Say cat, come here, slowly.",
+          "Let them call too, and answer for the cat."
+        ],
+        "ar": [
+          "نادِ القطة باسمها وانتظر.",
+          "قل: يا قطة، تعالي، ببطء.",
+          "دعه ينادي أيضاً، وأجب أنت عن القطة."
+        ]
+      },
+      "tip": {
+        "en": "If there is no cat, a picture and a soft toy do the same job.",
+        "ar": "إن لم تكن هناك قطة، فالصورة والدمية تقومان بالمهمة."
+      },
+      "id": "a272"
+    },
+    {
+      "band": "b12_18",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "bus",
+      "title": {
+        "en": "Bus, car, truck",
+        "ar": "باص، سيارة، شاحنة"
+      },
+      "why": {
+        "en": "Naming what passes the window turns a wait into a word lesson.",
+        "ar": "تسمية ما يمر أمام النافذة تحوّل الانتظار إلى درس كلمات."
+      },
+      "steps": {
+        "en": [
+          "Sit at the window and name each vehicle as it passes.",
+          "Ask where is the bus and point when it comes.",
+          "Keep to three names only."
+        ],
+        "ar": [
+          "اجلس عند النافذة وسمِّ كل مركبة تمر.",
+          "اسأل: أين الباص؟ وأشر حين يأتي.",
+          "اكتفِ بثلاثة أسماء فقط."
+        ]
+      },
+      "tip": {
+        "en": "Three names, repeated on every journey.",
+        "ar": "ثلاثة أسماء، تتكرر في كل رحلة."
+      },
+      "id": "a277"
+    },
+    {
+      "band": "b12_18",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "spoon",
+      "title": {
+        "en": "Spoon, please",
+        "ar": "الملعقة، لو سمحت"
+      },
+      "why": {
+        "en": "A word that gets a toddler what they want is the one they will say first.",
+        "ar": "الكلمة التي تجلب للطفل ما يريد هي أول ما سيقوله."
+      },
+      "steps": {
+        "en": [
+          "Hold the spoon and ask what do you want?",
+          "Say spoon, please, and hand it over.",
+          "Next meal, wait a beat before handing it over."
+        ],
+        "ar": [
+          "أمسك الملعقة واسأل: ماذا تريد؟",
+          "قل: الملعقة، لو سمحت، وأعطها له.",
+          "في الوجبة التالية، انتظر لحظة قبل أن تعطيها."
+        ]
+      },
+      "tip": {
+        "en": "Any try counts, even a sound with a reach.",
+        "ar": "أي محاولة تُحتسب، حتى صوت مع مدّ اليد."
+      },
+      "id": "a280"
+    },
+    {
+      "band": "b12_18",
+      "goal": "firstwords",
+      "min": 2,
+      "art": "plate",
+      "title": {
+        "en": "More, please",
+        "ar": "المزيد، لو سمحت"
+      },
+      "why": {
+        "en": "One word that works every meal is the strongest first word a toddler can have.",
+        "ar": "كلمة واحدة تعمل في كل وجبة أقوى كلمة أولى يمكن للطفل أن يملكها."
+      },
+      "steps": {
+        "en": [
+          "Give a little food, then stop.",
+          "Say more, please, and wait with the plate in your hand.",
+          "Give more only after a sound, a sign or a word."
+        ],
+        "ar": [
+          "أعطه قليلاً من الطعام، ثم توقف.",
+          "قل: المزيد، لو سمحت، وانتظر والصينية في يدك.",
+          "أعطه المزيد بعد صوت أو إشارة أو كلمة فقط."
+        ]
+      },
+      "tip": {
+        "en": "A hand sign for more counts; take it and say the word.",
+        "ar": "إشارة اليد للمزيد تُحتسب؛ خذها وقل الكلمة."
+      },
+      "id": "a287"
+    },
+    {
+      "band": "b12_18",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "snack-box",
+      "title": {
+        "en": "Open the box",
+        "ar": "افتح العلبة"
+      },
+      "why": {
+        "en": "A lid a toddler cannot open alone gives them a reason to ask for help with a word.",
+        "ar": "غطاء لا يستطيع الطفل فتحه وحده يمنحه سبباً لطلب المساعدة بكلمة."
+      },
+      "steps": {
+        "en": [
+          "Put a snack in the box and close it.",
+          "Say open, and put your hand on the lid without opening it.",
+          "Wait for a try, then open it and say open."
+        ],
+        "ar": [
+          "ضع وجبة خفيفة في العلبة وأغلقها.",
+          "قل: افتح، وضع يدك على الغطاء دون أن تفتحه.",
+          "انتظر محاولة، ثم افتحها وقل: افتح."
+        ]
+      },
+      "tip": {
+        "en": "Wait a little longer than feels kind; that pause is the lesson.",
+        "ar": "انتظر أطول مما يبدو لطيفاً؛ تلك الوقفة هي الدرس."
+      },
+      "id": "a292"
+    },
+    {
+      "band": "b12_18",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "moon",
+      "title": {
+        "en": "Goodnight, moon",
+        "ar": "تصبح على خير يا قمر"
+      },
+      "why": {
+        "en": "A last word at the window every night becomes a word a toddler can say back.",
+        "ar": "كلمة أخيرة عند النافذة كل ليلة تصبح كلمة يستطيع الطفل ردّها."
+      },
+      "steps": {
+        "en": [
+          "Go to the window and say goodnight, moon.",
+          "Name two more things outside, then stop.",
+          "Say the same three goodnights in the same order."
+        ],
+        "ar": [
+          "اذهب إلى النافذة وقل: تصبح على خير يا قمر.",
+          "سمِّ شيئين آخرين في الخارج، ثم توقف.",
+          "قل التحيات الثلاث نفسها بنفس الترتيب."
+        ]
+      },
+      "tip": {
+        "en": "Three goodnights, no more, or bedtime stretches.",
+        "ar": "ثلاث تحيات لا أكثر، وإلا طال وقت النوم."
+      },
+      "id": "a296"
+    },
+    {
       "id": "a045",
       "band": "b12_18",
       "goal": "sounds",
@@ -3738,6 +4358,130 @@
         "ar": "اهمس ولا تصرخ."
       },
       "art": "whisper"
+    },
+    {
+      "band": "b12_18",
+      "goal": "sounds",
+      "min": 3,
+      "art": "music",
+      "title": {
+        "en": "Stop the song",
+        "ar": "أوقف الأغنية"
+      },
+      "why": {
+        "en": "Freezing when the music stops teaches a toddler to listen for the end of a sound.",
+        "ar": "التجمد عند توقف الموسيقى يعلّم الطفل أن يسمع نهاية الصوت."
+      },
+      "steps": {
+        "en": [
+          "Play one song and dance together.",
+          "Stop the music and freeze, saying stop.",
+          "Start again and say go."
+        ],
+        "ar": [
+          "شغّل أغنية وارقصا معاً.",
+          "أوقف الموسيقى وتجمّدا وقل: توقف.",
+          "ابدأ من جديد وقل: ابدأ."
+        ]
+      },
+      "tip": {
+        "en": "Two words only, stop and go, for the whole game.",
+        "ar": "كلمتان فقط، توقف وابدأ، للعبة كلها."
+      },
+      "id": "a270"
+    },
+    {
+      "band": "b12_18",
+      "goal": "sounds",
+      "min": 3,
+      "art": "pencil",
+      "title": {
+        "en": "Scribble and say the sound",
+        "ar": "اخربش وقل الصوت"
+      },
+      "why": {
+        "en": "Mark-making and a sound together keeps a toddler at the table and listening.",
+        "ar": "الخربشة مع صوت تُبقي الطفل على الطاولة وتُبقيه مصغياً."
+      },
+      "steps": {
+        "en": [
+          "Give them a pencil and paper and scribble together.",
+          "Say a sound with each line you draw.",
+          "Let them scribble, and copy the sound they make."
+        ],
+        "ar": [
+          "أعطه قلماً وورقة واخربشا معاً.",
+          "قل صوتاً مع كل خط ترسمه.",
+          "دعه يخربش، وقلّد الصوت الذي يصدره."
+        ]
+      },
+      "tip": {
+        "en": "Short sounds, not sentences; the scribble is the game.",
+        "ar": "أصوات قصيرة لا جمل؛ الخربشة هي اللعبة."
+      },
+      "id": "a278"
+    },
+    {
+      "band": "b12_18",
+      "goal": "sounds",
+      "min": 3,
+      "art": "bubble",
+      "title": {
+        "en": "One bubble on your hand",
+        "ar": "فقاعة واحدة على يدك"
+      },
+      "why": {
+        "en": "Blowing and popping give a toddler a sound they can cause and a word to ask for it again.",
+        "ar": "النفخ والفرقعة يعطيان الطفل صوتاً يحدثه وكلمة يطلبها بها مرة أخرى."
+      },
+      "steps": {
+        "en": [
+          "Blow one bubble and let it land on their hand.",
+          "Say pop when they squash it.",
+          "Wait and ask more bubbles?"
+        ],
+        "ar": [
+          "انفخ فقاعة واحدة ودعها تهبط على يده.",
+          "قل: فرقعة، حين يضغطها.",
+          "انتظر واسأل: فقاعات أكثر؟"
+        ]
+      },
+      "tip": {
+        "en": "One at a time; a cloud of bubbles scatters the attention.",
+        "ar": "واحدة في كل مرة؛ سحابة الفقاعات تشتت الانتباه."
+      },
+      "id": "a285"
+    },
+    {
+      "band": "b12_18",
+      "goal": "sounds",
+      "min": 3,
+      "art": "train",
+      "title": {
+        "en": "Choo choo, off we go",
+        "ar": "تشو تشو، هيا بنا"
+      },
+      "why": {
+        "en": "A two-syllable sound with a movement is the shape of a first word.",
+        "ar": "صوت من مقطعين مع حركة هو شكل الكلمة الأولى."
+      },
+      "steps": {
+        "en": [
+          "Push the train along and say choo choo.",
+          "Stop it and say the train has stopped.",
+          "Let them push, and say choo choo for them."
+        ],
+        "ar": [
+          "دحرج القطار وقل: تشو تشو.",
+          "أوقفه وقل: توقف القطار.",
+          "دعه يدحرجه، وقل: تشو تشو عنه."
+        ]
+      },
+      "tip": {
+        "en": "The same two syllables every time, no variation.",
+        "ar": "نفس المقطعين في كل مرة، بلا تنويع."
+      },
+      "id": "a293"
     },
     {
       "id": "a043",
@@ -3895,6 +4639,192 @@
       "art": "door"
     },
     {
+      "band": "b12_18",
+      "goal": "conversation",
+      "min": 3,
+      "art": "happy",
+      "title": {
+        "en": "Show me happy",
+        "ar": "أرني الوجه الفرحان"
+      },
+      "why": {
+        "en": "Making a face to order is a toddler's first turn in a real exchange.",
+        "ar": "صنع تعبير بالطلب أول دور للطفل في تبادل حقيقي."
+      },
+      "steps": {
+        "en": [
+          "Make a happy face and name it.",
+          "Ask show me happy, and wait.",
+          "Copy whatever face they make and name it back."
+        ],
+        "ar": [
+          "اصنع وجهاً فرحاً وسمّه.",
+          "اطلب: أرني الفرحان، وانتظر.",
+          "قلّد أي وجه يصنعه وسمّه له."
+        ]
+      },
+      "tip": {
+        "en": "Two faces at this age: happy and tired.",
+        "ar": "وجهان في هذا العمر: فرحان وتعبان."
+      },
+      "id": "a269"
+    },
+    {
+      "band": "b12_18",
+      "goal": "conversation",
+      "min": 3,
+      "art": "hand",
+      "title": {
+        "en": "Give me your hand",
+        "ar": "أعطني يدك"
+      },
+      "why": {
+        "en": "A request the body can answer at once is the easiest kind of conversation to practise.",
+        "ar": "طلب يستجيب له الجسم فوراً أسهل أنواع الحوار تدريباً."
+      },
+      "steps": {
+        "en": [
+          "Hold out your hand and say hand, please.",
+          "Wait, and take theirs when it comes.",
+          "Use the same words crossing a road and climbing stairs."
+        ],
+        "ar": [
+          "مد يدك وقل: يدك، لو سمحت.",
+          "انتظر، وخذ يده حين تأتي.",
+          "استخدم الكلمات نفسها عند عبور الطريق وصعود الدرج."
+        ]
+      },
+      "tip": {
+        "en": "Say it before you take their hand, never after.",
+        "ar": "قلها قبل أن تأخذ يده، لا بعدها."
+      },
+      "id": "a274"
+    },
+    {
+      "band": "b12_18",
+      "goal": "conversation",
+      "min": 3,
+      "art": "board-book",
+      "title": {
+        "en": "Lift the flap, find the word",
+        "ar": "ارفع الطية، وجد الكلمة"
+      },
+      "why": {
+        "en": "A flap to lift gives a toddler a job in the story, so they stay for the words.",
+        "ar": "الطيّة التي يرفعها الطفل تعطيه دوراً في القصة، فيبقى من أجل الكلمات."
+      },
+      "steps": {
+        "en": [
+          "Read to the flap and stop.",
+          "Ask what is under here? and let them lift it.",
+          "Name what is under it, then turn the page."
+        ],
+        "ar": [
+          "اقرأ حتى الطيّة وتوقف.",
+          "اسأل: ماذا تحت؟ ودعه يرفعها.",
+          "سمِّ ما تحتها، ثم اقلب الصفحة."
+        ]
+      },
+      "tip": {
+        "en": "The same book for a week; the flaps get faster.",
+        "ar": "نفس الكتاب لأسبوع؛ الطيّات تصبح أسرع."
+      },
+      "id": "a281"
+    },
+    {
+      "band": "b12_18",
+      "goal": "conversation",
+      "min": 2,
+      "art": "name-tag",
+      "title": {
+        "en": "Say your name when I ask",
+        "ar": "قل اسمك حين أسأل"
+      },
+      "why": {
+        "en": "A name that answers a question is the first piece of a real back-and-forth.",
+        "ar": "الاسم الذي يجيب سؤالاً أول قطعة في تبادل حقيقي."
+      },
+      "steps": {
+        "en": [
+          "Point to yourself and say my name is, then your name.",
+          "Point to them and ask what is your name?",
+          "Answer for them once, then wait for a try."
+        ],
+        "ar": [
+          "أشر إلى نفسك وقل: اسمي، ثم اسمك.",
+          "أشر إليه واسأل: ما اسمك؟",
+          "أجب عنه مرة، ثم انتظر محاولة."
+        ]
+      },
+      "tip": {
+        "en": "Any sound close to the name is a win at this age.",
+        "ar": "أي صوت قريب من الاسم انتصار في هذا العمر."
+      },
+      "id": "a284"
+    },
+    {
+      "band": "b12_18",
+      "goal": "conversation",
+      "min": 3,
+      "art": "calm-corner",
+      "title": {
+        "en": "The sitting-down spot",
+        "ar": "مكان الجلوس"
+      },
+      "why": {
+        "en": "A named spot for calming down gives a toddler a word for what they need.",
+        "ar": "مكان مسمى للهدوء يعطي الطفل كلمة لما يحتاجه."
+      },
+      "steps": {
+        "en": [
+          "Sit there together when everyone is calm and name it.",
+          "When a tantrum starts, say let us sit in the quiet spot.",
+          "Sit with them and say nothing for a minute."
+        ],
+        "ar": [
+          "اجلسا فيه معاً وأنتما هادئان وسمّياه.",
+          "حين تبدأ نوبة الغضب، قل: هيا نجلس في مكان الهدوء.",
+          "اجلس معه ولا تقل شيئاً لدقيقة."
+        ]
+      },
+      "tip": {
+        "en": "It is not a punishment, so never send them there alone.",
+        "ar": "ليس عقاباً، فلا ترسله إليه وحده أبداً."
+      },
+      "id": "a289"
+    },
+    {
+      "band": "b12_18",
+      "goal": "conversation",
+      "min": 3,
+      "art": "phone",
+      "title": {
+        "en": "Ring ring, hello?",
+        "ar": "رن رن، ألو؟"
+      },
+      "why": {
+        "en": "A toy phone teaches the shape of a conversation: hello, talk, bye.",
+        "ar": "الهاتف اللعبة يعلّم شكل الحوار: ألو، كلام، وداعاً."
+      },
+      "steps": {
+        "en": [
+          "Pretend to call and say ring ring.",
+          "Say hello, then wait for their turn.",
+          "Say bye-bye and put the phone down."
+        ],
+        "ar": [
+          "تظاهر بالاتصال وقل: رن رن.",
+          "قل: ألو، ثم انتظر دوره.",
+          "قل: وداعاً، وضع الهاتف."
+        ]
+      },
+      "tip": {
+        "en": "Take turns properly; a phone call where you talk twice teaches nothing.",
+        "ar": "تبادلا الدور فعلاً؛ مكالمة تتكلم فيها مرتين لا تعلّم شيئاً."
+      },
+      "id": "a297"
+    },
+    {
       "id": "a161",
       "band": "b12_18",
       "goal": "bilingual",
@@ -3924,6 +4854,68 @@
         "ar": "الثبات أهم من الكمية."
       },
       "art": "family"
+    },
+    {
+      "band": "b12_18",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "book",
+      "title": {
+        "en": "Kitchen words in both languages",
+        "ar": "كلمات المطبخ باللغتين"
+      },
+      "why": {
+        "en": "One room, a few objects, two languages: the smallest useful bilingual lesson.",
+        "ar": "غرفة واحدة، أشياء قليلة، لغتان: أصغر درس ثنائي اللغة مفيد."
+      },
+      "steps": {
+        "en": [
+          "Pick three kitchen objects and name each in one language.",
+          "Name them again in the other language.",
+          "Do the same three every day for a week."
+        ],
+        "ar": [
+          "اختر ثلاثة أشياء في المطبخ وسمِّ كل واحد بلغة.",
+          "سمِّها مرة أخرى باللغة الأخرى.",
+          "كرّر الثلاثة نفسها كل يوم لأسبوع."
+        ]
+      },
+      "tip": {
+        "en": "Same objects, same order, both languages.",
+        "ar": "نفس الأشياء، نفس الترتيب، باللغتين."
+      },
+      "id": "a275"
+    },
+    {
+      "band": "b12_18",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "shapes",
+      "title": {
+        "en": "One shape, two names",
+        "ar": "شكل واحد، اسمان"
+      },
+      "why": {
+        "en": "A shape has no other word for it in the child's life, so two names are easy to hold.",
+        "ar": "الشكل لا اسم آخر له في حياة الطفل، فالاسمان يسهل تعلقهما."
+      },
+      "steps": {
+        "en": [
+          "Hold up a circle and name it in one language.",
+          "Name it in the other language straight after.",
+          "Do the same with a square tomorrow."
+        ],
+        "ar": [
+          "ارفع دائرة وسمِّها بلغة.",
+          "سمِّها باللغة الأخرى بعدها مباشرة.",
+          "افعل الشيء نفسه مع المربع غداً."
+        ]
+      },
+      "tip": {
+        "en": "One shape a week, two names each.",
+        "ar": "شكل واحد في الأسبوع، وله اسمان."
+      },
+      "id": "a290"
     },
     {
       "id": "a069",
