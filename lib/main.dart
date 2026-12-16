@@ -931,7 +931,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
     ).any((a) => a.id == widget.id);
     final locked = !unlocked && !freeToday;
 
-    final artName = artForActivity(activity.title['en']!, activity.goal);
+    final artName = artForActivity(activity.title['en']!, activity.goal, id: activity.id);
 
     final screens = <Widget>[
       // What the activity is: one column. The picture takes every pixel the
@@ -941,7 +941,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(child: _PicturePanel(name: artName, artSide: .62)),
+          Expanded(child: _PicturePanel(name: artName, artSide: .88)),
           const SizedBox(height: 14),
           Text(
             activity.titleIn(locale),
@@ -1001,7 +1001,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
               ],
             ),
             const SizedBox(height: 18),
-            Expanded(child: _PicturePanel(name: artName, artSide: .46)),
+            Expanded(child: _PicturePanel(name: artName, artSide: .88)),
           ],
         ),
       Column(
@@ -1029,7 +1029,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
               ),
             ),
           const SizedBox(height: 12),
-          Expanded(child: _PicturePanel(name: artName, artSide: .42)),
+          Expanded(child: _PicturePanel(name: artName, artSide: .86)),
           const NativeAdCard(),
         ],
       ),
@@ -1092,7 +1092,7 @@ class _PicturePanel extends StatelessWidget {
             child: Center(
               child: ActivityArt(
                 name: name,
-                size: (side * artSide).clamp(0.0, 320.0),
+                size: (side * artSide).clamp(0.0, 460.0),
               ),
             ),
           ),

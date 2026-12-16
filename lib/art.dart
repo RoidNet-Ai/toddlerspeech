@@ -1,15 +1,17 @@
 import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 
-/// Pictures drawn in code, in one style: thick rounded outline, one accent
-/// fill, no words inside the drawing, so the same picture reads in Arabic and
-/// English and right to left.
+/// Pictures drawn in code, one style for the whole app: every object is a
+/// solid accent silhouette with the same rounded ink outline, a soft halo
+/// behind it and a shadow under it. No words and no letters inside a picture,
+/// so the same drawing reads in Arabic and English, left to right or right to
+/// left.
 ///
-/// An activity's picture shows what the activity is about: a bath for the bath
-/// routine, a book for reading, a cup for drinking. Solid silhouettes, one
-/// accent colour, no words inside the drawing, so the same picture works in
-/// Arabic and English and right to left.
+/// Every activity names its own picture. [artByActivity] is that assignment:
+/// a bath activity gets a bath, a dressing activity gets the sock or the coat,
+/// and the speaking face is left for the activities that are only about
+/// talking. [artForActivity] still falls back to the words in the title for
+/// anything unlisted, so a new activity always draws something.
 class ActivityArt extends StatelessWidget {
   const ActivityArt({
     super.key,
@@ -26,740 +28,1805 @@ class ActivityArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final paint = activityArt(name);
-    if (paint == null) {
+    final kind = _subjects.containsKey(name) ? name : _oldNames[name];
+    if (kind == null) {
       return fallback ?? Icon(Icons.circle_outlined, size: size, color: color);
     }
     final scheme = Theme.of(context).colorScheme;
+    final ink = color ?? scheme.onSurface.withValues(alpha: .82);
     return SizedBox(
       width: size,
       height: size,
       child: CustomPaint(
-        painter: _ArtPainter(
-          kind: paint,
-          ink: color ?? scheme.onSurface.withValues(alpha: .8),
+        painter: _ScenePainter(
+          kind: kind,
+          ink: ink,
           accent: scheme.primary,
+          light: Color.lerp(scheme.primary, Colors.white, .55)!,
         ),
       ),
     );
   }
 }
 
-/// Card icon names that have a drawn picture, with the names that mean the
-/// same thing folded onto them.
-const _aliases = <String, String>{
-  // 'face' is the name artForActivity's goal fallback uses, so it needs an
-  // entry here: without one an activity with no picture word drew a blank
-  // ring instead of a face.
-  'face': 'face', 'nappy': 'nappy', 'speaking': 'speaking',
-  'food': 'food', 'snack': 'food', 'lunch': 'food', 'chew': 'food',
-  'eat': 'food', 'plate': 'plate', 'clear': 'plate', 'wash-up': 'plate',
-  'table': 'plate', 'spoon': 'spoon', 'drink': 'cup', 'cup': 'cup',
-  'water': 'cup', 'water-bottle': 'cup', 'watertap': 'cup', 'hand': 'hands',
-  'hands': 'hands', 'wash': 'hands', 'soap': 'hands', 'book': 'book',
-  'books': 'book', 'story': 'book', 'read-story': 'book', 'read-task': 'book',
-  'listen': 'book', 'bag': 'bag', 'bag-out': 'bag', 'homework-folder': 'bag',
-  'folder-open': 'bag', 'pack-away': 'bag', 'school': 'bag', 'sun': 'sun',
-  'wake': 'sun', 'curtains': 'sun', 'outside': 'sun', 'park': 'sun',
-  'moon': 'moon', 'sleep': 'moon', 'bed': 'bed', 'bed-tidy': 'bed',
-  'rest': 'bed', 'shirt': 'shirt', 'uniform': 'shirt', 'jacket': 'shirt',
-  'dress': 'shirt', 'teeth': 'teeth', 'tooth': 'teeth', 'floss': 'teeth',
-  'tidy': 'broom', 'broom': 'broom', 'bin': 'broom', 'floor': 'broom',
-  'toys': 'broom', 'clothes': 'broom', 'clock': 'clock', 'calendar': 'clock',
-  'break': 'clock', 'car': 'car', 'bus': 'car', 'car-seat': 'car',
-  'belt': 'car', 'bike': 'car', 'towel': 'towel', 'bath': 'towel',
-  'shower': 'towel', 'toilet': 'toilet', 'shoe': 'shoe', 'shoes': 'shoe',
-  'shoes-on': 'shoe', 'laces': 'shoe', 'star': 'star', 'prayer': 'star',
-  'dua': 'star', 'paper': 'paper', 'list': 'paper', 'calendar-list': 'paper',
-  'forms': 'paper', 'basket': 'basket', 'laundry': 'basket', 'bin-basket': 'basket',
-  'coat': 'coat', 'jacket-coat': 'coat', 'coat-hook': 'coat', 'scarf': 'coat',
-  'talk': 'talk', 'greet': 'talk', 'ask': 'talk', 'table-talk': 'talk',
-  'call': 'talk', 'listen-talk': 'talk', 'say-feeling': 'talk', 'toy': 'toy',
-  'ball': 'toy', 'blocks': 'toy', 'puzzle': 'toy', 'dolls': 'toy',
-  'cars': 'toy', 'share': 'toy', 'play': 'toy', 'music': 'music',
-  'tv': 'music', 'tablet': 'music', 'doctor': 'doctor', 'pill': 'doctor',
-  'medicine': 'doctor', 'thermometer': 'doctor', 'plaster': 'doctor', 'bandage': 'doctor',
-  'home': 'home', 'door': 'home', 'key': 'home', 'gate': 'home',
-  'corner': 'corner', 'calm-corner': 'corner', 'art': 'art', 'draw': 'art', 'brush': 'art',
-  'pencil': 'art', 'scissors': 'art', 'walk': 'walk', 'outside-walk': 'walk',
-  'bus-stop': 'walk', 'happy': 'face', 'sad': 'face', 'angry': 'face',
-  'scared': 'face', 'tired': 'face', 'calm': 'face', 'quiet': 'face',
-  'hug': 'face', 'cuddle': 'face', 'family': 'family', 'help': 'family',
-  'tidy-together': 'family', 'sock': 'shoe', 'socks': 'shoe', 'trousers': 'shirt',
-  'underwear': 'shirt', 'ear': 'ear', 'listen-ear': 'ear', 'eye': 'eye',
-  'glasses': 'eye', 'tissue': 'tissue', 'napkin': 'tissue', 'mask': 'tissue',
-  'pet': 'pet', 'plant': 'plant', 'shop': 'shop', 'money': 'shop',
-  'pay': 'shop', 'ticket': 'shop', 'seat': 'car', 'lights': 'sun',
+/// Names the app used before every activity named its own picture, kept so an
+/// old stored value still draws instead of showing a blank ring.
+const _oldNames = <String, String>{
+  'face': 'happy', 'toy': 'blocks', 'food': 'plate', 'hands': 'hand',
+  'water': 'cup', 'basket-laundry': 'laundry', 'school': 'school-bag',
 };
 
-String? activityArt(String icon) => _aliases[icon];
+/// Which picture each activity shows. One entry per activity, so the drawing
+/// is a decision about that activity rather than a side effect of the words in
+/// its title. Anything missing falls back to [artForActivity]'s word list.
+/// Generated from the "art" field of assets/activities.json by
+/// tools/art_map.py; edit the content, not this block.
+// <art-map>
+const artByActivity = <String, String>{
+  'a001': 'nappy',
+  'a002': 'talk',
+  'a003': 'music',
+  'a004': 'hand',
+  'a005': 'book',
+  'a006': 'mirror',
+  'a007': 'ear',
+  'a008': 'speaking',
+  'a009': 'home',
+  'a010': 'hand',
+  'a011': 'teddy',
+  'a012': 'hand',
+  'a013': 'dog',
+  'a014': 'sun',
+  'a015': 'book',
+  'a016': 'talk',
+  'a017': 'mouth',
+  'a018': 'book',
+  'a019': 'happy',
+  'a020': 'blocks',
+  'a021': 'name-tag',
+  'a022': 'talk',
+  'a023': 'tree',
+  'a024': 'box',
+  'a025': 'cards',
+  'a026': 'shop',
+  'a027': 'basket',
+  'a028': 'clap',
+  'a029': 'plate',
+  'a030': 'box',
+  'a031': 'cow',
+  'a032': 'bathtub',
+  'a033': 'cards',
+  'a034': 'music',
+  'a035': 'bubbles',
+  'a036': 'phone',
+  'a037': 'cup',
+  'a038': 'blocks',
+  'a039': 'teddy',
+  'a040': 'moon',
+  'a041': 'name-tag',
+  'a042': 'door',
+  'a043': 'ball',
+  'a044': 'ear',
+  'a045': 'dog',
+  'a046': 'hand',
+  'a047': 'speaking',
+  'a048': 'board-book',
+  'a049': 'pot',
+  'a050': 'snack-box',
+  'a051': 'box',
+  'a052': 'photo',
+  'a053': 'bubbles',
+  'a054': 'bathtub',
+  'a055': 'blocks',
+  'a056': 'music',
+  'a057': 'calendar',
+  'a058': 'door',
+  'a059': 'photo',
+  'a060': 'whisper',
+  'a061': 'talk',
+  'a062': 'cards',
+  'a063': 'talk',
+  'a064': 'footprints',
+  'a065': 'basket',
+  'a066': 'pot',
+  'a067': 'phone',
+  'a068': 'happy',
+  'a069': 'book',
+  'a070': 'cards',
+  'a071': 'music',
+  'a072': 'home',
+  'a073': 'clap',
+  'a074': 'hand',
+  'a075': 'footprints',
+  'a076': 'jar',
+  'a077': 'cards',
+  'a078': 'cup',
+  'a079': 'mouth',
+  'a080': 'book',
+  'a081': 'talk',
+  'a082': 'name-tag',
+  'a083': 'ear',
+  'a084': 'book',
+  'a085': 'bathtub',
+  'a086': 'shop',
+  'a087': 'photo',
+  'a088': 'footprints',
+  'a089': 'ear',
+  'a090': 'calendar',
+  'a091': 'talk',
+  'a092': 'shapes',
+  'a093': 'happy',
+  'a094': 'mouth',
+  'a095': 'pot',
+  'a096': 'box',
+  'a097': 'phone',
+  'a098': 'cards',
+  'a099': 'book',
+  'a100': 'whisper',
+  'a101': 'basket',
+  'a102': 'puzzle',
+  'a103': 'clock',
+  'a104': 'doctor-bag',
+  'a105': 'music',
+  'a106': 'music',
+  'a107': 'book',
+  'a108': 'pot',
+  'a109': 'dog',
+  'a110': 'book',
+  'a111': 'drum',
+  'a112': 'coat',
+  'a113': 'talk',
+  'a114': 'talk',
+  'a115': 'footprints',
+  'a116': 'cards',
+  'a117': 'photo',
+  'a118': 'cards',
+  'a119': 'hand',
+  'a120': 'toy-car',
+  'a121': 'book',
+  'a122': 'ear',
+  'a123': 'talk',
+  'a124': 'cards',
+  'a125': 'ball',
+  'a126': 'clap',
+  'a127': 'book',
+  'a128': 'shapes',
+  'a129': 'bubble',
+  'a130': 'mouth',
+  'a131': 'photo',
+  'a132': 'talk',
+  'a133': 'ear',
+  'a134': 'shop',
+  'a135': 'family',
+  'a136': 'sad',
+  'a137': 'box',
+  'a138': 'ear',
+  'a139': 'shapes',
+  'a140': 'ball',
+  'a141': 'sun',
+  'a142': 'talk',
+  'a143': 'phone',
+  'a144': 'tv',
+  'a145': 'map',
+  'a146': 'clap',
+  'a147': 'pot',
+  'a148': 'book',
+  'a149': 'clock',
+  'a150': 'music',
+  'a151': 'talk',
+  'a152': 'family',
+  'a153': 'shapes',
+  'a154': 'whisper',
+  'a155': 'calendar',
+  'a156': 'bubble',
+  'a157': 'pot',
+  'a158': 'cards',
+  'a159': 'map',
+  'a160': 'talk',
+  'a161': 'family',
+  'a162': 'board-book',
+  'a163': 'pot',
+  'a164': 'music',
+  'a165': 'bubble',
+  'a166': 'family',
+  'a167': 'calendar',
+  'a168': 'family',
+  'a169': 'book',
+  'a170': 'blocks',
+  'a171': 'calendar',
+  'a172': 'ear',
+  'a173': 'pencil',
+  'a174': 'whisper',
+  'a175': 'puzzle',
+  'a176': 'ear',
+  'a177': 'clap',
+  'a178': 'cloud-rain',
+  'a179': 'talk',
+  'a180': 'talk',
+  'a181': 'talk',
+  'a182': 'ear',
+  'a183': 'book',
+  'a184': 'book',
+  'a185': 'bubble',
+  'a186': 'clock',
+  'a187': 'wave',
+  'a188': 'bubble',
+  'a189': 'shapes',
+  'a190': 'cloud-rain',
+  'a191': 'footprints',
+  'a192': 'ear',
+  'a193': 'ear',
+  'a194': 'cards',
+  'a195': 'photo',
+  'a196': 'bubble',
+  'a197': 'happy',
+  'a198': 'cards',
+  'a199': 'broom',
+  'a200': 'book',
+  'a201': 'puzzle',
+  'a202': 'cards',
+  'a203': 'ear',
+  'a204': 'cup',
+  'a205': 'talk',
+  'a206': 'cards',
+  'a207': 'mirror',
+  'a208': 'speaking',
+  'a209': 'happy',
+  'a210': 'clap',
+  'a211': 'box',
+  'a212': 'dog',
+  'a213': 'mouth',
+  'a214': 'name-tag',
+  'a215': 'bathtub',
+  'a216': 'puzzle',
+  'a217': 'cards',
+  'a218': 'ear',
+  'a219': 'cup',
+  'a220': 'talk',
+  'a221': 'cards',
+  'a222': 'talk',
+  'a223': 'ear',
+  'a224': 'happy',
+  'a225': 'clap',
+  'a226': 'box',
+  'a227': 'dog',
+  'a228': 'mouth',
+  'a229': 'name-tag',
+  'a230': 'bathtub',
+};
+// </art-map>
 
-class _ArtPainter extends CustomPainter {
-  _ArtPainter({
-    required this.kind,
-    required this.ink,
-    required this.accent,
-  });
-
-  final String kind;
-  final Color ink, accent;
-
-  /// Every drawing was laid out for a 132-pixel icon. Strokes and dots are
-  /// multiplied by this so the same picture still reads at hero size: at
-  /// 132 the face has 2.6-pixel eyes, at 300 they are six.
-  double _k = 1;
-
-  // Silhouette style: every line is painted in the fill colour and a little
-  // wider, so shapes read as solid blocks rather than outlines.
-  Paint get _line => Paint()
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 4.6 * _k
-    ..strokeCap = StrokeCap.round
-    ..strokeJoin = StrokeJoin.round
-    ..color = accent;
-
-  Paint get _fill => Paint()..color = accent;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width, h = size.height;
-    _k = size.shortestSide / 132;
-    switch (kind) {
-      case 'food':
-        canvas.drawCircle(Offset(w * .5, h * .5), w * .3, _fill);
-        canvas.drawCircle(Offset(w * .5, h * .5), w * .3, _line);
-        canvas.drawLine(Offset(w * .5, h * .2), Offset(w * .5, h * .3), _line);
-        break;
-      case 'plate':
-        canvas.drawCircle(Offset(w * .5, h * .52), w * .34, _line);
-        canvas.drawCircle(Offset(w * .5, h * .52), w * .18, _fill);
-        break;
-      case 'spoon':
-        canvas.drawOval(
-          Rect.fromCenter(center: Offset(w * .5, h * .28), width: w * .26, height: h * .3),
-          _fill,
-        );
-        canvas.drawOval(
-          Rect.fromCenter(center: Offset(w * .5, h * .28), width: w * .26, height: h * .3),
-          _line,
-        );
-        canvas.drawLine(Offset(w * .5, h * .44), Offset(w * .5, h * .82), _line);
-        break;
-      case 'cup':
-        final body = Path()
-          ..moveTo(w * .3, h * .34)
-          ..lineTo(w * .7, h * .34)
-          ..lineTo(w * .62, h * .8)
-          ..lineTo(w * .38, h * .8)
-          ..close();
-        canvas.drawPath(body, _fill);
-        canvas.drawPath(body, _line);
-        canvas.drawLine(Offset(w * .26, h * .34), Offset(w * .74, h * .34), _line);
-        break;
-      case 'hands':
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .22, h * .44, w * .56, h * .34),
-            Radius.circular(w * .14),
-          ),
-          _line,
-        );
-        for (var i = 0; i < 3; i++) {
-          canvas.drawLine(
-            Offset(w * (.32 + i * .18), h * .44),
-            Offset(w * (.32 + i * .18), h * .26),
-            _line,
-          );
-        }
-        break;
-      case 'book':
-        final left = Path()
-          ..moveTo(w * .5, h * .3)
-          ..lineTo(w * .2, h * .24)
-          ..lineTo(w * .2, h * .74)
-          ..lineTo(w * .5, h * .8);
-        final right = Path()
-          ..moveTo(w * .5, h * .3)
-          ..lineTo(w * .8, h * .24)
-          ..lineTo(w * .8, h * .74)
-          ..lineTo(w * .5, h * .8);
-        canvas.drawPath(left, _fill);
-        canvas.drawPath(right, _line);
-        canvas.drawPath(left, _line);
-        canvas.drawLine(Offset(w * .5, h * .3), Offset(w * .5, h * .8), _line);
-        break;
-      case 'bag':
-        final body = RRect.fromRectAndRadius(
-          Rect.fromLTWH(w * .24, h * .36, w * .52, h * .44),
-          Radius.circular(w * .1),
-        );
-        canvas.drawRRect(body, _fill);
-        canvas.drawRRect(body, _line);
-        canvas.drawArc(
-          Rect.fromCircle(center: Offset(w * .5, h * .36), radius: w * .16),
-          3.34,
-          2.6,
-          false,
-          _line,
-        );
-        break;
-      case 'sun':
-        canvas.drawCircle(Offset(w * .5, h * .5), w * .2, _fill);
-        canvas.drawCircle(Offset(w * .5, h * .5), w * .2, _line);
-        for (var i = 0; i < 8; i++) {
-          final a = i * 3.14159 / 4;
-          canvas.drawLine(
-            Offset(w * .5 + w * .28 * math.cos(a), h * .5 + w * .28 * math.sin(a)),
-            Offset(w * .5 + w * .4 * math.cos(a), h * .5 + w * .4 * math.sin(a)),
-            _line,
-          );
-        }
-        break;
-      case 'moon':
-        final outer = Path()
-          ..addOval(Rect.fromCircle(center: Offset(w * .46, h * .5), radius: w * .26));
-        final inner = Path()
-          ..addOval(Rect.fromCircle(center: Offset(w * .58, h * .42), radius: w * .22));
-        canvas.drawPath(Path.combine(PathOperation.difference, outer, inner), _fill);
-        break;
-      case 'bed':
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .18, h * .48, w * .64, h * .22),
-            Radius.circular(w * .06),
-          ),
-          _fill,
-        );
-        canvas.drawLine(Offset(w * .18, h * .48), Offset(w * .18, h * .8), _line);
-        canvas.drawLine(Offset(w * .82, h * .48), Offset(w * .82, h * .8), _line);
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .24, h * .34, w * .2, h * .14),
-            Radius.circular(w * .05),
-          ),
-          _line,
-        );
-        canvas.drawLine(Offset(w * .18, h * .48), Offset(w * .82, h * .48), _line);
-        break;
-      case 'shirt':
-        final body = Path()
-          ..moveTo(w * .34, h * .26)
-          ..lineTo(w * .66, h * .26)
-          ..lineTo(w * .78, h * .44)
-          ..lineTo(w * .66, h * .52)
-          ..lineTo(w * .66, h * .8)
-          ..lineTo(w * .34, h * .8)
-          ..lineTo(w * .34, h * .52)
-          ..lineTo(w * .22, h * .44)
-          ..close();
-        canvas.drawPath(body, _fill);
-        canvas.drawPath(body, _line);
-        break;
-      case 'teeth':
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .24, h * .3, w * .52, h * .4),
-            Radius.circular(w * .1),
-          ),
-          _line,
-        );
-        canvas.drawLine(Offset(w * .24, h * .5), Offset(w * .76, h * .5), _line);
-        for (var i = 0; i < 3; i++) {
-          canvas.drawLine(
-            Offset(w * (.34 + i * .16), h * .34),
-            Offset(w * (.34 + i * .16), h * .46),
-            _line,
-          );
-        }
-        canvas.drawLine(Offset(w * .62, h * .58), Offset(w * .82, h * .82), _line);
-        break;
-      case 'broom':
-        canvas.drawLine(Offset(w * .66, h * .2), Offset(w * .42, h * .58), _line);
-        final head = Path()
-          ..moveTo(w * .3, h * .58)
-          ..lineTo(w * .54, h * .66)
-          ..lineTo(w * .44, h * .84)
-          ..lineTo(w * .2, h * .76)
-          ..close();
-        canvas.drawPath(head, _fill);
-        canvas.drawPath(head, _line);
-        break;
-      case 'clock':
-        canvas.drawCircle(Offset(w * .5, h * .5), w * .3, _line);
-        canvas.drawLine(Offset(w * .5, h * .5), Offset(w * .5, h * .3), _line);
-        canvas.drawLine(Offset(w * .5, h * .5), Offset(w * .66, h * .56), _line);
-        break;
-      case 'car':
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .16, h * .44, w * .68, h * .24),
-            Radius.circular(w * .08),
-          ),
-          _fill,
-        );
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .16, h * .44, w * .68, h * .24),
-            Radius.circular(w * .08),
-          ),
-          _line,
-        );
-        canvas.drawLine(Offset(w * .34, h * .44), Offset(w * .42, h * .3), _line);
-        canvas.drawLine(Offset(w * .66, h * .44), Offset(w * .58, h * .3), _line);
-        canvas.drawLine(Offset(w * .42, h * .3), Offset(w * .58, h * .3), _line);
-        canvas.drawCircle(Offset(w * .32, h * .72), w * .08, _line);
-        canvas.drawCircle(Offset(w * .68, h * .72), w * .08, _line);
-        break;
-      case 'towel':
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .26, h * .26, w * .48, h * .56),
-            Radius.circular(w * .06),
-          ),
-          _fill,
-        );
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .26, h * .26, w * .48, h * .56),
-            Radius.circular(w * .06),
-          ),
-          _line,
-        );
-        canvas.drawLine(Offset(w * .26, h * .46), Offset(w * .74, h * .46), _line);
-        break;
-      case 'toilet':
-        canvas.drawOval(
-          Rect.fromLTWH(w * .26, h * .24, w * .48, h * .3),
-          _line,
-        );
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .3, h * .54, w * .4, h * .26),
-            Radius.circular(w * .1),
-          ),
-          _fill,
-        );
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .3, h * .54, w * .4, h * .26),
-            Radius.circular(w * .1),
-          ),
-          _line,
-        );
-        break;
-      case 'shoe':
-        final shoe = Path()
-          ..moveTo(w * .18, h * .66)
-          ..lineTo(w * .46, h * .66)
-          ..lineTo(w * .62, h * .5)
-          ..lineTo(w * .82, h * .62)
-          ..lineTo(w * .82, h * .74)
-          ..lineTo(w * .18, h * .74)
-          ..close();
-        canvas.drawPath(shoe, _fill);
-        canvas.drawPath(shoe, _line);
-        break;
-      case 'star':
-        final star = Path();
-        for (var i = 0; i < 10; i++) {
-          final a = -1.5708 + i * 3.14159 / 5;
-          final r = i.isEven ? w * .34 : w * .15;
-          final p = Offset(w * .5 + r * math.cos(a), h * .5 + r * math.sin(a));
-          i == 0 ? star.moveTo(p.dx, p.dy) : star.lineTo(p.dx, p.dy);
-        }
-        star.close();
-        canvas.drawPath(star, _fill);
-        canvas.drawPath(star, _line);
-        break;
-      case 'paper':
-        final sheet = RRect.fromRectAndRadius(
-          Rect.fromLTWH(w * .26, h * .2, w * .48, h * .6),
-          Radius.circular(w * .05),
-        );
-        canvas.drawRRect(sheet, _fill);
-        canvas.drawRRect(sheet, _line);
-        for (var i = 0; i < 3; i++) {
-          canvas.drawLine(
-            Offset(w * .34, h * (.36 + i * .14)),
-            Offset(w * .66, h * (.36 + i * .14)),
-            _line,
-          );
-        }
-        break;
-      case 'basket':
-        final body = Path()
-          ..moveTo(w * .24, h * .42)
-          ..lineTo(w * .76, h * .42)
-          ..lineTo(w * .68, h * .8)
-          ..lineTo(w * .32, h * .8)
-          ..close();
-        canvas.drawPath(body, _fill);
-        canvas.drawPath(body, _line);
-        canvas.drawArc(
-          Rect.fromCircle(center: Offset(w * .5, h * .42), radius: w * .16),
-          3.34,
-          2.6,
-          false,
-          _line,
-        );
-        break;
-      case 'coat':
-        final coat = Path()
-          ..moveTo(w * .5, h * .2)
-          ..lineTo(w * .74, h * .34)
-          ..lineTo(w * .68, h * .5)
-          ..lineTo(w * .68, h * .82)
-          ..lineTo(w * .32, h * .82)
-          ..lineTo(w * .32, h * .5)
-          ..lineTo(w * .26, h * .34)
-          ..close();
-        canvas.drawPath(coat, _fill);
-        canvas.drawPath(coat, _line);
-        canvas.drawLine(Offset(w * .5, h * .2), Offset(w * .5, h * .82), _line);
-        break;
-      case 'talk':
-        final one = RRect.fromRectAndRadius(
-          Rect.fromLTWH(w * .18, h * .22, w * .44, h * .3),
-          Radius.circular(w * .1),
-        );
-        final two = RRect.fromRectAndRadius(
-          Rect.fromLTWH(w * .4, h * .52, w * .44, h * .28),
-          Radius.circular(w * .1),
-        );
-        canvas.drawRRect(one, _fill);
-        canvas.drawRRect(one, _line);
-        canvas.drawRRect(two, _line);
-        break;
-      case 'toy':
-        canvas.drawCircle(Offset(w * .42, h * .56), w * .24, _fill);
-        canvas.drawCircle(Offset(w * .42, h * .56), w * .24, _line);
-        canvas.drawRect(
-          Rect.fromLTWH(w * .58, h * .5, w * .24, h * .24),
-          _line,
-        );
-        break;
-      case 'music':
-        canvas.drawOval(
-          Rect.fromCenter(center: Offset(w * .36, h * .7), width: w * .26, height: h * .2),
-          _fill,
-        );
-        canvas.drawLine(Offset(w * .48, h * .68), Offset(w * .48, h * .26), _line);
-        canvas.drawLine(Offset(w * .48, h * .26), Offset(w * .74, h * .34), _line);
-        break;
-      case 'doctor':
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .22, h * .26, w * .56, h * .5),
-            Radius.circular(w * .08),
-          ),
-          _line,
-        );
-        canvas.drawRect(
-          Rect.fromCenter(center: Offset(w * .5, h * .51), width: w * .1, height: h * .3),
-          _fill,
-        );
-        canvas.drawRect(
-          Rect.fromCenter(center: Offset(w * .5, h * .51), width: w * .3, height: h * .1),
-          _fill,
-        );
-        break;
-      case 'home':
-        final roof = Path()
-          ..moveTo(w * .2, h * .44)
-          ..lineTo(w * .5, h * .2)
-          ..lineTo(w * .8, h * .44);
-        canvas.drawPath(roof, _line);
-        final body = RRect.fromRectAndRadius(
-          Rect.fromLTWH(w * .28, h * .44, w * .44, h * .36),
-          Radius.circular(w * .05),
-        );
-        canvas.drawRRect(body, _fill);
-        canvas.drawRRect(body, _line);
-        break;
-      case 'art':
-        canvas.drawLine(Offset(w * .3, h * .78), Offset(w * .68, h * .24), _line);
-        final tip = Path()
-          ..moveTo(w * .26, h * .82)
-          ..lineTo(w * .34, h * .68)
-          ..lineTo(w * .38, h * .78)
-          ..close();
-        canvas.drawPath(tip, _fill);
-        canvas.drawCircle(Offset(w * .76, h * .7), w * .08, _line);
-        break;
-      case 'walk':
-        for (var i = 0; i < 3; i++) {
-          canvas.drawOval(
-            Rect.fromCenter(
-              center: Offset(w * (.3 + i * .18), h * (.7 - i * .18)),
-              width: w * .12,
-              height: h * .18,
-            ),
-            Paint()..color = i == 0 ? accent : ink,
-          );
-        }
-        break;
-      case 'face':
-        canvas.drawCircle(Offset(w * .5, h * .5), w * .3, _fill);
-        canvas.drawCircle(Offset(w * .5, h * .5), w * .3, _line);
-        canvas.drawCircle(Offset(w * .4, h * .44), 2.6 * _k, Paint()..color = ink);
-        canvas.drawCircle(Offset(w * .6, h * .44), 2.6 * _k, Paint()..color = ink);
-        // The mouth is drawn in ink, not the fill colour: on a filled disc a
-        // same-colour smile disappears and the face reads as a plain blob.
-        canvas.drawArc(
-          Rect.fromCircle(center: Offset(w * .5, h * .5), radius: w * .16),
-          0.5,
-          2.1,
-          false,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 4.6 * _k
-            ..strokeCap = StrokeCap.round
-            ..color = ink,
-        );
-        break;
-      case 'family':
-        canvas.drawCircle(Offset(w * .36, h * .38), w * .12, _fill);
-        canvas.drawCircle(Offset(w * .64, h * .42), w * .09, _line);
-        canvas.drawLine(Offset(w * .36, h * .52), Offset(w * .36, h * .82), _line);
-        canvas.drawLine(Offset(w * .36, h * .6), Offset(w * .58, h * .6), _line);
-        canvas.drawLine(Offset(w * .64, h * .52), Offset(w * .64, h * .8), _line);
-        break;
-      case 'ear':
-        final ear = Path()
-          ..moveTo(w * .6, h * .26)
-          ..quadraticBezierTo(w * .3, h * .3, w * .34, h * .58)
-          ..quadraticBezierTo(w * .38, h * .8, w * .56, h * .74);
-        canvas.drawPath(ear, _line);
-        canvas.drawPath(
-          Path()
-            ..moveTo(w * .56, h * .38)
-            ..quadraticBezierTo(w * .42, h * .44, w * .46, h * .6),
-          _line,
-        );
-        break;
-      case 'eye':
-        final eye = Path()
-          ..moveTo(w * .2, h * .5)
-          ..quadraticBezierTo(w * .5, h * .24, w * .8, h * .5)
-          ..quadraticBezierTo(w * .5, h * .76, w * .2, h * .5);
-        canvas.drawPath(eye, _line);
-        canvas.drawCircle(Offset(w * .5, h * .5), w * .1, _fill);
-        break;
-      case 'tissue':
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .22, h * .5, w * .56, h * .3),
-            Radius.circular(w * .06),
-          ),
-          _fill,
-        );
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .22, h * .5, w * .56, h * .3),
-            Radius.circular(w * .06),
-          ),
-          _line,
-        );
-        canvas.drawLine(Offset(w * .44, h * .5), Offset(w * .52, h * .24), _line);
-        break;
-      case 'pet':
-        canvas.drawCircle(Offset(w * .5, h * .58), w * .2, _fill);
-        canvas.drawCircle(Offset(w * .5, h * .58), w * .2, _line);
-        canvas.drawCircle(Offset(w * .3, h * .34), w * .07, _line);
-        canvas.drawCircle(Offset(w * .7, h * .34), w * .07, _line);
-        break;
-      case 'plant':
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .34, h * .56, w * .32, h * .26),
-            Radius.circular(w * .06),
-          ),
-          _fill,
-        );
-        canvas.drawLine(Offset(w * .5, h * .56), Offset(w * .5, h * .24), _line);
-        canvas.drawOval(
-          Rect.fromLTWH(w * .28, h * .28, w * .18, h * .14),
-          _line,
-        );
-        canvas.drawOval(
-          Rect.fromLTWH(w * .54, h * .36, w * .18, h * .14),
-          _line,
-        );
-        break;
-      case 'shop':
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .22, h * .4, w * .56, h * .4),
-            Radius.circular(w * .06),
-          ),
-          _fill,
-        );
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .22, h * .4, w * .56, h * .4),
-            Radius.circular(w * .06),
-          ),
-          _line,
-        );
-        canvas.drawArc(
-          Rect.fromCircle(center: Offset(w * .5, h * .4), radius: w * .18),
-          3.34,
-          2.6,
-          false,
-          _line,
-        );
-        break;
-      case 'corner':
-        // A quiet corner: two walls meeting, a cushion on the floor.
-        canvas.drawLine(Offset(w * .22, h * .18), Offset(w * .22, h * .82), _line);
-        canvas.drawLine(Offset(w * .22, h * .82), Offset(w * .84, h * .82), _line);
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .32, h * .56, w * .34, h * .2),
-            Radius.circular(w * .08),
-          ),
-          _fill,
-        );
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(w * .32, h * .56, w * .34, h * .2),
-            Radius.circular(w * .08),
-          ),
-          _line,
-        );
-        break;
-      case 'nappy':
-        // A nappy: a wide top with two tabs, narrowing to the bottom.
-        final shape = Path()
-          ..moveTo(w * .24, h * .32)
-          ..lineTo(w * .76, h * .32)
-          ..lineTo(w * .7, h * .56)
-          ..quadraticBezierTo(w * .5, h * .78, w * .3, h * .56)
-          ..close();
-        canvas.drawPath(shape, Paint()..color = accent);
-        canvas.drawLine(
-          Offset(w * .3, h * .38),
-          Offset(w * .42, h * .38),
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 4.6 * _k
-            ..strokeCap = StrokeCap.round
-            ..color = ink,
-        );
-        break;
-      case 'speaking':
-        canvas.drawCircle(Offset(w * .38, h * .52), w * .2, Paint()..color = accent);
-        canvas.drawCircle(Offset(w * .32, h * .48), w * .022, Paint()..color = Colors.white);
-        canvas.drawCircle(Offset(w * .44, h * .48), w * .022, Paint()..color = Colors.white);
-        final bubble = RRect.fromRectAndRadius(
-          Rect.fromLTWH(w * .58, h * .24, w * .3, h * .2),
-          Radius.circular(w * .07),
-        );
-        canvas.drawRRect(bubble, Paint()..color = accent);
-        canvas.drawLine(
-          Offset(w * .62, h * .44),
-          Offset(w * .58, h * .54),
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 5 * _k
-            ..strokeCap = StrokeCap.round
-            ..color = accent,
-        );
-        break;
-      default:
-        canvas.drawCircle(Offset(w * .5, h * .5), w * .3, _line);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ArtPainter old) =>
-      old.kind != kind || old.ink != ink || old.accent != accent;
-}
-
-/// The picture for an activity, taken from the words in its own title.
-///
-/// Word to picture, one entry per word: a group of synonyms would let a word
-/// like "change" pull in the wrong object. Anything with no true picture falls
-/// back to the language-goal picture, which is always a speaking face or a
-/// listening ear rather than a wrong object.
-String artForActivity(String title, String goal) {
+/// The picture for an activity: the explicit assignment first, then the words
+/// in its title, then the picture for its language goal.
+String artForActivity(String title, String goal, {String? id}) {
+  final assigned = id == null ? null : artByActivity[id];
+  if (assigned != null) return assigned;
   final tokens = title
       .toLowerCase()
       .split(RegExp(r'[^a-z]+'))
-      .where((w) => w.isNotEmpty)
-      .toSet();
-  const byWord = <String, String>{
-    'bath': 'towel', 'bathing': 'towel', 'wash': 'hands', 'washing': 'hands',
-    'shower': 'towel', 'water': 'cup', 'splash': 'towel', 'splashing': 'towel',
-    'book': 'book', 'books': 'book', 'story': 'book', 'stories': 'book',
-    'read': 'book', 'reading': 'book', 'page': 'book', 'rhyme': 'music',
-    'rhymes': 'music', 'nursery': 'music', 'song': 'music', 'songs': 'music',
-    'sing': 'music', 'singing': 'music', 'hum': 'music', 'humming': 'music',
-    'drink': 'cup', 'drinking': 'cup', 'cup': 'cup', 'milk': 'cup', 'juice': 'cup',
-    'eat': 'plate', 'eating': 'plate', 'food': 'plate', 'meal': 'plate',
-    'breakfast': 'plate', 'lunch': 'plate', 'dinner': 'plate', 'spoon': 'spoon',
-    'bite': 'plate', 'bites': 'plate', 'snack': 'plate',
-    'bed': 'bed', 'sleep': 'moon', 'sleeping': 'moon', 'nap': 'bed',
-    'pillow': 'bed', 'blanket': 'bed', 'cot': 'bed', 'crib': 'bed',
-    'shoe': 'shoe', 'shoes': 'shoe', 'sock': 'shoe', 'socks': 'shoe',
-    'walk': 'shoe', 'walking': 'shoe', 'feet': 'shoe', 'foot': 'shoe',
-    'nappy': 'nappy', 'nappies': 'nappy', 'diaper': 'nappy', 'change': 'nappy',
-    'changing': 'nappy', 'dress': 'shirt', 'dressing': 'shirt',
-    'shirt': 'shirt', 'clothes': 'shirt', 'coat': 'shirt', 'hat': 'shirt',
-    'ball': 'toy', 'balls': 'toy', 'toy': 'toy', 'toys': 'toy',
-    'block': 'toy', 'blocks': 'toy', 'play': 'toy', 'playing': 'toy',
-    'game': 'toy', 'games': 'toy', 'puzzle': 'toy', 'stack': 'toy',
-    'stacking': 'toy', 'car': 'car', 'cars': 'car', 'bus': 'car',
-    'street': 'car', 'outside': 'sun', 'push': 'car', 'pushing': 'car',
-    'face': 'face', 'smile': 'face', 'smiling': 'face', 'look': 'face',
-    'looking': 'face', 'eye': 'eye', 'eyes': 'eye', 'mouth': 'face',
-    'kiss': 'face', 'kissing': 'face', 'mirror': 'eye',
-    'hand': 'hands', 'hands': 'hands', 'touch': 'hands', 'touching': 'hands',
-    'hold': 'hands', 'holding': 'hands', 'clap': 'hands', 'clapping': 'hands',
-    'point': 'hands', 'pointing': 'hands', 'finger': 'hands',
-    'sound': 'ear', 'sounds': 'ear', 'hear': 'ear', 'hearing': 'ear',
-    'listen': 'ear', 'listening': 'ear', 'noise': 'ear', 'voice': 'ear',
-    'talk': 'speaking', 'talking': 'speaking', 'say': 'speaking',
-    'saying': 'speaking', 'word': 'speaking', 'words': 'speaking',
-    'name': 'speaking', 'names': 'speaking', 'ask': 'speaking',
-    'asking': 'speaking', 'answer': 'speaking', 'answering': 'speaking',
-    'chat': 'speaking', 'chatting': 'speaking', 'conversation': 'speaking',
-    'wait': 'clock', 'waiting': 'clock', 'pause': 'clock', 'pausing': 'clock',
-    'time': 'clock', 'minute': 'clock', 'minutes': 'clock', 'turn': 'clock',
-    'turns': 'clock', 'taking': 'clock', 'star': 'star', 'praise': 'star',
-    'praising': 'star',
-  };
-  // Words that are about talking win first: "Tummy time chat" is a talking
-  // activity that happens to mention time, not a clock. Then the object words,
-  // and time words last.
-  const talking = {
-    'talk', 'talking', 'chat', 'chatting', 'say', 'saying', 'word', 'words',
-    'name', 'naming', 'ask', 'asking', 'answer', 'answering', 'conversation',
-    'whisper', 'whispering', 'describe', 'describing', 'narrate', 'narrating',
-    'explain', 'explaining', 'repeat', 'repeating', 'tell', 'telling',
-  };
-  const time = {
-    'wait', 'waiting', 'pause', 'pausing', 'time', 'minute', 'minutes',
-    'turn', 'turns', 'taking',
-  };
-  for (final t in tokens) {
-    if (talking.contains(t)) return 'speaking';
+      .where((w) => w.isNotEmpty);
+  for (final word in tokens) {
+    final kind = _byWord[word];
+    if (kind != null) return kind;
   }
-  for (final t in tokens) {
-    final hit = byWord[t];
-    if (hit != null && !time.contains(t)) return hit;
-  }
-  for (final t in tokens) {
-    if (time.contains(t)) return 'clock';
-  }
-  return const {
-    'listening': 'ear',
-    'understanding': 'face',
-    'firstwords': 'speaking',
-    'sounds': 'speaking',
-    'phrases': 'speaking',
-    'conversation': 'speaking',
-    'bilingual': 'speaking',
-  }[goal] ??
-      'speaking';
+  return _byGoal[goal] ?? 'speaking';
 }
+
+const _byGoal = <String, String>{
+  'listening': 'ear',
+  'understanding': 'ear',
+  'firstwords': 'speaking',
+  'sounds': 'speaking',
+  'phrases': 'talk',
+  'conversation': 'talk',
+  'bilingual': 'talk',
+};
+
+class _ScenePainter extends CustomPainter {
+  _ScenePainter({
+    required this.kind,
+    required this.ink,
+    required this.accent,
+    required this.light,
+  });
+
+  final String kind;
+  final Color ink, accent, light;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final side = size.shortestSide;
+    final center = Offset(size.width / 2, size.height / 2);
+    // A soft field behind the object and a shadow under it, so the picture
+    // sits in a scene instead of floating in empty ground.
+    canvas.drawCircle(
+      center.translate(0, -side * .03),
+      side * .46,
+      Paint()..color = accent.withValues(alpha: .09),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: center.translate(0, side * .37),
+        width: side * .54,
+        height: side * .09,
+      ),
+      Paint()..color = accent.withValues(alpha: .16),
+    );
+    final p = _P(
+      c: canvas,
+      origin: center,
+      s: side * .94,
+      ink: ink,
+      accent: accent,
+      light: light,
+    );
+    (_subjects[kind] ?? _sSpeaking)(p);
+  }
+
+  @override
+  bool shouldRepaint(_ScenePainter old) =>
+      old.kind != kind || old.ink != ink || old.accent != accent;
+}
+
+/// The drawing tools every picture is built from. Coordinates are fractions of
+/// the picture box: (0, 0) is the top-left corner and (1, 1) the bottom-right,
+/// so one drawing works at 24 pixels in a list and at 300 on a hero panel.
+class _P {
+  _P({
+    required this.c,
+    required this.origin,
+    required this.s,
+    required this.ink,
+    required this.accent,
+    required this.light,
+  });
+
+  final Canvas c;
+  final Offset origin;
+  final double s;
+  final Color ink, accent, light;
+
+  double get k => s / 132;
+  Offset o(double x, double y) => origin + Offset((x - .5) * s, (y - .5) * s);
+  double d(double v) => v * s;
+
+  Paint get outline => Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 4.6 * k
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..color = ink;
+
+  Paint get solid => Paint()..color = accent;
+  Paint get soft => Paint()..color = light;
+  Paint get white => Paint()..color = Colors.white;
+
+  Path poly(List<double> xy, {bool close = true}) {
+    final path = Path()..moveTo(o(xy[0], xy[1]).dx, o(xy[0], xy[1]).dy);
+    for (var i = 2; i < xy.length; i += 2) {
+      path.lineTo(o(xy[i], xy[i + 1]).dx, o(xy[i], xy[i + 1]).dy);
+    }
+    if (close) path.close();
+    return path;
+  }
+
+  Path box(double l, double t, double w, double h, [double r = .04]) =>
+      Path()
+        ..addRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(o(l, t).dx, o(l, t).dy, d(w), d(h)),
+            Radius.circular(d(r)),
+          ),
+        );
+
+  Paint _paint(Color color) => Paint()..color = color;
+
+  /// A solid shape with the shared ink outline.
+  void shape(Path path, {Color? fill}) {
+    c.drawPath(path, _paint(fill ?? accent));
+    c.drawPath(path, outline);
+  }
+
+  void disc(double x, double y, double r, {Color? fill}) {
+    c.drawCircle(o(x, y), d(r), _paint(fill ?? accent));
+    c.drawCircle(o(x, y), d(r), outline);
+  }
+
+  void plainDisc(double x, double y, double r, {Color? fill}) =>
+      c.drawCircle(o(x, y), d(r), _paint(fill ?? accent));
+
+  void oval(double x, double y, double rx, double ry, {Color? fill}) {
+    final rect = Rect.fromCenter(
+      center: o(x, y),
+      width: d(rx * 2),
+      height: d(ry * 2),
+    );
+    c.drawOval(rect, _paint(fill ?? accent));
+    c.drawOval(rect, outline);
+  }
+
+  void line(double x1, double y1, double x2, double y2, {double w = 4.6, Color? color}) {
+    c.drawLine(
+      o(x1, y1),
+      o(x2, y2),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * k
+        ..strokeCap = StrokeCap.round
+        ..color = color ?? ink,
+    );
+  }
+
+  void arc(double x, double y, double r, double from, double to, {double w = 4.6, Color? color}) {
+    c.drawArc(
+      Rect.fromCircle(center: o(x, y), radius: d(r)),
+      from,
+      to - from,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * k
+        ..strokeCap = StrokeCap.round
+        ..color = color ?? ink,
+    );
+  }
+
+  void dot(double x, double y, double r) => c.drawCircle(o(x, y), d(r), white);
+
+  void inkDot(double x, double y, double r) => c.drawCircle(o(x, y), d(r), Paint()..color = ink);
+}
+
+const _rad = 0.0174532925199433;
+double _deg(double degrees) => degrees * _rad;
+
+/// A part-circle path, used for bowls, basins and domes.
+Path _arcPath(_P p, double x, double y, double rx, double ry, double fromDeg, double toDeg, {bool close = true}) {
+  final rect = Rect.fromCenter(center: p.o(x, y), width: p.d(rx * 2), height: p.d(ry * 2));
+  final path = Path()..addArc(rect, _deg(fromDeg), _deg(toDeg - fromDeg));
+  if (close) path.close();
+  return path;
+}
+
+// ---------------------------------------------------------------- feeding ---
+
+void _sBottle(_P p) {
+  p.oval(.5, .13, .075, .065, fill: p.light);
+  p.shape(p.box(.37, .19, .26, .09, .03));
+  p.shape(p.box(.29, .26, .42, .64, .14));
+  p.c.drawRRect(
+    RRect.fromRectAndRadius(
+      Rect.fromLTWH(p.o(.335, .52).dx, p.o(.335, .52).dy, p.d(.33), p.d(.34)),
+      Radius.circular(p.d(.10)),
+    ),
+    p.white,
+  );
+  p.line(.37, .64, .43, .64, w: 3.2);
+  p.line(.37, .73, .43, .73, w: 3.2);
+}
+
+void _sCup(_P p) {
+  p.arc(.79, .54, .14, -78, 78, w: 5.2);
+  p.shape(p.poly([.28, .30, .72, .30, .63, .86, .37, .86]));
+  p.line(.24, .30, .76, .30, w: 5.4);
+  p.c.drawRRect(
+    RRect.fromRectAndRadius(
+      Rect.fromLTWH(p.o(.315, .40).dx, p.o(.315, .40).dy, p.d(.37), p.d(.42)),
+      Radius.circular(p.d(.06)),
+    ),
+    p.soft,
+  );
+}
+
+void _sSippy(_P p) {
+  p.oval(.5, .19, .085, .05, fill: p.light);
+  p.shape(p.box(.40, .23, .20, .10, .04));
+  p.arc(.28, .52, .10, -90, 90, w: 5);
+  p.arc(.72, .52, .10, 90, 270, w: 5);
+  p.shape(p.poly([.34, .32, .66, .32, .60, .84, .40, .84]));
+  p.c.drawRRect(
+    RRect.fromRectAndRadius(
+      Rect.fromLTWH(p.o(.375, .46).dx, p.o(.375, .46).dy, p.d(.25), p.d(.34)),
+      Radius.circular(p.d(.05)),
+    ),
+    p.soft,
+  );
+}
+
+void _sSpoon(_P p) {
+  p.line(.60, .48, .70, .86, w: 9);
+  p.oval(.50, .30, .18, .22);
+  p.oval(.50, .30, .10, .13, fill: p.light);
+}
+
+void _sBowl(_P p) {
+  p.shape(_arcPath(p, .5, .52, .34, .26, 0, 180));
+  p.oval(.5, .50, .24, .11, fill: p.light);
+  p.line(.14, .52, .86, .52, w: 4.4);
+}
+
+void _sPlate(_P p) {
+  p.disc(.5, .56, .34);
+  p.plainDisc(.5, .56, .24, fill: p.light);
+  p.plainDisc(.43, .52, .07, fill: Colors.white);
+  p.plainDisc(.58, .60, .06, fill: Colors.white);
+}
+
+void _sHighchair(_P p) {
+  p.shape(p.box(.26, .16, .12, .50, .05));
+  p.shape(p.box(.26, .54, .46, .10, .04));
+  p.shape(p.box(.62, .44, .30, .07, .03));
+  p.line(.32, .64, .30, .90, w: 5);
+  p.line(.66, .64, .68, .90, w: 5);
+  p.line(.46, .64, .46, .90, w: 5);
+  p.plainDisc(.66, .40, .045, fill: p.light);
+}
+
+void _sBib(_P p) {
+  p.arc(.5, .26, .13, 200, 340, w: 5.4);
+  p.shape(p.poly([.30, .30, .40, .26, .50, .30, .60, .26, .70, .30, .78, .62,
+    .64, .88, .36, .88, .22, .62]));
+  p.plainDisc(.5, .60, .10, fill: Colors.white);
+  p.plainDisc(.5, .60, .04, fill: p.light);
+}
+
+void _sSnackBox(_P p) {
+  p.shape(p.box(.16, .50, .56, .36, .06));
+  p.shape(p.poly([.72, .50, .84, .18, .90, .22, .78, .52]));
+  p.plainDisc(.32, .60, .07, fill: Colors.white);
+  p.plainDisc(.46, .66, .06, fill: Colors.white);
+  p.line(.16, .58, .72, .58, w: 3.6);
+}
+
+void _sApple(_P p) {
+  p.shape(_arcPath(p, .42, .58, .22, .24, 0, 360));
+  p.shape(_arcPath(p, .60, .58, .22, .24, 0, 360));
+  p.shape(p.poly([.52, .26, .70, .16, .76, .24, .56, .34]), fill: p.light);
+  p.line(.50, .38, .50, .22, w: 5.4);
+  p.plainDisc(.36, .52, .04, fill: Colors.white);
+}
+
+void _sBanana(_P p) {
+  final path = Path()
+    ..moveTo(p.o(.20, .28).dx, p.o(.20, .28).dy)
+    ..quadraticBezierTo(p.o(.36, .98).dx, p.o(.36, .98).dy, p.o(.88, .64).dx, p.o(.88, .64).dy)
+    ..quadraticBezierTo(p.o(.56, .78).dx, p.o(.56, .78).dy, p.o(.34, .24).dx, p.o(.34, .24).dy)
+    ..close();
+  p.shape(path);
+  p.line(.32, .34, .40, .74, w: 3.4, color: Colors.white);
+}
+
+void _sBread(_P p) {
+  p.shape(p.box(.12, .34, .76, .52, .18));
+  p.line(.28, .44, .36, .60, w: 3.6, color: Colors.white);
+  p.line(.44, .42, .52, .58, w: 3.6, color: Colors.white);
+  p.line(.60, .44, .68, .60, w: 3.6, color: Colors.white);
+  p.c.drawRRect(
+    RRect.fromRectAndRadius(
+      Rect.fromLTWH(p.o(.16, .70).dx, p.o(.16, .70).dy, p.d(.68), p.d(.12)),
+      Radius.circular(p.d(.06)),
+    ),
+    p.soft,
+  );
+}
+
+void _sEgg(_P p) {
+  p.shape(_arcPath(p, .5, .50, .22, .28, 0, 360));
+  p.shape(p.box(.30, .72, .40, .10, .04));
+  p.shape(p.poly([.34, .72, .66, .72, .58, .92, .42, .92]), fill: p.light);
+}
+
+void _sMilk(_P p) {
+  p.shape(p.poly([.28, .36, .72, .36, .72, .90, .28, .90]));
+  p.shape(p.poly([.28, .36, .50, .14, .72, .36]));
+  p.c.drawRect(
+    Rect.fromLTWH(p.o(.28, .56).dx, p.o(.28, .56).dy, p.d(.44), p.d(.16)),
+    p.white,
+  );
+  p.line(.28, .56, .72, .56, w: 3.2);
+  p.line(.28, .72, .72, .72, w: 3.2);
+}
+
+// ---------------------------------------------------------------- bathing ---
+
+void _sBathtub(_P p) {
+  p.shape(_arcPath(p, .5, .44, .42, .36, 0, 180));
+  p.shape(_arcPath(p, .5, .44, .34, .12, 0, 180), fill: p.light);
+  p.line(.06, .44, .94, .44, w: 5.4);
+  p.line(.24, .80, .22, .92, w: 5);
+  p.line(.76, .80, .78, .92, w: 5);
+  p.oval(.40, .38, .10, .07);
+  p.disc(.50, .28, .06, fill: p.light);
+  p.shape(p.poly([.55, .27, .66, .31, .55, .33]), fill: p.light);
+  p.inkDot(.52, .26, .02);
+}
+
+void _sSponge(_P p) {
+  p.shape(p.box(.20, .44, .58, .38, .10), fill: p.light);
+  p.line(.20, .58, .78, .58, w: 3.2);
+  p.plainDisc(.34, .52, .028, fill: Colors.white);
+  p.plainDisc(.46, .50, .022, fill: Colors.white);
+  p.plainDisc(.56, .54, .026, fill: Colors.white);
+  p.disc(.70, .26, .09, fill: p.accent);
+  p.disc(.84, .40, .06, fill: p.accent);
+  p.disc(.60, .18, .05, fill: p.accent);
+}
+
+void _sShower(_P p) {
+  p.line(.14, .18, .58, .18, w: 5.4);
+  p.line(.14, .18, .14, .40, w: 5.4);
+  p.shape(p.poly([.52, .18, .84, .18, .74, .34, .62, .34]));
+  for (final x in [.30, .44, .58, .72]) {
+    p.line(x, .42, x - .03, .62, w: 4, color: p.accent);
+    p.plainDisc(x - .04, .70, .035, fill: p.light);
+  }
+  p.shape(_arcPath(p, .5, .92, .34, .10, 180, 360), fill: p.light);
+}
+
+void _sTowel(_P p) {
+  p.shape(p.box(.42, .10, .16, .10, .04), fill: p.light);
+  p.shape(p.box(.30, .18, .40, .68, .06));
+  p.c.drawRect(
+    Rect.fromLTWH(p.o(.30, .50).dx, p.o(.30, .50).dy, p.d(.40), p.d(.12)),
+    p.white,
+  );
+  p.line(.30, .50, .70, .50, w: 3);
+  p.line(.30, .62, .70, .62, w: 3);
+  p.line(.44, .18, .44, .50, w: 3);
+  p.line(.56, .18, .56, .50, w: 3);
+}
+
+void _sToothbrush(_P p) {
+  p.line(.36, .88, .56, .30, w: 8);
+  p.shape(p.box(.50, .20, .26, .11, .05));
+  for (final x in [.55, .61, .67, .73]) {
+    p.line(x, .20, x, .12, w: 3);
+  }
+  p.c.drawRRect(
+    RRect.fromRectAndRadius(
+      Rect.fromLTWH(p.o(.52, .13).dx, p.o(.52, .13).dy, p.d(.22), p.d(.06)),
+      Radius.circular(p.d(.03)),
+    ),
+    p.soft,
+  );
+}
+
+void _sHairbrush(_P p) {
+  p.shape(p.box(.30, .52, .40, .16, .08));
+  p.shape(p.box(.28, .26, .44, .26, .10));
+  for (var i = 0; i < 4; i++) {
+    for (var j = 0; j < 2; j++) {
+      p.line(.34 + i * .11, .30 + j * .10, .34 + i * .11, .36 + j * .10, w: 3.4);
+    }
+  }
+  p.line(.50, .68, .50, .88, w: 5);
+}
+
+void _sTap(_P p) {
+  p.line(.22, .20, .62, .20, w: 5.4);
+  p.line(.22, .20, .22, .34, w: 5.4);
+  p.shape(p.box(.52, .16, .10, .10, .03));
+  p.shape(p.poly([.30, .34, .56, .34, .56, .46, .30, .46]), fill: p.light);
+  p.line(.40, .46, .40, .74, w: 4.4, color: p.accent);
+  p.line(.34, .46, .34, .62, w: 3.2, color: p.light);
+  p.shape(_arcPath(p, .5, .90, .34, .10, 180, 360), fill: p.light);
+}
+
+void _sSpeaking(_P p) {
+  p.disc(.42, .56, .26);
+  p.dot(.34, .52, .026);
+  p.dot(.50, .52, .026);
+  p.arc(.42, .64, .10, 20, 160, w: 3.6, color: Colors.white);
+  final bubble = p.box(.56, .18, .34, .24, .09);
+  p.shape(bubble, fill: p.light);
+  p.shape(p.poly([.62, .40, .58, .52, .70, .42]), fill: p.light);
+}
+
+// --------------------------------------------------------------- dressing ---
+
+void _sShirt(_P p) {
+  p.shape(p.poly([.32, .26, .42, .20, .50, .28, .58, .20, .68, .26, .84, .44,
+    .70, .54, .68, .46, .68, .88, .32, .88, .32, .46, .30, .54, .16, .44]));
+  p.arc(.5, .28, .09, 20, 160, w: 3.4, color: Colors.white);
+  p.plainDisc(.5, .56, .028, fill: Colors.white);
+  p.plainDisc(.5, .70, .028, fill: Colors.white);
+}
+
+void _sTrousers(_P p) {
+  p.shape(p.poly([.32, .18, .68, .18, .68, .58, .62, .90, .50, .90, .50, .56,
+    .50, .90, .38, .90, .32, .58]));
+  p.line(.32, .28, .68, .28, w: 3.4, color: Colors.white);
+}
+
+void _sSocks(_P p) {
+  p.shape(p.poly([.20, .16, .40, .16, .40, .56, .56, .66, .54, .84, .24, .84,
+    .20, .66]));
+  p.shape(p.poly([.58, .24, .78, .24, .78, .56, .88, .64, .86, .80, .62, .80,
+    .58, .64]), fill: p.light);
+  p.line(.20, .26, .40, .26, w: 3.4, color: Colors.white);
+}
+
+void _sShoe(_P p) {
+  p.shape(p.poly([.18, .72, .24, .48, .46, .46, .56, .60, .84, .64, .88, .80,
+    .18, .80]));
+  p.line(.18, .80, .88, .80, w: 5);
+  p.line(.40, .56, .56, .54, w: 3.4, color: Colors.white);
+  p.line(.44, .66, .60, .64, w: 3.4, color: Colors.white);
+}
+
+void _sCoat(_P p) {
+  p.shape(p.poly([.34, .22, .44, .16, .50, .26, .56, .16, .66, .22, .86, .40,
+    .72, .50, .70, .44, .70, .92, .30, .92, .30, .44, .28, .50, .14, .40]));
+  p.line(.50, .26, .50, .92, w: 3.4, color: Colors.white);
+  p.plainDisc(.40, .46, .03, fill: Colors.white);
+  p.plainDisc(.40, .62, .03, fill: Colors.white);
+  p.plainDisc(.40, .78, .03, fill: Colors.white);
+}
+
+void _sHat(_P p) {
+  p.shape(p.box(.20, .62, .60, .12, .06));
+  p.shape(p.poly([.34, .62, .38, .28, .62, .28, .66, .62]));
+  p.shape(p.box(.34, .34, .32, .09, .04), fill: p.light);
+}
+
+void _sNappy(_P p) {
+  p.shape(p.poly([.24, .30, .76, .30, .72, .82, .28, .82]));
+  p.shape(p.poly([.14, .26, .30, .22, .34, .34, .18, .38]), fill: p.light);
+  p.shape(p.poly([.86, .26, .70, .22, .66, .34, .82, .38]), fill: p.light);
+  p.c.drawRect(
+    Rect.fromLTWH(p.o(.28, .52).dx, p.o(.28, .52).dy, p.d(.44), p.d(.10)),
+    p.white,
+  );
+  p.line(.28, .52, .72, .52, w: 3);
+  p.line(.28, .62, .72, .62, w: 3);
+  p.plainDisc(.5, .74, .035, fill: Colors.white);
+}
+
+void _sZip(_P p) {
+  p.shape(p.poly([.30, .22, .44, .16, .50, .24, .56, .16, .70, .22, .70, .90,
+    .30, .90]));
+  p.line(.50, .24, .50, .84, w: 4.6, color: Colors.white);
+  p.shape(p.box(.45, .58, .10, .18, .04), fill: p.light);
+}
+
+// ------------------------------------------------------------------ sleep ---
+
+void _sBed(_P p) {
+  p.shape(p.box(.10, .26, .10, .58, .04));
+  p.shape(p.box(.16, .56, .72, .18, .06));
+  p.shape(p.box(.20, .44, .22, .14, .07), fill: p.light);
+  p.shape(p.box(.42, .48, .44, .16, .05), fill: p.light);
+  p.line(.20, .74, .20, .90, w: 5);
+  p.line(.84, .74, .84, .90, w: 5);
+}
+
+void _sCot(_P p) {
+  p.shape(p.box(.14, .30, .08, .56, .03));
+  p.shape(p.box(.78, .30, .08, .56, .03));
+  p.shape(p.box(.18, .58, .64, .14, .05), fill: p.light);
+  for (final x in [.26, .38, .50, .62, .74]) {
+    p.line(x, .30, x, .58, w: 3.6);
+  }
+  p.line(.14, .30, .86, .30, w: 5);
+  p.line(.50, .10, .50, .30, w: 3.4);
+  p.plainDisc(.38, .14, .05, fill: p.light);
+  p.plainDisc(.62, .14, .05, fill: p.light);
+}
+
+void _sBlanket(_P p) {
+  p.shape(p.box(.12, .52, .76, .30, .08), fill: p.light);
+  p.shape(p.box(.18, .34, .64, .26, .08));
+  for (final x in [.30, .42, .54, .66]) {
+    p.plainDisc(x, .66, .028, fill: Colors.white);
+  }
+  p.line(.18, .46, .82, .46, w: 3, color: Colors.white);
+}
+
+void _sMoon(_P p) {
+  final big = Path()..addOval(Rect.fromCircle(center: p.o(.48, .52), radius: p.d(.32)));
+  final cut = Path()..addOval(Rect.fromCircle(center: p.o(.64, .40), radius: p.d(.26)));
+  p.shape(Path.combine(PathOperation.difference, big, cut));
+  for (final (x, y, r) in [(.74, .74, .045), (.84, .58, .03), (.66, .86, .028)]) {
+    p.shape(p.poly([x, y - r, x + r, y, x, y + r, x - r, y]), fill: p.light);
+  }
+}
+
+void _sLamp(_P p) {
+  p.disc(.5, .40, .30, fill: p.light);
+  p.shape(p.poly([.36, .16, .64, .16, .74, .46, .26, .46]));
+  p.shape(p.box(.44, .46, .12, .34, .03));
+  p.shape(p.box(.30, .78, .40, .12, .05));
+}
+
+void _sTeddy(_P p) {
+  p.disc(.30, .50, .09, fill: p.light);
+  p.disc(.70, .50, .09, fill: p.light);
+  p.shape(p.box(.34, .42, .32, .36, .14));
+  p.disc(.5, .28, .18);
+  p.disc(.36, .14, .07, fill: p.light);
+  p.disc(.64, .14, .07, fill: p.light);
+  p.oval(.5, .34, .09, .07, fill: p.light);
+  p.dot(.44, .26, .022);
+  p.dot(.56, .26, .022);
+  p.inkDot(.5, .33, .028);
+  p.plainDisc(.40, .74, .05, fill: p.light);
+  p.plainDisc(.60, .74, .05, fill: p.light);
+}
+
+// ------------------------------------------------------------------- play ---
+
+void _sBall(_P p) {
+  p.disc(.5, .52, .32);
+  for (final (rx, ry) in [(.09, .32), (.32, .09)]) {
+    p.c.drawOval(
+      Rect.fromCenter(center: p.o(.5, .52), width: p.d(rx * 2), height: p.d(ry * 2)),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 4 * p.k
+        ..color = Colors.white,
+    );
+  }
+  p.plainDisc(.34, .40, .05, fill: Colors.white);
+}
+
+void _sBlocks(_P p) {
+  p.shape(p.box(.16, .60, .32, .30, .05));
+  p.shape(p.box(.52, .60, .32, .30, .05), fill: p.light);
+  p.shape(p.box(.34, .28, .32, .30, .05), fill: p.light);
+  p.plainDisc(.32, .75, .05, fill: Colors.white);
+  p.plainDisc(.68, .75, .05, fill: Colors.white);
+  p.plainDisc(.50, .43, .05, fill: Colors.white);
+}
+
+void _sPuzzle(_P p) {
+  final base = p.box(.16, .18, .56, .56, .08);
+  final knob = Path()..addOval(Rect.fromCircle(center: p.o(.72, .46), radius: p.d(.10)));
+  final joined = Path.combine(PathOperation.union, base, knob);
+  final notch = Path()..addOval(Rect.fromCircle(center: p.o(.30, .74), radius: p.d(.10)));
+  p.shape(Path.combine(PathOperation.difference, joined, notch));
+}
+
+void _sBubbles(_P p) {
+  p.line(.24, .86, .46, .56, w: 5.4);
+  p.shape(_arcPath(p, .50, .50, .11, .11, 0, 360));
+  p.disc(.66, .34, .14, fill: p.light);
+  p.disc(.82, .56, .09, fill: p.light);
+  p.disc(.58, .16, .07, fill: p.light);
+}
+
+void _sDrum(_P p) {
+  p.shape(p.box(.22, .34, .56, .40, .06));
+  p.oval(.5, .34, .28, .09, fill: p.light);
+  p.line(.22, .48, .78, .48, w: 3.4, color: Colors.white);
+  p.line(.26, .62, .40, .80, w: 4.4);
+  p.line(.74, .62, .60, .80, w: 4.4);
+}
+
+void _sToyCar(_P p) {
+  p.shape(p.poly([.14, .70, .18, .52, .40, .50, .48, .34, .68, .34, .74, .50,
+    .88, .54, .90, .70]));
+  p.disc(.32, .76, .10, fill: p.light);
+  p.disc(.70, .76, .10, fill: p.light);
+  p.shape(p.box(.50, .38, .14, .10, .03), fill: Colors.white);
+}
+
+void _sDoll(_P p) {
+  p.line(.42, .52, .24, .66, w: 6);
+  p.line(.58, .52, .76, .66, w: 6);
+  p.shape(p.poly([.50, .44, .68, .88, .32, .88]));
+  p.disc(.5, .28, .16);
+  p.dot(.44, .28, .022);
+  p.dot(.56, .28, .022);
+  p.arc(.5, .34, .06, 20, 160, w: 3, color: Colors.white);
+}
+
+void _sTrain(_P p) {
+  p.shape(p.box(.10, .46, .44, .26, .05));
+  p.shape(p.box(.54, .30, .32, .42, .05));
+  p.shape(p.box(.60, .34, .20, .14, .03), fill: Colors.white);
+  p.shape(p.box(.18, .30, .10, .16, .03), fill: p.light);
+  p.disc(.24, .76, .09, fill: p.light);
+  p.disc(.56, .76, .09, fill: p.light);
+  p.disc(.76, .76, .09, fill: p.light);
+  p.plainDisc(.20, .18, .06, fill: p.light);
+  p.plainDisc(.32, .10, .04, fill: p.light);
+}
+
+void _sKite(_P p) {
+  p.shape(p.poly([.50, .10, .82, .40, .50, .74, .18, .40]));
+  p.line(.50, .10, .50, .74, w: 3.4, color: Colors.white);
+  p.line(.18, .40, .82, .40, w: 3.4, color: Colors.white);
+  p.arc(.52, .78, .14, 40, 140, w: 3.4);
+  p.shape(p.poly([.60, .86, .70, .80, .66, .92]), fill: p.light);
+}
+
+void _sTunnel(_P p) {
+  p.shape(_arcPath(p, .5, .74, .38, .34, 180, 360));
+  p.shape(_arcPath(p, .5, .74, .22, .20, 180, 360), fill: Colors.white);
+  p.line(.12, .74, .12, .86, w: 5);
+  p.line(.88, .74, .88, .86, w: 5);
+}
+
+void _sSandbox(_P p) {
+  p.shape(p.box(.10, .52, .80, .12, .04), fill: p.light);
+  p.shape(p.box(.08, .60, .84, .28, .05));
+  p.shape(p.poly([.56, .50, .80, .50, .76, .26, .60, .26]));
+  p.line(.68, .26, .64, .10, w: 4.4);
+  p.plainDisc(.26, .44, .07, fill: p.light);
+  p.plainDisc(.40, .46, .05, fill: p.light);
+}
+
+void _sSwing(_P p) {
+  p.line(.20, .18, .34, .90, w: 5.4);
+  p.line(.80, .18, .66, .90, w: 5.4);
+  p.line(.14, .18, .86, .18, w: 5.4);
+  p.line(.40, .18, .40, .62, w: 3.6);
+  p.line(.60, .18, .60, .62, w: 3.6);
+  p.shape(p.box(.34, .62, .32, .10, .04));
+}
+
+// ---------------------------------------------------------------- reading ---
+
+void _sBook(_P p) {
+  final left = p.poly([.5, .34, .16, .26, .16, .76, .5, .84]);
+  final right = p.poly([.5, .34, .84, .26, .84, .76, .5, .84]);
+  p.shape(left, fill: p.light);
+  p.shape(right);
+  p.line(.5, .34, .5, .84, w: 4.4);
+  p.line(.24, .40, .42, .44, w: 3, color: Colors.white);
+  p.line(.24, .52, .42, .56, w: 3, color: Colors.white);
+  p.line(.58, .44, .76, .40, w: 3, color: Colors.white);
+}
+
+void _sBoardBook(_P p) {
+  p.shape(p.box(.20, .14, .60, .74, .06));
+  p.shape(p.box(.26, .14, .10, .74, .03), fill: p.light);
+  p.shape(p.box(.40, .28, .34, .26, .04), fill: Colors.white);
+  p.plainDisc(.50, .40, .05, fill: p.light);
+  p.line(.40, .66, .74, .66, w: 3.4, color: Colors.white);
+  p.line(.40, .76, .64, .76, w: 3.4, color: Colors.white);
+}
+
+void _sBookshelf(_P p) {
+  p.shape(p.box(.12, .20, .76, .68, .05), fill: p.light);
+  p.line(.12, .56, .88, .56, w: 4.4);
+  for (final (l, w, h) in [(.18, .13, .30), (.34, .12, .24), (.49, .14, .28), (.66, .15, .22)]) {
+    p.shape(p.box(l, .56 - h, w, h, .02));
+  }
+  for (final (l, w, h) in [(.18, .14, .26), (.35, .12, .20), (.50, .16, .24)]) {
+    p.shape(p.box(l, .88 - h, w, h, .02), fill: p.light);
+  }
+}
+
+void _sPhoto(_P p) {
+  p.shape(p.box(.10, .16, .80, .66, .06));
+  p.shape(p.box(.18, .24, .64, .50, .03), fill: Colors.white);
+  p.disc(.36, .48, .09, fill: p.light);
+  p.shape(_arcPath(p, .36, .70, .12, .14, 0, 180), fill: p.light);
+  p.disc(.60, .44, .07);
+  p.shape(_arcPath(p, .60, .70, .10, .16, 0, 180));
+  p.line(.24, .70, .76, .70, w: 3.4, color: p.accent);
+}
+
+// ---------------------------------------------------- moving and outdoors ---
+
+void _sStairs(_P p) {
+  p.shape(p.poly([.10, .90, .10, .74, .36, .74, .36, .58, .62, .58, .62, .42,
+    .88, .42, .88, .90]));
+  p.line(.10, .90, .88, .90, w: 4.6);
+}
+
+void _sSlide(_P p) {
+  p.line(.24, .14, .24, .90, w: 5.4);
+  p.line(.24, .14, .34, .14, w: 5);
+  p.line(.30, .20, .78, .72, w: 7);
+  p.shape(p.poly([.68, .74, .90, .74, .90, .86, .62, .86]), fill: p.light);
+  p.line(.24, .40, .24, .40, w: 4);
+}
+
+void _sBike(_P p) {
+  p.disc(.30, .70, .16, fill: p.light);
+  p.disc(.74, .70, .16, fill: p.light);
+  p.line(.30, .70, .46, .44, w: 4.6);
+  p.line(.46, .44, .68, .44, w: 4.6);
+  p.line(.68, .44, .74, .70, w: 4.6);
+  p.line(.46, .44, .40, .70, w: 4.6);
+  p.line(.40, .36, .54, .36, w: 4.6);
+  p.line(.62, .36, .70, .44, w: 4.6);
+}
+
+void _sFootprints(_P p) {
+  p.shape(_arcPath(p, .34, .40, .13, .20, 0, 360));
+  for (final (x, y) in [(.26, .20), (.34, .17), (.42, .20)]) {
+    p.plainDisc(x, y, .04, fill: p.light);
+  }
+  p.shape(_arcPath(p, .66, .68, .13, .20, 0, 360), fill: p.light);
+  for (final (x, y) in [(.58, .48), (.66, .45), (.74, .48)]) {
+    p.plainDisc(x, y, .04, fill: Colors.white);
+  }
+}
+
+void _sPuddle(_P p) {
+  p.shape(_arcPath(p, .5, .68, .42, .18, 0, 360), fill: p.light);
+  p.arc(.5, .68, .28, 200, 340, w: 3.4, color: p.accent);
+  p.arc(.5, .68, .14, 200, 340, w: 3.4, color: p.accent);
+  p.shape(_arcPath(p, .5, .24, .09, .09, 0, 360));
+  p.shape(p.poly([.5, .06, .58, .22, .42, .22]));
+}
+
+void _sSun(_P p) {
+  for (var i = 0; i < 8; i++) {
+    final a = _deg(i * 45);
+    final x = .5 + 0.40 * _cos(a), y = .5 + 0.40 * _sin(a);
+    final x2 = .5 + 0.28 * _cos(a), y2 = .5 + 0.28 * _sin(a);
+    p.line(x2, y2, x, y, w: 5, color: p.accent);
+  }
+  p.disc(.5, .5, .22);
+  p.plainDisc(.42, .46, .025, fill: Colors.white);
+  p.plainDisc(.58, .46, .025, fill: Colors.white);
+  p.arc(.5, .56, .09, 20, 160, w: 3.2, color: Colors.white);
+}
+
+void _sCloudRain(_P p) {
+  p.disc(.38, .38, .16, fill: p.light);
+  p.disc(.58, .34, .19, fill: p.light);
+  p.disc(.72, .42, .14, fill: p.light);
+  p.shape(p.box(.26, .42, .56, .18, .09), fill: p.light);
+  for (final x in [.34, .50, .66]) {
+    p.line(x, .66, x - .04, .84, w: 4.4, color: p.accent);
+  }
+}
+
+void _sTree(_P p) {
+  p.shape(p.box(.44, .50, .12, .40, .04));
+  p.disc(.34, .44, .16);
+  p.disc(.66, .44, .16);
+  p.disc(.5, .34, .20);
+  p.plainDisc(.44, .30, .03, fill: Colors.white);
+  p.plainDisc(.60, .40, .025, fill: Colors.white);
+}
+
+void _sFlower(_P p) {
+  p.line(.5, .52, .5, .92, w: 4.6);
+  p.shape(p.poly([.5, .72, .72, .62, .56, .80]), fill: p.light);
+  for (var i = 0; i < 6; i++) {
+    final a = _deg(i * 60);
+    p.disc(.5 + 0.18 * _cos(a), .38 + 0.18 * _sin(a), .10);
+  }
+  p.disc(.5, .38, .11, fill: p.light);
+}
+
+void _sBug(_P p) {
+  p.oval(.5, .58, .24, .22);
+  p.disc(.5, .30, .12, fill: p.light);
+  p.line(.5, .36, .5, .80, w: 3.6, color: Colors.white);
+  p.line(.34, .48, .22, .34, w: 3.6);
+  p.line(.66, .48, .78, .34, w: 3.6);
+  p.inkDot(.46, .28, .022);
+  p.inkDot(.54, .28, .022);
+  for (final (x, y) in [(.40, .50), (.60, .50), (.40, .66), (.60, .66)]) {
+    p.plainDisc(x, y, .035, fill: Colors.white);
+  }
+}
+
+// ---------------------------------------------------------------- medical ---
+
+void _sDoctorBag(_P p) {
+  p.arc(.5, .30, .12, 190, 350, w: 4.6);
+  p.shape(p.box(.16, .32, .68, .52, .08));
+  p.shape(p.box(.42, .30, .16, .10, .03), fill: p.light);
+  p.c.drawRect(Rect.fromCenter(center: p.o(.5, .58), width: p.d(.09), height: p.d(.30)), p.white);
+  p.c.drawRect(Rect.fromCenter(center: p.o(.5, .58), width: p.d(.30), height: p.d(.09)), p.white);
+}
+
+void _sThermometer(_P p) {
+  p.shape(p.box(.44, .12, .12, .58, .06), fill: Colors.white);
+  p.shape(p.box(.42, .10, .16, .62, .08));
+  p.shape(_arcPath(p, .5, .80, .12, .12, 0, 360));
+  p.line(.50, .30, .50, .72, w: 4, color: p.accent);
+  for (final y in [.24, .32, .40, .48]) {
+    p.line(.58, y, .64, y, w: 2.8);
+  }
+}
+
+void _sMedicine(_P p) {
+  p.shape(p.box(.28, .26, .44, .60, .08));
+  p.shape(p.box(.38, .12, .24, .14, .04), fill: p.light);
+  p.shape(p.box(.34, .40, .32, .30, .03), fill: Colors.white);
+  p.c.drawRect(Rect.fromCenter(center: p.o(.5, .55), width: p.d(.07), height: p.d(.22)), Paint()..color = p.accent);
+  p.c.drawRect(Rect.fromCenter(center: p.o(.5, .55), width: p.d(.22), height: p.d(.07)), Paint()..color = p.accent);
+}
+
+void _sPlaster(_P p) {
+  p.shape(p.box(.14, .40, .72, .24, .11), fill: p.light);
+  p.shape(p.box(.36, .38, .28, .28, .05), fill: Colors.white);
+  for (final x in [.42, .50, .58]) {
+    for (final y in [.44, .52, .60]) {
+      p.plainDisc(x, y, .014, fill: p.light);
+    }
+  }
+}
+
+void _sStethoscope(_P p) {
+  p.line(.34, .12, .34, .44, w: 5);
+  p.line(.66, .12, .66, .44, w: 5);
+  p.arc(.5, .44, .16, 0, 180, w: 5);
+  p.line(.50, .60, .50, .70, w: 5);
+  p.arc(.58, .70, .08, 180, 360, w: 5);
+  p.line(.66, .70, .66, .78, w: 5);
+  p.disc(.66, .84, .11);
+  p.plainDisc(.66, .84, .05, fill: p.light);
+}
+
+void _sGlasses(_P p) {
+  p.disc(.32, .50, .16, fill: Colors.white);
+  p.disc(.68, .50, .16, fill: Colors.white);
+  p.arc(.5, .50, .10, 200, 340, w: 4);
+  p.line(.16, .46, .08, .38, w: 4);
+  p.line(.84, .46, .92, .38, w: 4);
+}
+
+// ---------------------------------------------------------------- animals ---
+
+void _sDog(_P p) {
+  p.oval(.40, .62, .26, .18);
+  p.line(.30, .78, .28, .90, w: 5);
+  p.line(.50, .78, .52, .90, w: 5);
+  p.line(.18, .58, .08, .44, w: 5);
+  p.disc(.70, .34, .15);
+  p.shape(p.poly([.60, .24, .54, .10, .70, .20]), fill: p.light);
+  p.shape(p.poly([.78, .24, .86, .12, .84, .30]), fill: p.light);
+  p.inkDot(.76, .30, .024);
+  p.plainDisc(.86, .38, .035, fill: Colors.white);
+  p.line(.84, .44, .90, .50, w: 3.4);
+}
+
+void _sCat(_P p) {
+  p.oval(.38, .62, .24, .17);
+  p.line(.28, .76, .26, .90, w: 5);
+  p.line(.48, .76, .50, .90, w: 5);
+  p.arc(.20, .50, .16, 200, 340, w: 5);
+  p.disc(.68, .34, .15);
+  p.shape(p.poly([.58, .24, .58, .08, .70, .20]), fill: p.light);
+  p.shape(p.poly([.76, .20, .88, .10, .86, .28]), fill: p.light);
+  p.inkDot(.62, .32, .024);
+  p.inkDot(.74, .32, .024);
+  p.line(.82, .36, .94, .32, w: 2.8);
+  p.line(.82, .40, .94, .42, w: 2.8);
+}
+
+void _sDuck(_P p) {
+  p.shape(_arcPath(p, .46, .62, .28, .22, 0, 360));
+  p.disc(.66, .34, .14, fill: p.light);
+  p.shape(p.poly([.76, .32, .94, .38, .76, .42]), fill: p.light);
+  p.inkDot(.70, .30, .022);
+  p.shape(p.poly([.30, .62, .20, .50, .34, .52]), fill: p.light);
+  p.line(.40, .82, .38, .90, w: 4);
+  p.line(.58, .82, .60, .90, w: 4);
+}
+
+void _sCow(_P p) {
+  p.shape(p.box(.16, .40, .44, .34, .08));
+  p.disc(.72, .44, .16, fill: p.light);
+  p.shape(p.poly([.62, .30, .58, .16, .70, .22]), fill: p.accent);
+  p.shape(p.poly([.80, .30, .86, .16, .88, .32]), fill: p.accent);
+  p.inkDot(.68, .42, .022);
+  p.inkDot(.78, .42, .022);
+  p.shape(p.box(.20, .50, .12, .10, .02), fill: Colors.white);
+  p.shape(p.box(.40, .58, .12, .10, .02), fill: Colors.white);
+  for (final x in [.24, .40, .54]) {
+    p.line(x, .74, x, .90, w: 4.4);
+  }
+}
+
+void _sBird(_P p) {
+  p.shape(_arcPath(p, .46, .56, .26, .20, 0, 360));
+  p.disc(.70, .36, .12, fill: p.light);
+  p.shape(p.poly([.80, .34, .94, .40, .80, .44]), fill: p.light);
+  p.inkDot(.74, .32, .02);
+  p.shape(p.poly([.40, .46, .30, .34, .48, .38]), fill: p.light);
+  p.line(.44, .72, .42, .86, w: 4);
+  p.line(.54, .72, .56, .86, w: 4);
+}
+
+void _sFish(_P p) {
+  p.shape(_arcPath(p, .48, .52, .28, .20, 0, 360));
+  p.shape(p.poly([.76, .52, .94, .36, .94, .68]), fill: p.light);
+  p.inkDot(.34, .48, .022);
+  p.arc(.44, .56, .12, 20, 120, w: 3.2, color: Colors.white);
+  p.shape(p.poly([.50, .36, .58, .22, .62, .38]), fill: p.light);
+}
+
+void _sSheep(_P p) {
+  for (final (x, y, r) in [(.34, .50, .14), (.48, .44, .15), (.60, .52, .14), (.44, .60, .14)]) {
+    p.disc(x, y, r, fill: p.light);
+  }
+  p.disc(.74, .42, .11);
+  p.shape(p.poly([.66, .34, .62, .24, .72, .28]), fill: p.light);
+  p.inkDot(.78, .40, .02);
+  for (final x in [.36, .52]) {
+    p.line(x, .70, x, .88, w: 4.4);
+  }
+}
+
+void _sFrog(_P p) {
+  p.shape(_arcPath(p, .5, .62, .30, .22, 0, 360));
+  p.disc(.36, .40, .10, fill: p.light);
+  p.disc(.64, .40, .10, fill: p.light);
+  p.inkDot(.36, .38, .03);
+  p.inkDot(.64, .38, .03);
+  p.arc(.5, .64, .14, 20, 160, w: 3.4, color: Colors.white);
+  p.line(.26, .80, .20, .90, w: 4.2);
+  p.line(.74, .80, .80, .90, w: 4.2);
+}
+
+double _cos(double a) => math.cos(a);
+double _sin(double a) => math.sin(a);
+
+// ---------------------------------------------------------------- talking ---
+
+void _faceShape(_P p, {double x = .5, double y = .5, double r = .30}) {
+  p.disc(x, y, r);
+  p.dot(x - r * .34, y - r * .18, r * .10);
+  p.dot(x + r * .34, y - r * .18, r * .10);
+}
+
+void _sEar(_P p) {
+  final outer = Path()
+    ..moveTo(p.o(.66, .22).dx, p.o(.66, .22).dy)
+    ..cubicTo(p.o(.34, .12).dx, p.o(.34, .12).dy, p.o(.22, .52).dx, p.o(.22, .52).dy, p.o(.36, .70).dx, p.o(.36, .70).dy)
+    ..cubicTo(p.o(.46, .82).dx, p.o(.46, .82).dy, p.o(.62, .78).dx, p.o(.62, .78).dy, p.o(.58, .64).dx, p.o(.58, .64).dy);
+  p.c.drawPath(
+    outer,
+    Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 12 * p.k
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = p.accent,
+  );
+  p.c.drawPath(
+    outer,
+    Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4.4 * p.k
+      ..strokeCap = StrokeCap.round
+      ..color = p.ink,
+  );
+  p.arc(.44, .46, .12, 200, 340, w: 4.2, color: Colors.white);
+}
+
+void _sTalk(_P p) {
+  p.disc(.28, .66, .17);
+  p.dot(.22, .62, .022);
+  p.dot(.34, .62, .022);
+  p.arc(.28, .74, .07, 20, 160, w: 3, color: Colors.white);
+  p.disc(.72, .66, .17, fill: p.light);
+  p.inkDot(.66, .62, .022);
+  p.inkDot(.78, .62, .022);
+  p.arc(.72, .74, .07, 20, 160, w: 3, color: Colors.white);
+  p.shape(p.box(.10, .16, .30, .22, .08), fill: p.light);
+  p.shape(p.poly([.20, .38, .16, .50, .30, .40]), fill: p.light);
+  p.shape(p.box(.58, .12, .32, .22, .08));
+  p.shape(p.poly([.74, .34, .86, .46, .84, .30]));
+}
+
+void _sWhisper(_P p) {
+  _faceShape(p, y: .54);
+  p.shape(p.box(.44, .58, .12, .26, .06), fill: p.light);
+  p.line(.36, .70, .48, .66, w: 4);
+  p.arc(.5, .88, .16, 200, 340, w: 4, color: p.accent);
+  p.line(.20, .30, .14, .22, w: 3.4, color: p.accent);
+  p.line(.80, .30, .86, .22, w: 3.4, color: p.accent);
+}
+
+void _sClap(_P p) {
+  p.shape(p.box(.12, .46, .26, .30, .10));
+  for (final x in [.16, .24, .32]) {
+    p.shape(p.box(x, .30, .06, .20, .03));
+  }
+  p.shape(p.box(.62, .46, .26, .30, .10), fill: p.light);
+  for (final x in [.66, .74, .82]) {
+    p.shape(p.box(x, .30, .06, .20, .03), fill: p.light);
+  }
+  p.line(.42, .34, .40, .22, w: 4, color: p.accent);
+  p.line(.58, .34, .60, .22, w: 4, color: p.accent);
+  p.line(.50, .30, .50, .16, w: 4, color: p.accent);
+}
+
+void _sWave(_P p) {
+  p.shape(p.box(.34, .40, .32, .30, .12));
+  for (final (x, t) in [(.38, .30), (.46, .24), (.54, .24), (.62, .28)]) {
+    p.shape(p.box(x - .045, t, .09, .22, .045));
+  }
+  p.shape(p.poly([.34, .58, .20, .50, .22, .64, .34, .66]), fill: p.light);
+  p.arc(.30, .20, .10, 200, 320, w: 4, color: p.accent);
+}
+
+void _sHug(_P p) {
+  p.shape(_arcPath(p, .38, .74, .17, .24, 0, 360));
+  p.shape(_arcPath(p, .62, .74, .17, .24, 0, 360), fill: p.light);
+  p.disc(.38, .34, .14);
+  p.disc(.62, .34, .14, fill: p.light);
+  p.c.drawArc(
+    Rect.fromCircle(center: p.o(.5, .46), radius: p.d(.26)),
+    _deg(200),
+    _deg(140),
+    false,
+    Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 8 * p.k
+      ..strokeCap = StrokeCap.round
+      ..color = p.accent,
+  );
+  p.dot(.33, .32, .022);
+  p.dot(.43, .32, .022);
+}
+
+void _sFamily(_P p) {
+  p.disc(.20, .34, .11);
+  p.shape(_arcPath(p, .20, .74, .12, .22, 0, 360));
+  p.disc(.50, .24, .12, fill: p.light);
+  p.shape(_arcPath(p, .50, .70, .13, .26, 0, 360), fill: p.light);
+  p.disc(.80, .36, .10);
+  p.shape(_arcPath(p, .80, .76, .11, .20, 0, 360));
+  p.line(.10, .92, .90, .92, w: 4, color: p.accent);
+}
+
+void _sPhone(_P p) {
+  p.shape(p.box(.28, .10, .44, .78, .08));
+  p.shape(p.box(.34, .18, .32, .56, .03), fill: Colors.white);
+  p.shape(p.box(.38, .24, .24, .16, .05), fill: p.light);
+  p.plainDisc(.5, .82, .035, fill: Colors.white);
+  p.plainDisc(.5, .46, .03, fill: p.accent);
+  p.plainDisc(.5, .56, .03, fill: p.accent);
+}
+
+void _sBubble(_P p) {
+  p.shape(p.box(.14, .20, .62, .42, .12), fill: p.light);
+  p.shape(p.poly([.30, .60, .26, .78, .44, .62]), fill: p.light);
+  p.plainDisc(.32, .41, .045, fill: p.accent);
+  p.plainDisc(.45, .41, .045, fill: p.accent);
+  p.plainDisc(.58, .41, .045, fill: p.accent);
+  p.arc(.80, .72, .10, 140, 280, w: 3.4, color: p.accent);
+}
+
+void _sMirror(_P p) {
+  p.shape(_arcPath(p, .5, .44, .28, .34, 0, 360));
+  p.shape(_arcPath(p, .5, .44, .22, .28, 0, 360), fill: Colors.white);
+  p.disc(.5, .40, .12, fill: p.light);
+  p.dot(.46, .36, .02);
+  p.dot(.56, .36, .02);
+  p.line(.5, .78, .5, .90, w: 5);
+  p.shape(p.box(.34, .86, .32, .08, .04), fill: p.light);
+}
+
+void _sNameTag(_P p) {
+  p.shape(p.box(.18, .34, .64, .36, .08), fill: p.light);
+  p.shape(p.poly([.34, .34, .50, .16, .66, .34]), fill: p.light);
+  p.plainDisc(.34, .52, .05, fill: p.accent);
+  p.line(.46, .52, .72, .52, w: 4, color: p.accent);
+}
+
+// ------------------------------------------------------------------- home ---
+
+void _sBroom(_P p) {
+  p.line(.30, .10, .62, .62, w: 7);
+  p.shape(p.poly([.52, .58, .76, .44, .88, .88, .50, .92]));
+  for (final x in [.60, .68, .76]) {
+    p.line(x, .62, x + .04, .88, w: 2.8, color: Colors.white);
+  }
+}
+
+void _sLaundry(_P p) {
+  p.shape(p.box(.32, .26, .20, .20, .04), fill: p.light);
+  p.shape(p.box(.52, .30, .16, .16, .04), fill: Colors.white);
+  p.shape(p.poly([.14, .44, .86, .44, .78, .90, .22, .90]));
+  p.line(.18, .58, .82, .58, w: 3, color: Colors.white);
+  p.line(.20, .72, .80, .72, w: 3, color: Colors.white);
+  p.arc(.5, .44, .36, 200, 340, w: 4.6);
+}
+
+void _sBin(_P p) {
+  p.shape(p.poly([.24, .34, .76, .34, .70, .90, .30, .90]));
+  p.shape(p.box(.18, .24, .64, .12, .05), fill: p.light);
+  p.shape(p.box(.44, .14, .12, .12, .03), fill: p.light);
+  for (final x in [.40, .50, .60]) {
+    p.line(x, .46, x - .02, .80, w: 3);
+  }
+}
+
+void _sClock(_P p) {
+  p.disc(.5, .54, .32);
+  p.plainDisc(.5, .54, .24, fill: Colors.white);
+  p.line(.5, .54, .5, .36, w: 5);
+  p.line(.5, .54, .64, .60, w: 4);
+  p.plainDisc(.5, .54, .03, fill: p.accent);
+  p.shape(p.box(.40, .10, .20, .08, .03), fill: p.light);
+}
+
+void _sCalendar(_P p) {
+  p.shape(p.box(.14, .22, .72, .64, .06));
+  p.shape(p.box(.14, .22, .72, .16, .05), fill: p.light);
+  for (var row = 0; row < 3; row++) {
+    for (var col = 0; col < 4; col++) {
+      p.plainDisc(.26 + col * .16, .50 + row * .14, .035, fill: Colors.white);
+    }
+  }
+  p.plainDisc(.42, .50, .035, fill: p.light);
+  p.line(.30, .18, .30, .26, w: 4);
+  p.line(.70, .18, .70, .26, w: 4);
+}
+
+void _sPot(_P p) {
+  p.shape(p.box(.18, .44, .64, .40, .10));
+  p.shape(p.box(.14, .36, .72, .10, .05), fill: p.light);
+  p.shape(p.box(.44, .24, .12, .12, .04), fill: p.light);
+  p.arc(.10, .58, .10, -90, 90, w: 5);
+  p.arc(.90, .58, .10, 90, 270, w: 5);
+}
+
+void _sDoor(_P p) {
+  p.shape(p.box(.20, .10, .60, .82, .04));
+  p.shape(p.box(.28, .18, .44, .34, .03), fill: p.light);
+  p.shape(p.box(.28, .58, .44, .26, .03), fill: p.light);
+  p.plainDisc(.70, .56, .035, fill: Colors.white);
+}
+
+void _sHome(_P p) {
+  p.shape(p.poly([.50, .12, .90, .46, .10, .46]), fill: p.light);
+  p.shape(p.box(.18, .44, .64, .46, .03));
+  p.shape(p.box(.42, .60, .18, .30, .02), fill: p.light);
+  p.shape(p.box(.26, .54, .14, .14, .02), fill: Colors.white);
+}
+
+void _sShop(_P p) {
+  p.shape(p.box(.14, .40, .72, .50, .04));
+  for (var i = 0; i < 4; i++) {
+    p.shape(p.poly([.14 + i * .18, .40, .32 + i * .18, .40, .28 + i * .18, .24,
+      .10 + i * .18, .24]), fill: i.isEven ? p.light : p.accent.withValues(alpha: .35));
+  }
+  p.shape(p.box(.22, .56, .26, .24, .02), fill: Colors.white);
+  p.shape(p.box(.56, .56, .20, .34, .02), fill: Colors.white);
+}
+
+void _sCoin(_P p) {
+  p.disc(.5, .54, .30);
+  p.plainDisc(.5, .54, .22, fill: p.light);
+  p.plainDisc(.5, .54, .10, fill: Colors.white);
+  p.arc(.5, .54, .16, _deg(200), _deg(340), w: 3.2, color: p.accent);
+}
+
+void _sCarSeat(_P p) {
+  p.shape(p.box(.26, .14, .34, .50, .12));
+  p.shape(p.box(.26, .50, .56, .26, .08));
+  p.shape(p.box(.32, .22, .22, .30, .06), fill: p.light);
+  p.line(.36, .22, .48, .54, w: 4.4, color: Colors.white);
+  p.line(.54, .22, .48, .54, w: 4.4, color: Colors.white);
+  p.shape(p.box(.43, .52, .10, .10, .03), fill: Colors.white);
+}
+
+void _sBus(_P p) {
+  p.shape(p.box(.10, .26, .80, .52, .08));
+  p.shape(p.box(.16, .32, .30, .18, .03), fill: Colors.white);
+  p.shape(p.box(.52, .32, .30, .18, .03), fill: Colors.white);
+  p.shape(p.box(.16, .58, .66, .08, .02), fill: p.light);
+  p.disc(.28, .80, .10, fill: p.light);
+  p.disc(.72, .80, .10, fill: p.light);
+}
+
+void _sMap(_P p) {
+  p.shape(p.poly([.12, .26, .38, .18, .62, .28, .88, .20, .88, .76, .62, .84,
+    .38, .74, .12, .82]));
+  p.line(.38, .18, .38, .74, w: 3.4, color: Colors.white);
+  p.line(.62, .28, .62, .84, w: 3.4, color: Colors.white);
+  p.line(.24, .62, .48, .48, w: 4, color: p.accent);
+  p.line(.48, .48, .72, .40, w: 4, color: p.accent);
+  p.plainDisc(.24, .62, .05, fill: p.light);
+  p.plainDisc(.74, .38, .05, fill: p.light);
+}
+
+void _sTv(_P p) {
+  p.shape(p.box(.10, .20, .80, .54, .06));
+  p.shape(p.box(.16, .26, .68, .42, .03), fill: Colors.white);
+  p.shape(p.box(.46, .74, .08, .10, .02), fill: p.light);
+  p.shape(p.box(.32, .82, .36, .06, .03), fill: p.light);
+  p.plainDisc(.5, .47, .10, fill: p.light);
+}
+
+void _sMusic(_P p) {
+  p.oval(.34, .72, .14, .11);
+  p.oval(.66, .64, .14, .11);
+  p.line(.46, .70, .46, .26, w: 4.6);
+  p.line(.78, .62, .78, .18, w: 4.6);
+  p.line(.46, .26, .78, .18, w: 4.6);
+}
+
+void _sTablet(_P p) {
+  p.shape(p.box(.16, .18, .68, .64, .08));
+  p.shape(p.box(.22, .24, .56, .48, .04), fill: Colors.white);
+  p.shape(p.box(.30, .32, .40, .10, .03), fill: p.light);
+  p.shape(p.box(.30, .48, .28, .08, .03), fill: p.light);
+  p.shape(p.box(.30, .60, .34, .06, .03), fill: p.light);
+}
+
+// ------------------------------------------------------------------- body ---
+
+void _sEye(_P p) {
+  p.shape(_arcPath(p, .5, .52, .36, .24, 0, 360), fill: Colors.white);
+  p.disc(.5, .52, .16);
+  p.plainDisc(.5, .52, .07, fill: Colors.white);
+  p.arc(.5, .52, .30, _deg(200), _deg(340), w: 4.4);
+}
+
+void _sNose(_P p) {
+  p.shape(p.poly([.50, .14, .78, .60, .66, .76, .34, .76, .22, .60]));
+  p.plainDisc(.42, .64, .045, fill: p.light);
+  p.plainDisc(.58, .64, .045, fill: p.light);
+  p.line(.50, .22, .50, .36, w: 4, color: Colors.white);
+}
+
+void _sMouth(_P p) {
+  p.shape(_arcPath(p, .5, .52, .34, .26, 0, 360));
+  p.shape(p.box(.26, .32, .48, .14, .03), fill: Colors.white);
+  p.shape(_arcPath(p, .5, .72, .16, .09, 0, 360), fill: p.light);
+}
+
+void _sHand(_P p) {
+  for (final (x, t) in [(.30, .26), (.40, .18), (.50, .16), (.60, .22)]) {
+    p.shape(p.box(x, t, .09, .28, .045));
+  }
+  p.shape(p.box(.26, .42, .48, .34, .14));
+  p.shape(p.box(.62, .44, .20, .10, .05), fill: p.light);
+}
+
+void _sFoot(_P p) {
+  p.shape(_arcPath(p, .5, .60, .16, .24, 0, 360));
+  p.shape(_arcPath(p, .5, .40, .17, .15, 0, 360));
+  for (final (x, y) in [(.36, .24), (.44, .19), (.53, .19), (.61, .24)]) {
+    p.plainDisc(x, y, .045, fill: p.light);
+  }
+  p.plainDisc(.5, .68, .05, fill: Colors.white);
+}
+
+void _sHair(_P p) {
+  p.disc(.5, .56, .30, fill: p.light);
+  final hair = Path()
+    ..moveTo(p.o(.20, .52).dx, p.o(.20, .52).dy)
+    ..cubicTo(p.o(.16, .14).dx, p.o(.16, .14).dy, p.o(.84, .14).dx, p.o(.84, .14).dy, p.o(.80, .52).dx, p.o(.80, .52).dy)
+    ..cubicTo(p.o(.72, .34).dx, p.o(.72, .34).dy, p.o(.28, .34).dx, p.o(.28, .34).dy, p.o(.20, .52).dx, p.o(.20, .52).dy);
+  p.shape(hair);
+  p.dot(.40, .62, .028);
+  p.dot(.60, .62, .028);
+  p.arc(.5, .72, .10, 20, 160, w: 3.4, color: Colors.white);
+}
+
+// --------------------------------------------------------------- feelings ---
+
+void _sHappy(_P p) {
+  _faceShape(p);
+  p.arc(.5, .58, .13, 20, 160, w: 4, color: Colors.white);
+}
+
+void _sSad(_P p) {
+  _faceShape(p, y: .48);
+  p.arc(.5, .68, .13, 200, 340, w: 4, color: Colors.white);
+  p.shape(p.poly([.34, .60, .40, .72, .30, .74]), fill: p.light);
+}
+
+void _sAngry(_P p) {
+  _faceShape(p);
+  p.line(.32, .34, .44, .40, w: 4.6, color: Colors.white);
+  p.line(.68, .34, .56, .40, w: 4.6, color: Colors.white);
+  p.arc(.5, .72, .12, 200, 340, w: 4, color: Colors.white);
+}
+
+void _sCalmCorner(_P p) {
+  p.shape(p.box(.12, .62, .76, .26, .13));
+  p.shape(p.box(.24, .44, .52, .22, .11), fill: p.light);
+  p.shape(p.box(.36, .28, .28, .18, .09));
+  p.plainDisc(.44, .36, .025, fill: Colors.white);
+  p.plainDisc(.56, .36, .025, fill: Colors.white);
+}
+
+// ---------------------------------------------------------------- school ---
+
+void _sSchoolBag(_P p) {
+  p.shape(p.box(.24, .26, .52, .60, .10));
+  p.shape(p.box(.34, .36, .32, .22, .06), fill: Colors.white);
+  p.arc(.5, .26, .14, 200, 340, w: 5);
+  p.line(.34, .34, .34, .58, w: 4.4);
+  p.line(.66, .34, .66, .58, w: 4.4);
+  p.shape(p.box(.40, .66, .20, .10, .03), fill: p.light);
+}
+
+void _sPencil(_P p) {
+  p.shape(p.poly([.30, .72, .66, .18, .78, .28, .42, .82]));
+  p.shape(p.poly([.30, .72, .42, .82, .24, .90]), fill: p.light);
+  p.shape(p.poly([.60, .24, .72, .34, .66, .18, .78, .28]));
+  p.line(.36, .66, .46, .74, w: 3, color: Colors.white);
+}
+
+void _sScissors(_P p) {
+  p.disc(.30, .34, .12, fill: p.light);
+  p.disc(.30, .74, .12, fill: p.light);
+  p.line(.40, .38, .84, .68, w: 5);
+  p.line(.40, .70, .84, .40, w: 5);
+  p.plainDisc(.5, .54, .04, fill: p.accent);
+}
+
+void _sStar(_P p) {
+  final points = <double>[];
+  for (var i = 0; i < 10; i++) {
+    final a = _deg(-90 + i * 36);
+    final r = i.isEven ? .40 : .17;
+    points..add(.5 + r * _cos(a))..add(.5 + r * _sin(a));
+  }
+  p.shape(p.poly(points));
+  p.plainDisc(.5, .52, .05, fill: Colors.white);
+}
+
+void _sShapes(_P p) {
+  p.shape(p.poly([.30, .16, .52, .52, .08, .52]), fill: p.light);
+  p.shape(p.box(.56, .18, .30, .30, .05));
+  p.shape(_arcPath(p, .34, .76, .16, .16, 0, 360), fill: p.light);
+}
+
+void _sCards(_P p) {
+  p.shape(p.box(.16, .24, .36, .52, .06), fill: p.light);
+  p.shape(p.box(.44, .34, .36, .52, .06));
+  p.plainDisc(.62, .52, .06, fill: Colors.white);
+  p.line(.52, .68, .72, .68, w: 3.4, color: Colors.white);
+  p.plainDisc(.34, .44, .05, fill: Colors.white);
+}
+
+void _sJar(_P p) {
+  p.shape(p.box(.26, .30, .48, .58, .10));
+  p.shape(p.box(.22, .20, .56, .12, .04), fill: p.light);
+  p.plainDisc(.40, .62, .05, fill: p.light);
+  p.plainDisc(.56, .70, .05, fill: p.light);
+  p.plainDisc(.50, .54, .045, fill: p.light);
+  p.c.drawRect(
+    Rect.fromLTWH(p.o(.30, .40).dx, p.o(.30, .40).dy, p.d(.40), p.d(.10)),
+    p.white,
+  );
+}
+
+void _sBasket(_P p) {
+  p.shape(p.poly([.14, .44, .86, .44, .76, .88, .24, .88]));
+  p.arc(.5, .44, .34, 200, 340, w: 5.4);
+  p.line(.18, .58, .82, .58, w: 3, color: Colors.white);
+  p.line(.20, .72, .80, .72, w: 3, color: Colors.white);
+  p.shape(p.box(.34, .34, .18, .12, .04), fill: p.light);
+  p.shape(p.box(.54, .36, .14, .10, .04), fill: Colors.white);
+}
+
+void _sBox(_P p) {
+  p.shape(p.poly([.16, .46, .50, .34, .84, .46, .84, .84, .50, .94, .16, .84]));
+  p.shape(p.poly([.16, .46, .50, .34, .84, .46, .50, .56]), fill: p.light);
+  p.shape(p.box(.40, .12, .20, .20, .04), fill: p.light);
+  p.line(.16, .46, .50, .56, w: 4);
+  p.line(.84, .46, .50, .56, w: 4);
+}
+
+/// Every picture this file can draw, by name.
+const _subjects = <String, void Function(_P)>{
+  'bottle': _sBottle, 'cup': _sCup, 'sippy': _sSippy, 'spoon': _sSpoon,
+  'bowl': _sBowl, 'plate': _sPlate, 'highchair': _sHighchair, 'bib': _sBib,
+  'snack-box': _sSnackBox, 'apple': _sApple, 'banana': _sBanana, 'bread': _sBread,
+  'egg': _sEgg, 'milk': _sMilk, 'bathtub': _sBathtub, 'sponge': _sSponge,
+  'shower': _sShower, 'towel': _sTowel, 'toothbrush': _sToothbrush, 'hairbrush': _sHairbrush,
+  'tap': _sTap, 'shirt': _sShirt, 'trousers': _sTrousers, 'socks': _sSocks,
+  'shoe': _sShoe, 'coat': _sCoat, 'hat': _sHat, 'nappy': _sNappy,
+  'zip': _sZip, 'bed': _sBed, 'cot': _sCot, 'blanket': _sBlanket,
+  'moon': _sMoon, 'lamp': _sLamp, 'teddy': _sTeddy, 'ball': _sBall,
+  'blocks': _sBlocks, 'puzzle': _sPuzzle, 'bubbles': _sBubbles, 'drum': _sDrum,
+  'toy-car': _sToyCar, 'doll': _sDoll, 'train': _sTrain, 'kite': _sKite,
+  'tunnel': _sTunnel, 'sandbox': _sSandbox, 'swing': _sSwing, 'book': _sBook,
+  'board-book': _sBoardBook, 'bookshelf': _sBookshelf, 'photo': _sPhoto, 'stairs': _sStairs,
+  'slide': _sSlide, 'bike': _sBike, 'footprints': _sFootprints, 'puddle': _sPuddle,
+  'sun': _sSun, 'cloud-rain': _sCloudRain, 'tree': _sTree, 'flower': _sFlower,
+  'bug': _sBug, 'doctor-bag': _sDoctorBag, 'thermometer': _sThermometer, 'medicine': _sMedicine,
+  'plaster': _sPlaster, 'stethoscope': _sStethoscope, 'glasses': _sGlasses, 'dog': _sDog,
+  'cat': _sCat, 'duck': _sDuck, 'cow': _sCow, 'bird': _sBird,
+  'fish': _sFish, 'sheep': _sSheep, 'frog': _sFrog, 'ear': _sEar,
+  'talk': _sTalk, 'whisper': _sWhisper, 'clap': _sClap, 'wave': _sWave,
+  'hug': _sHug, 'family': _sFamily, 'phone': _sPhone, 'bubble': _sBubble,
+  'mirror': _sMirror, 'name-tag': _sNameTag, 'speaking': _sSpeaking, 'broom': _sBroom,
+  'laundry': _sLaundry, 'bin': _sBin, 'clock': _sClock, 'calendar': _sCalendar,
+  'pot': _sPot, 'door': _sDoor, 'home': _sHome, 'shop': _sShop,
+  'coin': _sCoin, 'car-seat': _sCarSeat, 'bus': _sBus, 'map': _sMap,
+  'tv': _sTv, 'music': _sMusic, 'tablet': _sTablet, 'eye': _sEye,
+  'nose': _sNose, 'mouth': _sMouth, 'hand': _sHand, 'foot': _sFoot,
+  'hair': _sHair, 'happy': _sHappy, 'sad': _sSad, 'angry': _sAngry,
+  'calm-corner': _sCalmCorner, 'school-bag': _sSchoolBag, 'pencil': _sPencil, 'scissors': _sScissors,
+  'star': _sStar, 'shapes': _sShapes, 'cards': _sCards, 'jar': _sJar,
+  'basket': _sBasket, 'box': _sBox,
+};
+
+/// Every picture name, for the drawing sheet the tests render.
+const artSubjects = <String>[
+  'bottle', 'cup', 'sippy', 'spoon', 'bowl',
+  'plate', 'highchair', 'bib', 'snack-box', 'apple',
+  'banana', 'bread', 'egg', 'milk', 'bathtub',
+  'sponge', 'shower', 'towel', 'toothbrush', 'hairbrush',
+  'tap', 'shirt', 'trousers', 'socks', 'shoe',
+  'coat', 'hat', 'nappy', 'zip', 'bed',
+  'cot', 'blanket', 'moon', 'lamp', 'teddy',
+  'ball', 'blocks', 'puzzle', 'bubbles', 'drum',
+  'toy-car', 'doll', 'train', 'kite', 'tunnel',
+  'sandbox', 'swing', 'book', 'board-book', 'bookshelf',
+  'photo', 'stairs', 'slide', 'bike', 'footprints',
+  'puddle', 'sun', 'cloud-rain', 'tree', 'flower',
+  'bug', 'doctor-bag', 'thermometer', 'medicine', 'plaster',
+  'stethoscope', 'glasses', 'dog', 'cat', 'duck',
+  'cow', 'bird', 'fish', 'sheep', 'frog',
+  'ear', 'talk', 'whisper', 'clap', 'wave',
+  'hug', 'family', 'phone', 'bubble', 'mirror',
+  'name-tag', 'speaking', 'broom', 'laundry', 'bin',
+  'clock', 'calendar', 'pot', 'door', 'home',
+  'shop', 'coin', 'car-seat', 'bus', 'map',
+  'tv', 'music', 'tablet', 'eye', 'nose',
+  'mouth', 'hand', 'foot', 'hair', 'happy',
+  'sad', 'angry', 'calm-corner', 'school-bag', 'pencil',
+  'scissors', 'star', 'shapes', 'cards', 'jar',
+  'basket', 'box',
+];
+
+/// The words a title can carry, each mapped to the picture that shows it.
+/// A word is listed once, with the object it really means, so a title about
+/// changing a nappy never pulls in the wrong object.
+const _byWord = <String, String>{
+  'bath': 'bathtub', 'bathing': 'bathtub', 'bathtub': 'bathtub', 'wash': 'sponge',
+  'washing': 'sponge', 'soap': 'sponge', 'shower': 'shower', 'splash': 'puddle',
+  'splashing': 'puddle', 'water': 'tap', 'tap': 'tap', 'bubbles': 'bubbles',
+  'bubble': 'bubbles', 'toothbrush': 'toothbrush', 'teeth': 'toothbrush', 'tooth': 'toothbrush',
+  'towel': 'towel', 'nappy': 'nappy', 'nappies': 'nappy', 'book': 'book',
+  'books': 'bookshelf', 'story': 'book', 'stories': 'book', 'read': 'book',
+  'reading': 'book', 'page': 'board-book', 'pages': 'board-book', 'rhyme': 'music',
+  'rhymes': 'music', 'song': 'music', 'songs': 'music', 'sing': 'music',
+  'singing': 'music', 'hum': 'music', 'humming': 'music', 'drink': 'cup',
+  'drinking': 'cup', 'cup': 'cup', 'milk': 'milk', 'juice': 'cup',
+  'bottle': 'bottle', 'eat': 'plate', 'eating': 'plate', 'food': 'plate',
+  'meal': 'plate', 'breakfast': 'bowl', 'lunch': 'plate', 'dinner': 'plate',
+  'spoon': 'spoon', 'snack': 'snack-box', 'apple': 'apple', 'banana': 'banana',
+  'bread': 'bread', 'egg': 'egg', 'shoe': 'shoe', 'shoes': 'shoe',
+  'socks': 'socks', 'sock': 'socks', 'coat': 'coat', 'jacket': 'coat',
+  'hat': 'hat', 'shirt': 'shirt', 'trousers': 'trousers', 'dress': 'shirt',
+  'zip': 'zip', 'button': 'zip', 'buttons': 'zip', 'bed': 'bed',
+  'sleep': 'bed', 'nap': 'cot', 'cot': 'cot', 'rest': 'bed',
+  'blanket': 'blanket', 'pillow': 'bed', 'goodnight': 'moon', 'ball': 'ball',
+  'blocks': 'blocks', 'puzzle': 'puzzle', 'drum': 'drum', 'car': 'toy-car',
+  'cars': 'toy-car', 'bus': 'bus', 'train': 'train', 'kite': 'kite',
+  'tunnel': 'tunnel', 'sandbox': 'sandbox', 'swing': 'swing', 'slide': 'slide',
+  'bike': 'bike', 'stairs': 'stairs', 'walk': 'footprints', 'walking': 'footprints',
+  'run': 'footprints', 'jump': 'footprints', 'dance': 'music', 'climb': 'stairs',
+  'dog': 'dog', 'cat': 'cat', 'duck': 'duck', 'cow': 'cow',
+  'bird': 'bird', 'fish': 'fish', 'sheep': 'sheep', 'frog': 'frog',
+  'animal': 'dog', 'animals': 'dog', 'pet': 'cat', 'sun': 'sun',
+  'weather': 'cloud-rain', 'rain': 'cloud-rain', 'tree': 'tree', 'flower': 'flower',
+  'flowers': 'flower', 'park': 'tree', 'outside': 'sun', 'puddle': 'puddle',
+  'bug': 'bug', 'insect': 'bug', 'doctor': 'doctor-bag', 'medicine': 'medicine',
+  'thermometer': 'thermometer', 'plaster': 'plaster', 'bandage': 'plaster', 'glasses': 'glasses',
+  'ear': 'ear', 'ears': 'ear', 'listen': 'ear', 'listening': 'ear',
+  'hear': 'ear', 'sound': 'ear', 'sounds': 'ear', 'noise': 'ear',
+  'whisper': 'whisper', 'quiet': 'whisper', 'clap': 'clap', 'clapping': 'clap',
+  'syllables': 'clap', 'syllable': 'clap', 'hello': 'wave', 'bye': 'wave',
+  'goodbye': 'wave', 'wave': 'wave', 'hug': 'hug', 'cuddle': 'hug',
+  'family': 'family', 'grandma': 'family', 'grandparent': 'family', 'phone': 'phone',
+  'call': 'phone', 'mirror': 'mirror', 'name': 'name-tag', 'names': 'name-tag',
+  'photo': 'photo', 'picture': 'photo', 'pictures': 'photo', 'shop': 'shop',
+  'shopping': 'shop', 'money': 'coin', 'pay': 'coin', 'seat': 'car-seat',
+  'map': 'map', 'tv': 'tv', 'tablet': 'tablet', 'screen': 'tablet',
+  'clock': 'clock', 'time': 'clock', 'calendar': 'calendar', 'cook': 'pot',
+  'cooking': 'pot', 'kitchen': 'pot', 'recipe': 'pot', 'door': 'door',
+  'knock': 'door', 'home': 'home', 'house': 'home', 'tidy': 'broom',
+  'broom': 'broom', 'laundry': 'laundry', 'bin': 'bin', 'basket': 'basket',
+  'jar': 'jar', 'cards': 'cards', 'card': 'cards', 'box': 'box',
+  'eye': 'eye', 'eyes': 'eye', 'nose': 'nose', 'mouth': 'mouth',
+  'hand': 'hand', 'hands': 'hand', 'foot': 'foot', 'feet': 'foot',
+  'hair': 'hair', 'body': 'hand', 'happy': 'happy', 'sad': 'sad',
+  'angry': 'angry', 'feelings': 'happy', 'feeling': 'happy', 'calm': 'calm-corner',
+  'scared': 'sad', 'tired': 'sad', 'school': 'school-bag', 'bag': 'school-bag',
+  'pencil': 'pencil', 'scissors': 'scissors', 'star': 'star', 'shapes': 'shapes',
+  'colour': 'shapes', 'colours': 'shapes', 'letter': 'pencil', 'letters': 'pencil',
+};
