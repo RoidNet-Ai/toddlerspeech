@@ -356,6 +356,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get progressStreak => 'day streak';
+
+  @override
+  String get progressWords => 'words logged';
+
+  @override
+  String get progressActivities => 'activities done';
+
+  @override
+  String get recentWords => 'Recent words';
+
+  @override
   String get childProfile => 'Child profile';
 
   @override

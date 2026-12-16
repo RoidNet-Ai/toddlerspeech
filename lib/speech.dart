@@ -84,9 +84,16 @@ class MilestoneGroup {
 }
 
 class RedFlag {
-  const RedFlag({required this.id, required this.en, required this.ar});
+  const RedFlag({
+    required this.id,
+    required this.en,
+    required this.ar,
+    this.advice = const {},
+  });
   final String id, en, ar;
+  final Map<String, String> advice;
   String text(String locale) => locale == 'ar' ? ar : en;
+  String nextStep(String locale) => advice[locale] ?? '';
 }
 
 class WordSuggestion {
@@ -101,12 +108,16 @@ class Content {
     required this.groups,
     required this.flags,
     required this.words,
+    this.sources = const {},
   });
 
   final List<Activity> activities;
   final List<MilestoneGroup> groups;
   final List<RedFlag> flags;
   final List<WordSuggestion> words;
+  final Map<String, String> sources;
+
+  String sourceNote(String locale) => sources[locale] ?? '';
 
   List<Milestone> get milestones =>
       [for (final g in groups) ...g.items];
@@ -142,6 +153,10 @@ class Content {
             id: (f as Map<String, dynamic>)['id'] as String,
             en: f['en'] as String,
             ar: f['ar'] as String,
+            advice: {
+              for (final e in ((f['advice'] as Map?) ?? const {}).entries)
+                e.key as String: e.value as String,
+            },
           ),
       ],
       words: [
@@ -153,6 +168,10 @@ class Content {
             ar: w['ar'] as String,
           ),
       ],
+      sources: {
+        for (final e in ((milestones['sources'] as Map?) ?? const {}).entries)
+          e.key as String: e.value as String,
+      },
     );
   }
 }
@@ -230,6 +249,15 @@ class SpeechState {
 
   bool doneToday(String id, DateTime now) =>
       doneOn[id] == dayNumber(now);
+
+  /// Words logged on each of the last seven days, oldest first.
+  List<int> weekCounts(DateTime now) {
+    final today = dayNumber(now);
+    return [
+      for (var i = 6; i >= 0; i--)
+        words.where((w) => w.day == today - i).length,
+    ];
+  }
 
   int wordsThisWeek(DateTime now) {
     final cutoff = dayNumber(now) - 6;

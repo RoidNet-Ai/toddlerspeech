@@ -35,11 +35,12 @@ void main() {
     done: const {'a003', 'a011', 'a019'},
     doneOn: {'a003': 3, 'a011': 2, 'a019': 1},
     checked: const {'m0501', 'm0502', 'm0503'},
+    // Words spread across the last week, so the progress chart has bars.
     words: [
       for (var i = 0; i < 9; i++)
         LoggedWord(
           word: ['mama', 'ball', 'more', 'dog', 'up', 'water'][i % 6],
-          day: i,
+          day: dayNumber(DateTime.now()) - [0, 0, 1, 2, 2, 3, 4, 5, 6][i],
         ),
     ],
     streak: 6,
@@ -62,6 +63,7 @@ void main() {
         ('words', const Shell(tab: 3)),
         ('settings', const Shell(tab: 4)),
         ('flags', const RedFlagsPage()),
+        ('progress', const ProgressPage()),
         ('detail', ActivityPage(id: _childActivity(content))),
       ];
 

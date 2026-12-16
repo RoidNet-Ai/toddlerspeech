@@ -23,6 +23,16 @@
      "id": "m0104",
      "en": "Looks at your face",
      "ar": "ينظر إلى وجهك"
+    },
+    {
+     "id": "m0105",
+     "en": "Cries differently for hunger, pain and tiredness",
+     "ar": "يبكي بطرق مختلفة للجوع والألم والتعب"
+    },
+    {
+     "id": "m0106",
+     "en": "Makes vowel-like sounds such as ooh and aah",
+     "ar": "يصدر أصوات حروف علة مثل أوه وآه"
     }
    ]
   },
@@ -58,6 +68,16 @@
      "id": "m0206",
      "en": "Responds to sounds with sounds",
      "ar": "يرد على الأصوات بأصوات"
+    },
+    {
+     "id": "m0207",
+     "en": "Laughs out loud",
+     "ar": "يضحك بصوت عالٍ"
+    },
+    {
+     "id": "m0208",
+     "en": "Blows bubbles and plays with spit",
+     "ar": "ينفخ فقاعات ويلعب بالريق"
     }
    ]
   },
@@ -88,6 +108,16 @@
      "id": "m0305",
      "en": "Shows interest in your mouth when you talk",
      "ar": "يهتم بفمك عندما تتكلم"
+    },
+    {
+     "id": "m0306",
+     "en": "Repeats syllables such as baba and dada",
+     "ar": "يكرر مقاطع مثل بابا ودادا"
+    },
+    {
+     "id": "m0307",
+     "en": "Makes sounds to get your attention",
+     "ar": "يصدر أصواتاً لجذب انتباهك"
     }
    ]
   },
@@ -123,6 +153,16 @@
      "id": "m0406",
      "en": "Looks at the right picture when named",
      "ar": "ينظر إلى الصورة الصحيحة عند تسميتها"
+    },
+    {
+     "id": "m0407",
+     "en": "Imitates the tune of your speech, babbling with sentence melody",
+     "ar": "يقلد نغمة كلامك فيثرثر بلحن الجملة"
+    },
+    {
+     "id": "m0408",
+     "en": "Understands bye-bye before saying it",
+     "ar": "يفهم معنى وداعاً قبل أن يقولها"
     }
    ]
   },
@@ -153,6 +193,16 @@
      "id": "m0505",
      "en": "Points to show you something",
      "ar": "يشير ليريك شيئاً"
+    },
+    {
+     "id": "m0506",
+     "en": "Points to one body part when asked",
+     "ar": "يشير إلى جزء واحد من الجسم عند الطلب"
+    },
+    {
+     "id": "m0507",
+     "en": "Follows a direction given with a gesture, such as give it to me",
+     "ar": "يتبع توجيهاً مع إشارة مثل أعطني إياه"
     }
    ]
   },
@@ -183,6 +233,16 @@
      "id": "m0605",
      "en": "Looks at a book with you for a minute",
      "ar": "ينظر إلى كتاب معك لدقيقة"
+    },
+    {
+     "id": "m0606",
+     "en": "Says 10 or more words",
+     "ar": "يقول 10 كلمات أو أكثر"
+    },
+    {
+     "id": "m0607",
+     "en": "Pulls you by the hand to show you something",
+     "ar": "يجذبك من يدك ليريك شيئاً"
     }
    ]
   },
@@ -218,6 +278,16 @@
      "id": "m0706",
      "en": "Uses gestures and words together",
      "ar": "يستخدم الإشارة والكلمة معاً"
+    },
+    {
+     "id": "m0707",
+     "en": "Uses words to ask for things, not only to name them",
+     "ar": "يستخدم الكلمات لطلب الأشياء لا لتسميتها فقط"
+    },
+    {
+     "id": "m0708",
+     "en": "Joins two words to comment, such as big dog",
+     "ar": "يجمع كلمتين للتعليق مثل كلب كبير"
     }
    ]
   },
@@ -248,6 +318,16 @@
      "id": "m0805",
      "en": "Follows a two-step instruction with two objects",
      "ar": "يتبع تعليمة من خطوتين بشيئين"
+    },
+    {
+     "id": "m0806",
+     "en": "Uses little words such as in and on",
+     "ar": "يستخدم كلمات صغيرة مثل في وعلى"
+    },
+    {
+     "id": "m0807",
+     "en": "Repeats words heard in the room",
+     "ar": "يكرر كلمات سمعها في الغرفة"
     }
    ]
   },
@@ -278,6 +358,16 @@
      "id": "m0905",
      "en": "Speech is understood by others most of the time",
      "ar": "يفهم الآخرون كلامه في معظم الوقت"
+    },
+    {
+     "id": "m0906",
+     "en": "Asks for things by name instead of pointing",
+     "ar": "يطلب الأشياء بأسمائها بدلاً من الإشارة"
+    },
+    {
+     "id": "m0907",
+     "en": "Uses plurals such as shoes and dogs",
+     "ar": "يستخدم الجمع مثل أحذية وكلاب"
     }
    ]
   },
@@ -313,6 +403,21 @@
      "id": "m1006",
      "en": "Talks about what happened earlier in the day",
      "ar": "يتحدث عما حدث في وقت سابق من يومه"
+    },
+    {
+     "id": "m1007",
+     "en": "Joins sentences with and",
+     "ar": "يربط الجمل بحرف الواو"
+    },
+    {
+     "id": "m1008",
+     "en": "Talks to other children, not only to adults",
+     "ar": "يتحدث مع الأطفال لا مع الكبار فقط"
+    },
+    {
+     "id": "m1009",
+     "en": "Most sounds are clear, with slips on r, l and s",
+     "ar": "معظم الأصوات واضحة مع أخطاء في الراء واللام والسين"
     }
    ]
   }
@@ -321,62 +426,114 @@
   {
    "id": "r01",
    "en": "No response to sound or to your voice",
-   "ar": "لا يستجيب للصوت أو لصوتك"
+   "ar": "لا يستجيب للصوت أو لصوتك",
+   "advice": {
+    "en": "Book a hearing test first, and ask your paediatrician for the referral this week.",
+    "ar": "ابدأ بفحص السمع، واطلب الإحالة من طبيب الأطفال هذا الأسبوع."
+   }
   },
   {
    "id": "r02",
    "en": "Does not babble by 12 months",
-   "ar": "لا يناغي حتى عمر 12 شهراً"
+   "ar": "لا يناغي حتى عمر 12 شهراً",
+   "advice": {
+    "en": "Say it at the next visit and ask whether a speech and language assessment is needed.",
+    "ar": "اذكر ذلك في الزيارة القادمة واسأل إن كان تقييم النطق واللغة لازماً."
+   }
   },
   {
    "id": "r03",
    "en": "Does not point, wave or use gestures by 12 months",
-   "ar": "لا يشير ولا يلوّح ولا يستخدم إشارات حتى 12 شهراً"
+   "ar": "لا يشير ولا يلوّح ولا يستخدم إشارات حتى 12 شهراً",
+   "advice": {
+    "en": "Ask for a developmental review. Gestures come before words, so they matter early.",
+    "ar": "اطلب مراجعة تطورية. الإشارات تسبق الكلمات، ولهذا أهميتها مبكرة."
+   }
   },
   {
    "id": "r04",
    "en": "No single words by 16 months",
-   "ar": "لا يقول أي كلمة حتى عمر 16 شهراً"
+   "ar": "لا يقول أي كلمة حتى عمر 16 شهراً",
+   "advice": {
+    "en": "Ask for a speech and language evaluation now rather than waiting for three years.",
+    "ar": "اطلب تقييم النطق واللغة الآن بدلاً من الانتظار إلى ثلاث سنوات."
+   }
   },
   {
    "id": "r05",
    "en": "No two-word phrases by 24 months",
-   "ar": "لا يكوّن عبارة من كلمتين حتى عمر 24 شهراً"
+   "ar": "لا يكوّن عبارة من كلمتين حتى عمر 24 شهراً",
+   "advice": {
+    "en": "Ask for a speech and language evaluation at this age. Do not wait for the next birthday.",
+    "ar": "اطلب تقييم النطق واللغة في هذا العمر، ولا تنتظر عيد الميلاد القادم."
+   }
   },
   {
    "id": "r06",
    "en": "Loses words or skills they once had",
-   "ar": "يفقد كلمات أو مهارات كان يجيدها"
+   "ar": "يفقد كلمات أو مهارات كان يجيدها",
+   "advice": {
+    "en": "This one is urgent. Call your paediatrician today and say that your child lost skills.",
+    "ar": "هذه علامة عاجلة. اتصل بطبيب الأطفال اليوم وقل إن طفلك فقد مهارات كان يفعلها."
+   }
   },
   {
    "id": "r07",
    "en": "Does not turn to their name by 12 months",
-   "ar": "لا يلتفت إلى اسمه حتى عمر 12 شهراً"
+   "ar": "لا يلتفت إلى اسمه حتى عمر 12 شهراً",
+   "advice": {
+    "en": "Check hearing, then ask for a developmental review of the response to name.",
+    "ar": "افحص السمع، ثم اطلب مراجعة تطورية لاستجابته لاسمه."
+   }
   },
   {
    "id": "r08",
    "en": "Does not follow simple instructions at 18 months",
-   "ar": "لا يتبع تعليمات بسيطة في عمر 18 شهراً"
+   "ar": "لا يتبع تعليمات بسيطة في عمر 18 شهراً",
+   "advice": {
+    "en": "Ask whether a hearing test and a developmental check are needed together.",
+    "ar": "اسأل إن كان فحص السمع والمراجعة التطورية لازماً معاً."
+   }
   },
   {
    "id": "r09",
    "en": "Speech is hard for strangers to understand at 3 years",
-   "ar": "كلامه صعب على الغرباء في عمر 3 سنوات"
+   "ar": "كلامه صعب على الغرباء في عمر 3 سنوات",
+   "advice": {
+    "en": "Ask for a speech assessment. Most children are understood by strangers by four.",
+    "ar": "اطلب تقييم نطق. معظم الأطفال يفهمهم الغرباء بوضوح في الرابعة."
+   }
   },
   {
    "id": "r10",
    "en": "Repeats only what they hear and does not answer",
-   "ar": "يكرر ما يسمعه فقط ولا يجيب"
+   "ar": "يكرر ما يسمعه فقط ولا يجيب",
+   "advice": {
+    "en": "Raise both language and interaction in the same visit, and ask for one assessment that covers both.",
+    "ar": "اذكر اللغة والتفاعل في الزيارة نفسها، واطلب تقييماً يغطي الاثنين."
+   }
   },
   {
    "id": "r11",
    "en": "Does not use eye contact or shared attention in play",
-   "ar": "لا يستخدم التواصل البصري أو الانتباه المشترك في اللعب"
+   "ar": "لا يستخدم التواصل البصري أو الانتباه المشترك في اللعب",
+   "advice": {
+    "en": "Ask for a developmental assessment and mention shared attention, not only words.",
+    "ar": "اطلب تقييماً تطورياً واذكر الانتباه المشترك لا الكلمات فقط."
+   }
   },
   {
    "id": "r12",
    "en": "Struggles to chew or has feeding difficulties alongside speech delay",
-   "ar": "يجد صعوبة في المضغ أو لديه مشاكل تغذية مع تأخر الكلام"
+   "ar": "يجد صعوبة في المضغ أو لديه مشاكل تغذية مع تأخر الكلام",
+   "advice": {
+    "en": "Ask for a feeding assessment alongside the speech referral.",
+    "ar": "اطلب تقييم بلع وتغذية مع إحالة النطق."
+   }
   }
- ]
+ ],
+ "sources": {
+  "en": "Milestones and red flags follow the CDC Learn the Signs. Act Early. checklist (2022 revision) and ASHA guidance on speech and language from birth to four. They are a guide, not a diagnosis.",
+  "ar": "المراحل والعلامات مأخوذة من قائمة CDC «اعرف العلامات. تحرّك مبكراً» (مراجعة 2022) وإرشادات ASHA للنطق واللغة من الولادة إلى أربع سنوات. وهي دليل لا تشخيص."
+ }
 }

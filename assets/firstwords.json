@@ -874,6 +874,126 @@
    "cat": "colors",
    "en": "white",
    "ar": "أبيض"
+  },
+  {
+   "id": "w141",
+   "cat": "people",
+   "en": "uncle",
+   "ar": "عم"
+  },
+  {
+   "id": "w142",
+   "cat": "people",
+   "en": "aunt",
+   "ar": "خالة"
+  },
+  {
+   "id": "w143",
+   "cat": "people",
+   "en": "cousin",
+   "ar": "ابن عم"
+  },
+  {
+   "id": "w144",
+   "cat": "body",
+   "en": "toes",
+   "ar": "أصابع القدم"
+  },
+  {
+   "id": "w145",
+   "cat": "food",
+   "en": "grapes",
+   "ar": "عنب"
+  },
+  {
+   "id": "w146",
+   "cat": "food",
+   "en": "carrot",
+   "ar": "جزر"
+  },
+  {
+   "id": "w147",
+   "cat": "food",
+   "en": "soup",
+   "ar": "شوربة"
+  },
+  {
+   "id": "w148",
+   "cat": "food",
+   "en": "honey",
+   "ar": "عسل"
+  },
+  {
+   "id": "w149",
+   "cat": "food",
+   "en": "candy",
+   "ar": "حلوى"
+  },
+  {
+   "id": "w150",
+   "cat": "food",
+   "en": "ice cream",
+   "ar": "مثلجات"
+  },
+  {
+   "id": "w151",
+   "cat": "animals",
+   "en": "mouse",
+   "ar": "فأر"
+  },
+  {
+   "id": "w152",
+   "cat": "outside",
+   "en": "cloud",
+   "ar": "سحابة"
+  },
+  {
+   "id": "w153",
+   "cat": "toys",
+   "en": "blocks",
+   "ar": "مكعبات"
+  },
+  {
+   "id": "w154",
+   "cat": "toys",
+   "en": "crayon",
+   "ar": "قلم تلوين"
+  },
+  {
+   "id": "w155",
+   "cat": "describing",
+   "en": "fast",
+   "ar": "سريع"
+  },
+  {
+   "id": "w156",
+   "cat": "describing",
+   "en": "slow",
+   "ar": "بطيء"
+  },
+  {
+   "id": "w157",
+   "cat": "actions",
+   "en": "take",
+   "ar": "خذ"
+  },
+  {
+   "id": "w158",
+   "cat": "actions",
+   "en": "push",
+   "ar": "ادفع"
+  },
+  {
+   "id": "w159",
+   "cat": "actions",
+   "en": "jump",
+   "ar": "اقفز"
+  },
+  {
+   "id": "w160",
+   "cat": "actions",
+   "en": "dance",
+   "ar": "ارقص"
   }
  ]
 }

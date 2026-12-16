@@ -154,7 +154,7 @@ class _AppState extends ConsumerState<SpeechApp> {
   late final GoRouter router = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (_, _) => const Shell()),
-      GoRoute(path: '/settings', builder: (_, _) => const Shell(tab: 3)),
+      GoRoute(path: '/settings', builder: (_, _) => const Shell(tab: 4)),
       GoRoute(
         path: '/privacy',
         builder: (_, _) => const PolicyPage(terms: false),
@@ -165,6 +165,7 @@ class _AppState extends ConsumerState<SpeechApp> {
         builder: (_, state) => ActivityPage(id: state.pathParameters['id']!),
       ),
       GoRoute(path: '/redflags', builder: (_, _) => const RedFlagsPage()),
+      GoRoute(path: '/progress', builder: (_, _) => const ProgressPage()),
     ],
   );
 
@@ -586,6 +587,12 @@ class TodayTab extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () => context.push('/progress'),
+          icon: const Icon(Icons.insights_outlined),
+          label: Text(l.progressTitle),
+        ),
+        const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: () => context.push('/redflags'),
           icon: const Icon(Icons.medical_information_outlined),
@@ -1072,6 +1079,12 @@ class MilestonesTab extends ConsumerWidget {
         ],
         const SizedBox(height: 12),
         OutlinedButton.icon(
+          onPressed: () => context.push('/progress'),
+          icon: const Icon(Icons.insights_outlined),
+          label: Text(l.progressTitle),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
           onPressed: () => context.push('/redflags'),
           icon: const Icon(Icons.medical_information_outlined),
           label: Text(l.redFlagsCta),
@@ -1108,6 +1121,13 @@ class RedFlagsPage extends ConsumerWidget {
                         color: theme.colorScheme.primary,
                       ),
                       title: Text(flag.text(locale)),
+                      subtitle: flag.nextStep(locale).isEmpty
+                          ? null
+                          : Padding(
+                              padding: const EdgeInsets.only(top: 6),
+                              child: Text(flag.nextStep(locale)),
+                            ),
+                      isThreeLine: flag.nextStep(locale).isNotEmpty,
                     ),
                   ),
                 const SizedBox(height: 16),
@@ -1124,6 +1144,13 @@ class RedFlagsPage extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
+                if (content.sourceNote(locale).isNotEmpty) ...[
+                  Text(
+                    content.sourceNote(locale),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 8),
+                ],
                 Text(l.medicalNote, style: theme.textTheme.bodySmall),
               ],
             ),
@@ -1268,6 +1295,235 @@ class _WordsTabState extends ConsumerState<WordsTab> {
         ],
         const SizedBox(height: 24),
       ],
+    );
+  }
+}
+
+class ProgressPage extends ConsumerWidget {
+  const ProgressPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final theme = Theme.of(context);
+    final state = ref.watch(speechProvider);
+    final content = ref.watch(contentProvider).asData?.value;
+    final now = DateTime.now();
+    final week = state.weekCounts(now);
+    var peak = 1;
+    for (final n in week) {
+      if (n > peak) peak = n;
+    }
+    final labels = MaterialLocalizations.of(context).narrowWeekdays;
+    final total = content?.milestones.length ?? 0;
+    return Scaffold(
+      appBar: AppBar(title: Text(l.progressTitle)),
+      body: ListView(
+        padding: const EdgeInsets.all(AppConfig.pagePadding),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
+              child: Row(
+                children: [
+                  _Stat(value: '${state.streak}', label: l.progressStreak),
+                  _Stat(value: '${state.words.length}', label: l.progressWords),
+                  _Stat(
+                    value: '${state.activitiesDone}',
+                    label: l.progressActivities,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(l.weekReport, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 10),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
+              child: SizedBox(
+                height: 120,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    for (var i = 0; i < 7; i++)
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Text(
+                              week[i] == 0 ? '' : '${week[i]}',
+                              style: theme.textTheme.labelSmall,
+                            ),
+                            const SizedBox(height: 4),
+                            Container(
+                              height: 8 + 64 * (week[i] / peak),
+                              margin: const EdgeInsets.symmetric(horizontal: 6),
+                              decoration: BoxDecoration(
+                                color: week[i] == 0
+                                    ? theme.colorScheme.surfaceContainerHighest
+                                    : theme.colorScheme.primary,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              labels[(now.weekday - 6 + i) % 7],
+                              style: theme.textTheme.labelSmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if (state.words.isEmpty) ...[
+            const SizedBox(height: 8),
+            Text(l.wordEmpty, style: theme.textTheme.bodyMedium),
+          ],
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l.milestonesProgress('${state.checked.length}', '$total'),
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 10),
+                  LinearProgressIndicator(
+                    value: total == 0 ? 0 : state.checked.length / total,
+                    minHeight: 8,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.recentWords, style: theme.textTheme.titleMedium),
+                  const SizedBox(height: 10),
+                  if (state.words.isEmpty)
+                    Text(l.wordEmpty, style: theme.textTheme.bodyMedium)
+                  else
+                    for (final w in state.words.reversed.take(6))
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.chat_bubble_outline,
+                              size: 18,
+                              color: theme.colorScheme.primary,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(child: Text(w.word)),
+                            Text(
+                              '${dayNumber(now) - w.day}d',
+                              style: theme.textTheme.labelSmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                ],
+              ),
+            ),
+          ),
+          if (content != null) ...[
+            const SizedBox(height: 16),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.milestonesTab, style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 12),
+                    for (final group in content.groups)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    msBandLabel(context, group.band),
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                ),
+                                Text(
+                                  '${group.items.where((m) => state.checked.contains(m.id)).length}'
+                                  '/${group.items.length}',
+                                  style: theme.textTheme.labelSmall,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            LinearProgressIndicator(
+                              value: group.items.isEmpty
+                                  ? 0
+                                  : group.items
+                                            .where(
+                                              (m) => state.checked.contains(m.id),
+                                            )
+                                            .length /
+                                        group.items.length,
+                              minHeight: 6,
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => context.push('/redflags'),
+            icon: const Icon(Icons.medical_information_outlined),
+            label: Text(l.redFlagsCta),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Stat extends StatelessWidget {
+  const _Stat({required this.value, required this.label});
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Expanded(
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: theme.textTheme.headlineSmall!.copyWith(
+              fontWeight: FontWeight.w800,
+              color: theme.colorScheme.primary,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(label, textAlign: TextAlign.center),
+        ],
+      ),
     );
   }
 }

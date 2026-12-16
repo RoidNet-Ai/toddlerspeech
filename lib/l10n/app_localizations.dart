@@ -737,6 +737,30 @@ abstract class AppLocalizations {
   /// **'{from} to {to} months'**
   String msMonthsBand(int from, int to);
 
+  /// No description provided for @progressStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'day streak'**
+  String get progressStreak;
+
+  /// No description provided for @progressWords.
+  ///
+  /// In en, this message translates to:
+  /// **'words logged'**
+  String get progressWords;
+
+  /// No description provided for @progressActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'activities done'**
+  String get progressActivities;
+
+  /// No description provided for @recentWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent words'**
+  String get recentWords;
+
   /// No description provided for @childProfile.
   ///
   /// In en, this message translates to:

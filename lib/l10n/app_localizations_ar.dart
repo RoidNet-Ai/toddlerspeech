@@ -356,6 +356,18 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get progressStreak => 'يوماً متتالياً';
+
+  @override
+  String get progressWords => 'كلمة مسجلة';
+
+  @override
+  String get progressActivities => 'نشاطاً منجزاً';
+
+  @override
+  String get recentWords => 'أحدث الكلمات';
+
+  @override
   String get childProfile => 'ملف الطفل';
 
   @override
