@@ -1198,6 +1198,68 @@
       "id": "a439"
     },
     {
+      "band": "b0_6",
+      "goal": "firstwords",
+      "min": 2,
+      "art": "bathtub",
+      "title": {
+        "en": "Water, said at the bath",
+        "ar": "ماء، تُقال عند الحمام"
+      },
+      "why": {
+        "en": "The same word at the same moment every night is how a first word is planted.",
+        "ar": "الكلمة نفسها في اللحظة نفسها كل ليلة هي كيف تُزرع الكلمة الأولى."
+      },
+      "steps": {
+        "en": [
+          "Run the water and say water.",
+          "Let them touch it and say water again.",
+          "Say the same word as you lift them out."
+        ],
+        "ar": [
+          "افتح الماء وقل: ماء.",
+          "دعه يلمسه وقل: ماء، مرة أخرى.",
+          "قل الكلمة نفسها وأنت تخرجه."
+        ]
+      },
+      "tip": {
+        "en": "One word for the whole bath, not five.",
+        "ar": "كلمة واحدة للحمام كله، لا خمس."
+      },
+      "id": "a454"
+    },
+    {
+      "band": "b0_6",
+      "goal": "firstwords",
+      "min": 2,
+      "art": "socks",
+      "title": {
+        "en": "Sock, at every change",
+        "ar": "جورب، عند كل تغيير"
+      },
+      "why": {
+        "en": "Dressing repeats the same few words, which a baby can predict.",
+        "ar": "اللبس يعيد الكلمات القليلة نفسها، فيتوقعها الطفل."
+      },
+      "steps": {
+        "en": [
+          "Hold up the sock and say sock.",
+          "Put it on and say sock again.",
+          "Ask where is the other sock."
+        ],
+        "ar": [
+          "ارفع الجورب وقل: جورب.",
+          "أدخله وقل: جورب، مرة أخرى.",
+          "اسأل: أين الجورب الآخر؟"
+        ]
+      },
+      "tip": {
+        "en": "One word, said twice, every morning.",
+        "ar": "كلمة واحدة، تُقال مرتين، كل صباح."
+      },
+      "id": "a455"
+    },
+    {
       "id": "a008",
       "band": "b0_6",
       "goal": "sounds",
@@ -1444,6 +1506,37 @@
         "ar": "أبقِ الإيقاع نفسه في كل مرة، ليكون التوقف مفاجأة."
       },
       "id": "a232"
+    },
+    {
+      "band": "b0_6",
+      "goal": "sounds",
+      "min": 3,
+      "art": "drum",
+      "title": {
+        "en": "Tap and hum together",
+        "ar": "اطرق ودندن معاً"
+      },
+      "why": {
+        "en": "A rhythm felt in the hand and heard in the ear is remembered by both.",
+        "ar": "الإيقاع المحسوس باليد والمسموع بالأذن يُحفظ بكليهما."
+      },
+      "steps": {
+        "en": [
+          "Tap the drum twice and hum the same beat.",
+          "Let them put a hand on the drum while you tap.",
+          "Stop, then start the same beat again."
+        ],
+        "ar": [
+          "اطرق الطبل مرتين ودندن الإيقاع نفسه.",
+          "دع يده على الطبل وأنت تطرق.",
+          "توقف، ثم ابدأ الإيقاع نفسه مرة أخرى."
+        ]
+      },
+      "tip": {
+        "en": "Two taps, one hum, the same every time.",
+        "ar": "طرقتان ودندنة واحدة، الشيء نفسه في كل مرة."
+      },
+      "id": "a456"
     },
     {
       "id": "a006",
@@ -1973,6 +2066,68 @@
       "id": "a438"
     },
     {
+      "band": "b0_6",
+      "goal": "bilingual",
+      "min": 2,
+      "art": "blanket",
+      "title": {
+        "en": "The blanket has two names",
+        "ar": "للبطانية اسمان"
+      },
+      "why": {
+        "en": "A comfort object is held every day, so both its names are held too.",
+        "ar": "شيء الراحة يُلمس كل يوم، فاسمان له يُحفظان أيضاً."
+      },
+      "steps": {
+        "en": [
+          "Wrap them and say the blanket's name in one language.",
+          "Say the other name as you tuck it in.",
+          "Keep the same order every sleep."
+        ],
+        "ar": [
+          "لُفّه وقل اسم البطانية بلغة.",
+          "قل الاسم الآخر وأنت تدسّها.",
+          "أبقِ الترتيب نفسه في كل نوم."
+        ]
+      },
+      "tip": {
+        "en": "Both names at the same moment, every time.",
+        "ar": "الاسمان في اللحظة نفسها، في كل مرة."
+      },
+      "id": "a452"
+    },
+    {
+      "band": "b0_6",
+      "goal": "bilingual",
+      "min": 2,
+      "art": "sippy",
+      "title": {
+        "en": "Two names at the first cup",
+        "ar": "اسمان عند أول كوب"
+      },
+      "why": {
+        "en": "The first cup is used ten times a day, which is ten chances for both names.",
+        "ar": "الكوب الأول يُستخدم عشر مرات يومياً، أي عشر فرص للاسمين."
+      },
+      "steps": {
+        "en": [
+          "Hold the cup and say its name in one language.",
+          "Say it in the other before handing it over.",
+          "Use the same pair every drink."
+        ],
+        "ar": [
+          "أمسك الكوب وقل اسمه بلغة.",
+          "قله باللغة الأخرى قبل أن تعطيه.",
+          "استخدم الزوج نفسه في كل شرب."
+        ]
+      },
+      "tip": {
+        "en": "One pair of words, ten times a day.",
+        "ar": "زوج واحد من الكلمات، عشر مرات يومياً."
+      },
+      "id": "a453"
+    },
+    {
       "id": "a023",
       "band": "b6_12",
       "goal": "listening",
@@ -2250,6 +2405,37 @@
         "ar": "ابقَ مختبئاً ما دام مهتماً فقط."
       },
       "id": "a264"
+    },
+    {
+      "band": "b6_12",
+      "goal": "listening",
+      "min": 3,
+      "art": "phone",
+      "title": {
+        "en": "The phone rings",
+        "ar": "الهاتف يرن"
+      },
+      "why": {
+        "en": "A ringing phone is a sound a baby will hear for the rest of their life.",
+        "ar": "رنين الهاتف صوت سيسمعه الطفل بقية حياته."
+      },
+      "steps": {
+        "en": [
+          "Ring a phone and say ring ring.",
+          "Ask what is that sound?",
+          "Let them hold it to your ear and say hello."
+        ],
+        "ar": [
+          "أرن الهاتف وقل: رن رن.",
+          "اسأل: ما هذا الصوت؟",
+          "دعه يضعه على أذنك وقل: ألو."
+        ]
+      },
+      "tip": {
+        "en": "One sound, one word, three times.",
+        "ar": "صوت واحد، كلمة واحدة، ثلاث مرات."
+      },
+      "id": "a460"
     },
     {
       "id": "a021",
@@ -2994,6 +3180,37 @@
         "ar": "ثلاث ألعاب في الحمام، لا أكثر."
       },
       "id": "a441"
+    },
+    {
+      "band": "b6_12",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "plate",
+      "title": {
+        "en": "Food words at lunch",
+        "ar": "كلمات الطعام في الغداء"
+      },
+      "why": {
+        "en": "Lunch has the same three foods, so the words repeat without a lesson.",
+        "ar": "الغداء فيه الأطعمة الثلاثة نفسها، فتتكرر الكلمات بلا درس."
+      },
+      "steps": {
+        "en": [
+          "Name each food as it goes on the plate.",
+          "Ask for one by name.",
+          "Name the one they ate first."
+        ],
+        "ar": [
+          "سمِّ كل طعام وهو يوضع في الطبق.",
+          "اطلب واحداً بالاسم.",
+          "سمِّ ما أكله أولاً."
+        ]
+      },
+      "tip": {
+        "en": "Three foods, named once each.",
+        "ar": "ثلاثة أطعمة، يُسمّى كل واحد مرة."
+      },
+      "id": "a459"
     },
     {
       "id": "a026",
@@ -3802,6 +4019,68 @@
       "id": "a440"
     },
     {
+      "band": "b6_12",
+      "goal": "bilingual",
+      "min": 2,
+      "art": "apple",
+      "title": {
+        "en": "Two names for the apple",
+        "ar": "اسمان للتفاحة"
+      },
+      "why": {
+        "en": "A food that appears daily can carry two names without any extra effort.",
+        "ar": "طعام يظهر يومياً يحمل اسمين بلا جهد إضافي."
+      },
+      "steps": {
+        "en": [
+          "Show the apple and name it in one language.",
+          "Name it in the other before cutting it.",
+          "Ask which name they want to hear."
+        ],
+        "ar": [
+          "أرِه التفاحة وسمِّها بلغة.",
+          "سمِّها باللغة الأخرى قبل تقطيعها.",
+          "اسأل: أي اسم تريد أن تسمع؟"
+        ]
+      },
+      "tip": {
+        "en": "Same fruit, same pair, all week.",
+        "ar": "نفس الفاكهة، نفس الزوج، طول الأسبوع."
+      },
+      "id": "a457"
+    },
+    {
+      "band": "b6_12",
+      "goal": "bilingual",
+      "min": 2,
+      "art": "shoe",
+      "title": {
+        "en": "Two names for shoes",
+        "ar": "اسمان للحذاء"
+      },
+      "why": {
+        "en": "Shoes go on and off several times a day, in both languages.",
+        "ar": "الحذاء يُلبس ويُخلع عدة مرات يومياً، باللغتين."
+      },
+      "steps": {
+        "en": [
+          "Name the shoe in one language as you put it on.",
+          "Name it in the other as you take it off.",
+          "Keep the same pairing every day."
+        ],
+        "ar": [
+          "سمِّ الحذاء بلغة وأنت تلبسه.",
+          "سمّه باللغة الأخرى وأنت تخلعه.",
+          "أبقِ الاقتران نفسه كل يوم."
+        ]
+      },
+      "tip": {
+        "en": "On in one language, off in the other.",
+        "ar": "اللبس بلغة، والخلع باللغة الأخرى."
+      },
+      "id": "a458"
+    },
+    {
       "id": "a049",
       "band": "b12_18",
       "goal": "listening",
@@ -3986,6 +4265,37 @@
         "ar": "صوتان، يُسمّى كل واحد مرة."
       },
       "id": "a444"
+    },
+    {
+      "band": "b12_18",
+      "goal": "listening",
+      "min": 3,
+      "art": "clock",
+      "title": {
+        "en": "Which clock is ticking?",
+        "ar": "أي ساعة تدق؟"
+      },
+      "why": {
+        "en": "Following a quiet sound to its source is listening with the whole body.",
+        "ar": "تتبع صوت خفيف إلى مصدره إصغاء بالجسم كله."
+      },
+      "steps": {
+        "en": [
+          "Let them hear the clock tick.",
+          "Move it to another spot and ask where is it?",
+          "Let them crawl or walk to it and say found it."
+        ],
+        "ar": [
+          "دعه يسمع دقّ الساعة.",
+          "انقلها إلى مكان آخر واسأل: أين هي؟",
+          "دعه يزحف أو يمشي إليها وقل: وجدتها."
+        ]
+      },
+      "tip": {
+        "en": "One clock, one sound, then hide it again.",
+        "ar": "ساعة واحدة، صوت واحد، ثم أخفها مرة أخرى."
+      },
+      "id": "a464"
     },
     {
       "id": "a042",
@@ -4887,6 +5197,68 @@
       "id": "a443"
     },
     {
+      "band": "b12_18",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "hat",
+      "title": {
+        "en": "Hat, coat, shoes",
+        "ar": "قبعة، معطف، حذاء"
+      },
+      "why": {
+        "en": "Three words in the order they happen is how dressing words are learned.",
+        "ar": "ثلاث كلمات بترتيب حدوثها هي كيف تُتعلَّم كلمات اللبس."
+      },
+      "steps": {
+        "en": [
+          "Name each one as it goes on, in order.",
+          "Ask what is next before each step.",
+          "Say all done and open the door."
+        ],
+        "ar": [
+          "سمِّ كل واحد وهو يُلبس، بالترتيب.",
+          "اسأل: ما التالي؟ قبل كل خطوة.",
+          "قل: خلصنا، وافتح الباب."
+        ]
+      },
+      "tip": {
+        "en": "The same three, in the same order, every outing.",
+        "ar": "نفس الثلاثة، بنفس الترتيب، في كل خروج."
+      },
+      "id": "a462"
+    },
+    {
+      "band": "b12_18",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "bowl",
+      "title": {
+        "en": "Words at breakfast",
+        "ar": "كلمات الفطور"
+      },
+      "why": {
+        "en": "Breakfast is the same every morning, which is the best kind of repetition.",
+        "ar": "الفطور هو نفسه كل صباح، وهذا أفضل أنواع التكرار."
+      },
+      "steps": {
+        "en": [
+          "Name the bowl, the spoon and the milk.",
+          "Ask for the spoon by name.",
+          "Say all done when the bowl is empty."
+        ],
+        "ar": [
+          "سمِّ الوعاء والملعقة والحليب.",
+          "اطلب الملعقة بالاسم.",
+          "قل: خلصنا، حين يفرغ الوعاء."
+        ]
+      },
+      "tip": {
+        "en": "Three words, same order, every breakfast.",
+        "ar": "ثلاث كلمات، نفس الترتيب، في كل فطور."
+      },
+      "id": "a463"
+    },
+    {
       "id": "a045",
       "band": "b12_18",
       "goal": "sounds",
@@ -5693,6 +6065,37 @@
       "id": "a442"
     },
     {
+      "band": "b12_18",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "jar",
+      "title": {
+        "en": "Two languages from the jar",
+        "ar": "لغتان من البرطمان"
+      },
+      "why": {
+        "en": "Pulling things out one at a time keeps the attention on one pair of words.",
+        "ar": "إخراج الأشياء واحداً واحداً يُبقي الانتباه على زوج واحد من الكلمات."
+      },
+      "steps": {
+        "en": [
+          "Pull one thing out and name it in one language.",
+          "Name it in the other language.",
+          "Put it back and pull out the next."
+        ],
+        "ar": [
+          "أخرج شيئاً وسمّه بلغة.",
+          "سمّه باللغة الأخرى.",
+          "أعده وأخرج التالي."
+        ]
+      },
+      "tip": {
+        "en": "Three things from the jar, both languages each.",
+        "ar": "ثلاثة أشياء من البرطمان، باللغتين لكل واحد."
+      },
+      "id": "a461"
+    },
+    {
       "id": "a069",
       "band": "b18_24",
       "goal": "listening",
@@ -5939,6 +6342,37 @@
         "ar": "خيارَان فقط، ثم اذهب وتحقّق."
       },
       "id": "a446"
+    },
+    {
+      "band": "b18_24",
+      "goal": "listening",
+      "min": 3,
+      "art": "laundry",
+      "title": {
+        "en": "Sounds in the laundry",
+        "ar": "أصوات الغسيل"
+      },
+      "why": {
+        "en": "A washing machine has three sounds a toddler can name in order.",
+        "ar": "الغسالة فيها ثلاثة أصوات يستطيع الطفل تسميتها بالترتيب."
+      },
+      "steps": {
+        "en": [
+          "Listen to the water filling and say water.",
+          "Listen to the spin and say spin.",
+          "Say all done when it stops."
+        ],
+        "ar": [
+          "استمعا إلى الماء وقل: ماء.",
+          "استمعا إلى الدوران وقل: دوران.",
+          "قل: خلصنا، حين يتوقف."
+        ]
+      },
+      "tip": {
+        "en": "Two sounds, named once each, then close the door.",
+        "ar": "صوتان، يُسمّى كل واحد مرة، ثم أغلق الباب."
+      },
+      "id": "a466"
     },
     {
       "id": "a062",
@@ -7737,6 +8171,37 @@
         "ar": "طعامان في الوجبة، باللغتين."
       },
       "id": "a445"
+    },
+    {
+      "band": "b18_24",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "book",
+      "title": {
+        "en": "The picture book in two languages",
+        "ar": "كتاب الصور بلغتين"
+      },
+      "why": {
+        "en": "The same picture named in two languages needs no translation to be understood.",
+        "ar": "الصورة نفسها مسمّاة بلغتين لا تحتاج ترجمة لتُفهم."
+      },
+      "steps": {
+        "en": [
+          "Point to a picture and name it in one language.",
+          "Name it in the other language.",
+          "Ask them to point when you say either name."
+        ],
+        "ar": [
+          "أشر إلى صورة وسمِّها بلغة.",
+          "سمِّها باللغة الأخرى.",
+          "اطلب أن يشير حين تقول أي اسم."
+        ]
+      },
+      "tip": {
+        "en": "One page, three pictures, both languages.",
+        "ar": "صفحة واحدة، ثلاث صور، باللغتين."
+      },
+      "id": "a465"
     },
     {
       "id": "a088",
@@ -10374,6 +10839,37 @@
       "id": "a447"
     },
     {
+      "band": "b2_3",
+      "goal": "bilingual",
+      "min": 4,
+      "art": "car-seat",
+      "title": {
+        "en": "Two languages on the way to daycare",
+        "ar": "لغتان في الطريق إلى الحضانة"
+      },
+      "why": {
+        "en": "The same short trip every morning is a fixed lesson with no planning.",
+        "ar": "نفس الرحلة القصيرة كل صباح درس ثابت بلا تخطيط."
+      },
+      "steps": {
+        "en": [
+          "Name the road, the car and the door in one language.",
+          "Name the same three in the other language.",
+          "Ask which word they want to say today."
+        ],
+        "ar": [
+          "سمِّ الطريق والسيارة والباب بلغة.",
+          "سمِّ الثلاثة نفسها باللغة الأخرى.",
+          "اسأل: أي كلمة تريد أن تقول اليوم؟"
+        ]
+      },
+      "tip": {
+        "en": "Same three, same order, every morning.",
+        "ar": "نفس الثلاثة، نفس الترتيب، كل صباح."
+      },
+      "id": "a467"
+    },
+    {
       "id": "a192",
       "band": "b3_4",
       "goal": "listening",
@@ -10620,6 +11116,37 @@
         "ar": "كلمتان ممدودتان، ثم توقف."
       },
       "id": "a451"
+    },
+    {
+      "band": "b3_4",
+      "goal": "listening",
+      "min": 3,
+      "art": "bird",
+      "title": {
+        "en": "Three sounds in the yard",
+        "ar": "ثلاثة أصوات في الساحة"
+      },
+      "why": {
+        "en": "Naming three sounds from one place teaches a child to sort what they hear.",
+        "ar": "تسمية ثلاثة أصوات من مكان واحد تعلّم الطفل ترتيب ما يسمع."
+      },
+      "steps": {
+        "en": [
+          "Stand still and listen for a bird, a car and a voice.",
+          "Name each one as it happens.",
+          "Ask which was loudest."
+        ],
+        "ar": [
+          "قف ساكناً واستمع لعصفور وسيارة وصوت.",
+          "سمِّ كل واحد عند حدوثه.",
+          "اسأل: أيهما كان أعلى؟"
+        ]
+      },
+      "tip": {
+        "en": "Three sounds, then go inside; the yard keeps its power.",
+        "ar": "ثلاثة أصوات ثم ادخل؛ هكذا تحفظ الساحة قوتها."
+      },
+      "id": "a468"
     },
     {
       "id": "a124",
