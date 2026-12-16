@@ -28,7 +28,16 @@ Future<void> main() async {
   unawaited(AdsInit.start().then((_) => FullScreenAds.preloadAll()));
   unawaited(ProStore.instance.start());
   unawaited(Reminder.init());
-  runApp(const ProviderScope(child: SpeechApp()));
+  runApp(
+    ProviderScope(
+      overrides: [
+        proLibraryCountProvider.overrideWith(
+          (ref) => ref.watch(contentProvider).asData?.value.activities.length,
+        ),
+      ],
+      child: const SpeechApp(),
+    ),
+  );
 }
 
 final contentProvider = FutureProvider<Content>(
@@ -411,7 +420,9 @@ class _OnboardingState extends ConsumerState<Onboarding> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    l.welcomeBody,
+                    l.welcomeBody(
+                      ref.watch(contentProvider).asData?.value.activities.length ?? 0,
+                    ),
                     style: theme.textTheme.bodyLarge!.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                       height: 1.5,

@@ -266,8 +266,8 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'A speech and language coach for parents. Milestones by age, 200 play-based activities that need nothing special, and a tracker for every new word.'**
-  String get welcomeBody;
+  /// **'A speech and language coach for parents. Milestones by age, {count} play-based activities that need nothing special, and a tracker for every new word.'**
+  String welcomeBody(int count);
 
   /// No description provided for @childNameLabel.
   ///
@@ -926,8 +926,8 @@ abstract class AppLocalizations {
   /// No description provided for @benefitLibrary.
   ///
   /// In en, this message translates to:
-  /// **'All 200 activities, every age band'**
-  String get benefitLibrary;
+  /// **'All {count} activities, every age band'**
+  String benefitLibrary(int count);
 
   /// No description provided for @benefitWords.
   ///

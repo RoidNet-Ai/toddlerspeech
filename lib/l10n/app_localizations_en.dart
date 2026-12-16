@@ -95,8 +95,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeTitle => 'Help your child find their words';
 
   @override
-  String get welcomeBody =>
-      'A speech and language coach for parents. Milestones by age, 200 play-based activities that need nothing special, and a tracker for every new word.';
+  String welcomeBody(int count) {
+    return 'A speech and language coach for parents. Milestones by age, $count play-based activities that need nothing special, and a tracker for every new word.';
+  }
 
   @override
   String get childNameLabel => 'Your child\'s name';
@@ -458,7 +459,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planOnce => 'one time';
 
   @override
-  String get benefitLibrary => 'All 200 activities, every age band';
+  String benefitLibrary(int count) {
+    return 'All $count activities, every age band';
+  }
 
   @override
   String get benefitWords => 'Unlimited words and the word report';

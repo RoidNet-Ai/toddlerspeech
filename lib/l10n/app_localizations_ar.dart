@@ -95,8 +95,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeTitle => 'ساعد طفلك على أول كلماته';
 
   @override
-  String get welcomeBody =>
-      'مدرّب لغة وكلام للوالدين. مراحل بحسب العمر، و200 نشاط باللعب لا يحتاج أدوات خاصة، وسجل لكل كلمة جديدة.';
+  String welcomeBody(int count) {
+    return 'مدرّب لغة وكلام للوالدين. مراحل بحسب العمر، و$count نشاط باللعب لا يحتاج أدوات خاصة، وسجل لكل كلمة جديدة.';
+  }
 
   @override
   String get childNameLabel => 'اسم طفلك';
@@ -456,7 +457,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get planOnce => 'مرة واحدة';
 
   @override
-  String get benefitLibrary => 'كل الأنشطة الـ200 ولكل الأعمار';
+  String benefitLibrary(int count) {
+    return 'كل الأنشطة الـ$count ولكل الأعمار';
+  }
 
   @override
   String get benefitWords => 'كلمات بلا حد وتقرير الكلمات';

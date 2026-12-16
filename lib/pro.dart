@@ -28,10 +28,14 @@ class StoreOffer {
 
 /// What the paid tier actually contains: the numbers are the ones in
 /// assets/checklists.json, so the sheet cannot drift from the content.
-const _benefits = <StoreBenefit>[
+List<StoreBenefit> _benefitsFor(int? activities) => <StoreBenefit>[
   StoreBenefit(
-    en: 'All 200 activities, every age band',
-    ar: 'كل الأنشطة الـ200 ولكل الأعمار',
+    en: activities == null
+        ? 'Every activity, every age band'
+        : 'All $activities activities, every age band',
+    ar: activities == null
+        ? 'كل الأنشطة ولكل الأعمار'
+        : 'كل الأنشطة الـ$activities ولكل الأعمار',
   ),
   StoreBenefit(
     en: 'Unlimited words and the word report',
@@ -42,6 +46,11 @@ const _benefits = <StoreBenefit>[
     ar: 'إزالة كل الإعلانات، مع الاستعادة على أجهزتك الأخرى.',
   ),
 ];
+
+/// How many activities the library holds. main.dart overrides it with the
+/// real content, so the paywall counts them instead of typing a number that
+/// drifts the moment the library grows.
+final proLibraryCountProvider = Provider<int?>((ref) => null);
 
 /// The real store. It answers with a price the store formatted and nothing
 /// else: with no SDK key, no product or no network the list stays empty and
@@ -60,7 +69,7 @@ final proOffersProvider = FutureProvider<List<StoreOffer>>((ref) async {
         // Store prices can carry Arabic-Indic digits by locale; the
         // app always shows Latin digits.
         price: latinDigits(price),
-        benefits: _benefits,
+        benefits: _benefitsFor(ref.watch(proLibraryCountProvider)),
         openPurchase: () async {
           await store.buy(id);
         },
@@ -415,7 +424,7 @@ class _ProPageState extends ConsumerState<_ProPage> {
       children: [
         for (final b in (selected?.benefits.isNotEmpty ?? false)
             ? selected!.benefits
-            : _benefits)
+            : _benefitsFor(ref.watch(proLibraryCountProvider)))
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.check),
