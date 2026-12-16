@@ -1,1 +1,1 @@
-First release: room-by-room cleaning rotation in English and Arabic, 142 tasks, guest and move-out checklists.
+First release: 74 speech milestones, 200 play activities and a word tracker, in English and Arabic.
