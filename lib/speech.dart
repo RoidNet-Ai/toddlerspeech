@@ -28,8 +28,18 @@ int monthsBetween(DateTime birth, DateTime now) {
 }
 
 /// Days since the epoch, the app's day counter for streaks and rotation.
-int dayNumber(DateTime day) =>
-    DateTime(day.year, day.month, day.day).difference(DateTime(1970)).inDays;
+///
+/// The calendar date is read from local time, which is the day the family is
+/// living in, but the index is counted in UTC. Counting local midnight to
+/// local midnight to a *local* epoch made the number depend on the device's
+/// offset: the same instant was day 20802 in Istanbul and day 20803 on a UTC
+/// machine, so the daily plan rotated on a different day and the golden
+/// captures failed in CI.
+int dayNumber(DateTime day) => DateTime.utc(
+  day.year,
+  day.month,
+  day.day,
+).difference(DateTime.utc(1970)).inDays;
 
 class Activity {
   const Activity({
