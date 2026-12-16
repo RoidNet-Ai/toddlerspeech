@@ -33,7 +33,15 @@ void main() {
     await _loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
   });
 
-  final seed = SpeechState(
+  // The seeded words are demo data for the screenshots, so they follow the
+  // capture's language: an Arabic parent should not see English words on the
+  // progress screen. The app itself starts with no words at all.
+  const seedWords = {
+    'en': ['mama', 'ball', 'more', 'dog', 'up', 'water'],
+    'ar': ['ماما', 'بابا', 'ماء', 'حليب', 'لا', 'خلاص'],
+  };
+
+  SpeechState seedFor(String locale) => SpeechState(
     childName: 'Adam',
     birth: DateTime.now().subtract(const Duration(days: 430)),
     bilingual: true,
@@ -45,7 +53,7 @@ void main() {
     words: [
       for (var i = 0; i < 9; i++)
         LoggedWord(
-          word: ['mama', 'ball', 'more', 'dog', 'up', 'water'][i % 6],
+          word: seedWords[locale]![i % 6],
           day: dayNumber(DateTime.now()) - [0, 0, 1, 2, 2, 3, 4, 5, 6][i],
         ),
     ],
@@ -79,7 +87,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
-              speechProvider.overrideWith(() => _Seeded(seed)),
+              speechProvider.overrideWith(() => _Seeded(seedFor(locale))),
               languageProvider.overrideWith(() => _FixedLanguage(locale)),
               contentProvider.overrideWith((ref) async => content),
             ],

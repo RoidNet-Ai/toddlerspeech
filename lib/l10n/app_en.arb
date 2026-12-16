@@ -119,7 +119,7 @@
   "catColors": "Colours",
   "milestonesTitle": "Milestones",
   "milestonesIntro": "Tick what your child does already. Every child is different, and a late skill is not a diagnosis.",
-  "milestonesProgress": "{done} of {total} ticked",
+  "milestonesProgress": "{done} of {total} milestones ticked",
   "@milestonesProgress": {
     "placeholders": {
       "done": {
@@ -337,5 +337,41 @@
         "type": "num"
       }
     }
+  },
+  "wordsDaysAgo": "{n, plural, =0{today} =1{yesterday} other{{n} days ago}}",
+  "@wordsDaysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "wdSun": "S",
+  "@wdSun": {
+    "description": "single-letter weekday initial"
+  },
+  "wdMon": "M",
+  "@wdMon": {
+    "description": "single-letter weekday initial"
+  },
+  "wdTue": "T",
+  "@wdTue": {
+    "description": "single-letter weekday initial"
+  },
+  "wdWed": "W",
+  "@wdWed": {
+    "description": "single-letter weekday initial"
+  },
+  "wdThu": "T",
+  "@wdThu": {
+    "description": "single-letter weekday initial"
+  },
+  "wdFri": "F",
+  "@wdFri": {
+    "description": "single-letter weekday initial"
+  },
+  "wdSat": "S",
+  "@wdSat": {
+    "description": "single-letter weekday initial"
   }
 }

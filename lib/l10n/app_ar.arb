@@ -119,7 +119,7 @@
   "catColors": "الألوان",
   "milestonesTitle": "المراحل",
   "milestonesIntro": "علّم ما يفعله طفلك بالفعل. كل طفل مختلف، وتأخر مهارة ليس تشخيصاً.",
-  "milestonesProgress": "{done} من {total} مُعلَّمة",
+  "milestonesProgress": "{done} من {total} مرحلة مُعلَّمة",
   "@milestonesProgress": {
     "placeholders": {
       "done": {
@@ -337,5 +337,41 @@
         "type": "num"
       }
     }
+  },
+  "wordsDaysAgo": "{n, plural, =0{اليوم} =1{أمس} few{قبل {n} أيام} many{قبل {n} يوماً} other{قبل {n} يوم}}",
+  "@wordsDaysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "wdSun": "ح",
+  "@wdSun": {
+    "description": "single-letter weekday initial"
+  },
+  "wdMon": "ن",
+  "@wdMon": {
+    "description": "single-letter weekday initial"
+  },
+  "wdTue": "ث",
+  "@wdTue": {
+    "description": "single-letter weekday initial"
+  },
+  "wdWed": "ر",
+  "@wdWed": {
+    "description": "single-letter weekday initial"
+  },
+  "wdThu": "خ",
+  "@wdThu": {
+    "description": "single-letter weekday initial"
+  },
+  "wdFri": "ج",
+  "@wdFri": {
+    "description": "single-letter weekday initial"
+  },
+  "wdSat": "س",
+  "@wdSat": {
+    "description": "single-letter weekday initial"
   }
 }

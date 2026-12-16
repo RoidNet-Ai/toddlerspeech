@@ -542,7 +542,7 @@ abstract class AppLocalizations {
   /// No description provided for @milestonesProgress.
   ///
   /// In en, this message translates to:
-  /// **'{done} of {total} ticked'**
+  /// **'{done} of {total} milestones ticked'**
   String milestonesProgress(String done, String total);
 
   /// No description provided for @redFlagsCta.
@@ -1210,6 +1210,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your child\'s words'**
   String get wordsTitle;
+
+  /// No description provided for @wordsDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{today} =1{yesterday} other{{n} days ago}}'**
+  String wordsDaysAgo(num n);
+
+  /// single-letter weekday initial
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get wdSun;
+
+  /// single-letter weekday initial
+  ///
+  /// In en, this message translates to:
+  /// **'M'**
+  String get wdMon;
+
+  /// single-letter weekday initial
+  ///
+  /// In en, this message translates to:
+  /// **'T'**
+  String get wdTue;
+
+  /// single-letter weekday initial
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get wdWed;
+
+  /// single-letter weekday initial
+  ///
+  /// In en, this message translates to:
+  /// **'T'**
+  String get wdThu;
+
+  /// single-letter weekday initial
+  ///
+  /// In en, this message translates to:
+  /// **'F'**
+  String get wdFri;
+
+  /// single-letter weekday initial
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get wdSat;
 }
 
 class _AppLocalizationsDelegate

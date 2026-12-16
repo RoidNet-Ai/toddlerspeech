@@ -1544,7 +1544,11 @@ class ProgressPage extends ConsumerWidget {
     for (final n in week) {
       if (n > peak) peak = n;
     }
-    final labels = MaterialLocalizations.of(context).narrowWeekdays;
+    // Our own weekday initials. Flutter's Arabic narrow weekdays repeat a
+    // letter across Thursday and Friday, so two bars read as the same day.
+    final labels = <String>[
+      l.wdSun, l.wdMon, l.wdTue, l.wdWed, l.wdThu, l.wdFri, l.wdSat,
+    ];
     final total = content?.milestones.length ?? 0;
     return Scaffold(
       appBar: AppBar(title: Text(l.progressTitle)),
@@ -1599,7 +1603,7 @@ class ProgressPage extends ConsumerWidget {
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              labels[(now.weekday - 6 + i) % 7],
+                              labels[(now.add(Duration(days: i - 6)).weekday % 7)],
                               style: theme.textTheme.labelSmall,
                             ),
                           ],
@@ -1651,15 +1655,9 @@ class ProgressPage extends ConsumerWidget {
                         padding: const EdgeInsets.only(bottom: 8),
                         child: Row(
                           children: [
-                            Icon(
-                              Icons.chat_bubble_outline,
-                              size: 18,
-                              color: theme.colorScheme.primary,
-                            ),
-                            const SizedBox(width: 10),
                             Expanded(child: Text(w.word)),
                             Text(
-                              '${dayNumber(now) - w.day}d',
+                              l.wordsDaysAgo(dayNumber(now) - w.day),
                               style: theme.textTheme.labelSmall,
                             ),
                           ],

@@ -270,7 +270,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String milestonesProgress(String done, String total) {
-    return '$done of $total ticked';
+    return '$done of $total milestones ticked';
   }
 
   @override
@@ -717,4 +717,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wordsTitle => 'Your child\'s words';
+
+  @override
+  String wordsDaysAgo(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days ago',
+      one: 'yesterday',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wdSun => 'S';
+
+  @override
+  String get wdMon => 'M';
+
+  @override
+  String get wdTue => 'T';
+
+  @override
+  String get wdWed => 'W';
+
+  @override
+  String get wdThu => 'T';
+
+  @override
+  String get wdFri => 'F';
+
+  @override
+  String get wdSat => 'S';
 }
