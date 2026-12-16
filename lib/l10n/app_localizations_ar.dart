@@ -272,15 +272,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catColors => 'الألوان';
 
   @override
-  String get milestonesTitle => 'المراحل';
+  String get milestonesTitle => 'مهارات النطق واللغة';
 
   @override
   String get milestonesIntro =>
-      'علّم ما يفعله طفلك بالفعل. كل طفل مختلف، وتأخر مهارة ليس تشخيصاً.';
+      'حدِّد ما يفعله طفلك بالفعل. كل طفل مختلف، وتأخر مهارة ليس تشخيصاً.';
 
   @override
   String milestonesProgress(String done, String total) {
-    return '$done من $total مهارة مُعلَّمة';
+    return '$done من $total مهارة محدَّدة';
   }
 
   @override
@@ -590,7 +590,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activitiesTab => 'الأنشطة';
 
   @override
-  String get milestonesTab => 'المراحل';
+  String get milestonesTab => 'المهارات';
 
   @override
   String get wordsTab => 'الكلمات';
@@ -787,5 +787,5 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get milestonesSource =>
-      'منقولة بتصرف من قوائم فحص «Learn the Signs. Act Early.» الصادرة عن CDC، إصدار 2022.';
+      'منقولة بتصرف من قوائم فحص ⁦Learn the Signs. Act Early.⁩ الصادرة عن CDC، إصدار 2022.';
 }

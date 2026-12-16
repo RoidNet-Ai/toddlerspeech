@@ -117,9 +117,9 @@
   "catOutside": "الخارج",
   "catNumbers": "الأرقام",
   "catColors": "الألوان",
-  "milestonesTitle": "المراحل",
-  "milestonesIntro": "علّم ما يفعله طفلك بالفعل. كل طفل مختلف، وتأخر مهارة ليس تشخيصاً.",
-  "milestonesProgress": "{done} من {total} مهارة مُعلَّمة",
+  "milestonesTitle": "مهارات النطق واللغة",
+  "milestonesIntro": "حدِّد ما يفعله طفلك بالفعل. كل طفل مختلف، وتأخر مهارة ليس تشخيصاً.",
+  "milestonesProgress": "{done} من {total} مهارة محدَّدة",
   "@milestonesProgress": {
     "placeholders": {
       "done": {
@@ -255,7 +255,7 @@
   "termsNote": "تتجدد الاشتراكات تلقائياً حتى الإلغاء. يمكنك الإدارة أو الإلغاء من حساب المتجر.",
   "homeTab": "اليوم",
   "activitiesTab": "الأنشطة",
-  "milestonesTab": "المراحل",
+  "milestonesTab": "المهارات",
   "wordsTab": "الكلمات",
   "dayTipTitle": "نصيحة اليوم",
   "dayTipBody": "احكِ ما تفعله بجمل قصيرة. طفلك يحتاج أن يسمع الكلمات أثناء حدوث الفعل.",
@@ -374,5 +374,5 @@
   "@wdSat": {
     "description": "single-letter weekday initial"
   },
-  "milestonesSource": "منقولة بتصرف من قوائم فحص «Learn the Signs. Act Early.» الصادرة عن CDC، إصدار 2022."
+  "milestonesSource": "منقولة بتصرف من قوائم فحص ⁦Learn the Signs. Act Early.⁩ الصادرة عن CDC، إصدار 2022."
 }
