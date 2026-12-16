@@ -350,23 +350,23 @@
   "@wdSun": {
     "description": "single-letter weekday initial"
   },
-  "wdMon": "إثن",
+  "wdMon": "اثنين",
   "@wdMon": {
     "description": "single-letter weekday initial"
   },
-  "wdTue": "ثلا",
+  "wdTue": "ثلاثاء",
   "@wdTue": {
     "description": "single-letter weekday initial"
   },
-  "wdWed": "أرب",
+  "wdWed": "أربعاء",
   "@wdWed": {
     "description": "single-letter weekday initial"
   },
-  "wdThu": "خمي",
+  "wdThu": "خميس",
   "@wdThu": {
     "description": "single-letter weekday initial"
   },
-  "wdFri": "جمع",
+  "wdFri": "جمعة",
   "@wdFri": {
     "description": "single-letter weekday initial"
   },

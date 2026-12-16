@@ -768,19 +768,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wdSun => 'أحد';
 
   @override
-  String get wdMon => 'إثن';
+  String get wdMon => 'اثنين';
 
   @override
-  String get wdTue => 'ثلا';
+  String get wdTue => 'ثلاثاء';
 
   @override
-  String get wdWed => 'أرب';
+  String get wdWed => 'أربعاء';
 
   @override
-  String get wdThu => 'خمي';
+  String get wdThu => 'خميس';
 
   @override
-  String get wdFri => 'جمع';
+  String get wdFri => 'جمعة';
 
   @override
   String get wdSat => 'سبت';
