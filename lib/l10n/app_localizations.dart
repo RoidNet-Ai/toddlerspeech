@@ -1262,7 +1262,7 @@ abstract class AppLocalizations {
   /// No description provided for @milestonesSource.
   ///
   /// In en, this message translates to:
-  /// **'Paraphrased from the US CDC Learn the Signs. Act Early. checklists, 2022 revision.'**
+  /// **'Paraphrased from the CDC\'s \"Learn the Signs. Act Early.\" checklists, 2022 revision.'**
   String get milestonesSource;
 }
 

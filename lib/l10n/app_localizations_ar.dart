@@ -787,5 +787,5 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get milestonesSource =>
-      'منقولة بتصرف من قوائم فحص CDC الأمريكية «Learn the Signs. Act Early.»، إصدار 2022.';
+      'منقولة بتصرف من قوائم فحص «Learn the Signs. Act Early.» الصادرة عن CDC، إصدار 2022.';
 }

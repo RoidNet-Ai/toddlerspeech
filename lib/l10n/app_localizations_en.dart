@@ -753,5 +753,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get milestonesSource =>
-      'Paraphrased from the US CDC Learn the Signs. Act Early. checklists, 2022 revision.';
+      'Paraphrased from the CDC\'s \"Learn the Signs. Act Early.\" checklists, 2022 revision.';
 }
