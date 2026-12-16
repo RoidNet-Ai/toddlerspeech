@@ -48,6 +48,7 @@ class ActivityArt extends StatelessWidget {
 /// Card icon names that have a drawn picture, with the names that mean the
 /// same thing folded onto them.
 const _aliases = <String, String>{
+  'nappy': 'nappy', 'speaking': 'speaking',
   'food': 'food', 'snack': 'food', 'lunch': 'food', 'chew': 'food',
   'eat': 'food', 'plate': 'plate', 'clear': 'plate', 'wash-up': 'plate',
   'table': 'plate', 'spoon': 'spoon', 'drink': 'cup', 'cup': 'cup',
@@ -631,6 +632,25 @@ class _ArtPainter extends CustomPainter {
             ..color = ink,
         );
         break;
+      case 'speaking':
+        canvas.drawCircle(Offset(w * .38, h * .52), w * .2, Paint()..color = accent);
+        canvas.drawCircle(Offset(w * .32, h * .48), w * .022, Paint()..color = Colors.white);
+        canvas.drawCircle(Offset(w * .44, h * .48), w * .022, Paint()..color = Colors.white);
+        final bubble = RRect.fromRectAndRadius(
+          Rect.fromLTWH(w * .58, h * .24, w * .3, h * .2),
+          Radius.circular(w * .07),
+        );
+        canvas.drawRRect(bubble, Paint()..color = accent);
+        canvas.drawLine(
+          Offset(w * .62, h * .44),
+          Offset(w * .58, h * .54),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 5
+            ..strokeCap = StrokeCap.round
+            ..color = accent,
+        );
+        break;
       default:
         canvas.drawCircle(Offset(w * .5, h * .5), w * .3, _line);
     }
@@ -641,43 +661,90 @@ class _ArtPainter extends CustomPainter {
       old.kind != kind || old.ink != ink || old.accent != accent;
 }
 
-/// The picture for an activity, from the words in its title. Anything not
-/// matched falls back to a picture for its language goal, so every activity
-/// still shows something about what it is asking for.
+/// The picture for an activity, taken from the words in its own title.
+///
+/// Word to picture, one entry per word: a group of synonyms would let a word
+/// like "change" pull in the wrong object. Anything with no true picture falls
+/// back to the language-goal picture, which is always a speaking face or a
+/// listening ear rather than a wrong object.
 String artForActivity(String title, String goal) {
-  // Whole words only: "nap" must not match inside "nappy".
-  final t = title.toLowerCase().split(RegExp(r'[^a-z]+')).where((w) => w.isNotEmpty).toSet();
-  const words = <String, List<String>>{
-    'towel': ['bath', 'wash', 'shower', 'water', 'splash'],
-    'book': ['book', 'story', 'read', 'page', 'rhyme'],
-    'cup': ['drink', 'water', 'cup', 'milk', 'juice'],
-    'plate': ['eat', 'food', 'meal', 'breakfast', 'lunch', 'dinner', 'spoon', 'bite'],
-    'bed': ['bed', 'sleep', 'nap', 'lie', 'pillow', 'blanket'],
-    'shoe': ['shoe', 'sock', 'walk', 'step', 'feet'],
-    'shirt': ['dress', 'shirt', 'clothes', 'coat', 'nappy', 'change'],
-    'toy': ['ball', 'toy', 'block', 'play', 'game', 'puzzle', 'stack'],
-    'car': ['car', 'bus', 'street', 'outside', 'push', 'walk'],
-    'music': ['song', 'sing', 'music', 'hum', 'rhyme'],
-    'face': ['face', 'smile', 'look', 'eye', 'mouth', 'kiss'],
-    'hands': ['hand', 'touch', 'hold', 'clap', 'point'],
-    'ear': ['sound', 'hear', 'listen', 'noise', 'voice'],
-    'talk': ['talk', 'say', 'word', 'name', 'ask', 'answer', 'chat'],
-    'clock': ['wait', 'pause', 'time', 'minute', 'turn'],
-    'star': ['praise', 'good', 'well done', 'star'],
+  final tokens = title
+      .toLowerCase()
+      .split(RegExp(r'[^a-z]+'))
+      .where((w) => w.isNotEmpty)
+      .toSet();
+  const byWord = <String, String>{
+    'bath': 'towel', 'bathing': 'towel', 'wash': 'hands', 'washing': 'hands',
+    'shower': 'towel', 'water': 'cup', 'splash': 'towel', 'splashing': 'towel',
+    'book': 'book', 'books': 'book', 'story': 'book', 'stories': 'book',
+    'read': 'book', 'reading': 'book', 'page': 'book', 'rhyme': 'music',
+    'rhymes': 'music', 'nursery': 'music', 'song': 'music', 'songs': 'music',
+    'sing': 'music', 'singing': 'music', 'hum': 'music', 'humming': 'music',
+    'drink': 'cup', 'drinking': 'cup', 'cup': 'cup', 'milk': 'cup', 'juice': 'cup',
+    'eat': 'plate', 'eating': 'plate', 'food': 'plate', 'meal': 'plate',
+    'breakfast': 'plate', 'lunch': 'plate', 'dinner': 'plate', 'spoon': 'spoon',
+    'bite': 'plate', 'bites': 'plate', 'snack': 'plate',
+    'bed': 'bed', 'sleep': 'moon', 'sleeping': 'moon', 'nap': 'bed',
+    'pillow': 'bed', 'blanket': 'bed', 'cot': 'bed', 'crib': 'bed',
+    'shoe': 'shoe', 'shoes': 'shoe', 'sock': 'shoe', 'socks': 'shoe',
+    'walk': 'shoe', 'walking': 'shoe', 'feet': 'shoe', 'foot': 'shoe',
+    'nappy': 'nappy', 'nappies': 'nappy', 'diaper': 'nappy', 'change': 'nappy',
+    'changing': 'nappy', 'dress': 'shirt', 'dressing': 'shirt',
+    'shirt': 'shirt', 'clothes': 'shirt', 'coat': 'shirt', 'hat': 'shirt',
+    'ball': 'toy', 'balls': 'toy', 'toy': 'toy', 'toys': 'toy',
+    'block': 'toy', 'blocks': 'toy', 'play': 'toy', 'playing': 'toy',
+    'game': 'toy', 'games': 'toy', 'puzzle': 'toy', 'stack': 'toy',
+    'stacking': 'toy', 'car': 'car', 'cars': 'car', 'bus': 'car',
+    'street': 'car', 'outside': 'sun', 'push': 'car', 'pushing': 'car',
+    'face': 'face', 'smile': 'face', 'smiling': 'face', 'look': 'face',
+    'looking': 'face', 'eye': 'eye', 'eyes': 'eye', 'mouth': 'face',
+    'kiss': 'face', 'kissing': 'face', 'mirror': 'eye',
+    'hand': 'hands', 'hands': 'hands', 'touch': 'hands', 'touching': 'hands',
+    'hold': 'hands', 'holding': 'hands', 'clap': 'hands', 'clapping': 'hands',
+    'point': 'hands', 'pointing': 'hands', 'finger': 'hands',
+    'sound': 'ear', 'sounds': 'ear', 'hear': 'ear', 'hearing': 'ear',
+    'listen': 'ear', 'listening': 'ear', 'noise': 'ear', 'voice': 'ear',
+    'talk': 'speaking', 'talking': 'speaking', 'say': 'speaking',
+    'saying': 'speaking', 'word': 'speaking', 'words': 'speaking',
+    'name': 'speaking', 'names': 'speaking', 'ask': 'speaking',
+    'asking': 'speaking', 'answer': 'speaking', 'answering': 'speaking',
+    'chat': 'speaking', 'chatting': 'speaking', 'conversation': 'speaking',
+    'wait': 'clock', 'waiting': 'clock', 'pause': 'clock', 'pausing': 'clock',
+    'time': 'clock', 'minute': 'clock', 'minutes': 'clock', 'turn': 'clock',
+    'turns': 'clock', 'taking': 'clock', 'star': 'star', 'praise': 'star',
+    'praising': 'star',
   };
-  for (final entry in words.entries) {
-    for (final w in entry.value) {
-      if (t.contains(w)) return entry.key;
-    }
+  // Words that are about talking win first: "Tummy time chat" is a talking
+  // activity that happens to mention time, not a clock. Then the object words,
+  // and time words last.
+  const talking = {
+    'talk', 'talking', 'chat', 'chatting', 'say', 'saying', 'word', 'words',
+    'name', 'naming', 'ask', 'asking', 'answer', 'answering', 'conversation',
+    'whisper', 'whispering', 'describe', 'describing', 'narrate', 'narrating',
+    'explain', 'explaining', 'repeat', 'repeating', 'tell', 'telling',
+  };
+  const time = {
+    'wait', 'waiting', 'pause', 'pausing', 'time', 'minute', 'minutes',
+    'turn', 'turns', 'taking',
+  };
+  for (final t in tokens) {
+    if (talking.contains(t)) return 'speaking';
+  }
+  for (final t in tokens) {
+    final hit = byWord[t];
+    if (hit != null && !time.contains(t)) return hit;
+  }
+  for (final t in tokens) {
+    if (time.contains(t)) return 'clock';
   }
   return const {
     'listening': 'ear',
     'understanding': 'face',
-    'firstwords': 'talk',
-    'sounds': 'music',
-    'phrases': 'talk',
-    'conversation': 'talk',
-    'bilingual': 'book',
+    'firstwords': 'speaking',
+    'sounds': 'speaking',
+    'phrases': 'speaking',
+    'conversation': 'speaking',
+    'bilingual': 'speaking',
   }[goal] ??
-      'talk';
+      'speaking';
 }

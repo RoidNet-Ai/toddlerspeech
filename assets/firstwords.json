@@ -994,6 +994,198 @@
    "cat": "actions",
    "en": "dance",
    "ar": "ارقص"
+  },
+  {
+   "id": "w161",
+   "cat": "people",
+   "en": "sister",
+   "ar": "أخت"
+  },
+  {
+   "id": "w162",
+   "cat": "people",
+   "en": "brother",
+   "ar": "أخ"
+  },
+  {
+   "id": "w163",
+   "cat": "people",
+   "en": "teacher",
+   "ar": "معلمة"
+  },
+  {
+   "id": "w164",
+   "cat": "people",
+   "en": "doctor",
+   "ar": "دكتور"
+  },
+  {
+   "id": "w165",
+   "cat": "people",
+   "en": "friend",
+   "ar": "صاحب"
+  },
+  {
+   "id": "w166",
+   "cat": "body",
+   "en": "tongue",
+   "ar": "لسان"
+  },
+  {
+   "id": "w167",
+   "cat": "body",
+   "en": "leg",
+   "ar": "رجل"
+  },
+  {
+   "id": "w168",
+   "cat": "body",
+   "en": "finger",
+   "ar": "صبع"
+  },
+  {
+   "id": "w169",
+   "cat": "body",
+   "en": "knee",
+   "ar": "ركبة"
+  },
+  {
+   "id": "w170",
+   "cat": "body",
+   "en": "back",
+   "ar": "ظهر"
+  },
+  {
+   "id": "w171",
+   "cat": "food",
+   "en": "orange",
+   "ar": "برتقال"
+  },
+  {
+   "id": "w172",
+   "cat": "food",
+   "en": "chicken",
+   "ar": "دجاج"
+  },
+  {
+   "id": "w173",
+   "cat": "food",
+   "en": "biscuit",
+   "ar": "بسكوت"
+  },
+  {
+   "id": "w174",
+   "cat": "food",
+   "en": "sweets",
+   "ar": "حلو"
+  },
+  {
+   "id": "w175",
+   "cat": "animals",
+   "en": "monkey",
+   "ar": "قرد"
+  },
+  {
+   "id": "w176",
+   "cat": "toys",
+   "en": "bubbles",
+   "ar": "فقاعات"
+  },
+  {
+   "id": "w177",
+   "cat": "toys",
+   "en": "swing",
+   "ar": "مرجيحة"
+  },
+  {
+   "id": "w178",
+   "cat": "home",
+   "en": "window",
+   "ar": "شباك"
+  },
+  {
+   "id": "w179",
+   "cat": "home",
+   "en": "plate",
+   "ar": "صحن"
+  },
+  {
+   "id": "w180",
+   "cat": "home",
+   "en": "nappy",
+   "ar": "حفاض"
+  },
+  {
+   "id": "w181",
+   "cat": "home",
+   "en": "clock",
+   "ar": "ساعة"
+  },
+  {
+   "id": "w182",
+   "cat": "outside",
+   "en": "sand",
+   "ar": "رمل"
+  },
+  {
+   "id": "w183",
+   "cat": "actions",
+   "en": "stand",
+   "ar": "اقف"
+  },
+  {
+   "id": "w184",
+   "cat": "actions",
+   "en": "hold",
+   "ar": "امسك"
+  },
+  {
+   "id": "w185",
+   "cat": "actions",
+   "en": "listen",
+   "ar": "اسمع"
+  },
+  {
+   "id": "w186",
+   "cat": "colors",
+   "en": "pink",
+   "ar": "وردي"
+  },
+  {
+   "id": "w187",
+   "cat": "colors",
+   "en": "brown",
+   "ar": "بني"
+  },
+  {
+   "id": "w188",
+   "cat": "numbers",
+   "en": "six",
+   "ar": "ستة"
+  },
+  {
+   "id": "w189",
+   "cat": "numbers",
+   "en": "seven",
+   "ar": "سبعة"
+  },
+  {
+   "id": "w190",
+   "cat": "numbers",
+   "en": "eight",
+   "ar": "ثمانية"
+  },
+  {
+   "id": "w191",
+   "cat": "numbers",
+   "en": "nine",
+   "ar": "تسعة"
+  },
+  {
+   "id": "w192",
+   "cat": "numbers",
+   "en": "ten",
+   "ar": "عشرة"
   }
  ]
 }

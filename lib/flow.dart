@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// One step per screen, with the progress line always at the top.
+/// One step per screen, with the progress line always at the top and the
+/// buttons always at the bottom.
 ///
 /// The activity page used to print the why, the three steps and the tip as one
 /// long page. A parent reading it one-handed while holding a toddler needs one
@@ -37,55 +38,75 @@ class StepFlow extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+        child: Column(
           children: [
-            Row(
-              children: [
-                // Counter at the start of the reading direction, forced
-                // left-to-right so "2 / 5" never reads "5 / 2" in Arabic.
-                Text(
-                  '$done / $total',
-                  textDirection: TextDirection.ltr,
-                  style: theme.textTheme.labelLarge!.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
-                    child: LinearProgressIndicator(
-                      value: done / total,
-                      minHeight: 6,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              child: Row(
+                children: [
+                  // Counter at the start of the reading direction, forced
+                  // left-to-right so "2 / 5" never reads "5 / 2" in Arabic.
+                  Text(
+                    '$done / $total',
+                    textDirection: TextDirection.ltr,
+                    style: theme.textTheme.labelLarge!.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: LinearProgressIndicator(
+                        value: done / total,
+                        minHeight: 6,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 20),
-            child,
-            const SizedBox(height: 24),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: onBack,
-                    child: Text(
-                      MaterialLocalizations.of(context).backButtonTooltip,
+            // The content fills the space between the progress line and the
+            // buttons and sits in the middle of it, so no hole is left above
+            // the buttons or under them.
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, box) => SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: (box.maxHeight - 32).clamp(0, double.infinity),
+                    ),
+                    child: Center(child: child),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: onBack,
+                      child: Text(
+                        MaterialLocalizations.of(context).backButtonTooltip,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  flex: 2,
-                  child: FilledButton(
-                    onPressed: onNext,
-                    child: Text(isLast ? (finishLabel ?? nextLabel) : nextLabel),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    flex: 2,
+                    child: FilledButton(
+                      onPressed: onNext,
+                      child: Text(
+                        isLast ? (finishLabel ?? nextLabel) : nextLabel,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
