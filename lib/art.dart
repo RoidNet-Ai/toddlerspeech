@@ -48,7 +48,10 @@ class ActivityArt extends StatelessWidget {
 /// Card icon names that have a drawn picture, with the names that mean the
 /// same thing folded onto them.
 const _aliases = <String, String>{
-  'nappy': 'nappy', 'speaking': 'speaking',
+  // 'face' is the name artForActivity's goal fallback uses, so it needs an
+  // entry here: without one an activity with no picture word drew a blank
+  // ring instead of a face.
+  'face': 'face', 'nappy': 'nappy', 'speaking': 'speaking',
   'food': 'food', 'snack': 'food', 'lunch': 'food', 'chew': 'food',
   'eat': 'food', 'plate': 'plate', 'clear': 'plate', 'wash-up': 'plate',
   'table': 'plate', 'spoon': 'spoon', 'drink': 'cup', 'cup': 'cup',
@@ -101,11 +104,16 @@ class _ArtPainter extends CustomPainter {
   final String kind;
   final Color ink, accent;
 
+  /// Every drawing was laid out for a 132-pixel icon. Strokes and dots are
+  /// multiplied by this so the same picture still reads at hero size: at
+  /// 132 the face has 2.6-pixel eyes, at 300 they are six.
+  double _k = 1;
+
   // Silhouette style: every line is painted in the fill colour and a little
   // wider, so shapes read as solid blocks rather than outlines.
   Paint get _line => Paint()
     ..style = PaintingStyle.stroke
-    ..strokeWidth = 4.6
+    ..strokeWidth = 4.6 * _k
     ..strokeCap = StrokeCap.round
     ..strokeJoin = StrokeJoin.round
     ..color = accent;
@@ -115,6 +123,7 @@ class _ArtPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
+    _k = size.shortestSide / 132;
     switch (kind) {
       case 'food':
         canvas.drawCircle(Offset(w * .5, h * .5), w * .3, _fill);
@@ -492,14 +501,20 @@ class _ArtPainter extends CustomPainter {
       case 'face':
         canvas.drawCircle(Offset(w * .5, h * .5), w * .3, _fill);
         canvas.drawCircle(Offset(w * .5, h * .5), w * .3, _line);
-        canvas.drawCircle(Offset(w * .4, h * .44), 2.6, Paint()..color = ink);
-        canvas.drawCircle(Offset(w * .6, h * .44), 2.6, Paint()..color = ink);
+        canvas.drawCircle(Offset(w * .4, h * .44), 2.6 * _k, Paint()..color = ink);
+        canvas.drawCircle(Offset(w * .6, h * .44), 2.6 * _k, Paint()..color = ink);
+        // The mouth is drawn in ink, not the fill colour: on a filled disc a
+        // same-colour smile disappears and the face reads as a plain blob.
         canvas.drawArc(
           Rect.fromCircle(center: Offset(w * .5, h * .5), radius: w * .16),
           0.5,
           2.1,
           false,
-          _line,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 4.6 * _k
+            ..strokeCap = StrokeCap.round
+            ..color = ink,
         );
         break;
       case 'family':
@@ -627,7 +642,7 @@ class _ArtPainter extends CustomPainter {
           Offset(w * .42, h * .38),
           Paint()
             ..style = PaintingStyle.stroke
-            ..strokeWidth = 4.6
+            ..strokeWidth = 4.6 * _k
             ..strokeCap = StrokeCap.round
             ..color = ink,
         );
@@ -646,7 +661,7 @@ class _ArtPainter extends CustomPainter {
           Offset(w * .58, h * .54),
           Paint()
             ..style = PaintingStyle.stroke
-            ..strokeWidth = 5
+            ..strokeWidth = 5 * _k
             ..strokeCap = StrokeCap.round
             ..color = accent,
         );

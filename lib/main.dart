@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -930,25 +931,25 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
     ).any((a) => a.id == widget.id);
     final locked = !unlocked && !freeToday;
 
+    final artName = artForActivity(activity.title['en']!, activity.goal);
+
     final screens = <Widget>[
+      // What the activity is: one column. The picture takes every pixel the
+      // words below it do not need, so the upper part of the screen is a
+      // picture instead of a hole, and the why card sits right above the
+      // button.
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Center(
-            child: ActivityArt(
-              name: artForActivity(activity.title['en']!, activity.goal),
-              size: 132,
-              color: theme.colorScheme.primary,
-            ),
-          ),
-          const SizedBox(height: 16),
+          Expanded(child: _PicturePanel(name: artName, artSide: .62)),
+          const SizedBox(height: 14),
           Text(
             activity.titleIn(locale),
             style: theme.textTheme.headlineMedium!.copyWith(
               fontWeight: FontWeight.w800,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           Text(
             '${bandLabel(context, activity.band)} · '
             '${l.activityMinutes('${activity.minutes}')}',
@@ -956,10 +957,12 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
           _Section(title: l.activityWhy, body: activity.whyIn(locale)),
         ],
       ),
+      // One instruction per screen, at reading size, and the picture fills
+      // the space the sentence leaves rather than a band of nothing.
       for (final (i, step) in activity.stepsIn(locale).indexed)
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -970,12 +973,12 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CircleAvatar(
-                  radius: 18,
+                  radius: 22,
                   backgroundColor: theme.colorScheme.primary,
                   child: Text(
                     '${i + 1}',
@@ -989,18 +992,23 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
                 Expanded(
                   child: Text(
                     step,
-                    style: theme.textTheme.titleLarge!.copyWith(height: 1.4),
+                    style: theme.textTheme.headlineSmall!.copyWith(
+                      height: 1.3,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
             ),
+            const SizedBox(height: 18),
+            Expanded(child: _PicturePanel(name: artName, artSide: .46)),
           ],
         ),
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _Section(title: l.activityTip, body: activity.tipIn(locale)),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           if (locked) ...[
             Text(l.lockedBody('${content.inBand(activity.band).length}')),
             const SizedBox(height: 12),
@@ -1021,6 +1029,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
               ),
             ),
           const SizedBox(height: 12),
+          Expanded(child: _PicturePanel(name: artName, artSide: .42)),
           const NativeAdCard(),
         ],
       ),
@@ -1035,6 +1044,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
       total: screens.length,
       nextLabel: l.nextStep,
       isLast: last,
+      fill: true,
       finishLabel: finished ? l.markDone : l.done,
       onBack: i == 0 ? null : () => setState(() => _step = i - 1),
       onNext: () {
@@ -1048,6 +1058,46 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
         Navigator.of(context).maybePop();
       },
       child: screens[i],
+    );
+  }
+}
+
+/// A tinted field with the activity's own picture inside it.
+///
+/// The panel fills whatever height its parent gives it, so a screen with a
+/// short sentence shows a big picture and a screen with a long one shows a
+/// smaller picture, and neither leaves a band of nothing above or below.
+class _PicturePanel extends StatelessWidget {
+  const _PicturePanel({required this.name, required this.artSide});
+
+  final String name;
+
+  /// The drawing's size as a share of the panel's shorter side.
+  final double artSide;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final side = math.min(box.maxWidth, box.maxHeight);
+        return SizedBox(
+          width: box.maxWidth,
+          height: box.maxHeight,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primary.withValues(alpha: .09),
+              borderRadius: BorderRadius.circular(28),
+            ),
+            child: Center(
+              child: ActivityArt(
+                name: name,
+                size: (side * artSide).clamp(0.0, 320.0),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

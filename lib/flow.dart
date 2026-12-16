@@ -19,6 +19,7 @@ class StepFlow extends StatelessWidget {
     required this.nextLabel,
     this.isLast = false,
     this.finishLabel,
+    this.fill = false,
   });
 
   final String title;
@@ -30,6 +31,12 @@ class StepFlow extends StatelessWidget {
   final String nextLabel;
   final bool isLast;
   final String? finishLabel;
+
+  /// When true the screen's own column owns the height between the progress
+  /// line and the buttons, so its picture can grow into the free space. The
+  /// alternative, centring a short column in that space, is what left a hole
+  /// above the picture and another under the why card.
+  final bool fill;
 
   @override
   Widget build(BuildContext context) {
@@ -68,20 +75,28 @@ class StepFlow extends StatelessWidget {
               ),
             ),
             // The content fills the space between the progress line and the
-            // buttons and sits in the middle of it, so no hole is left above
-            // the buttons or under them.
+            // buttons. A filling screen stretches to that space; a step screen
+            // scrolls when its text is long.
             Expanded(
-              child: LayoutBuilder(
-                builder: (context, box) => SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: (box.maxHeight - 32).clamp(0, double.infinity),
+              child: fill
+                  ? Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+                      child: child,
+                    )
+                  : LayoutBuilder(
+                      builder: (context, box) => SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: (box.maxHeight - 32).clamp(
+                              0,
+                              double.infinity,
+                            ),
+                          ),
+                          child: Center(child: child),
+                        ),
+                      ),
                     ),
-                    child: Center(child: child),
-                  ),
-                ),
-              ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
