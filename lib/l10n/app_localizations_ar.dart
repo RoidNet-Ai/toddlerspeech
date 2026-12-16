@@ -786,8 +786,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wdSat => 'سبت';
 
   @override
-  String get milestonesSource =>
-      'منقولة بتصرف من قوائم فحص CDC لعام 2022 (برنامج ⁦Learn the Signs. Act Early.⁩)';
+  String get milestonesSource => 'منقولة بتصرف من قوائم فحص CDC لعام 2022';
 
   @override
   String get upgradeTitle => 'ترقية';
