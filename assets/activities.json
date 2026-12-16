@@ -1012,6 +1012,161 @@
       "id": "a231"
     },
     {
+      "band": "b0_6",
+      "goal": "firstwords",
+      "min": 2,
+      "art": "talk",
+      "title": {
+        "en": "One name for each of us",
+        "ar": "اسم لكل واحد منا"
+      },
+      "why": {
+        "en": "A baby learns a name for a person before a name for a thing.",
+        "ar": "يتعلم الطفل اسم الشخص قبل اسم الشيء."
+      },
+      "steps": {
+        "en": [
+          "Hold them and say your name slowly.",
+          "Wait, then say it once more.",
+          "Pass them over and let the other parent say theirs."
+        ],
+        "ar": [
+          "احمله وقل اسمك ببطء.",
+          "انتظر، ثم قل اسمك مرة أخرى.",
+          "مرّره للآخر ليقل اسمه."
+        ]
+      },
+      "tip": {
+        "en": "One name per person, never a nickname as well.",
+        "ar": "اسم واحد لكل شخص، بلا كنية إضافية."
+      },
+      "id": "a400"
+    },
+    {
+      "band": "b0_6",
+      "goal": "firstwords",
+      "min": 2,
+      "art": "hand",
+      "title": {
+        "en": "Hand, every time they reach",
+        "ar": "يد، في كل مرة يمدّ"
+      },
+      "why": {
+        "en": "A word said at the moment a baby reaches has a body to attach to.",
+        "ar": "الكلمة تُقال لحظة مدّ الطفل لها جسم تتعلق به."
+      },
+      "steps": {
+        "en": [
+          "When they reach for you, say hand.",
+          "Take their hand and say it again.",
+          "Say the same word at every reach this week."
+        ],
+        "ar": [
+          "حين يمد يده إليك، قل: يد.",
+          "خذ يده وقلها مرة أخرى.",
+          "قل الكلمة نفسها في كل مدّ هذا الأسبوع."
+        ]
+      },
+      "tip": {
+        "en": "One word a week is the right speed for a baby.",
+        "ar": "كلمة واحدة في الأسبوع هي السرعة المناسبة للطفل."
+      },
+      "id": "a401"
+    },
+    {
+      "band": "b0_6",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "teddy",
+      "title": {
+        "en": "The teddy has a name",
+        "ar": "للدبدوب اسم"
+      },
+      "why": {
+        "en": "A toy with a name gets talked about, and talk is the lesson.",
+        "ar": "اللعبة التي لها اسم تُذكر كثيراً، والذكر هو الدرس."
+      },
+      "steps": {
+        "en": [
+          "Give the teddy a simple name.",
+          "Say the name every time you pick it up.",
+          "Hold it close and say the name twice."
+        ],
+        "ar": [
+          "أعطِ الدبدوب اسماً بسيطاً.",
+          "قل الاسم في كل مرة ترفعه.",
+          "احمله قريباً وقل الاسم مرتين."
+        ]
+      },
+      "tip": {
+        "en": "The same name forever, not a new one each day.",
+        "ar": "الاسم نفسه دائماً، لا اسم جديد كل يوم."
+      },
+      "id": "a402"
+    },
+    {
+      "band": "b0_6",
+      "goal": "firstwords",
+      "min": 2,
+      "art": "duck",
+      "title": {
+        "en": "Duck, in the bath",
+        "ar": "بطة، في الحمام"
+      },
+      "why": {
+        "en": "The same object in the same place every night gives a word a home.",
+        "ar": "الشيء نفسه في المكان نفسه كل ليلة يمنح الكلمة بيتاً."
+      },
+      "steps": {
+        "en": [
+          "Put the duck in the water and say duck.",
+          "Squeeze it once and say duck again.",
+          "Take it out and say bye-bye, duck."
+        ],
+        "ar": [
+          "ضع البطة في الماء وقل: بطة.",
+          "اضغطها مرة وقل: بطة، مرة أخرى.",
+          "أخرجها وقل: وداعاً يا بطة."
+        ]
+      },
+      "tip": {
+        "en": "One toy, one word, every bath.",
+        "ar": "لعبة واحدة، كلمة واحدة، في كل حمام."
+      },
+      "id": "a403"
+    },
+    {
+      "band": "b0_6",
+      "goal": "firstwords",
+      "min": 2,
+      "art": "ball",
+      "title": {
+        "en": "Ball, rolled back",
+        "ar": "كرة، تعود إليك"
+      },
+      "why": {
+        "en": "A game that returns gives a baby a reason to try the word again.",
+        "ar": "لعبة ترجع تعطي الطفل سبباً لمحاولة الكلمة مرة أخرى."
+      },
+      "steps": {
+        "en": [
+          "Roll the ball slowly to them and say ball.",
+          "Wait for any sound or look.",
+          "Roll it back and say ball again."
+        ],
+        "ar": [
+          "دحرج الكرة ببطء إليه وقل: كرة.",
+          "انتظر أي صوت أو نظرة.",
+          "أعد دحرجتها وقل: كرة، مرة أخرى."
+        ]
+      },
+      "tip": {
+        "en": "Slow rolls only; a fast ball ends the turn.",
+        "ar": "دحرجة بطيئة فقط؛ الكرة السريعة تنهي الدور."
+      },
+      "id": "a404"
+    },
+    {
       "id": "a008",
       "band": "b0_6",
       "goal": "sounds",
@@ -1471,7 +1626,7 @@
         ]
       },
       "tip": {
-        "en": "Leave for ten seconds and come back, so goodbye can be practised safely.",
+        "en": "Leave for ten seconds and come back, so goodbye can be practiced safely.",
         "ar": "اخرج عشر ثوانٍ ثم ارجع، ليتدرب على الوداع بأمان."
       },
       "id": "a218"
@@ -1661,6 +1816,99 @@
         "ar": "الترتيب نفسه دائماً، ليكون الزوج سهل السماع."
       },
       "id": "a224"
+    },
+    {
+      "band": "b0_6",
+      "goal": "bilingual",
+      "min": 2,
+      "art": "blanket",
+      "title": {
+        "en": "The goodnight word in two languages",
+        "ar": "كلمة التصبيح بلغتين"
+      },
+      "why": {
+        "en": "One word at the same calm moment every night is the gentlest bilingual lesson.",
+        "ar": "كلمة واحدة في نفس اللحظة الهادئة كل ليلة ألطف درس ثنائي اللغة."
+      },
+      "steps": {
+        "en": [
+          "Say goodnight in one language as you lay them down.",
+          "Say it in the other language straight after.",
+          "Keep the same pair every night."
+        ],
+        "ar": [
+          "قل تصبح على خير بلغة وأنت تضجعه.",
+          "قلها باللغة الأخرى بعدها مباشرة.",
+          "أبقِ الزوج نفسه كل ليلة."
+        ]
+      },
+      "tip": {
+        "en": "The same two words, in the same order, at the same moment.",
+        "ar": "نفس الكلمتين، بنفس الترتيب، في نفس اللحظة."
+      },
+      "id": "a413"
+    },
+    {
+      "band": "b0_6",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "nappy",
+      "title": {
+        "en": "Two languages at diaper time",
+        "ar": "لغتان في تغيير الحفاض"
+      },
+      "why": {
+        "en": "A routine that happens ten times a day is the cheapest place to run two languages.",
+        "ar": "روتين يتكرر عشر مرات يومياً أرخص مكان لتشغيل لغتين."
+      },
+      "steps": {
+        "en": [
+          "Name diaper and up in one language.",
+          "Name the same two in the other language.",
+          "Use the same pair at every change."
+        ],
+        "ar": [
+          "سمِّ الحفاض وكلمة فوق بلغة.",
+          "سمِّ الكلمتين نفسيهما باللغة الأخرى.",
+          "استخدم الزوج نفسه في كل تغيير."
+        ]
+      },
+      "tip": {
+        "en": "Two words, both languages, every change, no exceptions.",
+        "ar": "كلمتان، باللغتين، في كل تغيير، بلا استثناء."
+      },
+      "id": "a414"
+    },
+    {
+      "band": "b0_6",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "moon",
+      "title": {
+        "en": "One line each of the lullaby",
+        "ar": "سطر لكل لغة في التهويدة"
+      },
+      "why": {
+        "en": "A lullaby sung in two languages at the same calm moment needs no teaching.",
+        "ar": "تهويدة تُغنّى بلغتين في نفس اللحظة الهادئة لا تحتاج تعليماً."
+      },
+      "steps": {
+        "en": [
+          "Sing the first line in one language.",
+          "Sing the next line in the other language.",
+          "Keep the same two lines every night."
+        ],
+        "ar": [
+          "غنِّ السطر الأول بلغة.",
+          "غنِّ السطر التالي باللغة الأخرى.",
+          "أبقِ السطرين نفسيهما كل ليلة."
+        ]
+      },
+      "tip": {
+        "en": "Two lines only; the tune carries the second language.",
+        "ar": "سطران فقط؛ النغمة تحمل اللغة الثانية."
+      },
+      "id": "a415"
     },
     {
       "id": "a023",
@@ -3253,7 +3501,7 @@
         "ar": "أعضاء الجسم باللغتين"
       },
       "why": {
-        "en": "Body parts are always present, so they can be practised in both languages anywhere.",
+        "en": "Body parts are always present, so they can be practiced in both languages anywhere.",
         "ar": "أعضاء الجسم حاضرة دائماً، فيمكن التدرب عليها باللغتين في أي مكان."
       },
       "steps": {
@@ -3304,6 +3552,130 @@
         "ar": "كلمتان في الليلة عمل أسبوع."
       },
       "id": "a399"
+    },
+    {
+      "band": "b6_12",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "jar",
+      "title": {
+        "en": "Two languages in the kitchen",
+        "ar": "لغتان في المطبخ"
+      },
+      "why": {
+        "en": "A kitchen has the same few objects every day, in both languages.",
+        "ar": "في المطبخ الأشياء القليلة نفسها كل يوم، باللغتين."
+      },
+      "steps": {
+        "en": [
+          "Hold up a spoon and name it in one language.",
+          "Name it in the other language.",
+          "Keep three kitchen words all week."
+        ],
+        "ar": [
+          "ارفع ملعقة وسمِّها بلغة.",
+          "سمِّها باللغة الأخرى.",
+          "أبقِ ثلاث كلمات مطبخ طول الأسبوع."
+        ]
+      },
+      "tip": {
+        "en": "Same three objects, both languages, every day.",
+        "ar": "نفس الأشياء الثلاثة، باللغتين، كل يوم."
+      },
+      "id": "a410"
+    },
+    {
+      "band": "b6_12",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "door",
+      "title": {
+        "en": "Two languages at the door",
+        "ar": "لغتان عند الباب"
+      },
+      "why": {
+        "en": "Hello and goodbye happen twenty times a day, which is twenty free lessons.",
+        "ar": "المرحبا والوداع يتكرران عشرين مرة يومياً، أي عشرين درساً مجانياً."
+      },
+      "steps": {
+        "en": [
+          "Say hello in one language as someone comes in.",
+          "Say bye in the other language as they leave.",
+          "Keep the same pairing all week."
+        ],
+        "ar": [
+          "قل مرحباً بلغة عند دخول أحد.",
+          "قل وداعاً باللغة الأخرى عند خروجه.",
+          "أبقِ الاقتران نفسه طول الأسبوع."
+        ]
+      },
+      "tip": {
+        "en": "One greeting per language, so each has its own sound.",
+        "ar": "تحية لكل لغة، ليكون لكل واحدة صوتها."
+      },
+      "id": "a416"
+    },
+    {
+      "band": "b6_12",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "dog",
+      "title": {
+        "en": "Every animal has two names",
+        "ar": "لكل حيوان اسمان"
+      },
+      "why": {
+        "en": "Animals are the words children ask for most, in whichever language they hear them.",
+        "ar": "الحيوانات أكثر الكلمات التي يسأل عنها الطفل، بأي لغة يسمعها."
+      },
+      "steps": {
+        "en": [
+          "Show a picture of a dog and name it in one language.",
+          "Name it in the other language.",
+          "Ask which name they want to use today."
+        ],
+        "ar": [
+          "أرِه صورة كلب وسمِّها بلغة.",
+          "سمِّها باللغة الأخرى.",
+          "اسأل: أي اسم تريد أن نستخدم اليوم؟"
+        ]
+      },
+      "tip": {
+        "en": "One animal a week, both names, every day.",
+        "ar": "حيوان واحد في الأسبوع، واسمان، كل يوم."
+      },
+      "id": "a417"
+    },
+    {
+      "band": "b6_12",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "happy",
+      "title": {
+        "en": "Two words for the same feeling",
+        "ar": "كلمتان للشعور نفسه"
+      },
+      "why": {
+        "en": "A feeling named in both languages is one a child can explain to both families.",
+        "ar": "الشعور المسمى بلغتين شعور يستطيع الطفل شرحه للعائلتين."
+      },
+      "steps": {
+        "en": [
+          "When they laugh, say happy in one language.",
+          "Say the same in the other language.",
+          "Do it with one more feeling this week."
+        ],
+        "ar": [
+          "حين يضحك، قل: سعيد بلغة.",
+          "قل الكلمة نفسها باللغة الأخرى.",
+          "افعلها مع شعور آخر هذا الأسبوع."
+        ]
+      },
+      "tip": {
+        "en": "One feeling a week; feelings need repetition more than facts.",
+        "ar": "شعور واحد في الأسبوع؛ الشعور يحتاج التكرار أكثر من الحقائق."
+      },
+      "id": "a418"
     },
     {
       "id": "a049",
@@ -5011,6 +5383,99 @@
       "id": "a398"
     },
     {
+      "band": "b12_18",
+      "goal": "bilingual",
+      "min": 4,
+      "art": "tree",
+      "title": {
+        "en": "Two languages on the walk",
+        "ar": "لغتان في المشي"
+      },
+      "why": {
+        "en": "A walk gives new objects to name, and each one can carry two names.",
+        "ar": "المشي يعطي أشياء جديدة للتسمية، وكل واحد يمكن أن يحمل اسمين."
+      },
+      "steps": {
+        "en": [
+          "Name a tree in one language as you pass it.",
+          "Name it in the other language.",
+          "Pick one more thing and do the same."
+        ],
+        "ar": [
+          "سمِّ شجرة بلغة وأنتما تمران.",
+          "سمِّها باللغة الأخرى.",
+          "اختر شيئاً آخر وافعل الشيء نفسه."
+        ]
+      },
+      "tip": {
+        "en": "Two things per walk, both languages, no more.",
+        "ar": "شيئان في كل مشي، باللغتين، لا أكثر."
+      },
+      "id": "a419"
+    },
+    {
+      "band": "b12_18",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "foot",
+      "title": {
+        "en": "Both names for the body",
+        "ar": "اسمان لكل عضو"
+      },
+      "why": {
+        "en": "Body parts are always available, so both languages can be practiced anywhere.",
+        "ar": "أعضاء الجسم حاضرة دائماً، فتُتدرَّب اللغتان في أي مكان."
+      },
+      "steps": {
+        "en": [
+          "Touch their foot and name it in one language.",
+          "Name it in the other language.",
+          "Use the pair at every shoe and sock."
+        ],
+        "ar": [
+          "المس قدمه وسمِّها بلغة.",
+          "سمِّها باللغة الأخرى.",
+          "استخدم الزوج عند كل حذاء وجورب."
+        ]
+      },
+      "tip": {
+        "en": "Two parts a week, and both names each time.",
+        "ar": "عضوان في الأسبوع، والاسمان في كل مرة."
+      },
+      "id": "a420"
+    },
+    {
+      "band": "b12_18",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "bed",
+      "title": {
+        "en": "Two languages at bedtime",
+        "ar": "لغتان عند النوم"
+      },
+      "why": {
+        "en": "Bedtime has a fixed order, which makes it the easiest place for a second language.",
+        "ar": "وقت النوم له ترتيب ثابت، وهذا يجعله أسهل مكان للغة الثانية."
+      },
+      "steps": {
+        "en": [
+          "Say the goodnight line in one language.",
+          "Say the same line in the other language.",
+          "Keep the order: blanket, then goodnight."
+        ],
+        "ar": [
+          "قل سطر التصبيح بلغة.",
+          "قل السطر نفسه باللغة الأخرى.",
+          "أبقِ الترتيب: البطانية، ثم التصبيح."
+        ]
+      },
+      "tip": {
+        "en": "The same two lines, in the same order, every night.",
+        "ar": "نفس السطرين، بنفس الترتيب، كل ليلة."
+      },
+      "id": "a421"
+    },
+    {
       "id": "a069",
       "band": "b18_24",
       "goal": "listening",
@@ -5950,7 +6415,7 @@
         "ar": "صوت السين والشين"
       },
       "why": {
-        "en": "Two sounds that are close together are the ones worth practising side by side.",
+        "en": "Two sounds that are close together are the ones worth practicing side by side.",
         "ar": "الصوتان المتقاربان هما الأجدر بالتدريب جنباً إلى جنب."
       },
       "steps": {
@@ -6353,7 +6818,7 @@
         "ar": "مكالمة مع الجدة"
       },
       "why": {
-        "en": "Talking without seeing a face is harder and worth practising.",
+        "en": "Talking without seeing a face is harder and worth practicing.",
         "ar": "الكلام دون رؤية الوجه أصعب ويستحق التدريب."
       },
       "steps": {
@@ -6807,6 +7272,99 @@
         "ar": "ثلاث كلمات في الليلة عمل أسبوع كامل."
       },
       "id": "a327"
+    },
+    {
+      "band": "b18_24",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "puzzle",
+      "title": {
+        "en": "Colors in two languages",
+        "ar": "الألوان بلغتين"
+      },
+      "why": {
+        "en": "A color is a clean word to hold in two languages at once.",
+        "ar": "اللون كلمة نظيفة تُحفظ بلغتين معاً."
+      },
+      "steps": {
+        "en": [
+          "Name a red piece in one language.",
+          "Name it in the other language.",
+          "Ask for the red piece using each language in turn."
+        ],
+        "ar": [
+          "سمِّ قطعة حمراء بلغة.",
+          "سمِّها باللغة الأخرى.",
+          "اطلب القطعة الحمراء بكل لغة بدورها."
+        ]
+      },
+      "tip": {
+        "en": "Two colors a week; more and neither sticks.",
+        "ar": "لونان في الأسبوع؛ أكثر ولا يثبت أي منهما."
+      },
+      "id": "a411"
+    },
+    {
+      "band": "b18_24",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "hand",
+      "title": {
+        "en": "Asking for help in both languages",
+        "ar": "طلب المساعدة باللغتين"
+      },
+      "why": {
+        "en": "A phrase a child needs in a hurry is worth having in both languages.",
+        "ar": "عبارة يحتاجها الطفل بسرعة تستحق أن تكون بلغتين."
+      },
+      "steps": {
+        "en": [
+          "Struggle with a lid and say help, please.",
+          "Say the same phrase in the other language.",
+          "When they need help, accept either language."
+        ],
+        "ar": [
+          "تظاهر بصعوبة فتح غطاء وقل: ساعدني، لو سمحت.",
+          "قل العبارة نفسها باللغة الأخرى.",
+          "حين يحتاج المساعدة، اقبل أي لغة."
+        ]
+      },
+      "tip": {
+        "en": "Accept either language, always.",
+        "ar": "اقبل أي لغة، دائماً."
+      },
+      "id": "a422"
+    },
+    {
+      "band": "b18_24",
+      "goal": "bilingual",
+      "min": 3,
+      "art": "bus",
+      "title": {
+        "en": "Two languages in the car",
+        "ar": "لغتان في السيارة"
+      },
+      "why": {
+        "en": "A car ride is a closed room with nothing to do but talk.",
+        "ar": "السيارة غرفة مغلقة لا شيء فيها سوى الكلام."
+      },
+      "steps": {
+        "en": [
+          "Name what passes the window in one language.",
+          "Name it in the other language.",
+          "Ask them to say one of the two."
+        ],
+        "ar": [
+          "سمِّ ما يمر أمام النافذة بلغة.",
+          "سمِّه باللغة الأخرى.",
+          "اطلب أن يقول واحدة من الاثنتين."
+        ]
+      },
+      "tip": {
+        "en": "Three things per ride, both languages.",
+        "ar": "ثلاثة أشياء في كل رحلة، باللغتين."
+      },
+      "id": "a423"
     },
     {
       "id": "a088",
@@ -7547,7 +8105,7 @@
         ]
       },
       "tip": {
-        "en": "One sentence, practised twice at home first.",
+        "en": "One sentence, practiced twice at home first.",
         "ar": "جملة واحدة، تتدرّبان عليها مرتين في البيت أولاً."
       },
       "id": "a348"
@@ -8802,7 +9360,7 @@
         "ar": "قل لي ثلاثة عن"
       },
       "why": {
-        "en": "Three-part answers train organised talking.",
+        "en": "Three-part answers train organized talking.",
         "ar": "إجابات من ثلاثة أجزاء تدرّب الكلام المنظم."
       },
       "steps": {
@@ -9163,6 +9721,37 @@
         "ar": "صفحة واحدة في اليوم كثيرة؛ المقصود هو الزوج."
       },
       "id": "a339"
+    },
+    {
+      "band": "b2_3",
+      "goal": "bilingual",
+      "min": 4,
+      "art": "clock",
+      "title": {
+        "en": "Retell the day in the other language",
+        "ar": "أعد حكاية اليوم باللغة الأخرى"
+      },
+      "why": {
+        "en": "Retelling in the other language shows a child that the story survives the switch.",
+        "ar": "إعادة الحكي باللغة الأخرى تُظهر للطفل أن الحكاية تبقى بعد التبديل."
+      },
+      "steps": {
+        "en": [
+          "Ask what did we do today, and let them answer in either language.",
+          "Say the same three events in the other language.",
+          "Ask which words they knew already."
+        ],
+        "ar": [
+          "اسأل: ماذا فعلنا اليوم؟ ودعه يجيب بأي لغة.",
+          "قل الأحداث الثلاثة نفسها باللغة الأخرى.",
+          "اسأل: أي كلمات كنت تعرفها؟"
+        ]
+      },
+      "tip": {
+        "en": "Three events, not the whole day.",
+        "ar": "ثلاثة أحداث، لا اليوم كله."
+      },
+      "id": "a424"
     },
     {
       "id": "a192",
@@ -10186,6 +10775,161 @@
         "ar": "خمس كلمات لشهر أفضل من عشرين في أسبوع."
       },
       "id": "a390"
+    },
+    {
+      "band": "b3_4",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "plate",
+      "title": {
+        "en": "Name the food on the plate",
+        "ar": "سمِّ الطعام في الطبق"
+      },
+      "why": {
+        "en": "Food a child is about to eat is the easiest noun to add at a meal.",
+        "ar": "الطعام الذي سيتناوله الطفل أسهل اسم يُضاف في الوجبة."
+      },
+      "steps": {
+        "en": [
+          "Point to each food and name it once.",
+          "Ask them to name one before they eat it.",
+          "Name the taste too: sweet or salty."
+        ],
+        "ar": [
+          "أشر إلى كل طعام وسمّه مرة واحدة.",
+          "اطلب أن يسمّي واحداً قبل أن يأكله.",
+          "سمِّ الطعم أيضاً: حلو أو مالح."
+        ]
+      },
+      "tip": {
+        "en": "Three foods named, not the whole plate.",
+        "ar": "ثلاثة أطعمة مسماة، لا الطبق كله."
+      },
+      "id": "a405"
+    },
+    {
+      "band": "b3_4",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "shoe",
+      "title": {
+        "en": "Parts of a shoe",
+        "ar": "أجزاء الحذاء"
+      },
+      "why": {
+        "en": "Naming parts of a familiar thing shows a child that words go inside words' things.",
+        "ar": "تسمية أجزاء شيء مألوف تُظهر للطفل أن الكلمات تدخل داخل الأشياء."
+      },
+      "steps": {
+        "en": [
+          "Point to the toe, the heel, the lace and name each.",
+          "Ask them to touch the heel.",
+          "Then do the same with a cup: handle, rim, bottom."
+        ],
+        "ar": [
+          "أشر إلى المقدمة والكعب والرباط وسمِّ كل واحد.",
+          "اطلب أن يلمس الكعب.",
+          "ثم افعل الشيء نفسه مع الكوب: مقبض، حافة، قاع."
+        ]
+      },
+      "tip": {
+        "en": "Three parts per thing, and one thing a day.",
+        "ar": "ثلاثة أجزاء لكل شيء، وشيء واحد في اليوم."
+      },
+      "id": "a406"
+    },
+    {
+      "band": "b3_4",
+      "goal": "firstwords",
+      "min": 4,
+      "art": "blocks",
+      "title": {
+        "en": "Words for what we build",
+        "ar": "كلمات ما نبنيه"
+      },
+      "why": {
+        "en": "Building has its own small vocabulary, and a child uses it while building.",
+        "ar": "البناء له مفرداته الصغيرة، والطفل يستخدمها وهو يبني."
+      },
+      "steps": {
+        "en": [
+          "Build a tower and say tower.",
+          "Build a line and say wall.",
+          "Ask what should we build next?"
+        ],
+        "ar": [
+          "ابنِ برجاً وقل: برج.",
+          "ابنِ خطاً وقل: جدار.",
+          "اسأل: ماذا نبني بعد ذلك؟"
+        ]
+      },
+      "tip": {
+        "en": "Three building words, used while the hands work.",
+        "ar": "ثلاث كلمات بناء، تُستخدم أثناء عمل اليدين."
+      },
+      "id": "a407"
+    },
+    {
+      "band": "b3_4",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "apple",
+      "title": {
+        "en": "Words for taste",
+        "ar": "كلمات الطعم"
+      },
+      "why": {
+        "en": "Taste words are learned at the table, where the thing is in the mouth.",
+        "ar": "كلمات الطعم تُتعلَّم على الطاولة، حيث الشيء في الفم."
+      },
+      "steps": {
+        "en": [
+          "Give a piece of apple and say sweet.",
+          "Give a piece of lemon and say sour.",
+          "Ask which one they want again."
+        ],
+        "ar": [
+          "أعطه قطعة تفاح وقل: حلو.",
+          "أعطه قطعة ليمون وقل: حامض.",
+          "اسأل: أيتهما يريد مرة أخرى؟"
+        ]
+      },
+      "tip": {
+        "en": "Two tastes only; three is a lesson, not a snack.",
+        "ar": "طعمان فقط؛ ثلاثة درس لا وجبة."
+      },
+      "id": "a408"
+    },
+    {
+      "band": "b3_4",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "clock",
+      "title": {
+        "en": "Parts of the day",
+        "ar": "أجزاء اليوم"
+      },
+      "why": {
+        "en": "Morning, afternoon and night give a child the frame that time words hang on.",
+        "ar": "الصباح والظهر والليل تعطي الطفل الإطار الذي تعلق عليه كلمات الوقت."
+      },
+      "steps": {
+        "en": [
+          "At breakfast, say good morning, it is morning.",
+          "At lunch, say it is afternoon.",
+          "At bed, say it is night."
+        ],
+        "ar": [
+          "في الفطور، قل: صباح الخير، إنه الصباح.",
+          "في الغداء، قل: إنه وقت الظهر.",
+          "عند النوم، قل: إنه الليل."
+        ]
+      },
+      "tip": {
+        "en": "Three parts of the day, named at the same moments daily.",
+        "ar": "ثلاثة أجزاء لليوم، تُسمّى في اللحظات نفسها يومياً."
+      },
+      "id": "a409"
     },
     {
       "id": "a122",
@@ -11360,7 +12104,7 @@
         ]
       },
       "tip": {
-        "en": "One sentence, practised twice, then used once.",
+        "en": "One sentence, practiced twice, then used once.",
         "ar": "جملة واحدة، تتدرّبان عليها مرتين، ثم تُستخدم مرة."
       },
       "id": "a366"
@@ -12418,6 +13162,68 @@
         "ar": "شكلان في الأسبوع هو الوتيرة المناسبة."
       },
       "id": "a382"
+    },
+    {
+      "band": "b3_4",
+      "goal": "bilingual",
+      "min": 4,
+      "art": "family",
+      "title": {
+        "en": "Family names in both languages",
+        "ar": "أسماء الأسرة باللغتين"
+      },
+      "why": {
+        "en": "The people a child sees most are the words they will use most in both languages.",
+        "ar": "أكثر الناس رؤية للطفل هم أكثر الكلمات استخداماً باللغتين."
+      },
+      "steps": {
+        "en": [
+          "Name three family members in one language.",
+          "Name them in the other language.",
+          "Use the same three at every family photo."
+        ],
+        "ar": [
+          "سمِّ ثلاثة من الأسرة بلغة.",
+          "سمِّهم باللغة الأخرى.",
+          "استخدم الثلاثة نفسها مع كل صورة عائلية."
+        ]
+      },
+      "tip": {
+        "en": "Three names, and let the child choose which language to answer in.",
+        "ar": "ثلاثة أسماء، ودع الطفل يختار لغة الجواب."
+      },
+      "id": "a412"
+    },
+    {
+      "band": "b3_4",
+      "goal": "bilingual",
+      "min": 4,
+      "art": "ball",
+      "title": {
+        "en": "One game, two languages",
+        "ar": "لعبة واحدة، لغتان"
+      },
+      "why": {
+        "en": "A game with fixed words lets the second language ride on something already fun.",
+        "ar": "لعبة بكلمات ثابتة تجعل اللغة الثانية تركَب على شيء ممتع أصلاً."
+      },
+      "steps": {
+        "en": [
+          "Play a turn-taking game using one language for the rules.",
+          "Play the same game using the other language.",
+          "Ask which words they needed help with."
+        ],
+        "ar": [
+          "العبا لعبة تبادل أدوار مستخدمين لغة واحدة للقواعد.",
+          "العبا اللعبة نفسها باللغة الأخرى.",
+          "اسأل: أي كلمات احتجت مساعدة فيها؟"
+        ]
+      },
+      "tip": {
+        "en": "The same game both times, so only the language changes.",
+        "ar": "اللعبة نفسها في المرتين، لتتغير اللغة وحدها."
+      },
+      "id": "a425"
     }
   ]
 }

@@ -26,6 +26,64 @@ BANNED = ['therapy', 'therapist', 'treatment', 'treat', 'diagnos', 'cure',
           'علاج', 'تشخيص', 'مرض', 'توحد', 'تأخر النطق', 'اضطراب']
 
 
+# British spellings and idioms that must not reach this app's English: it sells
+# in the United States. Patterns, not bare words, because a British noun is
+# often a normal American verb: "lift" is both, and a word-boundary sweep once
+# turned "lift them into the crib" into "elevator them into the crib" in eleven
+# places. Anything in a batch that matches one of these is refused, so the
+# author has to choose the American form deliberately.
+BRITISH = [
+    (r'\bnapp(y|ies)\b', 'diaper'),
+    (r'\bdumm(y|ies)\b', 'pacifier'),
+    (r'\bpram\b', 'stroller'),
+    (r'\bcots?\b', 'crib'),
+    (r'\bmumm(y|ies)\b|\bmum\b', 'mom'),
+    (r'\bcolour', 'color'),
+    (r'\bfavourite', 'favorite'),
+    (r'\borganis', 'organize'),
+    (r'\brealis', 'realize'),
+    (r'\bpractis', 'practice'),
+    (r'\bcentre\b', 'center'),
+    (r'\bneighbour', 'neighbor'),
+    (r'\brubbish\b', 'trash'),
+    (r'\bbiscuits?\b', 'cookie'),
+    (r'\btorch\b', 'flashlight'),
+    (r'\btrousers\b', 'pants'),
+    (r'\bplaster\b', 'bandage'),
+    (r'\bnursery\b', 'daycare'),
+    (r'\b(the|a|an|your|our|this|that|toy|pretend|little) shops?\b', 'store'),
+    (r'\bround the corner\b', 'around the corner'),
+    (r'\bat the weekend\b', 'on the weekend'),
+    (r'\bfortnight\b', 'two weeks'),
+    (r'\bcar park\b', 'parking lot'),
+    (r'\bpavement\b', 'sidewalk'),
+    (r'\btrainers\b', 'sneakers'),
+    (r'\bpetrol\b', 'gas'),
+    (r'\bchemist\b', 'pharmacy'),
+    (r'\baubergine\b', 'eggplant'),
+    (r'\bcourgette\b', 'zucchini'),
+    (r'\bpyjamas\b', 'pajamas'),
+    (r'\btyres?\b', 'tire'),
+    (r'\bgrey\b', 'gray'),
+    (r'\bprogramme\b', 'program'),
+    (r'\bholiday\b', 'vacation'),
+    (r'\blorries\b|\blorry\b', 'truck'),
+    (r'\bjumper\b', 'sweater'),
+    # The verb-collision cases: only the noun use is British.
+    (r'\b(take|use|in) the lift\b', 'elevator'),
+    (r'\bpost (a|the) letter\b', 'mail the letter'),
+]
+
+
+def british_in(text):
+    """Return the first British form found in an English string, or None."""
+    for pattern, want in BRITISH:
+        m = re.search(pattern, text, flags=re.I)
+        if m:
+            return f'"{m.group(0)}" should be {want}'
+    return None
+
+
 def subjects():
     src = open('lib/art.dart', encoding='utf-8').read()
     block = src[src.index('const artSubjects = <String>['):]
@@ -67,6 +125,14 @@ def main(path):
             for s in steps:
                 if not s.strip():
                     errs.append(f'{tag}: empty step in {lang}')
+        for field in ('title', 'why', 'tip'):
+            hit = british_in(a[field]['en'])
+            if hit:
+                errs.append(f'{tag}: British English in {field}: {hit}')
+        for step in a['steps']['en']:
+            hit = british_in(step)
+            if hit:
+                errs.append(f'{tag}: British English in a step: {hit}')
         blob = json.dumps(a, ensure_ascii=False).lower()
         for word in BANNED:
             if word in blob:
