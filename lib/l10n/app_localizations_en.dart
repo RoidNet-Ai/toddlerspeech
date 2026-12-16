@@ -731,23 +731,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get wdSun => 'S';
+  String get wdSun => 'Sun';
 
   @override
-  String get wdMon => 'M';
+  String get wdMon => 'Mon';
 
   @override
-  String get wdTue => 'T';
+  String get wdTue => 'Tue';
 
   @override
-  String get wdWed => 'W';
+  String get wdWed => 'Wed';
 
   @override
-  String get wdThu => 'T';
+  String get wdThu => 'Thu';
 
   @override
-  String get wdFri => 'F';
+  String get wdFri => 'Fri';
 
   @override
-  String get wdSat => 'S';
+  String get wdSat => 'Sat';
 }

@@ -346,31 +346,31 @@
       }
     }
   },
-  "wdSun": "S",
+  "wdSun": "Sun",
   "@wdSun": {
     "description": "single-letter weekday initial"
   },
-  "wdMon": "M",
+  "wdMon": "Mon",
   "@wdMon": {
     "description": "single-letter weekday initial"
   },
-  "wdTue": "T",
+  "wdTue": "Tue",
   "@wdTue": {
     "description": "single-letter weekday initial"
   },
-  "wdWed": "W",
+  "wdWed": "Wed",
   "@wdWed": {
     "description": "single-letter weekday initial"
   },
-  "wdThu": "T",
+  "wdThu": "Thu",
   "@wdThu": {
     "description": "single-letter weekday initial"
   },
-  "wdFri": "F",
+  "wdFri": "Fri",
   "@wdFri": {
     "description": "single-letter weekday initial"
   },
-  "wdSat": "S",
+  "wdSat": "Sat",
   "@wdSat": {
     "description": "single-letter weekday initial"
   }

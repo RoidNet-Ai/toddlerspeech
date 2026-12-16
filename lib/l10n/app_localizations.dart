@@ -1220,43 +1220,43 @@ abstract class AppLocalizations {
   /// single-letter weekday initial
   ///
   /// In en, this message translates to:
-  /// **'S'**
+  /// **'Sun'**
   String get wdSun;
 
   /// single-letter weekday initial
   ///
   /// In en, this message translates to:
-  /// **'M'**
+  /// **'Mon'**
   String get wdMon;
 
   /// single-letter weekday initial
   ///
   /// In en, this message translates to:
-  /// **'T'**
+  /// **'Tue'**
   String get wdTue;
 
   /// single-letter weekday initial
   ///
   /// In en, this message translates to:
-  /// **'W'**
+  /// **'Wed'**
   String get wdWed;
 
   /// single-letter weekday initial
   ///
   /// In en, this message translates to:
-  /// **'T'**
+  /// **'Thu'**
   String get wdThu;
 
   /// single-letter weekday initial
   ///
   /// In en, this message translates to:
-  /// **'F'**
+  /// **'Fri'**
   String get wdFri;
 
   /// single-letter weekday initial
   ///
   /// In en, this message translates to:
-  /// **'S'**
+  /// **'Sat'**
   String get wdSat;
 }
 

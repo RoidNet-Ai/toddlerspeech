@@ -280,7 +280,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String milestonesProgress(String done, String total) {
-    return '$done من $total مرحلة مُعلَّمة';
+    return '$done من $total مهارة مُعلَّمة';
   }
 
   @override
@@ -765,23 +765,23 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get wdSun => 'ح';
+  String get wdSun => 'أحد';
 
   @override
-  String get wdMon => 'ن';
+  String get wdMon => 'إثن';
 
   @override
-  String get wdTue => 'ث';
+  String get wdTue => 'ثلا';
 
   @override
-  String get wdWed => 'ر';
+  String get wdWed => 'أرب';
 
   @override
-  String get wdThu => 'خ';
+  String get wdThu => 'خمي';
 
   @override
-  String get wdFri => 'ج';
+  String get wdFri => 'جمع';
 
   @override
-  String get wdSat => 'س';
+  String get wdSat => 'سبت';
 }
