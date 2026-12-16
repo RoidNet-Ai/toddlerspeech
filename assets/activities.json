@@ -5972,6 +5972,68 @@
       "id": "a293"
     },
     {
+      "band": "b12_18",
+      "goal": "sounds",
+      "min": 3,
+      "art": "duck",
+      "title": {
+        "en": "Quack and moo",
+        "ar": "كواك وماع"
+      },
+      "why": {
+        "en": "Two animal sounds are the first sounds most children copy on purpose.",
+        "ar": "صوتا حيوانين أول ما يقلده معظم الأطفال بقصد."
+      },
+      "steps": {
+        "en": [
+          "Show the duck and say quack.",
+          "Show the cow and say moo.",
+          "Ask which one they can say."
+        ],
+        "ar": [
+          "أرِه البطة وقل: كواك.",
+          "أرِه البقرة وقل: ماع.",
+          "اسأل: أي واحد تستطيع أن تقول؟"
+        ]
+      },
+      "tip": {
+        "en": "Two sounds a week, repeated daily.",
+        "ar": "صوتان في الأسبوع، يتكرران يومياً."
+      },
+      "id": "a518"
+    },
+    {
+      "band": "b12_18",
+      "goal": "sounds",
+      "min": 3,
+      "art": "blocks",
+      "title": {
+        "en": "Tap, tap, bang",
+        "ar": "طق، طق، بووم"
+      },
+      "why": {
+        "en": "Three levels of one sound teaches control of the voice later.",
+        "ar": "ثلاث درجات لصوت واحد تعلّم التحكم في الصوت لاحقاً."
+      },
+      "steps": {
+        "en": [
+          "Tap a block on the table and say tap.",
+          "Tap two together and say bang.",
+          "Ask which was louder."
+        ],
+        "ar": [
+          "اطرق مكعباً على الطاولة وقل: طق.",
+          "اطرق مكعبين معاً وقل: بووم.",
+          "اسأل: أيهما أعلى؟"
+        ]
+      },
+      "tip": {
+        "en": "Two sounds, then put the blocks away.",
+        "ar": "صوتان، ثم أعِد المكعبات."
+      },
+      "id": "a519"
+    },
+    {
       "id": "a043",
       "band": "b12_18",
       "goal": "conversation",
@@ -7957,6 +8019,130 @@
     },
     {
       "band": "b18_24",
+      "goal": "sounds",
+      "min": 3,
+      "art": "sheep",
+      "title": {
+        "en": "The sheep and the duck",
+        "ar": "الخروف والبطة"
+      },
+      "why": {
+        "en": "Two animal sounds with two different shapes are easy to keep apart.",
+        "ar": "صوتا حيوانين بشكلين مختلفين يسهل التفريق بينهما."
+      },
+      "steps": {
+        "en": [
+          "Show the sheep and say baa.",
+          "Show the duck and say quack.",
+          "Ask which one says baa."
+        ],
+        "ar": [
+          "أرِه الخروف وقل: ماع.",
+          "أرِه البطة وقل: كواك.",
+          "اسأل: أيهما يقول ماع؟"
+        ]
+      },
+      "tip": {
+        "en": "Two animals a week, never four at once.",
+        "ar": "حيوانان في الأسبوع، لا أربعة دفعة واحدة."
+      },
+      "id": "a503"
+    },
+    {
+      "band": "b18_24",
+      "goal": "sounds",
+      "min": 3,
+      "art": "broom",
+      "title": {
+        "en": "The sweeping sound",
+        "ar": "صوت الكنس"
+      },
+      "why": {
+        "en": "A sound a child can make with their own hands is one they will copy.",
+        "ar": "الصوت الذي يصنعه الطفل بيديه صوت سيقلده."
+      },
+      "steps": {
+        "en": [
+          "Sweep and say shh, shh.",
+          "Hand over the small brush and say shh again.",
+          "Stop and say all done."
+        ],
+        "ar": [
+          "اكنس وقل: ششش، ششش.",
+          "أعطه الفرشاة الصغيرة وقل: ششش مرة أخرى.",
+          "توقف وقل: خلصنا."
+        ]
+      },
+      "tip": {
+        "en": "One sound for the whole job.",
+        "ar": "صوت واحد للعمل كله."
+      },
+      "id": "a504"
+    },
+    {
+      "band": "b18_24",
+      "goal": "sounds",
+      "min": 3,
+      "art": "blocks",
+      "title": {
+        "en": "Say the first sound",
+        "ar": "قل الصوت الأول"
+      },
+      "why": {
+        "en": "Hearing the first sound of a word is the step before hearing all of them.",
+        "ar": "سماع الصوت الأول من الكلمة خطوة قبل سماع كل الأصوات."
+      },
+      "steps": {
+        "en": [
+          "Say ball and stretch the b.",
+          "Say block and stretch the b.",
+          "Ask which sound both words start with."
+        ],
+        "ar": [
+          "قل: كرة وامدد الكاف.",
+          "قل: مكعب وامدد الكاف.",
+          "اسأل: بأي صوت تبدأ الكلمتان؟"
+        ]
+      },
+      "tip": {
+        "en": "Two words with the same start, no more.",
+        "ar": "كلمتان ببداية واحدة، لا أكثر."
+      },
+      "id": "a505"
+    },
+    {
+      "band": "b18_24",
+      "goal": "sounds",
+      "min": 2,
+      "art": "ball",
+      "title": {
+        "en": "Ba for ball",
+        "ar": "كا للكرة"
+      },
+      "why": {
+        "en": "One syllable said with the object in hand is how sounds become words.",
+        "ar": "مقطع واحد يُقال والشيء في اليد هو كيف تصبح الأصوات كلمات."
+      },
+      "steps": {
+        "en": [
+          "Hold the ball and say ba, ba.",
+          "Roll it and say ba again.",
+          "Wait for any sound back."
+        ],
+        "ar": [
+          "أمسك الكرة وقل: كا، كا.",
+          "دحرجها وقل: كا مرة أخرى.",
+          "انتظر أي صوت منه."
+        ]
+      },
+      "tip": {
+        "en": "The syllable, not the whole word.",
+        "ar": "المقطع، لا الكلمة كاملة."
+      },
+      "id": "a506"
+    },
+    {
+      "band": "b18_24",
       "goal": "phrases",
       "min": 2,
       "art": "socks",
@@ -8233,6 +8419,99 @@
         "ar": "قل ما ستفعله قبل أن تفعله، في كل مرة."
       },
       "id": "a322"
+    },
+    {
+      "band": "b18_24",
+      "goal": "phrases",
+      "min": 2,
+      "art": "cup",
+      "title": {
+        "en": "More water, please",
+        "ar": "ماء أكثر، لو سمحت"
+      },
+      "why": {
+        "en": "A phrase a child uses at every meal is used a hundred times a week.",
+        "ar": "عبارة يستخدمها الطفل في كل وجبة تُستخدم مئة مرة في الأسبوع."
+      },
+      "steps": {
+        "en": [
+          "Pour a little and stop.",
+          "Say more water, and wait.",
+          "Accept the phrase in either language or as a sign."
+        ],
+        "ar": [
+          "صبّ قليلاً وتوقف.",
+          "قل: ماء أكثر، وانتظر.",
+          "اقبل العبارة بأي لغة أو بالإشارة."
+        ]
+      },
+      "tip": {
+        "en": "Model it once, then wait in silence.",
+        "ar": "قلها مرة، ثم انتظر في صمت."
+      },
+      "id": "a507"
+    },
+    {
+      "band": "b18_24",
+      "goal": "phrases",
+      "min": 2,
+      "art": "shoe",
+      "title": {
+        "en": "Shoe on, shoe off",
+        "ar": "حذاء فوق، حذاء تحت"
+      },
+      "why": {
+        "en": "Two phrases for one action, said at the moment it happens.",
+        "ar": "عبارتان لفعل واحد، تُقالان لحظة حدوثه."
+      },
+      "steps": {
+        "en": [
+          "Put the shoe on and say shoe on.",
+          "Take it off and say shoe off.",
+          "Ask which one comes next."
+        ],
+        "ar": [
+          "ألبسه الحذاء وقل: حذاء فوق.",
+          "اخلعه وقل: حذاء تحت.",
+          "اسأل: أي واحدة بعدها؟"
+        ]
+      },
+      "tip": {
+        "en": "The same two phrases, both shoes, every day.",
+        "ar": "نفس العبارتين، للحذاءين، كل يوم."
+      },
+      "id": "a508"
+    },
+    {
+      "band": "b18_24",
+      "goal": "phrases",
+      "min": 3,
+      "art": "door",
+      "title": {
+        "en": "Open the door",
+        "ar": "افتح الباب"
+      },
+      "why": {
+        "en": "A verb and an object together is the smallest useful request.",
+        "ar": "فعل ومفعول معاً أصغر طلب مفيد."
+      },
+      "steps": {
+        "en": [
+          "Stand at the door and say open the door.",
+          "Wait for a try before you open it.",
+          "Say thank you when it opens."
+        ],
+        "ar": [
+          "قف عند الباب وقل: افتح الباب.",
+          "انتظر محاولة قبل أن تفتحه.",
+          "قل: شكراً، حين يُفتح."
+        ]
+      },
+      "tip": {
+        "en": "Wait at the door; the wait is the invitation to speak.",
+        "ar": "انتظر عند الباب؛ الانتظار هو الدعوة للكلام."
+      },
+      "id": "a509"
     },
     {
       "id": "a063",
@@ -9194,6 +9473,99 @@
         "ar": "كلمة هدف واحدة."
       },
       "art": "ear"
+    },
+    {
+      "band": "b2_3",
+      "goal": "listening",
+      "min": 4,
+      "art": "home",
+      "title": {
+        "en": "Which room is that sound from?",
+        "ar": "من أي غرفة هذا الصوت؟"
+      },
+      "why": {
+        "en": "Finding where a sound comes from uses the whole body as a listening tool.",
+        "ar": "معرفة من أين يأتي الصوت تستخدم الجسم كله أداة إصغاء."
+      },
+      "steps": {
+        "en": [
+          "Make a sound in another room.",
+          "Ask which room was that?",
+          "Let them go and check, then name the room."
+        ],
+        "ar": [
+          "أصدر صوتاً في غرفة أخرى.",
+          "اسأل: من أي غرفة كان؟",
+          "دعه يذهب ويتحقق، ثم سمِّ الغرفة."
+        ]
+      },
+      "tip": {
+        "en": "Two rooms, three sounds, then stop.",
+        "ar": "غرفتان، ثلاثة أصوات، ثم توقف."
+      },
+      "id": "a510"
+    },
+    {
+      "band": "b2_3",
+      "goal": "listening",
+      "min": 4,
+      "art": "phone",
+      "title": {
+        "en": "A voice on the phone",
+        "ar": "صوت على الهاتف"
+      },
+      "why": {
+        "en": "A voice with no face is the hardest listening a child does all day.",
+        "ar": "صوت بلا وجه أصعب إصغاء يقوم به الطفل في يومه."
+      },
+      "steps": {
+        "en": [
+          "Call a relative and put it on speaker.",
+          "Ask who is that? after they speak.",
+          "Let them say one sentence back."
+        ],
+        "ar": [
+          "اتصل بقريب وضع المكبر.",
+          "اسأل: من هذا؟ بعد أن يتكلم.",
+          "دعه يقول جملة واحدة رداً."
+        ]
+      },
+      "tip": {
+        "en": "One familiar voice per call, not a group.",
+        "ar": "صوت مألوف واحد في كل مكالمة، لا مجموعة."
+      },
+      "id": "a511"
+    },
+    {
+      "band": "b2_3",
+      "goal": "listening",
+      "min": 3,
+      "art": "music",
+      "title": {
+        "en": "Loud song, quiet song",
+        "ar": "أغنية عالية وأغنية هادئة"
+      },
+      "why": {
+        "en": "Noticing how a sound changes is listening at a level above the words.",
+        "ar": "ملاحظة كيف يتغير الصوت إصغاء على مستوى أعلى من الكلمات."
+      },
+      "steps": {
+        "en": [
+          "Play a loud song and dance.",
+          "Play a quiet one and sit still.",
+          "Ask which one they want next."
+        ],
+        "ar": [
+          "شغّل أغنية عالية وارقص.",
+          "شغّل واحدة هادئة واجلس ساكناً.",
+          "اسأل: أيتهما تريد بعدها؟"
+        ]
+      },
+      "tip": {
+        "en": "Two songs, one loud, one quiet, nothing else.",
+        "ar": "أغنيتان، واحدة عالية وواحدة هادئة، لا شيء آخر."
+      },
+      "id": "a512"
     },
     {
       "id": "a085",
@@ -13257,6 +13629,99 @@
       "id": "a450"
     },
     {
+      "band": "b3_4",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "flower",
+      "title": {
+        "en": "Parts of a flower",
+        "ar": "أجزاء الزهرة"
+      },
+      "why": {
+        "en": "Naming parts of a real thing gives a child words for what they are looking at.",
+        "ar": "تسمية أجزاء شيء حقيقي تعطي الطفل كلمات لما ينظر إليه."
+      },
+      "steps": {
+        "en": [
+          "Name the petal, the stem and the leaf.",
+          "Ask them to touch the stem.",
+          "Ask which part smells."
+        ],
+        "ar": [
+          "سمِّ البتلة والساق والورقة.",
+          "اطلب أن يلمس الساق.",
+          "اسأل: أي جزء له رائحة؟"
+        ]
+      },
+      "tip": {
+        "en": "Three parts, one flower, in the hand.",
+        "ar": "ثلاثة أجزاء، زهرة واحدة، في اليد."
+      },
+      "id": "a513"
+    },
+    {
+      "band": "b3_4",
+      "goal": "firstwords",
+      "min": 4,
+      "art": "bus",
+      "title": {
+        "en": "Words at the bus stop",
+        "ar": "كلمات عند موقف الباص"
+      },
+      "why": {
+        "en": "Waiting somewhere is the easiest place to teach words, because there is time.",
+        "ar": "الانتظار في مكان أسهل مكان لتعليم الكلمات، لأن هناك وقتاً."
+      },
+      "steps": {
+        "en": [
+          "Name the bus, the stop and the driver.",
+          "Ask what comes next: the door or the wheels?",
+          "Count the wheels together."
+        ],
+        "ar": [
+          "سمِّ الباص والموقف والسائق.",
+          "اسأل: ما التالي: الباب أم العجلات؟",
+          "اعدّا العجلات معاً."
+        ]
+      },
+      "tip": {
+        "en": "Three words per wait, and the wait is the lesson.",
+        "ar": "ثلاث كلمات في كل انتظار، والانتظار هو الدرس."
+      },
+      "id": "a514"
+    },
+    {
+      "band": "b3_4",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "spoon",
+      "title": {
+        "en": "What a spoon does",
+        "ar": "ماذا تفعل الملعقة"
+      },
+      "why": {
+        "en": "One object with three verbs gives a child a sentence to build.",
+        "ar": "شيء واحد مع ثلاثة أفعال يعطي الطفل جملة يبنيها."
+      },
+      "steps": {
+        "en": [
+          "Stir with the spoon and say stir.",
+          "Scoop with it and say scoop.",
+          "Ask what else can it do?"
+        ],
+        "ar": [
+          "حرّك بالملعقة وقل: حرّك.",
+          "اغرف بها وقل: اغرف.",
+          "اسأل: ماذا تفعل أيضاً؟"
+        ]
+      },
+      "tip": {
+        "en": "Three verbs, one object, all demonstrated.",
+        "ar": "ثلاثة أفعال، شيء واحد، كلها معروضة."
+      },
+      "id": "a515"
+    },
+    {
       "id": "a122",
       "band": "b3_4",
       "goal": "sounds",
@@ -15611,6 +16076,68 @@
         "ar": "ثلاث خطوات، باللغتين، كل ليلة."
       },
       "id": "a501"
+    },
+    {
+      "band": "b3_4",
+      "goal": "bilingual",
+      "min": 4,
+      "art": "jar",
+      "title": {
+        "en": "Two languages from the jar",
+        "ar": "لغتان من البرطمان"
+      },
+      "why": {
+        "en": "One object at a time, named twice, keeps two languages in one game.",
+        "ar": "شيء واحد في كل مرة، مسمّى مرتين، يُبقي لغتين في لعبة واحدة."
+      },
+      "steps": {
+        "en": [
+          "Pull one thing out and name it in one language.",
+          "Name it in the other language.",
+          "Ask which name they want to keep."
+        ],
+        "ar": [
+          "أخرج شيئاً وسمّه بلغة.",
+          "سمّه باللغة الأخرى.",
+          "اسأل: أي اسم تريد أن تحفظ؟"
+        ]
+      },
+      "tip": {
+        "en": "Three things from the jar, both names each.",
+        "ar": "ثلاثة أشياء من البرطمان، بالاسمين لكل واحد."
+      },
+      "id": "a516"
+    },
+    {
+      "band": "b3_4",
+      "goal": "bilingual",
+      "min": 4,
+      "art": "cloud-rain",
+      "title": {
+        "en": "Two languages for the weather",
+        "ar": "لغتان للطقس"
+      },
+      "why": {
+        "en": "The weather gives a new word every day in both languages, for free.",
+        "ar": "الطقس يعطي كلمة جديدة كل يوم باللغتين، مجاناً."
+      },
+      "steps": {
+        "en": [
+          "Look out and say rainy in one language.",
+          "Say it in the other language.",
+          "Ask which word they will use at daycare today."
+        ],
+        "ar": [
+          "انظر وقل: ممطر بلغة.",
+          "قلها باللغة الأخرى.",
+          "اسأل: أي كلمة ستستخدم في الحضانة اليوم؟"
+        ]
+      },
+      "tip": {
+        "en": "One weather word a day, both languages.",
+        "ar": "كلمة طقس واحدة في اليوم، باللغتين."
+      },
+      "id": "a517"
     }
   ]
 }
