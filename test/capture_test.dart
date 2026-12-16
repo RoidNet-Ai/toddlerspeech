@@ -64,6 +64,8 @@ void main() {
         ('settings', const Shell(tab: 4)),
         ('flags', const RedFlagsPage()),
         ('progress', const ProgressPage()),
+        ('welcome', const Onboarding()),
+        ('terms', const PolicyPage(terms: true)),
         ('detail', ActivityPage(id: _childActivity(content))),
       ];
 
