@@ -676,7 +676,7 @@ class _ActivityTile extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              IconBadge(goalIcon(activity.goal)),
+              _ArtBadge(activity: activity),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -710,6 +710,38 @@ class _ActivityTile extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The activity's own picture in the list, so a parent scrolling the list sees
+/// a bath next to a book next to a pair of shoes instead of one goal icon
+/// repeated down the screen.
+class _ArtBadge extends StatelessWidget {
+  const _ArtBadge({required this.activity});
+  final Activity activity;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      width: 56,
+      height: 56,
+      decoration: BoxDecoration(
+        color: colors.primaryContainer,
+        borderRadius: BorderRadius.circular(17),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Center(
+        child: ActivityArt(
+          name: artForActivity(
+            activity.title['en']!,
+            activity.goal,
+            id: activity.id,
+          ),
+          size: 48,
         ),
       ),
     );
