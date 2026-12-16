@@ -784,4 +784,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wdSat => 'سبت';
+
+  @override
+  String get milestonesSource =>
+      'منقولة بتصرف من قوائم فحص CDC الأمريكية «Learn the Signs. Act Early.»، إصدار 2022.';
 }

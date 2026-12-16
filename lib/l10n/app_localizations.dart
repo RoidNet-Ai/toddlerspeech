@@ -524,7 +524,7 @@ abstract class AppLocalizations {
   /// No description provided for @catColors.
   ///
   /// In en, this message translates to:
-  /// **'Colours'**
+  /// **'Colors'**
   String get catColors;
 
   /// No description provided for @milestonesTitle.
@@ -1258,6 +1258,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sat'**
   String get wdSat;
+
+  /// No description provided for @milestonesSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Paraphrased from the US CDC Learn the Signs. Act Early. checklists, 2022 revision.'**
+  String get milestonesSource;
 }
 
 class _AppLocalizationsDelegate

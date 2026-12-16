@@ -33,6 +33,31 @@
           "id": "m0106",
           "en": "Makes vowel-like sounds such as ooh and aah",
           "ar": "يصدر أصوات حروف علة مثل أوه وآه"
+        },
+        {
+          "id": "m1010",
+          "en": "Turns toward a voice",
+          "ar": "يلتفت نحو الصوت"
+        },
+        {
+          "id": "m1011",
+          "en": "Brings hands to the mouth",
+          "ar": "يقرّب يديه إلى فمه"
+        },
+        {
+          "id": "m1012",
+          "en": "Follows a toy with the eyes from side to side",
+          "ar": "يتابع لعبة بعينيه يميناً ويساراً"
+        },
+        {
+          "id": "m1013",
+          "en": "Looks at you while feeding",
+          "ar": "ينظر إليك أثناء الرضاعة"
+        },
+        {
+          "id": "m1014",
+          "en": "Moves both arms and both legs",
+          "ar": "يحرّك ذراعيه وساقيه من الجهتين"
         }
       ]
     },
@@ -78,6 +103,26 @@
           "id": "m0208",
           "en": "Blows bubbles and plays with spit",
           "ar": "ينفخ فقاعات ويلعب بالريق"
+        },
+        {
+          "id": "m1035",
+          "en": "Holds the head up during tummy time",
+          "ar": "يرفع رأسه وهو على بطنه"
+        },
+        {
+          "id": "m1036",
+          "en": "Makes a sound to get your attention",
+          "ar": "يصدر صوتاً لجذب انتباهك"
+        },
+        {
+          "id": "m1037",
+          "en": "Reaches for your face",
+          "ar": "يمد يده إلى وجهك"
+        },
+        {
+          "id": "m1038",
+          "en": "Rolls from tummy to back",
+          "ar": "يتقلب من بطنه إلى ظهره"
         }
       ]
     },
@@ -118,6 +163,26 @@
           "id": "m0307",
           "en": "Makes sounds to get your attention",
           "ar": "يصدر أصواتاً لجذب انتباهك"
+        },
+        {
+          "id": "m1015",
+          "en": "Reaches for a toy and holds it",
+          "ar": "يمد يده إلى لعبة ويمسكها"
+        },
+        {
+          "id": "m1016",
+          "en": "Babbles several sounds in a row",
+          "ar": "يصدر أصواتاً متتابعة"
+        },
+        {
+          "id": "m1017",
+          "en": "Sits with support and holds the head steady",
+          "ar": "يجلس بمساعدة ويثبت رأسه"
+        },
+        {
+          "id": "m1018",
+          "en": "Looks up when you say their name",
+          "ar": "يلتفت حين تنادي اسمه"
         }
       ]
     },
@@ -163,6 +228,26 @@
           "id": "m0408",
           "en": "Understands bye-bye before saying it",
           "ar": "يفهم معنى وداعاً قبل أن يقولها"
+        },
+        {
+          "id": "m1039",
+          "en": "Pulls up to stand holding the furniture",
+          "ar": "ينهض ممسكاً بالأثاث"
+        },
+        {
+          "id": "m1040",
+          "en": "Picks up small pieces with thumb and finger",
+          "ar": "يلتقط قطعاً صغيرة بإبهامه وسبابته"
+        },
+        {
+          "id": "m1041",
+          "en": "Says mama or dada on purpose",
+          "ar": "يقول ماما أو بابا بقصد"
+        },
+        {
+          "id": "m1042",
+          "en": "Looks for a toy you hid",
+          "ar": "يبحث عن لعبة خبأتها"
         }
       ]
     },
@@ -203,6 +288,26 @@
           "id": "m0507",
           "en": "Follows a direction given with a gesture, such as give it to me",
           "ar": "يتبع توجيهاً مع إشارة مثل أعطني إياه"
+        },
+        {
+          "id": "m1019",
+          "en": "Uses a word or two besides mama and dada",
+          "ar": "يستخدم كلمة أو كلمتين غير ماما وبابا"
+        },
+        {
+          "id": "m1020",
+          "en": "Points to ask for something",
+          "ar": "يشير ليطلب شيئاً"
+        },
+        {
+          "id": "m1021",
+          "en": "Copies what you do with a toy",
+          "ar": "يقلد ما تفعله بلعبة"
+        },
+        {
+          "id": "m1022",
+          "en": "Follows a simple instruction with no gesture",
+          "ar": "ينفذ تعليمة بسيطة دون إشارة"
         }
       ]
     },
@@ -243,6 +348,26 @@
           "id": "m0607",
           "en": "Pulls you by the hand to show you something",
           "ar": "يجذبك من يدك ليريك شيئاً"
+        },
+        {
+          "id": "m1023",
+          "en": "Says three or more words",
+          "ar": "يقول ثلاث كلمات أو أكثر"
+        },
+        {
+          "id": "m1024",
+          "en": "Points to a body part when asked",
+          "ar": "يشير إلى عضو من الجسم حين يُسأل"
+        },
+        {
+          "id": "m1025",
+          "en": "Walks without holding on",
+          "ar": "يمشي دون أن يمسك بشيء"
+        },
+        {
+          "id": "m1026",
+          "en": "Looks at the picture you name",
+          "ar": "ينظر إلى الصورة التي تسميها"
         }
       ]
     },
@@ -288,6 +413,26 @@
           "id": "m0708",
           "en": "Joins two words to comment, such as big dog",
           "ar": "يجمع كلمتين للتعليق مثل كلب كبير"
+        },
+        {
+          "id": "m1043",
+          "en": "Tries to use a spoon",
+          "ar": "يحاول استخدام الملعقة"
+        },
+        {
+          "id": "m1044",
+          "en": "Says no and shakes the head",
+          "ar": "يقول لا ويهز رأسه"
+        },
+        {
+          "id": "m1045",
+          "en": "Brings you a toy to show you",
+          "ar": "يجلب لك لعبة ليريها لك"
+        },
+        {
+          "id": "m1046",
+          "en": "Walks up the stairs with a hand held",
+          "ar": "يصعد الدرج ويده ممسوكة"
         }
       ]
     },
@@ -328,6 +473,26 @@
           "id": "m0807",
           "en": "Repeats words heard in the room",
           "ar": "يكرر كلمات سمعها في الغرفة"
+        },
+        {
+          "id": "m1027",
+          "en": "Puts two words together, like more milk",
+          "ar": "يضع كلمتين معاً مثل: حليب أكثر"
+        },
+        {
+          "id": "m1028",
+          "en": "Points to things in a book when asked",
+          "ar": "يشير إلى أشياء في كتاب حين يُسأل"
+        },
+        {
+          "id": "m1029",
+          "en": "Follows an instruction with two steps",
+          "ar": "ينفذ تعليمة من خطوتين"
+        },
+        {
+          "id": "m1030",
+          "en": "Plays alongside another child",
+          "ar": "يلعب بجانب طفل آخر"
         }
       ]
     },
@@ -368,6 +533,26 @@
           "id": "m0907",
           "en": "Uses plurals such as shoes and dogs",
           "ar": "يستخدم الجمع مثل أحذية وكلاب"
+        },
+        {
+          "id": "m1031",
+          "en": "Uses fifty words or more",
+          "ar": "يستخدم خمسين كلمة أو أكثر"
+        },
+        {
+          "id": "m1032",
+          "en": "Says short sentences of two or three words",
+          "ar": "يقول جملاً قصيرة من كلمتين أو ثلاث"
+        },
+        {
+          "id": "m1033",
+          "en": "Names a friend when you ask",
+          "ar": "يسمي صديقاً حين تسأله"
+        },
+        {
+          "id": "m1034",
+          "en": "Turns the pages of a book one at a time",
+          "ar": "يقلب صفحات الكتاب واحدة واحدة"
         }
       ]
     },
@@ -418,6 +603,26 @@
           "id": "m1009",
           "en": "Most sounds are clear, with slips on r, l and s",
           "ar": "معظم الأصوات واضحة مع أخطاء في الراء واللام والسين"
+        },
+        {
+          "id": "m1047",
+          "en": "Says four or more words in a sentence",
+          "ar": "يقول أربع كلمات أو أكثر في جملة"
+        },
+        {
+          "id": "m1048",
+          "en": "Answers a simple why question",
+          "ar": "يجيب عن سؤال لماذا البسيط"
+        },
+        {
+          "id": "m1049",
+          "en": "Plays a game that has a rule",
+          "ar": "يلعب لعبة لها قاعدة"
+        },
+        {
+          "id": "m1050",
+          "en": "Tells a short story about their day",
+          "ar": "يحكي قصة قصيرة عن يومه"
         }
       ]
     }
@@ -428,7 +633,7 @@
       "en": "No response to sound or to your voice",
       "ar": "لا يستجيب للصوت أو لصوتك",
       "advice": {
-        "en": "Book a hearing test first, and ask your paediatrician for the referral this week.",
+        "en": "Book a hearing test first, and ask your pediatrician for the referral this week.",
         "ar": "ابدأ بفحص السمع، واطلب الإحالة من طبيب الأطفال هذا الأسبوع."
       }
     },
@@ -473,7 +678,7 @@
       "en": "Loses words or skills they once had",
       "ar": "يفقد كلمات أو مهارات كان يجيدها",
       "advice": {
-        "en": "This one is urgent. Call your paediatrician today and say that your child lost skills.",
+        "en": "This one is urgent. Call your pediatrician today and say that your child lost skills.",
         "ar": "هذه علامة عاجلة. اتصل بطبيب الأطفال اليوم وقل إن طفلك فقد مهارات كان يفعلها."
       }
     },

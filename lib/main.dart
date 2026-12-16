@@ -641,6 +641,15 @@ class TodayTab extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 12),
+        // Where the list comes from, in one plain line. A parent can act on
+        // these items, so the source belongs on the screen, not in a comment.
+        Text(
+          l.milestonesSource,
+          style: theme.textTheme.bodySmall!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 12),
         OutlinedButton.icon(
           onPressed: () => context.push('/progress'),
           icon: const Icon(Icons.insights_outlined),
