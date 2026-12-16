@@ -95,8 +95,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeTitle => 'Help your child find their words';
 
   @override
-  String welcomeBody(int count) {
-    return 'A speech and language coach for parents. Milestones by age, $count play-based activities that need nothing special, and a tracker for every new word.';
+  String welcomeBody(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count play-based activities',
+      one: '1 play-based activity',
+    );
+    return 'A speech and language coach for parents. Milestones by age, $_temp0 that need nothing special, and a tracker for every new word.';
   }
 
   @override
@@ -378,18 +384,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get band3_4 => '3 to 4 years';
 
   @override
-  String msMonthsBand(int from, int to) {
-    return '$from to $to months';
+  String msMonthsBand(int from, num to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$to months',
+      one: '1 month',
+    );
+    return '$from to $_temp0';
   }
 
   @override
-  String get progressStreak => 'day streak';
+  String progressStreak(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'days in a row',
+      one: 'day in a row',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get progressWords => 'words logged';
+  String progressWords(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'words logged',
+      one: 'word logged',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get progressActivities => 'activities done';
+  String progressActivities(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'activities done',
+      one: 'activity done',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get recentWords => 'Recent words';
@@ -656,15 +692,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rewardedFailed => 'The ad did not finish. Nothing was unlocked.';
-
-  @override
-  String get unitTasks => 'activities';
-
-  @override
-  String get unitMinutes => 'minutes';
-
-  @override
-  String get unitRooms => 'words';
 
   @override
   String get privacyBody =>

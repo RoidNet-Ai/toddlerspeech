@@ -95,8 +95,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeTitle => 'ساعد طفلك على أول كلماته';
 
   @override
-  String welcomeBody(int count) {
-    return 'مدرّب لغة وكلام للوالدين. مراحل بحسب العمر، و$count نشاط باللعب لا يحتاج أدوات خاصة، وسجل لكل كلمة جديدة.';
+  String welcomeBody(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'و$count نشاط',
+      many: 'و$count نشاطاً',
+      few: 'و$count أنشطة',
+      two: 'ونشاطان',
+      one: 'ونشاط واحد',
+      zero: 'ولا نشاط',
+    );
+    return 'مدرّب لغة وكلام للوالدين. مراحل بحسب العمر، $_temp0 كلها باللعب ولا تحتاج أدوات خاصة، وسجل لكل كلمة جديدة.';
   }
 
   @override
@@ -133,7 +143,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeIntro =>
-      'اختر واحداً الآن. كل واحد يحتاج دقائق ويتناسب مع ما تفعله أصلاً.';
+      'اختر واحداً الآن. كل واحد يحتاج بضع دقائق، ويتناسب مع ما تفعله أصلاً.';
 
   @override
   String get planEmpty => 'لا توجد أنشطة لهذه المرحلة بعد.';
@@ -321,7 +331,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get lockedTitle => 'المكتبة الكاملة ضمن برو';
+  String get lockedTitle => 'المكتبة الكاملة مع برو';
 
   @override
   String lockedBody(num n) {
@@ -329,9 +339,9 @@ class AppLocalizationsAr extends AppLocalizations {
       n,
       locale: localeName,
       other:
-          '$n نشاطاً في هذه المرحلة، وأخرى للأعمار الأكبر. افتحها، أو شاهد إعلاناً قصيراً لفتح المكتبة 24 ساعة.',
+          '$n نشاطاً في هذه المرحلة، والباقي للأعمار الأكبر. افتحها، أو شاهد إعلاناً قصيراً لفتح المكتبة 24 ساعة.',
       one:
-          'نشاط واحد في هذه المرحلة، وأخرى للأعمار الأكبر. افتحها، أو شاهد إعلاناً قصيراً لفتح المكتبة 24 ساعة.',
+          'نشاط واحد في هذه المرحلة، والباقي للأعمار الأكبر. افتحه، أو شاهد إعلاناً قصيراً لفتح المكتبة 24 ساعة.',
     );
     return '$_temp0';
   }
@@ -384,18 +394,61 @@ class AppLocalizationsAr extends AppLocalizations {
   String get band3_4 => '3 إلى 4 سنوات';
 
   @override
-  String msMonthsBand(int from, int to) {
-    return '$from إلى $to شهراً';
+  String msMonthsBand(int from, num to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$to شهر',
+      many: '$to شهراً',
+      few: '$to أشهر',
+    );
+    return '$from إلى $_temp0';
   }
 
   @override
-  String get progressStreak => 'يوماً متتالياً';
+  String progressStreak(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'يوم',
+      many: 'يوماً متتالياً',
+      few: 'أيام متتالية',
+      two: 'يومان',
+      one: 'يوم',
+      zero: 'يوم',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get progressWords => 'كلمة مسجلة';
+  String progressWords(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'كلمة',
+      many: 'كلمة مسجلة',
+      few: 'كلمات مسجلة',
+      two: 'كلمتان',
+      one: 'كلمة',
+      zero: 'كلمة',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get progressActivities => 'نشاطاً منجزاً';
+  String progressActivities(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'نشاط',
+      many: 'نشاطاً منجزاً',
+      few: 'أنشطة منجزة',
+      two: 'نشاطان',
+      one: 'نشاط',
+      zero: 'نشاط',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get recentWords => 'أحدث الكلمات';
@@ -514,7 +567,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String benefitLibrary(int count) {
-    return 'كل الأنشطة الـ$count ولكل الأعمار';
+    return 'كل الأنشطة ($count) ولكل الأعمار';
   }
 
   @override
@@ -547,7 +600,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dayTipBody =>
-      'احكِ ما تفعله بجمل قصيرة. طفلك يحتاج سماع الكلمات أثناء حدوث الفعل.';
+      'احكِ ما تفعله بجمل قصيرة. طفلك يحتاج أن يسمع الكلمات أثناء حدوث الفعل.';
 
   @override
   String get addWordCta => 'سجّلها';
@@ -671,15 +724,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rewardedFailed => 'لم يكتمل الإعلان ولم يُفتح شيء.';
-
-  @override
-  String get unitTasks => 'نشاطاً';
-
-  @override
-  String get unitMinutes => 'دقيقة';
-
-  @override
-  String get unitRooms => 'كلمة';
 
   @override
   String get privacyBody =>

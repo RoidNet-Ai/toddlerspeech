@@ -266,8 +266,8 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'A speech and language coach for parents. Milestones by age, {count} play-based activities that need nothing special, and a tracker for every new word.'**
-  String welcomeBody(int count);
+  /// **'A speech and language coach for parents. Milestones by age, {count, plural, =1{1 play-based activity} other{{count} play-based activities}} that need nothing special, and a tracker for every new word.'**
+  String welcomeBody(num count);
 
   /// No description provided for @childNameLabel.
   ///
@@ -734,26 +734,26 @@ abstract class AppLocalizations {
   /// No description provided for @msMonthsBand.
   ///
   /// In en, this message translates to:
-  /// **'{from} to {to} months'**
-  String msMonthsBand(int from, int to);
+  /// **'{from} to {to, plural, =1{1 month} other{{to} months}}'**
+  String msMonthsBand(int from, num to);
 
   /// No description provided for @progressStreak.
   ///
   /// In en, this message translates to:
-  /// **'day streak'**
-  String get progressStreak;
+  /// **'{n, plural, =1{day in a row} other{days in a row}}'**
+  String progressStreak(num n);
 
   /// No description provided for @progressWords.
   ///
   /// In en, this message translates to:
-  /// **'words logged'**
-  String get progressWords;
+  /// **'{n, plural, =1{word logged} other{words logged}}'**
+  String progressWords(num n);
 
   /// No description provided for @progressActivities.
   ///
   /// In en, this message translates to:
-  /// **'activities done'**
-  String get progressActivities;
+  /// **'{n, plural, =1{activity done} other{activities done}}'**
+  String progressActivities(num n);
 
   /// No description provided for @recentWords.
   ///
@@ -1168,24 +1168,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The ad did not finish. Nothing was unlocked.'**
   String get rewardedFailed;
-
-  /// No description provided for @unitTasks.
-  ///
-  /// In en, this message translates to:
-  /// **'activities'**
-  String get unitTasks;
-
-  /// No description provided for @unitMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'minutes'**
-  String get unitMinutes;
-
-  /// No description provided for @unitRooms.
-  ///
-  /// In en, this message translates to:
-  /// **'words'**
-  String get unitRooms;
 
   /// No description provided for @privacyBody.
   ///

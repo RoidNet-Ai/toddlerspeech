@@ -1556,11 +1556,11 @@ class ProgressPage extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
               child: Row(
                 children: [
-                  _Stat(value: '${state.streak}', label: l.progressStreak),
-                  _Stat(value: '${state.words.length}', label: l.progressWords),
+                  _Stat(value: '${state.streak}', label: l.progressStreak(state.streak)),
+                  _Stat(value: '${state.words.length}', label: l.progressWords(state.words.length)),
                   _Stat(
                     value: '${state.activitiesDone}',
-                    label: l.progressActivities,
+                    label: l.progressActivities(state.activitiesDone),
                   ),
                 ],
               ),
