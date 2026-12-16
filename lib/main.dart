@@ -15,6 +15,8 @@ import 'ads/banner_ad_bar.dart';
 import 'ads/fullscreen_ads.dart';
 import 'ads/native_ad_card.dart';
 import 'app_config.dart';
+import 'art.dart';
+import 'flow.dart';
 import 'iap_config.dart';
 import 'l10n/app_localizations.dart';
 import 'pro.dart';
@@ -889,12 +891,24 @@ class _Chip extends StatelessWidget {
   );
 }
 
-class ActivityPage extends ConsumerWidget {
+/// One activity, one step at a time.
+///
+/// Screen 1 is what the activity is and why it matters, then one step per
+/// screen, then the tip and the done button. The progress line stays visible so
+/// a parent always knows how much is left.
+class ActivityPage extends ConsumerStatefulWidget {
   const ActivityPage({super.key, required this.id});
   final String id;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ActivityPage> createState() => _ActivityPageState();
+}
+
+class _ActivityPageState extends ConsumerState<ActivityPage> {
+  int _step = 0;
+
+  @override
+  Widget build(BuildContext context) {
     final l = context.l;
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).languageCode;
@@ -902,7 +916,8 @@ class ActivityPage extends ConsumerWidget {
     if (content == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final activity = content.activities.where((a) => a.id == id).firstOrNull;
+    final activity =
+        content.activities.where((a) => a.id == widget.id).firstOrNull;
     if (activity == null) {
       return Scaffold(appBar: AppBar(), body: Center(child: Text(l.tryAgain)));
     }
@@ -912,13 +927,21 @@ class ActivityPage extends ConsumerWidget {
     final freeToday = todayPlan(
       content.inBand(state.band(now)),
       day: dayNumber(now),
-    ).any((a) => a.id == id);
+    ).any((a) => a.id == widget.id);
     final locked = !unlocked && !freeToday;
-    return Scaffold(
-      appBar: AppBar(title: Text(goalLabel(context, activity.goal))),
-      body: ListView(
-        padding: const EdgeInsets.all(AppConfig.pagePadding),
+
+    final screens = <Widget>[
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Center(
+            child: ActivityArt(
+              name: artForActivity(activity.title['en']!, activity.goal),
+              size: 132,
+              color: theme.colorScheme.primary,
+            ),
+          ),
+          const SizedBox(height: 16),
           Text(
             activity.titleIn(locale),
             style: theme.textTheme.headlineMedium!.copyWith(
@@ -933,36 +956,51 @@ class ActivityPage extends ConsumerWidget {
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 18),
           _Section(title: l.activityWhy, body: activity.whyIn(locale)),
-          const SizedBox(height: 16),
-          Text(l.activitySteps, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          for (final (i, step) in activity.stepsIn(locale).indexed)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CircleAvatar(
-                    radius: 14,
-                    backgroundColor: theme.colorScheme.secondaryContainer,
-                    child: Text(
-                      '${i + 1}',
-                      style: theme.textTheme.labelMedium!.copyWith(
-                        color: theme.colorScheme.onSecondaryContainer,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(child: Text(step, style: theme.textTheme.bodyLarge)),
-                ],
+        ],
+      ),
+      for (final (i, step) in activity.stepsIn(locale).indexed)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l.activitySteps,
+              style: theme.textTheme.labelLarge!.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
-          const SizedBox(height: 8),
+            const SizedBox(height: 10),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CircleAvatar(
+                  radius: 18,
+                  backgroundColor: theme.colorScheme.primary,
+                  child: Text(
+                    '${i + 1}',
+                    style: theme.textTheme.titleMedium!.copyWith(
+                      color: theme.colorScheme.onPrimary,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    step,
+                    style: theme.textTheme.titleLarge!.copyWith(height: 1.4),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           _Section(title: l.activityTip, body: activity.tipIn(locale)),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           if (locked) ...[
             Text(l.lockedBody('${content.inBand(activity.band).length}')),
             const SizedBox(height: 12),
@@ -975,26 +1013,41 @@ class ActivityPage extends ConsumerWidget {
               onPressed: () => watchRewardedForLibrary(context, ref),
               child: Text(l.watchAd),
             ),
-          ] else if (state.doneToday(id, now))
+          ] else if (state.doneToday(widget.id, now))
             Text(
               l.doneToday,
               style: theme.textTheme.bodyMedium!.copyWith(
                 color: theme.colorScheme.primary,
               ),
-            )
-          else
-            FilledButton.icon(
-              onPressed: () {
-                ref.read(speechProvider.notifier).markDone(id);
-                Navigator.of(context).maybePop();
-              },
-              icon: const Icon(Icons.check),
-              label: Text(l.markDone),
             ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 12),
           const NativeAdCard(),
         ],
       ),
+    ];
+
+    final i = _step.clamp(0, screens.length - 1);
+    final last = i == screens.length - 1;
+    final finished = !locked && !state.doneToday(widget.id, now);
+    return StepFlow(
+      title: goalLabel(context, activity.goal),
+      index: i,
+      total: screens.length,
+      nextLabel: l.nextStep,
+      isLast: last,
+      finishLabel: finished ? l.markDone : l.done,
+      onBack: i == 0 ? null : () => setState(() => _step = i - 1),
+      onNext: () {
+        if (!last) {
+          setState(() => _step = i + 1);
+          return;
+        }
+        if (finished) {
+          ref.read(speechProvider.notifier).markDone(widget.id);
+        }
+        Navigator.of(context).maybePop();
+      },
+      child: screens[i],
     );
   }
 }

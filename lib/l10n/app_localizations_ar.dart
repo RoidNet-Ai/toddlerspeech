@@ -611,4 +611,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get watchAdUnlock => 'افتح المكتبة 24 ساعة';
+
+  @override
+  String get nextStep => 'الخطوة التالية';
 }

@@ -614,4 +614,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get watchAdUnlock => 'Unlock the library for 24 hours';
+
+  @override
+  String get nextStep => 'Next step';
 }

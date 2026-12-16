@@ -36,7 +36,13 @@
   },
   "welcomeTitle": "Help your child find their words",
   "welcomeBody": "A speech and language coach for parents. Milestones by age, {count} play-based activities that need nothing special, and a tracker for every new word.",
-  "@welcomeBody": {"placeholders": {"count": {"type": "int"}}},
+  "@welcomeBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "childNameLabel": "Your child's name",
   "childNameHint": "For example: Adam",
   "birthLabel": "Date of birth",
@@ -170,7 +176,16 @@
   "band2_3": "2 to 3 years",
   "band3_4": "3 to 4 years",
   "msMonthsBand": "{from} to {to} months",
-  "@msMonthsBand": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
+  "@msMonthsBand": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
   "progressStreak": "day streak",
   "progressWords": "words logged",
   "progressActivities": "activities done",
@@ -227,7 +242,13 @@
   "planPerYear": "per year",
   "planOnce": "one time",
   "benefitLibrary": "All {count} activities, every age band",
-  "@benefitLibrary": {"placeholders": {"count": {"type": "int"}}},
+  "@benefitLibrary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "benefitWords": "Unlimited words and the word report",
   "benefitAds": "Remove all ads",
   "benefitDevices": "Restore on your other devices",
@@ -294,5 +315,6 @@
   "unitRooms": "words",
   "privacyBody": "This app keeps everything on your phone. The child's name, birth date, the activities you tick, the milestones you check and the words you log are stored in the app's own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google's own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.",
   "termsBody": "This app is a guide for parents and carers. It is not a medical device and it does not diagnose anything. Milestones are general guidance: children develop at different speeds, and only a qualified professional can assess a child.\n\nThe activities are suggestions for everyday play. You stay responsible for supervising your child, for the safety of the objects you use and for choosing activities that suit your child.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay. Nothing in this app is a promise of a particular result.",
-  "watchAdUnlock": "Unlock the library for 24 hours"
+  "watchAdUnlock": "Unlock the library for 24 hours",
+  "nextStep": "Next step"
 }

@@ -1204,6 +1204,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unlock the library for 24 hours'**
   String get watchAdUnlock;
+
+  /// No description provided for @nextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get nextStep;
 }
 
 class _AppLocalizationsDelegate
