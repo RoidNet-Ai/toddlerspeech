@@ -19,6 +19,12 @@ void main() {
 
   setUpAll(() async {
     await _loadFont('NotoLatin', ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf']);
+    await _loadFont('Poppins', [
+      'Poppins-Regular.ttf',
+      'Poppins-Medium.ttf',
+      'Poppins-SemiBold.ttf',
+      'Poppins-Bold.ttf',
+    ]);
     await _loadFont('Almarai', [
       'Almarai-Regular.ttf',
       'Almarai-Bold.ttf',

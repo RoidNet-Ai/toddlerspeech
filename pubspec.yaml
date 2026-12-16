@@ -37,6 +37,7 @@ flutter:
     - assets/
     - assets/fonts/NOTICE.txt
     - assets/fonts/Almarai-OFL.txt
+    - assets/fonts/Poppins-OFL.txt
   fonts:
     - family: Almarai
       fonts:
@@ -45,6 +46,15 @@ flutter:
           weight: 700
         - asset: assets/fonts/Almarai-ExtraBold.ttf
           weight: 800
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
     - family: NotoLatin
       fonts:
         - asset: assets/fonts/NotoSans-Regular.ttf

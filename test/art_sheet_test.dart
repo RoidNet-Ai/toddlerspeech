@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toddlerspeech/art.dart';
@@ -6,6 +9,20 @@ import 'package:toddlerspeech/art.dart';
 /// full size instead of trusted because the code compiles.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    // Without a real font the labels render as blank boxes, which hides the
+    // name under each drawing and reads like a warning.
+    final loader = FontLoader('NotoLatin');
+    for (final file in ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf']) {
+      final path = 'assets/fonts/$file';
+      if (!File(path).existsSync()) continue;
+      loader.addFont(
+        Future.value(ByteData.sublistView(File(path).readAsBytesSync())),
+      );
+    }
+    await loader.load();
+  });
 
   testWidgets('drawing sheet', (tester) async {
     const perPage = 20;
@@ -37,7 +54,7 @@ void main() {
                             child: ActivityArt(name: name, size: cell - 16),
                           ),
                         ),
-                        Text(name, style: const TextStyle(fontSize: 15)),
+                        Text(name, style: const TextStyle(fontFamily: 'NotoLatin', fontSize: 15)),
                       ],
                     ),
                   ),

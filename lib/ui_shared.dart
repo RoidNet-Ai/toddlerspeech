@@ -143,30 +143,74 @@ ThemeData buildTheme(Brightness brightness, {bool arabic = false}) {
     fontFamilyFallback: arabic ? const ['NotoLatin'] : const ['Almarai'],
     colorScheme: colors,
   );
-  final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(24));
+  // Headings carry the display face: Poppins in English, Almarai ExtraBold in
+  // Arabic, so a screen title has one voice in both languages. Body text stays
+  // in the reading face, which is what a parent actually reads a paragraph in.
+  final display = arabic ? 'Almarai' : 'Poppins';
+  TextStyle? head(TextStyle? style, double size, FontWeight weight) =>
+      style?.copyWith(
+        fontFamily: display,
+        fontSize: size,
+        fontWeight: weight,
+        height: 1.22,
+        letterSpacing: 0,
+      );
+  final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(20));
   return base.copyWith(
     textTheme: base.textTheme.copyWith(
-      headlineMedium: base.textTheme.headlineMedium?.copyWith(
-        fontSize: 34,
-        fontWeight: FontWeight.w800,
-        height: 1.25,
-      ),
-      titleMedium: base.textTheme.titleMedium?.copyWith(
-        fontSize: 20,
+      displaySmall: head(base.textTheme.displaySmall, 40, FontWeight.w700),
+      headlineLarge: head(base.textTheme.headlineLarge, 32, FontWeight.w700),
+      headlineMedium: head(base.textTheme.headlineMedium, 28, FontWeight.w700),
+      headlineSmall: head(base.textTheme.headlineSmall, 23, FontWeight.w600),
+      titleLarge: head(base.textTheme.titleLarge, 21, FontWeight.w600),
+      titleMedium: head(base.textTheme.titleMedium, 19, FontWeight.w600),
+      bodyLarge: base.textTheme.bodyLarge?.copyWith(fontSize: 17, height: 1.5),
+      bodyMedium: base.textTheme.bodyMedium?.copyWith(fontSize: 16, height: 1.5),
+      bodySmall: base.textTheme.bodySmall?.copyWith(fontSize: 14, height: 1.45),
+      labelLarge: base.textTheme.labelLarge?.copyWith(
+        fontSize: 15,
         fontWeight: FontWeight.w700,
-      ),
-      bodyMedium: base.textTheme.bodyMedium?.copyWith(
-        fontSize: 18,
-        height: 1.5,
+        letterSpacing: .2,
       ),
     ),
-    scaffoldBackgroundColor: colors.surface,
-    cardTheme: CardThemeData(shape: shape, elevation: 1),
+    cardTheme: CardThemeData(
+      shape: shape,
+      elevation: 0,
+      color: dark ? AppConfig.cardDark : AppConfig.cardLight,
+      margin: EdgeInsets.zero,
+    ),
+    chipTheme: base.chipTheme.copyWith(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: colors.outlineVariant),
+      ),
+      backgroundColor: dark ? AppConfig.containerHighDark : AppConfig.cardLight,
+      selectedColor: colors.primary,
+      labelStyle: TextStyle(
+        fontFamily: display,
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0,
+      ),
+      secondaryLabelStyle: TextStyle(
+        fontFamily: display,
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+        color: colors.onPrimary,
+        letterSpacing: 0,
+      ),
+      side: BorderSide.none,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+    ),
     appBarTheme: AppBarTheme(
       backgroundColor: colors.surface,
       scrolledUnderElevation: 0,
+      centerTitle: false,
+      titleTextStyle: head(base.textTheme.titleLarge, 20, FontWeight.w600)
+          ?.copyWith(color: colors.onSurface),
       systemOverlayStyle: overlayStyleFor(colors.surface),
     ),
+    scaffoldBackgroundColor: colors.surface,
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(0, 60),

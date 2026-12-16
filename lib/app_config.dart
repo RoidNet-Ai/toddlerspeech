@@ -7,7 +7,7 @@ abstract final class AppConfig {
   static const packageName = 'com.roidnet.toddlerspeech';
   static const packageSuffix = 'toddlerspeech';
   static const developerName = 'RoidNet';
-  static const seed = Color(0xFF6D28D9);
+  static const seed = Color(0xFFC8502D);
   static const pageWidth = 590.0;
   static const pagePadding = 22.0;
   static const localeKey = 'app.locale';
@@ -18,28 +18,32 @@ abstract final class AppConfig {
   static const whatsappNumber = '+963933025098';
   static const appStoreId = '';
 
-  // Palette. Light and dark are chosen here so every screen reads one source.
-  static const primaryLight = Color(0xFF6D28D9);
+  // Palette. Warm cream paper, terracotta for what a parent can act on, deep
+  // slate ink for reading, sage for progress and sun for what is locked. One
+  // source for both brightnesses so no screen invents a colour.
+  static const primaryLight = Color(0xFFC8502D);
   static const onPrimaryLight = Colors.white;
-  static const surfaceLight = Color(0xFFFFF9F4);
-  static const onSurfaceLight = Color(0xFF2E2540);
-  static const containerHighLight = Color(0xFFF3EAFE);
-  static const secondaryContainerLight = Color(0xFFF0E2FF);
-  static const onSecondaryContainerLight = Color(0xFF3F2C63);
-  static const tertiaryContainerLight = Color(0xFFFFE6C7);
-  static const onTertiaryContainerLight = Color(0xFF6A3F00);
-  static const outlineVariantLight = Color(0xFFD8C9F0);
+  static const surfaceLight = Color(0xFFFFF7EE);
+  static const onSurfaceLight = Color(0xFF22312E);
+  static const containerHighLight = Color(0xFFFBEBDD);
+  static const secondaryContainerLight = Color(0xFFDCEAE1);
+  static const onSecondaryContainerLight = Color(0xFF1E4636);
+  static const tertiaryContainerLight = Color(0xFFFDEBC0);
+  static const onTertiaryContainerLight = Color(0xFF5C3B00);
+  static const outlineVariantLight = Color(0xFFE7D3C0);
+  static const cardLight = Color(0xFFFFFCF8);
 
-  static const primaryDark = Color(0xFFC4B5FD);
-  static const onPrimaryDark = Color(0xFF2A1065);
-  static const surfaceDark = Color(0xFF221B2E);
-  static const onSurfaceDark = Color(0xFFF1E9FF);
-  static const containerHighDark = Color(0xFF322843);
-  static const secondaryContainerDark = Color(0xFF3F2F5C);
-  static const onSecondaryContainerDark = Color(0xFFEADBFF);
-  static const tertiaryContainerDark = Color(0xFF5A4020);
-  static const onTertiaryContainerDark = Color(0xFFFFE3BD);
-  static const outlineVariantDark = Color(0xFF55466E);
+  static const primaryDark = Color(0xFFFFB59B);
+  static const onPrimaryDark = Color(0xFF4A1200);
+  static const surfaceDark = Color(0xFF1E1A17);
+  static const onSurfaceDark = Color(0xFFF6EBE2);
+  static const containerHighDark = Color(0xFF2C2622);
+  static const secondaryContainerDark = Color(0xFF2A3B33);
+  static const onSecondaryContainerDark = Color(0xFFCFE9DA);
+  static const tertiaryContainerDark = Color(0xFF4A3A18);
+  static const onTertiaryContainerDark = Color(0xFFFFE0A6);
+  static const outlineVariantDark = Color(0xFF4A3F37);
+  static const cardDark = Color(0xFF262220);
 
   static Uri _utm(String path) =>
       Uri.https('roidnet.com', path, {'utm_source': packageSuffix});

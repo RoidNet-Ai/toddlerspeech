@@ -767,6 +767,7 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
     final locale = Localizations.localeOf(context).languageCode;
     final state = ref.watch(speechProvider);
     final unlocked = libraryOpen(ref);
+    final freeIds = freeActivityIds(widget.content);
     final now = DateTime.now();
     final todayIds = {
       for (final a in todayPlan(
@@ -814,50 +815,42 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
           onChanged: (v) => setState(() => _query = v.trim()),
         ),
         const SizedBox(height: 12),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              _Chip(
-                label: l.allAges,
-                selected: _band.isEmpty,
-                onTap: () => setState(() => _band = ''),
+        // Two pills instead of two rows of chips: one age, one goal. The
+        // filters stay on one line, nothing is cut off at the edge, and the
+        // pictures below get the space the chips used to take.
+        Row(
+          children: [
+            Expanded(
+              child: _FilterPill(
+                value: _band,
+                options: [
+                  ('', l.allAges),
+                  for (final band in bandOrder) (band, bandLabel(context, band)),
+                ],
+                onPick: (v) => setState(() => _band = v),
               ),
-              for (final band in bandOrder)
-                _Chip(
-                  label: bandLabel(context, band),
-                  selected: _band == band,
-                  onTap: () => setState(() => _band = band),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              _Chip(
-                label: l.allGoals,
-                selected: _goal.isEmpty,
-                onTap: () => setState(() => _goal = ''),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _FilterPill(
+                value: _goal,
+                options: [
+                  ('', l.allGoals),
+                  for (final goal in const [
+                    'listening',
+                    'understanding',
+                    'firstwords',
+                    'sounds',
+                    'phrases',
+                    'conversation',
+                    'bilingual',
+                  ])
+                    (goal, goalLabel(context, goal)),
+                ],
+                onPick: (v) => setState(() => _goal = v),
               ),
-              for (final goal in const [
-                'listening',
-                'understanding',
-                'firstwords',
-                'sounds',
-                'phrases',
-                'conversation',
-                'bilingual',
-              ])
-                _Chip(
-                  label: goalLabel(context, goal),
-                  selected: _goal == goal,
-                  onTap: () => setState(() => _goal = goal),
-                ),
-            ],
-          ),
+            ),
+          ],
         ),
         const SizedBox(height: 12),
         if (items.isEmpty)
@@ -870,7 +863,9 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
             _ActivityTile(
               activity: activity,
               done: state.doneToday(activity.id, now),
-              locked: !unlocked && !todayIds.contains(activity.id),
+              locked: !unlocked &&
+                  !todayIds.contains(activity.id) &&
+                  !freeIds.contains(activity.id),
               onTap: () => context.push('/activity/${activity.id}'),
             ),
             const SizedBox(height: 10),
@@ -905,23 +900,70 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
   }
 }
 
-class _Chip extends StatelessWidget {
-  const _Chip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
+/// A filter as one pill on the row: its own label, with the choices behind it.
+class _FilterPill extends StatelessWidget {
+  const _FilterPill({
+    required this.value,
+    required this.options,
+    required this.onPick,
   });
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
+
+  final String value;
+  final List<(String, String)> options;
+  final ValueChanged<String> onPick;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsetsDirectional.only(end: 8),
-    child: selected
-        ? FilledButton(onPressed: onTap, child: Text(label))
-        : OutlinedButton(onPressed: onTap, child: Text(label)),
-  );
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final label =
+        options.firstWhere((o) => o.$1 == value, orElse: () => options.first).$2;
+    return Container(
+      height: 52,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: PopupMenuButton<String>(
+        tooltip: label,
+        onSelected: onPick,
+        position: PopupMenuPosition.under,
+        itemBuilder: (context) => [
+          for (final (key, text) in options)
+            PopupMenuItem<String>(
+              value: key,
+              child: Row(
+                children: [
+                  Icon(
+                    key == value ? Icons.check_circle : Icons.circle_outlined,
+                    size: 18,
+                    color: key == value ? colors.primary : colors.outlineVariant,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(text)),
+                ],
+              ),
+            ),
+        ],
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleMedium!.copyWith(
+                  fontSize: 16,
+                  color: colors.onSurface,
+                ),
+              ),
+            ),
+            Icon(Icons.keyboard_arrow_down, color: colors.onSurfaceVariant),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// One activity, one step at a time.
@@ -957,11 +999,13 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
     final state = ref.watch(speechProvider);
     final now = DateTime.now();
     final unlocked = libraryOpen(ref);
+    final freeIds = freeActivityIds(content);
     final freeToday = todayPlan(
       content.inBand(state.band(now)),
       day: dayNumber(now),
     ).any((a) => a.id == widget.id);
-    final locked = !unlocked && !freeToday;
+    final locked =
+        !unlocked && !freeToday && !freeIds.contains(widget.id);
 
     final artName = artForActivity(activity.title['en']!, activity.goal, id: activity.id);
 

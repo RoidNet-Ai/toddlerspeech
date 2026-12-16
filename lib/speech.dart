@@ -216,6 +216,23 @@ List<Activity> todayPlan(
   ];
 }
 
+/// The activities anyone can open without the library: the first few of every
+/// age band, in the order the content authors them. A new install has
+/// something real to do in each band instead of a wall of padlocks, and the
+/// rest of the band is what Pro opens.
+Set<String> freeActivityIds(Content content, {int perBand = 6}) {
+  final seen = <String, int>{};
+  final ids = <String>{};
+  for (final a in content.activities) {
+    final n = seen[a.band] ?? 0;
+    if (n < perBand) {
+      ids.add(a.id);
+      seen[a.band] = n + 1;
+    }
+  }
+  return ids;
+}
+
 class LoggedWord {
   const LoggedWord({required this.word, required this.day});
   final String word;
