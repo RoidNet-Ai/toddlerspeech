@@ -25,6 +25,6 @@ Open the app, get three activities for today, do one. Mark it done and come back
 
 The app works offline, keeps everything on your phone, and asks for no account.
 
-Built for parents, not clinics. If your child needs a speech and language professional, this app helps you notice sooner and describe it better, and it says so.
+Built for parents, not clinics. If your child needs a speech and language therapist, this app helps you notice sooner and describe it better, and it says so.
 
 This app is a guide, not a medical device. Only a qualified professional can assess a child.

@@ -35,7 +35,7 @@ List<StoreBenefit> _benefitsFor(int? activities) => <StoreBenefit>[
         : 'All $activities activities, every age band',
     ar: activities == null
         ? 'كل الأنشطة ولكل الأعمار'
-        : 'كل الأنشطة الـ$activities ولكل الأعمار',
+        : 'كل الأنشطة ($activities) ولكل الأعمار',
   ),
   StoreBenefit(
     en: 'Unlimited words and the word report',
@@ -422,6 +422,7 @@ class _ProPageState extends ConsumerState<ProPage> {
         .where((o) => o.id == selectedId)
         .firstOrNull;
     return FocusPage(
+      barTitle: widget.isDiscount ? l.discountTitle : l.upgradeTitle,
       title: widget.isDiscount ? l.discountTitle : l.proTitle,
       icon: widget.isDiscount
           ? Icons.local_offer_outlined

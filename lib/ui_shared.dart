@@ -245,6 +245,7 @@ class FocusPage extends StatelessWidget {
     super.key,
     required this.title,
     required this.children,
+    this.barTitle,
     this.eyebrow,
     this.description,
     this.actions,
@@ -253,6 +254,9 @@ class FocusPage extends StatelessWidget {
     this.back,
   });
   final String title;
+
+  /// The app-bar label when it should differ from the body heading.
+  final String? barTitle;
   final String? eyebrow, description;
   final IconData? icon;
   final List<Widget> children;
@@ -265,7 +269,7 @@ class FocusPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: back == null ? null : BackButton(onPressed: back),
-        title: Text(title, style: theme.textTheme.titleLarge),
+        title: Text(barTitle ?? title, style: theme.textTheme.titleLarge),
         actions: headerActions,
       ),
       body: SafeArea(

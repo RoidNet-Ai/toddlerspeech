@@ -374,5 +374,6 @@
   "@wdSat": {
     "description": "single-letter weekday initial"
   },
-  "milestonesSource": "منقولة بتصرف من قوائم فحص CDC لعام 2022 (برنامج ⁦Learn the Signs. Act Early.⁩)"
+  "milestonesSource": "منقولة بتصرف من قوائم فحص CDC لعام 2022 (برنامج ⁦Learn the Signs. Act Early.⁩)",
+  "upgradeTitle": "ترقية"
 }
