@@ -816,13 +816,23 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
       ))
         a.id,
     };
-    final items = [
+    final childBand = state.band(now);
+    final matching = [
       for (final a in widget.content.activities)
         if ((_band.isEmpty || a.band == _band) &&
             (_goal.isEmpty || a.goal == _goal) &&
             (_query.isEmpty ||
                 a.titleIn(locale).toLowerCase().contains(_query.toLowerCase())))
           a,
+    ];
+    // The child's own band comes first. A parent whose child is fourteen months
+    // should not open this list onto newborn activities; everything else keeps
+    // the app's age order behind it.
+    final items = <Activity>[
+      for (final a in matching)
+        if (a.band == childBand) a,
+      for (final a in matching)
+        if (a.band != childBand) a,
     ];
     return ListView(
       padding: const EdgeInsets.fromLTRB(
