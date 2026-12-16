@@ -10374,6 +10374,316 @@
       "id": "a500"
     },
     {
+      "band": "b2_3",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "apple",
+      "title": {
+        "en": "Name the fruit in the bowl",
+        "ar": "سمِّ الفاكهة في الوعاء"
+      },
+      "why": {
+        "en": "A bowl of fruit is a set of words a child can touch, count and eat.",
+        "ar": "وعاء الفاكهة مجموعة كلمات يستطيع الطفل لمسها وعدّها وأكلها."
+      },
+      "steps": {
+        "en": [
+          "Name each fruit once as you put it in the bowl.",
+          "Ask for one by name.",
+          "Count three pieces together."
+        ],
+        "ar": [
+          "سمِّ كل فاكهة مرة وأنت تضعها في الوعاء.",
+          "اطلب واحدة بالاسم.",
+          "اعدّا ثلاث قطع معاً."
+        ]
+      },
+      "tip": {
+        "en": "Three fruits, named once each, no quiz.",
+        "ar": "ثلاث فواكه، تُسمّى مرة لكل واحدة، بلا اختبار."
+      },
+      "id": "a520"
+    },
+    {
+      "band": "b2_3",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "shoe",
+      "title": {
+        "en": "Shoes and socks",
+        "ar": "حذاء وجوارب"
+      },
+      "why": {
+        "en": "Two words that always appear together are learned as a pair.",
+        "ar": "كلمتان تظهران معاً دائماً تُتعلَّمان كزوج."
+      },
+      "steps": {
+        "en": [
+          "Say socks first, then shoes, as they go on.",
+          "Ask which one comes first.",
+          "Say the same pair every morning."
+        ],
+        "ar": [
+          "قل: جوارب أولاً، ثم: حذاء، عند اللبس.",
+          "اسأل: أيهما أولاً؟",
+          "قل الزوج نفسه كل صباح."
+        ]
+      },
+      "tip": {
+        "en": "The same order, every single morning.",
+        "ar": "نفس الترتيب، في كل صباح."
+      },
+      "id": "a521"
+    },
+    {
+      "band": "b2_3",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "door",
+      "title": {
+        "en": "Open, close, knock",
+        "ar": "افتح، أغلق، اطرق"
+      },
+      "why": {
+        "en": "Three verbs on one door give a child three requests that work.",
+        "ar": "ثلاثة أفعال على باب واحد تعطي الطفل ثلاثة طلبات تعمل."
+      },
+      "steps": {
+        "en": [
+          "Knock and say knock.",
+          "Open it and say open.",
+          "Close it and say close, then let them do all three."
+        ],
+        "ar": [
+          "اطرق وقل: اطرق.",
+          "افتح وقل: افتح.",
+          "أغلق وقل: أغلق، ثم دعه يفعل الثلاثة."
+        ]
+      },
+      "tip": {
+        "en": "Three verbs, one door, no other words.",
+        "ar": "ثلاثة أفعال، باب واحد، بلا كلمات أخرى."
+      },
+      "id": "a522"
+    },
+    {
+      "band": "b2_3",
+      "goal": "firstwords",
+      "min": 4,
+      "art": "basket",
+      "title": {
+        "en": "Words for what we need",
+        "ar": "كلمات ما نحتاجه"
+      },
+      "why": {
+        "en": "Packing a basket teaches a child that words can plan, not only name.",
+        "ar": "تجهيز السلة يعلّم الطفل أن الكلمات تخطط لا تسمي فقط."
+      },
+      "steps": {
+        "en": [
+          "Say what you need before you leave: water, hat, keys.",
+          "Let them find each one by name.",
+          "Check the basket together at the door."
+        ],
+        "ar": [
+          "قل ما تحتاجه قبل الخروج: ماء، قبعة، مفاتيح.",
+          "دعه يجد كل واحد بالاسم.",
+          "تحققا من السلة معاً عند الباب."
+        ]
+      },
+      "tip": {
+        "en": "Three things, named before they are found.",
+        "ar": "ثلاثة أشياء، تُسمّى قبل أن تُوجد."
+      },
+      "id": "a523"
+    },
+    {
+      "band": "b2_3",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "spoon",
+      "title": {
+        "en": "Stir, scoop, taste",
+        "ar": "حرّك، اغرف، ذُق"
+      },
+      "why": {
+        "en": "Cooking gives a child three verbs they can do with one hand.",
+        "ar": "الطبخ يعطي الطفل ثلاثة أفعال يستطيع فعلها بيد واحدة."
+      },
+      "steps": {
+        "en": [
+          "Stir and say stir.",
+          "Scoop and say scoop.",
+          "Blow on the spoon and say taste."
+        ],
+        "ar": [
+          "حرّك وقل: حرّك.",
+          "اغرف وقل: اغرف.",
+          "انفخ على الملعقة وقل: ذُق."
+        ]
+      },
+      "tip": {
+        "en": "Three verbs, all with their hand on the spoon.",
+        "ar": "ثلاثة أفعال، ويده على الملعقة في كلها."
+      },
+      "id": "a524"
+    },
+    {
+      "band": "b2_3",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "bathtub",
+      "title": {
+        "en": "Soap, sponge, towel",
+        "ar": "صابون، إسفنجة، منشفة"
+      },
+      "why": {
+        "en": "The bath has the same three objects every night, in the same order.",
+        "ar": "الحمام فيه الأشياء الثلاثة نفسها كل ليلة، بالترتيب نفسه."
+      },
+      "steps": {
+        "en": [
+          "Name each one as you pick it up.",
+          "Ask for the sponge by name.",
+          "Say the same three as you finish."
+        ],
+        "ar": [
+          "سمِّ كل واحد وأنت ترفعه.",
+          "اطلب الإسفنجة بالاسم.",
+          "قل الثلاثة نفسها عند الانتهاء."
+        ]
+      },
+      "tip": {
+        "en": "Three objects, named once each.",
+        "ar": "ثلاثة أشياء، يُسمّى كل واحد مرة."
+      },
+      "id": "a525"
+    },
+    {
+      "band": "b2_3",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "blocks",
+      "title": {
+        "en": "Tower, bridge, road",
+        "ar": "برج، جسر، طريق"
+      },
+      "why": {
+        "en": "Three building words give a child a plan to say out loud before building.",
+        "ar": "ثلاث كلمات بناء تعطي الطفل خطة يقولها بصوت عالٍ قبل البناء."
+      },
+      "steps": {
+        "en": [
+          "Say let us build a tower, and build it.",
+          "Say now a bridge, and build one.",
+          "Ask what should we build next."
+        ],
+        "ar": [
+          "قل: هيا نبني برجاً، وابنِه.",
+          "قل: الآن جسراً، وابنِ واحداً.",
+          "اسأل: ماذا نبني بعد ذلك؟"
+        ]
+      },
+      "tip": {
+        "en": "One word per build, said before the hands move.",
+        "ar": "كلمة واحدة لكل بناء، تُقال قبل أن تتحرك اليدان."
+      },
+      "id": "a526"
+    },
+    {
+      "band": "b2_3",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "bed",
+      "title": {
+        "en": "Pillow, blanket, sheet",
+        "ar": "وسادة، بطانية، شرشف"
+      },
+      "why": {
+        "en": "Naming the parts of a bed at bedtime gives words to a routine a child knows by body.",
+        "ar": "تسمية أجزاء السرير عند النوم تعطي كلمات لروتين يعرفه الطفل بجسمه."
+      },
+      "steps": {
+        "en": [
+          "Name each one as you touch it.",
+          "Ask where is the pillow.",
+          "Say goodnight to each one in turn."
+        ],
+        "ar": [
+          "سمِّ كل واحد وأنت تلمسه.",
+          "اسأل: أين الوسادة؟",
+          "قل تصبح على خير لكل واحد بالترتيب."
+        ]
+      },
+      "tip": {
+        "en": "Three parts, same order, every night.",
+        "ar": "ثلاثة أجزاء، نفس الترتيب، كل ليلة."
+      },
+      "id": "a527"
+    },
+    {
+      "band": "b2_3",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "flower",
+      "title": {
+        "en": "Water, leaf, petal",
+        "ar": "ماء، ورقة، بتلة"
+      },
+      "why": {
+        "en": "A plant gives a child three nouns and one job to do with them.",
+        "ar": "النبتة تعطي الطفل ثلاثة أسماء ومهنة واحدة يفعلها بها."
+      },
+      "steps": {
+        "en": [
+          "Name the water, the leaf and the petal.",
+          "Let them water it.",
+          "Ask which part they touched."
+        ],
+        "ar": [
+          "سمِّ الماء والورقة والبتلة.",
+          "دعه يسقيها.",
+          "اسأل: أي جزء لمست؟"
+        ]
+      },
+      "tip": {
+        "en": "Three words, one job, every few days.",
+        "ar": "ثلاث كلمات، مهمة واحدة، كل بضعة أيام."
+      },
+      "id": "a528"
+    },
+    {
+      "band": "b2_3",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "bus",
+      "title": {
+        "en": "Stop, seat, ticket",
+        "ar": "موقف، مقعد، تذكرة"
+      },
+      "why": {
+        "en": "Three words for one trip are used at the moment they matter.",
+        "ar": "ثلاث كلمات لرحلة واحدة تُستخدم في لحظتها المهمة."
+      },
+      "steps": {
+        "en": [
+          "Say stop as the bus stops.",
+          "Say seat as you sit down.",
+          "Say ticket when you show it."
+        ],
+        "ar": [
+          "قل: موقف، حين يتوقف الباص.",
+          "قل: مقعد، حين تجلس.",
+          "قل: تذكرة، حين تعرضها."
+        ]
+      },
+      "tip": {
+        "en": "The three words, used in the moment, not after.",
+        "ar": "الكلمات الثلاث، تُستخدم في لحظتها لا بعدها."
+      },
+      "id": "a529"
+    },
+    {
       "id": "a083",
       "band": "b2_3",
       "goal": "sounds",
