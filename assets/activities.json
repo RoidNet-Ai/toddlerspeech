@@ -6049,6 +6049,456 @@
     "en": "No prompts unless stuck.",
     "ar": "لا تلقين إلا عند التوقف."
    }
+  },
+  {
+   "id": "a201",
+   "band": "b18_24",
+   "goal": "understanding",
+   "min": 4,
+   "title": {
+    "en": "Find the one that is different",
+    "ar": "اعثر على المختلف"
+   },
+   "why": {
+    "en": "Sorting by a difference is the step before a child can name the difference.",
+    "ar": "الفرز بالاختلاف خطوة قبل أن يستطيع الطفل تسمية الاختلاف."
+   },
+   "steps": {
+    "en": [
+     "Put three spoons and one cup on the floor.",
+     "Ask: which one is not like the others?",
+     "Wait ten seconds before you point."
+    ],
+    "ar": [
+     "ضع ثلاث ملاعق وكوباً واحداً على الأرض.",
+     "اسأل: أي واحد ليس مثل الباقي؟",
+     "انتظر عشر ثوانٍ قبل أن تشير."
+    ]
+   },
+   "tip": {
+    "en": "Waiting is the lesson; the answer is not.",
+    "ar": "الانتظار هو الدرس لا الجواب."
+   }
+  },
+  {
+   "id": "a202",
+   "band": "b18_24",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "Two words, one choice",
+    "ar": "كلمتان واختيار واحد"
+   },
+   "why": {
+    "en": "A choice between two known words pulls a word out of the child instead of a nod.",
+    "ar": "الاختيار بين كلمتين معروفتين يسحب الكلمة من الطفل بدل الإيماءة."
+   },
+   "steps": {
+    "en": [
+     "Hold two fruits, one in each hand.",
+     "Name both slowly, once each.",
+     "Ask: which one? and wait."
+    ],
+    "ar": [
+     "أمسك فاكهتين، واحدة في كل يد.",
+     "سمِّ الاثنتين بهدوء مرة لكل واحدة.",
+     "اسأل: أي واحدة؟ ثم انتظر."
+    ]
+   },
+   "tip": {
+    "en": "If they point, name what they pointed at.",
+    "ar": "إن أشاروا فسمِّ ما أشاروا إليه."
+   }
+  },
+  {
+   "id": "a203",
+   "band": "b18_24",
+   "goal": "sounds",
+   "min": 4,
+   "title": {
+    "en": "Sound of the day: sss",
+    "ar": "صوت اليوم: سسس"
+   },
+   "why": {
+    "en": "One sound, repeated all day, is easier than five sounds in one sitting.",
+    "ar": "صوت واحد يتكرر طول اليوم أسهل من خمسة أصوات في جلسة."
+   },
+   "steps": {
+    "en": [
+     "Say sss near their ear, softly.",
+     "Show a snake toy while you say it.",
+     "Praise any breathy sound back."
+    ],
+    "ar": [
+     "قل سسس قرب أذنهم بهدوء.",
+     "أرِ لعبة أفعى وأنت تقولها.",
+     "امدح أي صوت خارج يشبهها."
+    ]
+   },
+   "tip": {
+    "en": "Same sound, all day, every day this week.",
+    "ar": "الصوت نفسه طول اليوم كل يوم هذا الأسبوع."
+   }
+  },
+  {
+   "id": "a204",
+   "band": "b2_3",
+   "goal": "phrases",
+   "min": 6,
+   "title": {
+    "en": "Two words together: more water",
+    "ar": "كلمتان معاً: ماء أكثر"
+   },
+   "why": {
+    "en": "Joining two words is the bridge from single words to sentences.",
+    "ar": "ضم كلمتين هو الجسر من الكلمة الواحدة إلى الجملة."
+   },
+   "steps": {
+    "en": [
+     "Model the pair at the table: more water.",
+     "Pause and look expectant.",
+     "Accept a gesture plus one word at first."
+    ],
+    "ar": [
+     "مثّل الزوج على الطاولة: ماء أكثر.",
+     "توقف وانظر منتظراً.",
+     "اقبل الإشارة مع كلمة واحدة في البداية."
+    ]
+   },
+   "tip": {
+    "en": "Never ask for three words before two are easy.",
+    "ar": "لا تطلب ثلاث كلمات قبل أن تسهل اثنتان."
+   }
+  },
+  {
+   "id": "a205",
+   "band": "b2_3",
+   "goal": "conversation",
+   "min": 6,
+   "title": {
+    "en": "One question, three answers",
+    "ar": "سؤال واحد وثلاثة أجوبة"
+   },
+   "why": {
+    "en": "Open questions build conversation; yes-no questions build silence.",
+    "ar": "الأسئلة المفتوحة تبني الحوار، وأسئلة نعم ولا تبني الصمت."
+   },
+   "steps": {
+    "en": [
+     "Ask: what did you see outside?",
+     "Wait through the silence, count to ten.",
+     "Repeat back their words as a question."
+    ],
+    "ar": [
+     "اسأل: ماذا رأيت في الخارج؟",
+     "انتظر الصمت واعدد إلى عشرة.",
+     "أعد كلماتهم على شكل سؤال."
+    ]
+   },
+   "tip": {
+    "en": "Silence is not refusal; it is thinking time.",
+    "ar": "الصمت ليس رفضاً بل وقت تفكير."
+   }
+  },
+  {
+   "id": "a206",
+   "band": "b2_3",
+   "goal": "listening",
+   "min": 5,
+   "title": {
+    "en": "Two-step instructions",
+    "ar": "تعليمات من خطوتين"
+   },
+   "why": {
+    "en": "Two steps held in mind is the skill behind every classroom instruction.",
+    "ar": "خطوتان في الذاكرة هي المهارة خلف كل تعليم في الصف."
+   },
+   "steps": {
+    "en": [
+     "Ask for one step you know they can do.",
+     "Add a second step in the same breath.",
+     "Repeat once, then help without scolding."
+    ],
+    "ar": [
+     "اطلب خطوة واحدة تعرف أنهم يستطيعونها.",
+     "أضف خطوة ثانية في النَفَس نفسه.",
+     "أعد مرة ثم ساعد بلا عتاب."
+    ]
+   },
+   "tip": {
+    "en": "Two steps, not three, until two are easy.",
+    "ar": "خطوتان لا ثلاث حتى تسهل الاثنتان."
+   }
+  },
+  {
+   "id": "a207",
+   "band": "b2_3",
+   "goal": "bilingual",
+   "min": 6,
+   "title": {
+    "en": "One object, two names",
+    "ar": "شيء واحد واسمان"
+   },
+   "why": {
+    "en": "Naming the same object in both languages builds two routes to one meaning.",
+    "ar": "تسمية الشيء نفسه بلغتين تبني طريقين إلى معنى واحد."
+   },
+   "steps": {
+    "en": [
+     "Hold the cup and say it in both languages.",
+     "Put it down and ask for it by one name.",
+     "Praise the answer in either language."
+    ],
+    "ar": [
+     "أمسك الكوب وقله باللغتين.",
+     "ضعه واسأل عنه باسم واحد.",
+     "امدح الجواب بأي لغة."
+    ]
+   },
+   "tip": {
+    "en": "Same object, same order, both languages.",
+    "ar": "الشيء نفسه والترتيب نفسه في اللغتين."
+   }
+  },
+  {
+   "id": "a208",
+   "band": "b3_4",
+   "goal": "conversation",
+   "min": 7,
+   "title": {
+    "en": "Tell it back to me",
+    "ar": "أعدها لي"
+   },
+   "why": {
+    "en": "Retelling a short event is how narrative language starts.",
+    "ar": "إعادة رواية حدث قصير هي بداية لغة السرد."
+   },
+   "steps": {
+    "en": [
+     "Ask about one thing that happened today.",
+     "Listen without correcting the order.",
+     "Ask one question about the middle of their story."
+    ],
+    "ar": [
+     "اسأل عن شيء واحد حدث اليوم.",
+     "استمع دون تصحيح الترتيب.",
+     "اسأل سؤالاً واحداً عن وسط الحكاية."
+    ]
+   },
+   "tip": {
+    "en": "The order matters more than the words.",
+    "ar": "الترتيب أهم من الكلمات."
+   }
+  },
+  {
+   "id": "a209",
+   "band": "b3_4",
+   "goal": "firstwords",
+   "min": 5,
+   "title": {
+    "en": "Words for feelings",
+    "ar": "كلمات للمشاعر"
+   },
+   "why": {
+    "en": "A named feeling is a feeling a child can ask for help with.",
+    "ar": "الشعور المسمى شعور يستطيع الطفل طلب المساعدة فيه."
+   },
+   "steps": {
+    "en": [
+     "Name your own feeling out loud today.",
+     "When they are upset, offer two words, not five.",
+     "Repeat their word back before you solve anything."
+    ],
+    "ar": [
+     "سمِّ شعورك بصوت مسموع اليوم.",
+     "حين ينزعجون اعرض كلمتين لا خمساً.",
+     "أعد كلمتهم قبل أن تحل شيئاً."
+    ]
+   },
+   "tip": {
+    "en": "Name it before you fix it.",
+    "ar": "سمِّ الشعور قبل أن تصلح السبب."
+   }
+  },
+  {
+   "id": "a210",
+   "band": "b3_4",
+   "goal": "sounds",
+   "min": 6,
+   "title": {
+    "en": "Syllable clapping",
+    "ar": "التصفيق على المقاطع"
+   },
+   "why": {
+    "en": "Hearing the parts inside a word is the skill that later makes reading easy.",
+    "ar": "سماع أجزاء الكلمة هي المهارة التي تسهّل القراءة لاحقاً."
+   },
+   "steps": {
+    "en": [
+     "Clap the parts of their name together.",
+     "Do three familiar words, one at a time.",
+     "Ask them to clap a word you say slowly."
+    ],
+    "ar": [
+     "صفّق مقاطع اسمهم معهم.",
+     "خذ ثلاث كلمات مألوفة واحدة في كل مرة.",
+     "اطلب منهم تصفيق كلمة تقولها ببطء."
+    ]
+   },
+   "tip": {
+    "en": "Slow first, then clap.",
+    "ar": "البطء أولاً ثم التصفيق."
+   }
+  },
+  {
+   "id": "a211",
+   "band": "b12_18",
+   "goal": "understanding",
+   "min": 4,
+   "title": {
+    "en": "Where is it? under and on",
+    "ar": "أين هو؟ تحت وعلى"
+   },
+   "why": {
+    "en": "Position words are learned by moving the object, not by pointing at pictures.",
+    "ar": "كلمات المكان تُتعلم بتحريك الشيء لا بالإشارة إلى الصور."
+   },
+   "steps": {
+    "en": [
+     "Put the spoon under the cup and say under.",
+     "Move it on top and say on.",
+     "Ask them to put it under."
+    ],
+    "ar": [
+     "ضع الملعقة تحت الكوب وقل تحت.",
+     "انقلها إلى الأعلى وقل على.",
+     "اطلب منهم وضعها تحت."
+    ]
+   },
+   "tip": {
+    "en": "One pair of words per day.",
+    "ar": "زوج كلمات واحد في اليوم."
+   }
+  },
+  {
+   "id": "a212",
+   "band": "b12_18",
+   "goal": "listening",
+   "min": 4,
+   "title": {
+    "en": "Name the animal sound",
+    "ar": "سمِّ صوت الحيوان"
+   },
+   "why": {
+    "en": "Animal sounds are a safe first word for many children, and a way into imitation.",
+    "ar": "أصوات الحيوانات كلمة أولى آمنة لكثير من الأطفال وطريق إلى التقليد."
+   },
+   "steps": {
+    "en": [
+     "Show the picture and make the sound.",
+     "Pause and let them try.",
+     "Accept any sound close to it."
+    ],
+    "ar": [
+     "أرِ الصورة وأصدر الصوت.",
+     "توقف ودعهم يحاولون.",
+     "اقبل أي صوت قريب منه."
+    ]
+   },
+   "tip": {
+    "en": "Accept approximations, they become words.",
+    "ar": "اقبل التقريب فهو يصير كلمات."
+   }
+  },
+  {
+   "id": "a213",
+   "band": "b6_12",
+   "goal": "listening",
+   "min": 4,
+   "title": {
+    "en": "Copy my face",
+    "ar": "قلّد وجهي"
+   },
+   "why": {
+    "en": "Face games build the muscles and the attention that speech needs.",
+    "ar": "ألعاب الوجه تبني العضلات والانتباه الذي يحتاجه الكلام."
+   },
+   "steps": {
+    "en": [
+     "Sit face to face, close enough to see eyes.",
+     "Open your mouth wide, then round it.",
+     "Wait and let them copy."
+    ],
+    "ar": [
+     "اجلس وجهاً لوجه قريباً بما يكفي لرؤية العينين.",
+     "افتح فمك واسعاً ثم دوّره.",
+     "انتظر ودعهم يقلدون."
+    ]
+   },
+   "tip": {
+    "en": "Short and often beats long and rare.",
+    "ar": "القصير المتكرر أفضل من الطويل النادر."
+   }
+  },
+  {
+   "id": "a214",
+   "band": "b6_12",
+   "goal": "firstwords",
+   "min": 4,
+   "title": {
+    "en": "The name game",
+    "ar": "لعبة الأسماء"
+   },
+   "why": {
+    "en": "Hearing their own name in a song teaches attention to the voice.",
+    "ar": "سماع اسمهم في أغنية يعلم الانتباه إلى الصوت."
+   },
+   "steps": {
+    "en": [
+     "Sing their name to a tune you know.",
+     "Pause before the name and look at them.",
+     "Say the name and wait for eye contact."
+    ],
+    "ar": [
+     "غنِّ اسمهم على لحن تعرفه.",
+     "توقف قبل الاسم وانظر إليهم.",
+     "قل الاسم وانتظر التواصل بالعين."
+    ]
+   },
+   "tip": {
+    "en": "The pause is the invitation.",
+    "ar": "التوقف هو الدعوة."
+   }
+  },
+  {
+   "id": "a215",
+   "band": "b0_6",
+   "goal": "listening",
+   "min": 3,
+   "title": {
+    "en": "Narrate the bath",
+    "ar": "احكِ الحمام"
+   },
+   "why": {
+    "en": "Naming each step of a daily routine gives words a physical anchor.",
+    "ar": "تسمية كل خطوة في روتين يومي تعطي الكلمات مرتكزاً مادياً."
+   },
+   "steps": {
+    "en": [
+     "Say what you are doing before you do it.",
+     "Use the same three words each time.",
+     "Pause between sentences."
+    ],
+    "ar": [
+     "قل ما ستفعله قبل أن تفعله.",
+     "استخدم الكلمات الثلاث نفسها في كل مرة.",
+     "توقف بين الجمل."
+    ]
+   },
+   "tip": {
+    "en": "Same words, same order, every bath.",
+    "ar": "نفس الكلمات بنفس الترتيب في كل حمام."
+   }
   }
  ]
 }
