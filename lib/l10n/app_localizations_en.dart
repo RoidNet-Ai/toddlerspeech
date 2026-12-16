@@ -216,8 +216,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n of $limit free',
-      one: '1 of $limit free',
+      other: '$n of $limit words free',
+      one: '1 of $limit words free',
     );
     return '$_temp0';
   }

@@ -224,10 +224,10 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n نشاطاً من $limit مجاناً',
-      few: '$n أنشطة من $limit مجاناً',
-      two: 'نشاطان من $limit مجاناً',
-      one: 'نشاط واحد من $limit مجاناً',
+      other: '$n كلمة من $limit مجاناً',
+      few: '$n كلمات من $limit مجاناً',
+      two: 'كلمتان من $limit مجاناً',
+      one: 'كلمة واحدة من $limit مجاناً',
     );
     return '$_temp0';
   }

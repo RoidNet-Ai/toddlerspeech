@@ -93,7 +93,7 @@
   "wordHint": "What did your child say?",
   "wordListTitle": "Your child's words",
   "wordEmpty": "No words yet. Add the first one when it comes.",
-  "wordCount": "{n, plural, =1{1 of {limit} free} other{{n} of {limit} free}}",
+  "wordCount": "{n, plural, =1{1 of {limit} words free} other{{n} of {limit} words free}}",
   "@wordCount": {
     "placeholders": {
       "n": {

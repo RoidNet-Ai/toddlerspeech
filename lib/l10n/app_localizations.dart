@@ -446,7 +446,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordCount.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{1 of {limit} free} other{{n} of {limit} free}}'**
+  /// **'{n, plural, =1{1 of {limit} words free} other{{n} of {limit} words free}}'**
   String wordCount(num n, num limit);
 
   /// No description provided for @suggestedTitle.

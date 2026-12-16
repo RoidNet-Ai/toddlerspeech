@@ -412,7 +412,7 @@ class _OnboardingState extends ConsumerState<Onboarding> {
                   const SizedBox(height: 24),
                   const Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: IconBadge(Icons.record_voice_over_outlined),
+                    child: ArtPanel(subject: 'wave', size: 76),
                   ),
                   const SizedBox(height: 20),
                   Text(
@@ -1271,12 +1271,7 @@ class MilestonesTab extends ConsumerWidget {
         24,
       ),
       children: [
-        Text(
-          l.milestonesTitle,
-          style: theme.textTheme.headlineMedium!.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
+        ArtTitle(title: l.milestonesTitle, subject: 'stairs'),
         const SizedBox(height: 8),
         Text(
           l.milestonesIntro,
@@ -1354,12 +1349,14 @@ class RedFlagsPage extends ConsumerWidget {
     final locale = Localizations.localeOf(context).languageCode;
     final content = ref.watch(contentProvider).asData?.value;
     return Scaffold(
-      appBar: AppBar(title: Text(l.redFlagsTitle)),
+      appBar: AppBar(),
       body: content == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(AppConfig.pagePadding),
               children: [
+                ArtTitle(title: l.redFlagsTitle, subject: 'doctor-bag'),
+                const SizedBox(height: 12),
                 Text(l.redFlagsIntro, style: theme.textTheme.bodyLarge),
                 const SizedBox(height: 16),
                 for (final flag in content.flags)
@@ -1447,12 +1444,7 @@ class _WordsTabState extends ConsumerState<WordsTab> {
         24,
       ),
       children: [
-        Text(
-          l.wordListTitle,
-          style: theme.textTheme.headlineMedium!.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
+        ArtTitle(title: l.wordListTitle, subject: 'bubble'),
         const SizedBox(height: 6),
         Text(
           pro
@@ -1570,10 +1562,12 @@ class ProgressPage extends ConsumerWidget {
     ];
     final total = content?.milestones.length ?? 0;
     return Scaffold(
-      appBar: AppBar(title: Text(l.progressTitle)),
+      appBar: AppBar(),
       body: ListView(
         padding: const EdgeInsets.all(AppConfig.pagePadding),
         children: [
+          ArtTitle(title: l.progressTitle, subject: 'calendar'),
+          const SizedBox(height: 12),
           Card(
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),

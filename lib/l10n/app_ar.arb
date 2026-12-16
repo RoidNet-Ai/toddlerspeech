@@ -93,7 +93,7 @@
   "wordHint": "ماذا قال طفلك؟",
   "wordListTitle": "كلمات طفلك",
   "wordEmpty": "لا كلمات بعد. أضف الأولى عندما تسمعها.",
-  "wordCount": "{n, plural, =1{نشاط واحد من {limit} مجاناً} =2{نشاطان من {limit} مجاناً} few{{n} أنشطة من {limit} مجاناً} other{{n} نشاطاً من {limit} مجاناً}}",
+  "wordCount": "{n, plural, =1{كلمة واحدة من {limit} مجاناً} =2{كلمتان من {limit} مجاناً} few{{n} كلمات من {limit} مجاناً} other{{n} كلمة من {limit} مجاناً}}",
   "@wordCount": {
     "placeholders": {
       "n": {

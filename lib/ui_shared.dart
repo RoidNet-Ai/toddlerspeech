@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'app_config.dart';
+import 'art.dart';
 import 'l10n/app_localizations.dart';
 
 final prefsProvider = Provider<SharedPreferencesAsync>(
@@ -240,6 +241,66 @@ ThemeData buildTheme(Brightness brightness, {bool arabic = false}) {
   );
 }
 
+
+/// The drawn picture that stands beside a screen title: a tinted panel with
+/// the app's own line art inside it, so a screen opens on an image rather than
+/// a line of type. The panel is square and the art is centred, so it mirrors
+/// correctly when the page is right to left.
+class ArtPanel extends StatelessWidget {
+  const ArtPanel({super.key, required this.subject, this.size = 60});
+
+  final String subject;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: colors.primaryContainer,
+        borderRadius: BorderRadius.circular(size * .3),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Center(child: ActivityArt(name: subject, size: size * .82)),
+    );
+  }
+}
+
+/// A screen title with its own picture beside it.
+class ArtTitle extends StatelessWidget {
+  const ArtTitle({
+    super.key,
+    required this.title,
+    required this.subject,
+    this.style,
+  });
+
+  final String title;
+  final String subject;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        ArtPanel(subject: subject),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Text(
+            title,
+            style: (style ?? theme.textTheme.headlineMedium)!.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class FocusPage extends StatelessWidget {
   const FocusPage({
     super.key,
@@ -251,6 +312,7 @@ class FocusPage extends StatelessWidget {
     this.actions,
     this.headerActions,
     this.icon,
+    this.art,
     this.back,
   });
   final String title;
@@ -259,6 +321,9 @@ class FocusPage extends StatelessWidget {
   final String? barTitle;
   final String? eyebrow, description;
   final IconData? icon;
+
+  /// A drawn picture for the header, used in place of the icon badge.
+  final String? art;
   final List<Widget> children;
   final List<Widget>? actions, headerActions;
   final VoidCallback? back;
@@ -303,7 +368,12 @@ class FocusPage extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                      if (icon != null)
+                      if (art != null)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: ArtPanel(subject: art!, size: 76),
+                        )
+                      else if (icon != null)
                         Align(
                           alignment: AlignmentDirectional.centerStart,
                           child: IconBadge(icon!),

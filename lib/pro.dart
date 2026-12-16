@@ -424,9 +424,7 @@ class _ProPageState extends ConsumerState<ProPage> {
     return FocusPage(
       barTitle: widget.isDiscount ? l.discountTitle : l.upgradeTitle,
       title: widget.isDiscount ? l.discountTitle : l.proTitle,
-      icon: widget.isDiscount
-          ? Icons.local_offer_outlined
-          : Icons.workspace_premium_outlined,
+      art: widget.isDiscount ? 'coin' : 'bookshelf',
       description: widget.isDiscount ? l.discountBody : l.proBilling,
       actions: [
         OutlinedButton(

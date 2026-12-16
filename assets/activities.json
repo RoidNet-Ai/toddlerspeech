@@ -1353,6 +1353,68 @@
       "id": "a488"
     },
     {
+      "band": "b0_6",
+      "goal": "firstwords",
+      "min": 2,
+      "art": "cup",
+      "title": {
+        "en": "Cup, at every drink",
+        "ar": "كوب، عند كل شرب"
+      },
+      "why": {
+        "en": "A word said every time the same object appears is a word a baby can learn.",
+        "ar": "كلمة تُقال كلما ظهر الشيء نفسه كلمة يستطيع الطفل تعلمها."
+      },
+      "steps": {
+        "en": [
+          "Hold the cup and say cup.",
+          "Wait two seconds before the drink.",
+          "Say cup once more as they start."
+        ],
+        "ar": [
+          "أمسك الكوب وقل: كوب.",
+          "انتظر ثانيتين قبل الشرب.",
+          "قل: كوب مرة أخرى حين يبدأ."
+        ]
+      },
+      "tip": {
+        "en": "Twice, then quiet, every time.",
+        "ar": "مرتان ثم صمت، في كل مرة."
+      },
+      "id": "a539"
+    },
+    {
+      "band": "b0_6",
+      "goal": "firstwords",
+      "min": 3,
+      "art": "book",
+      "title": {
+        "en": "Book, at story time",
+        "ar": "كتاب، عند وقت الحكاية"
+      },
+      "why": {
+        "en": "The same word before the same happy thing is the easiest word to attach.",
+        "ar": "الكلمة نفسها قبل الشيء السار نفسه أسهل كلمة تُربط."
+      },
+      "steps": {
+        "en": [
+          "Hold the book up and say book.",
+          "Open it and say book again.",
+          "Read one page, then close it."
+        ],
+        "ar": [
+          "ارفع الكتاب وقل: كتاب.",
+          "افتحه وقل: كتاب مرة أخرى.",
+          "اقرأ صفحة واحدة، ثم أغلقه."
+        ]
+      },
+      "tip": {
+        "en": "One page at this age; the word is the point.",
+        "ar": "صفحة واحدة في هذا العمر؛ الكلمة هي المقصود."
+      },
+      "id": "a540"
+    },
+    {
       "id": "a008",
       "band": "b0_6",
       "goal": "sounds",
@@ -1630,6 +1692,99 @@
         "ar": "طرقتان ودندنة واحدة، الشيء نفسه في كل مرة."
       },
       "id": "a456"
+    },
+    {
+      "band": "b0_6",
+      "goal": "sounds",
+      "min": 2,
+      "art": "ball",
+      "title": {
+        "en": "Shake, shake, stop",
+        "ar": "هزّ، هزّ، توقف"
+      },
+      "why": {
+        "en": "A sound that starts and stops on your word shows a baby that sounds have edges.",
+        "ar": "صوت يبدأ ويتوقف بكلمتك يُظهر للطفل أن للأصوات حدوداً."
+      },
+      "steps": {
+        "en": [
+          "Shake a soft rattle twice and say shake.",
+          "Stop and say stop.",
+          "Wait for their eyes to find it, then shake again."
+        ],
+        "ar": [
+          "هزّ خشخشة طرية مرتين وقل: هزّ.",
+          "توقف وقل: توقف.",
+          "انتظر أن تجدها عيناه، ثم هزّ مرة أخرى."
+        ]
+      },
+      "tip": {
+        "en": "Silence after stop; the gap is what teaches.",
+        "ar": "صمت بعد التوقف؛ الفراغ هو ما يعلّم."
+      },
+      "id": "a536"
+    },
+    {
+      "band": "b0_6",
+      "goal": "sounds",
+      "min": 2,
+      "art": "duck",
+      "title": {
+        "en": "Squeak the duck",
+        "ar": "صرّ البطة"
+      },
+      "why": {
+        "en": "A toy sound a baby can cause themselves is the first sound they own.",
+        "ar": "صوت لعبة يستطيع الطفل إحداثه بنفسه أول صوت يملكه."
+      },
+      "steps": {
+        "en": [
+          "Squeeze the duck near them and say squeak.",
+          "Hold it where their hand can reach.",
+          "Let them squeeze it and say squeak again."
+        ],
+        "ar": [
+          "اضغط البطة قربه وقل: صرّ.",
+          "أمسكها حيث تصل يده.",
+          "دعه يضغطها وقل: صرّ مرة أخرى."
+        ]
+      },
+      "tip": {
+        "en": "One toy, one sound, every bath.",
+        "ar": "لعبة واحدة، صوت واحد، في كل حمام."
+      },
+      "id": "a537"
+    },
+    {
+      "band": "b0_6",
+      "goal": "sounds",
+      "min": 2,
+      "art": "spoon",
+      "title": {
+        "en": "Tap the spoon on the bowl",
+        "ar": "اطرق الملعقة على الوعاء"
+      },
+      "why": {
+        "en": "Two things a baby sees every day making a sound together is cause and effect.",
+        "ar": "شيئان يراهما الطفل يومياً يصدران صوتاً معاً هو السبب والنتيجة."
+      },
+      "steps": {
+        "en": [
+          "Tap the spoon on the bowl and say tap.",
+          "Stop and let them look at the spoon.",
+          "Guide their hand to tap once."
+        ],
+        "ar": [
+          "اطرق الملعقة على الوعاء وقل: طق.",
+          "توقف ودعه ينظر إلى الملعقة.",
+          "وجّه يده لتطرق مرة واحدة."
+        ]
+      },
+      "tip": {
+        "en": "Two taps, then stop; three becomes noise.",
+        "ar": "طرقتان ثم توقف؛ الثالثة تصبح ضجيجاً."
+      },
+      "id": "a538"
     },
     {
       "id": "a006",
@@ -2686,6 +2841,68 @@
       "id": "a475"
     },
     {
+      "band": "b6_12",
+      "goal": "listening",
+      "min": 3,
+      "art": "door",
+      "title": {
+        "en": "Knock at the door",
+        "ar": "طرقة على الباب"
+      },
+      "why": {
+        "en": "A knock is a sound with a clear cause, which makes it easy to talk about.",
+        "ar": "الطرقة صوت له سبب واضح، وهذا يسهّل الكلام عنه."
+      },
+      "steps": {
+        "en": [
+          "Knock twice and say knock knock.",
+          "Ask who is there and open the door.",
+          "Let them knock and answer them."
+        ],
+        "ar": [
+          "اطرق مرتين وقل: طق طق.",
+          "اسأل: من هناك؟ وافتح الباب.",
+          "دعه يطرق وأجب عليه."
+        ]
+      },
+      "tip": {
+        "en": "Two knocks, one word, every time.",
+        "ar": "طرقتان، كلمة واحدة، في كل مرة."
+      },
+      "id": "a534"
+    },
+    {
+      "band": "b6_12",
+      "goal": "listening",
+      "min": 3,
+      "art": "tree",
+      "title": {
+        "en": "Wind in the trees",
+        "ar": "الريح في الشجر"
+      },
+      "why": {
+        "en": "A quiet outdoor sound teaches a baby to listen for something that is not a voice.",
+        "ar": "صوت خارجي خفيف يعلّم الطفل الإصغاء لغير الأصوات البشرية."
+      },
+      "steps": {
+        "en": [
+          "Stand under a tree and say listen.",
+          "Wait for the wind and say wind.",
+          "Copy the sound with your breath."
+        ],
+        "ar": [
+          "قف تحت شجرة وقل: اسمع.",
+          "انتظر الريح وقل: ريح.",
+          "قلّد الصوت بنفسك."
+        ]
+      },
+      "tip": {
+        "en": "Wait for real wind; a made-up one teaches the wrong thing.",
+        "ar": "انتظر ريحاً حقيقية؛ تقليدها يعلّم شيئاً آخر."
+      },
+      "id": "a535"
+    },
+    {
       "id": "a021",
       "band": "b6_12",
       "goal": "understanding",
@@ -3707,6 +3924,130 @@
         "ar": "منشفة تحت الوعاء تجعل اللعبة أطول."
       },
       "id": "a266"
+    },
+    {
+      "band": "b6_12",
+      "goal": "sounds",
+      "min": 2,
+      "art": "music",
+      "title": {
+        "en": "Copy my humming",
+        "ar": "قلّد دندنتي"
+      },
+      "why": {
+        "en": "A sound with no words in it is the easiest kind for a baby to copy.",
+        "ar": "الصوت الخالي من الكلمات أسهل نوع يقلده الطفل."
+      },
+      "steps": {
+        "en": [
+          "Hum one note and stop.",
+          "Wait and hum it again.",
+          "When they hum back, copy theirs."
+        ],
+        "ar": [
+          "دندن نغمة واحدة وتوقف.",
+          "انتظر ودندنها مرة أخرى.",
+          "حين يدندن، قلّد نغمته."
+        ]
+      },
+      "tip": {
+        "en": "One note, not a tune; the copy is the game.",
+        "ar": "نغمة واحدة لا لحن؛ التقليد هو اللعبة."
+      },
+      "id": "a530"
+    },
+    {
+      "band": "b6_12",
+      "goal": "sounds",
+      "min": 3,
+      "art": "whisper",
+      "title": {
+        "en": "Loud voice, quiet voice",
+        "ar": "صوت عالٍ وصوت هادئ"
+      },
+      "why": {
+        "en": "Two voices for one word teaches control before the words arrive.",
+        "ar": "صوتان لكلمة واحدة يعلّمان التحكم قبل وصول الكلمات."
+      },
+      "steps": {
+        "en": [
+          "Say their name loudly, then whisper it.",
+          "Ask which one they liked.",
+          "Use the whisper at bedtime and the loud voice outside."
+        ],
+        "ar": [
+          "قل اسمه بصوت عالٍ، ثم اهمسه.",
+          "اسأل: أيهما أعجبك؟",
+          "استخدم الهمس عند النوم والصوت العالي في الخارج."
+        ]
+      },
+      "tip": {
+        "en": "The same word both times, so only the voice changes.",
+        "ar": "الكلمة نفسها في المرتين، ليتغير الصوت وحده."
+      },
+      "id": "a531"
+    },
+    {
+      "band": "b6_12",
+      "goal": "sounds",
+      "min": 3,
+      "art": "drum",
+      "title": {
+        "en": "Drum and box, same word",
+        "ar": "طبل وصندوق، كلمة واحدة"
+      },
+      "why": {
+        "en": "One word for two different sounds shows a baby that words group things.",
+        "ar": "كلمة واحدة لصوتين مختلفين تُظهر للطفل أن الكلمات تجمع الأشياء."
+      },
+      "steps": {
+        "en": [
+          "Tap the drum and say bang.",
+          "Tap the box and say bang.",
+          "Ask which one was louder."
+        ],
+        "ar": [
+          "اطرق الطبل وقل: بووم.",
+          "اطرق الصندوق وقل: بووم.",
+          "اسأل: أيهما أعلى؟"
+        ]
+      },
+      "tip": {
+        "en": "Two objects, one word, three taps each.",
+        "ar": "شيئان، كلمة واحدة، ثلاث طرقات لكل واحد."
+      },
+      "id": "a532"
+    },
+    {
+      "band": "b6_12",
+      "goal": "sounds",
+      "min": 2,
+      "art": "mouth",
+      "title": {
+        "en": "Ma, ba, da",
+        "ar": "ما، با، دا"
+      },
+      "why": {
+        "en": "Three syllables a baby can already say are the ones worth repeating back.",
+        "ar": "ثلاثة مقاطع يستطيع الطفل قولها بالفعل تستحق الرد عليها."
+      },
+      "steps": {
+        "en": [
+          "Say ma, ma, slowly and wait.",
+          "Say ba, ba and wait again.",
+          "Copy whatever they answer, exactly."
+        ],
+        "ar": [
+          "قل: ما، ما، ببطء وانتظر.",
+          "قل: با، با، وانتظر مرة أخرى.",
+          "قلّد ما يجيب به، تماماً."
+        ]
+      },
+      "tip": {
+        "en": "Their sound first, your sound second.",
+        "ar": "صوته أولاً، وصوتك ثانياً."
+      },
+      "id": "a533"
     },
     {
       "id": "a024",
@@ -6032,6 +6373,99 @@
         "ar": "صوتان، ثم أعِد المكعبات."
       },
       "id": "a519"
+    },
+    {
+      "band": "b12_18",
+      "goal": "sounds",
+      "min": 3,
+      "art": "sheep",
+      "title": {
+        "en": "One animal sound a day",
+        "ar": "صوت حيوان كل يوم"
+      },
+      "why": {
+        "en": "A single sound, held for a whole day, sticks better than five in one sitting.",
+        "ar": "صوت واحد ليوم كامل يثبت أفضل من خمسة في جلسة."
+      },
+      "steps": {
+        "en": [
+          "Choose one animal picture and its sound.",
+          "Make the sound every time you show the picture.",
+          "At the end of the day, say the sound and wait."
+        ],
+        "ar": [
+          "اختر صورة حيوان واحدة وصوته.",
+          "قل الصوت في كل مرة تعرض الصورة.",
+          "في نهاية اليوم، قل الصوت وانتظر."
+        ]
+      },
+      "tip": {
+        "en": "One sound, one day, one picture.",
+        "ar": "صوت واحد، يوم واحد، صورة واحدة."
+      },
+      "id": "a541"
+    },
+    {
+      "band": "b12_18",
+      "goal": "sounds",
+      "min": 3,
+      "art": "frog",
+      "title": {
+        "en": "Jump and say it",
+        "ar": "اقفز وقلها"
+      },
+      "why": {
+        "en": "A sound tied to a jump is remembered by the body as well as the ear.",
+        "ar": "صوت مرتبط بقفزة يُحفظ بالجسم كما بالأذن."
+      },
+      "steps": {
+        "en": [
+          "Hop like a frog and say boing.",
+          "Ask them to hop with you.",
+          "Stop and say boing once, quietly."
+        ],
+        "ar": [
+          "اقفز مثل الضفدع وقل: بوينغ.",
+          "اطلب أن يقفز معك.",
+          "توقف وقل: بوينغ مرة واحدة بهدوء."
+        ]
+      },
+      "tip": {
+        "en": "One sound for one movement, every time.",
+        "ar": "صوت واحد لحركة واحدة، في كل مرة."
+      },
+      "id": "a542"
+    },
+    {
+      "band": "b12_18",
+      "goal": "sounds",
+      "min": 3,
+      "art": "train",
+      "title": {
+        "en": "Choo choo, two syllables",
+        "ar": "تشو تشو، مقطعان"
+      },
+      "why": {
+        "en": "Two syllables in a row is the shape of the first words a toddler says.",
+        "ar": "مقطعان متتاليان هما شكل أول كلمات الطفل."
+      },
+      "steps": {
+        "en": [
+          "Push the train and say choo choo.",
+          "Ask them to say it with you.",
+          "Pause and wait for their version."
+        ],
+        "ar": [
+          "دحرج القطار وقل: تشو تشو.",
+          "اطلب أن يقولها معك.",
+          "توقف وانتظر نسخته."
+        ]
+      },
+      "tip": {
+        "en": "The same two syllables, no variation.",
+        "ar": "نفس المقطعين، بلا تنويع."
+      },
+      "id": "a543"
     },
     {
       "id": "a043",
@@ -8512,6 +8946,68 @@
         "ar": "انتظر عند الباب؛ الانتظار هو الدعوة للكلام."
       },
       "id": "a509"
+    },
+    {
+      "band": "b18_24",
+      "goal": "phrases",
+      "min": 2,
+      "art": "door",
+      "title": {
+        "en": "Open the door, please",
+        "ar": "افتح الباب، لو سمحت"
+      },
+      "why": {
+        "en": "A three-word request a toddler needs every day is worth the wait.",
+        "ar": "طلب من ثلاث كلمات يحتاجه الطفل يومياً يستحق الانتظار."
+      },
+      "steps": {
+        "en": [
+          "Stand at the door and wait.",
+          "Say open the door, please, and wait again.",
+          "Open it as soon as they try."
+        ],
+        "ar": [
+          "قف عند الباب وانتظر.",
+          "قل: افتح الباب، لو سمحت، وانتظر مرة أخرى.",
+          "افتحه بمجرد أن يحاول."
+        ]
+      },
+      "tip": {
+        "en": "Wait a beat longer than feels natural, then open it.",
+        "ar": "انتظر لحظة أطول مما يبدو طبيعياً، ثم افتحه."
+      },
+      "id": "a544"
+    },
+    {
+      "band": "b18_24",
+      "goal": "phrases",
+      "min": 2,
+      "art": "apple",
+      "title": {
+        "en": "Apple, please",
+        "ar": "تفاحة، لو سمحت"
+      },
+      "why": {
+        "en": "Two words that work at the table are two words a toddler will use tomorrow.",
+        "ar": "كلمتان تعملان على الطاولة كلمتان سيستخدمهما الطفل غداً."
+      },
+      "steps": {
+        "en": [
+          "Hold the apple where they can see it.",
+          "Say apple, please, and wait.",
+          "Give it for any try at the two words."
+        ],
+        "ar": [
+          "أمسك التفاحة حيث يراها.",
+          "قل: تفاحة، لو سمحت، وانتظر.",
+          "أعطها لأي محاولة للكلمتين."
+        ]
+      },
+      "tip": {
+        "en": "Model it once; a second model is a lecture.",
+        "ar": "قلها مرة؛ الثانية محاضرة."
+      },
+      "id": "a545"
     },
     {
       "id": "a063",
