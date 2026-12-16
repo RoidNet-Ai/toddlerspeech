@@ -641,15 +641,6 @@ class TodayTab extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 12),
-        // Where the list comes from, in one plain line. A parent can act on
-        // these items, so the source belongs on the screen, not in a comment.
-        Text(
-          l.milestonesSource,
-          style: theme.textTheme.bodySmall!.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(height: 12),
         OutlinedButton.icon(
           onPressed: () => context.push('/progress'),
           icon: const Icon(Icons.insights_outlined),
@@ -1297,6 +1288,15 @@ class MilestonesTab extends ConsumerWidget {
         LinearProgressIndicator(
           value: total == 0 ? 0 : done / total,
           minHeight: 8,
+        ),
+        const SizedBox(height: 6),
+        // Where the list comes from, in one plain line, above the items: a
+        // parent can act on these, so the source is read before the list.
+        Text(
+          l.milestonesSource,
+          style: theme.textTheme.bodySmall!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
         const SizedBox(height: 6),
         Text(l.milestonesProgress('$done', '$total')),

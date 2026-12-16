@@ -266,11 +266,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get milestonesIntro =>
-      'Tick what your child does already. Every child is different, and a late skill is not a diagnosis.';
+      'Check what your child does already. Every child is different, and a late skill is not a diagnosis.';
 
   @override
   String milestonesProgress(String done, String total) {
-    return '$done of $total milestones ticked';
+    return '$done of $total milestones checked';
   }
 
   @override
@@ -695,7 +695,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'This app keeps everything on your phone. The child\'s name, birth date, the activities you tick, the milestones you check and the words you log are stored in the app\'s own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google\'s own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.';
+      'This app keeps everything on your phone. The child\'s name, birth date, the activities you check, the milestones you check and the words you log are stored in the app\'s own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google\'s own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.';
 
   @override
   String get termsBody =>

@@ -536,13 +536,13 @@ abstract class AppLocalizations {
   /// No description provided for @milestonesIntro.
   ///
   /// In en, this message translates to:
-  /// **'Tick what your child does already. Every child is different, and a late skill is not a diagnosis.'**
+  /// **'Check what your child does already. Every child is different, and a late skill is not a diagnosis.'**
   String get milestonesIntro;
 
   /// No description provided for @milestonesProgress.
   ///
   /// In en, this message translates to:
-  /// **'{done} of {total} milestones ticked'**
+  /// **'{done} of {total} milestones checked'**
   String milestonesProgress(String done, String total);
 
   /// No description provided for @redFlagsCta.
@@ -1172,7 +1172,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'This app keeps everything on your phone. The child\'s name, birth date, the activities you tick, the milestones you check and the words you log are stored in the app\'s own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google\'s own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.'**
+  /// **'This app keeps everything on your phone. The child\'s name, birth date, the activities you check, the milestones you check and the words you log are stored in the app\'s own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google\'s own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.'**
   String get privacyBody;
 
   /// No description provided for @termsBody.
