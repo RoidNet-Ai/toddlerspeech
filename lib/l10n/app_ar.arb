@@ -1,6 +1,6 @@
 {
   "@@locale": "ar",
-  "brand": "ROIDNET",
+  "appName": "كلام طفلي",
   "settings": "الإعدادات",
   "arabic": "العربية",
   "english": "English",
@@ -51,7 +51,7 @@
   "bilingualHint": "يضيف أنشطة ونصائح للغتين",
   "startButton": "ابدأ",
   "skipForNow": "ليس الآن",
-  "homeEyebrow": "اليوم مع {name}",
+  "homeEyebrow": "اليوم مع \u2066{name}\u2069",
   "@homeEyebrow": {
     "placeholders": {
       "name": {

@@ -296,12 +296,17 @@ class _ShellState extends ConsumerState<Shell> {
       appBar: AppBar(
         title: Row(
           children: [
-            Text(
-              l.brand,
-              style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                letterSpacing: 1.4,
-                fontWeight: FontWeight.w800,
-                color: Theme.of(context).colorScheme.primary,
+            // The bar names the app, not the developer: a parent who picks the
+            // phone up should see the name they installed.
+            Flexible(
+              child: Text(
+                l.appName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
               ),
             ),
             const Spacer(),
@@ -520,13 +525,8 @@ class TodayTab extends ConsumerWidget {
             letterSpacing: 0.6,
           ),
         ),
-        const SizedBox(height: 6),
-        Text(
-          l.homeTitle,
-          style: theme.textTheme.headlineMedium!.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
+        const SizedBox(height: 10),
+        ArtTitle(title: l.homeTitle, subject: 'sun'),
         const SizedBox(height: 8),
         Text(
           l.homeIntro,
@@ -842,12 +842,7 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
         24,
       ),
       children: [
-        Text(
-          l.activitiesTitle,
-          style: theme.textTheme.headlineMedium!.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
+        ArtTitle(title: l.activitiesTitle, subject: 'blocks'),
         const SizedBox(height: 8),
         Text(
           l.activitiesIntro,
@@ -1794,12 +1789,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
         24,
       ),
       children: [
-        Text(
-          l.settings,
-          style: theme.textTheme.headlineMedium!.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
+        ArtTitle(title: l.settings, subject: 'name-tag'),
         const SizedBox(height: 16),
         Card(
           child: Column(

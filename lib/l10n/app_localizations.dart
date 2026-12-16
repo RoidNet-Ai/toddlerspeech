@@ -95,11 +95,11 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
-  /// No description provided for @brand.
+  /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'ROIDNET'**
-  String get brand;
+  /// **'Toddler Speech'**
+  String get appName;
 
   /// No description provided for @settings.
   ///

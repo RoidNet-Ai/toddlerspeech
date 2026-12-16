@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get brand => 'ROIDNET';
+  String get appName => 'كلام طفلي';
 
   @override
   String get settings => 'الإعدادات';
@@ -135,7 +135,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String homeEyebrow(String name) {
-    return 'اليوم مع $name';
+    return 'اليوم مع ⁦$name⁩';
   }
 
   @override

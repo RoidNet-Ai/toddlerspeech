@@ -1,0 +1,242 @@
+[
+  {
+    "band": "b12_18", "goal": "listening", "min": 3, "art": "ear",
+    "title": {"en": "Point to the sound", "ar": "أشر إلى الصوت"},
+    "why": {"en": "Turning toward a sound is how a child learns that words come from somewhere.", "ar": "الالتفات إلى مصدر الصوت هو كيف يتعلم الطفل أن الكلام يأتي من مكان."},
+    "steps": {
+      "en": ["Make a quiet sound behind your child, out of sight.", "Wait until they turn their head.", "Say the name of what made it."],
+      "ar": ["أصدر صوتاً هادئاً خلف طفلك بعيداً عن نظره.", "انتظر حتى يلتفت برأسه.", "قل اسم الشيء الذي أصدر الصوت."]
+    },
+    "tip": {"en": "Quiet is the point. A loud toy does the work for them.", "ar": "الهدوء هو المقصود. اللعبة الصاخبة تقوم بالمهمة بدلاً عنه."}
+  },
+  {
+    "band": "b12_18", "goal": "listening", "min": 3, "art": "clap",
+    "title": {"en": "Clap my rhythm back", "ar": "صفّق الإيقاع مثلي"},
+    "why": {"en": "Copying a rhythm is practice for copying the rhythm of speech.", "ar": "تقليد الإيقاع تدريب على تقليد إيقاع الكلام."},
+    "steps": {
+      "en": ["Clap two short claps, then wait.", "Clap again when your child copies.", "Make the pattern one clap longer."],
+      "ar": ["صفّق تصفيقتين قصيرتين ثم انتظر.", "صفّق مرة أخرى عندما يقلّدك طفلك.", "اجعل النمط أطول بتصفيقة واحدة."]
+    },
+    "tip": {"en": "Stop while it is still fun. Three rounds is enough.", "ar": "توقّف قبل أن تفقد اللعبة متعتها. ثلاث جولات تكفي."}
+  },
+  {
+    "band": "b12_18", "goal": "listening", "min": 4, "art": "music",
+    "title": {"en": "Song, then silence", "ar": "أغنية ثم صمت"},
+    "why": {"en": "The pause is where your child fills the gap.", "ar": "الوقفة هي المكان الذي يملؤه طفلك."},
+    "steps": {
+      "en": ["Sing one line of a song you both know.", "Stop before the last word and wait.", "Say the word if your child does not."],
+      "ar": ["غنِّ سطراً واحداً من أغنية تعرفانها.", "توقّف قبل الكلمة الأخيرة وانتظر.", "قل الكلمة إن لم يقلها طفلك."]
+    },
+    "tip": {"en": "Same song for a week. The pause gets easier when the song is old.", "ar": "نفس الأغنية لأسبوع. الوقفة تصبح أسهل عندما تصبح الأغنية قديمة."}
+  },
+  {
+    "band": "b12_18", "goal": "listening", "min": 3, "art": "door",
+    "title": {"en": "Listen at the door", "ar": "استمع عند الباب"},
+    "why": {"en": "Waiting and listening for one sound builds attention before words.", "ar": "الانتظار والاستماع إلى صوت واحد يبني الانتباه قبل الكلمات."},
+    "steps": {
+      "en": ["Stand at the door with your child.", "Ask what you will hear before you open it.", "Open it and name the sound together."],
+      "ar": ["قف عند الباب مع طفلك.", "اسأله ما الذي ستسمعانه قبل أن تفتح.", "افتح الباب وسمّيا الصوت معاً."]
+    },
+    "tip": {"en": "A washing machine or a car outside is enough. Nothing special needed.", "ar": "غسالة أو سيارة في الخارج تكفي. لا حاجة لشيء خاص."}
+  },
+  {
+    "band": "b12_18", "goal": "listening", "min": 3, "art": "whisper",
+    "title": {"en": "Whisper, then speak", "ar": "اهمس ثم تكلّم"},
+    "why": {"en": "A whisper makes your child lean in and listen harder.", "ar": "الهمس يجعل طفلك يقترب ويستمع أكثر."},
+    "steps": {
+      "en": ["Whisper one instruction into their ear.", "Repeat it in your normal voice if nothing happens.", "Let them whisper one back to you."],
+      "ar": ["اهمس بتعليمة واحدة في أذنه.", "أعدها بصوتك العادي إن لم يحدث شيء.", "دعه يهمس لك بتعليمة."]
+    },
+    "tip": {"en": "Two whispers, then stop. More than that and it becomes a game about you.", "ar": "همستان ثم توقّف. أكثر من ذلك يحوّل اللعب إلى لعبة عنك."}
+  },
+  {
+    "band": "b12_18", "goal": "listening", "min": 4, "art": "box",
+    "title": {"en": "Noisy box, quiet box", "ar": "صندوق صاخب وصندوق هادئ"},
+    "why": {"en": "Sorting loud from quiet teaches the words for both.", "ar": "الفرز بين الصاخب والهادئ يعلّم الطفل كلمتي الوصف."},
+    "steps": {
+      "en": ["Put a loud toy in one box and a soft one in the other.", "Shake each box and say loud or quiet.", "Ask your child to pick the quiet one."],
+      "ar": ["ضع لعبة صاخبة في صندوق ولعبة ناعمة في صندوق آخر.", "حرّك كل صندوق وقل صاخب أو هادئ.", "اطلب من طفلك أن يختار الصندوق الهادئ."]
+    },
+    "tip": {"en": "Name the box, not the toy. The word you want is the one you say.", "ar": "سمِّ الصندوق لا اللعبة. الكلمة التي تريدها هي التي تقولها."}
+  },
+  {
+    "band": "b18_24", "goal": "listening", "min": 4, "art": "ear",
+    "title": {"en": "Two sounds at once", "ar": "صوتان في الوقت نفسه"},
+    "why": {"en": "Picking one sound out of two is the skill behind hearing words in a busy room.", "ar": "اختيار صوت من بين صوتين هو المهارة التي تجعله يسمع الكلمات في مكان مزدحم."},
+    "steps": {
+      "en": ["Make two sounds, one from each hand.", "Ask which one stopped first.", "Repeat with your eyes closed and let them watch you guess."],
+      "ar": ["أصدر صوتين، واحداً من كل يد.", "اسأله أي الصوتين توقف أولاً.", "أعدها وعيناك مغمضتان ودعه يراك تخمّن."]
+    },
+    "tip": {"en": "Two sounds only. Three turns it into a test.", "ar": "صوتان فقط. ثلاثة تحوله إلى اختبار."}
+  },
+  {
+    "band": "b18_24", "goal": "listening", "min": 5, "art": "book",
+    "title": {"en": "Which word did I change?", "ar": "أي كلمة غيّرتها؟"},
+    "why": {"en": "Noticing one changed word is early proof your child listens to the words, not the tune.", "ar": "ملاحظة كلمة واحدة تغيّرت دليل مبكر على أنه يستمع إلى الكلمات لا إلى النغمة."},
+    "steps": {
+      "en": ["Read a page of a familiar book.", "Change one word on the next reading.", "Wait for the correction, then say the right word back."],
+      "ar": ["اقرأ صفحة من كتاب يعرفه.", "غيّر كلمة واحدة في القراءة التالية.", "انتظر تصحيحه ثم قل الكلمة الصحيحة."]
+    },
+    "tip": {"en": "Change a naming word, never an ending. Endings are the part they cannot hear yet.", "ar": "غيّر كلمة اسمية ولا تغيّر النهاية. النهاية هي الجزء الذي لا يسمعه بعد."}
+  },
+  {
+    "band": "b18_24", "goal": "listening", "min": 4, "art": "jar",
+    "title": {"en": "Guess what I am shaking", "ar": "خمّن ما أحرّكه"},
+    "why": {"en": "Guessing from sound alone grows the listening part of the brain.", "ar": "التخمين من الصوت وحده ينمّي جزء الاستماع في الدماغ."},
+    "steps": {
+      "en": ["Fill three jars with rice, coins and paper.", "Shake one behind your back.", "Let your child open it to check the guess."],
+      "ar": ["املأ ثلاثة برطمانات بالأرز والنقود والورق.", "حرّك واحداً خلف ظهرك.", "دعه يفتحه ليتأكد من تخمينه."]
+    },
+    "tip": {"en": "Let them say the guess out loud, right or wrong. Saying it is the language part.", "ar": "دعه يقول تخمينه بصوت مسموع، صحيحاً كان أو خاطئاً. قول التخمين هو الجزء اللغوي."}
+  },
+  {
+    "band": "b18_24", "goal": "listening", "min": 4, "art": "home",
+    "title": {"en": "Follow the sound around the house", "ar": "اتبع الصوت في البيت"},
+    "why": {"en": "Walking toward a sound joins listening with a reason to move.", "ar": "المشي نحو الصوت يربط الاستماع بسبب للحركة."},
+    "steps": {
+      "en": ["Hide a ticking clock or a phone alarm in another room.", "Walk with your child and stop to listen.", "Ask which way it is louder."],
+      "ar": ["أخفِ ساعة تدق أو منبهاً في غرفة أخرى.", "امشِ مع طفلك وتوقفا لتستمعا.", "اسأله من أي جهة الصوت أعلى."]
+    },
+    "tip": {"en": "Louder, not closer. Louder is the word a two-year-old can use.", "ar": "أعلى، لا أقرب. أعلى هي الكلمة التي يستطيع طفل السنتين قولها."}
+  },
+  {
+    "band": "b2_3", "goal": "listening", "min": 5, "art": "basket",
+    "title": {"en": "Guess the shaken object", "ar": "خمّن الشيء الذي أحرّكه"},
+    "why": {"en": "A three-year-old can hold a sound in mind long enough to name it.", "ar": "طفل الثلاث سنوات يستطيع أن يحتفظ بالصوت في ذهنه بما يكفي لتسميته."},
+    "steps": {
+      "en": ["Put five known objects in a basket.", "Shake one under a cloth.", "Ask for its name before you show it."],
+      "ar": ["ضع خمسة أشياء يعرفها في سلة.", "حرّك واحداً تحت قماش.", "اطلب اسمه قبل أن تريه إياه."]
+    },
+    "tip": {"en": "Five objects, not ten. A real choice is what makes the guess possible.", "ar": "خمسة أشياء لا عشرة. الاختيار الحقيقي هو ما يجعل التخمين ممكناً."}
+  },
+  {
+    "band": "b2_3", "goal": "listening", "min": 4, "art": "ear",
+    "title": {"en": "One word in a noisy room", "ar": "كلمة واحدة في غرفة مزدحمة"},
+    "why": {"en": "Hearing one word over background noise is what a classroom will ask of them.", "ar": "سماع كلمة واحدة وسط ضجيج هو ما سيطلبه الفصل منه لاحقاً."},
+    "steps": {
+      "en": ["Turn on the radio quietly.", "Say one word, such as their name or a food.", "Ask them to repeat the word, not the song."],
+      "ar": ["أشعل الراديو بصوت منخفض.", "قل كلمة واحدة، مثل اسمه أو اسم طعام.", "اطلب منه أن يعيد الكلمة لا الأغنية."]
+    },
+    "tip": {"en": "Start with the radio almost off. Add noise only when it gets easy.", "ar": "ابدأ والراديو شبه مغلق. أضف الضجيج عندما يصبح سهلاً."}
+  },
+  {
+    "band": "b2_3", "goal": "listening", "min": 4, "art": "book",
+    "title": {"en": "Tell me what you heard first", "ar": "قل لي ما سمعته أولاً"},
+    "why": {"en": "Ordering two sounds builds the same skill as ordering two words.", "ar": "ترتيب صوتين يبني المهارة نفسها التي يبنيها ترتيب كلمتين."},
+    "steps": {
+      "en": ["Make two different sounds in a row.", "Ask which came first.", "Turn the two sounds into a short story."],
+      "ar": ["أصدر صوتين مختلفين بالترتيب.", "اسأله أيهما جاء أولاً.", "حوّل الصوتين إلى حكاية قصيرة."]
+    },
+    "tip": {"en": "First and then are the words to repeat, every time.", "ar": "أولاً وثم هما الكلمتان اللتان تكررهما في كل مرة."}
+  },
+  {
+    "band": "b2_3", "goal": "listening", "min": 3, "art": "clock",
+    "title": {"en": "The quiet minute", "ar": "دقيقة الصمت"},
+    "why": {"en": "A minute of listening without talking gives your child room to notice sounds alone.", "ar": "دقيقة من الاستماع دون كلام تمنح طفلك مساحة ليلاحظ الأصوات بنفسه."},
+    "steps": {
+      "en": ["Sit together and say you will be quiet for one minute.", "Point at each sound you hear.", "Name them together when the minute ends."],
+      "ar": ["اجلسا معاً وقل إنكما ستكونان صامتين دقيقة واحدة.", "أشر إلى كل صوت تسمعانه.", "سمّيا الأصوات معاً عند انتهاء الدقيقة."]
+    },
+    "tip": {"en": "One minute is long. Use a timer your child can watch.", "ar": "الدقيقة طويلة. استخدم مؤقتاً يستطيع طفلك رؤيته."}
+  },
+  {
+    "band": "b6_12", "goal": "sounds", "min": 3, "art": "ball",
+    "title": {"en": "Ba, ba, ball", "ar": "با، با، كرة"},
+    "why": {"en": "One clear sound at the start of a word is the first step toward saying it.", "ar": "صوت واحد واضح في بداية الكلمة هو الخطوة الأولى نحو قولها."},
+    "steps": {
+      "en": ["Hold the ball and say ba, ba, ball.", "Pause and let your baby make any sound.", "Say their sound back to them."],
+      "ar": ["أمسك الكرة وقل با، با، كرة.", "توقّف ودع طفلك يصدر أي صوت.", "أعد إليه الصوت الذي أصدره."]
+    },
+    "tip": {"en": "Say the sound three times, the word once.", "ar": "قل الصوت ثلاث مرات والكلمة مرة واحدة."}
+  },
+  {
+    "band": "b6_12", "goal": "sounds", "min": 3, "art": "mirror",
+    "title": {"en": "Lip bubbles in the mirror", "ar": "فقاعات الشفاه أمام المرآة"},
+    "why": {"en": "Watching your mouth move helps a baby copy the shape of a sound.", "ar": "رؤية فمك يتحرك تساعد الطفل على تقليد شكل الصوت."},
+    "steps": {
+      "en": ["Sit in front of the mirror with your baby.", "Make lip bubbles and let them see both mouths.", "Wait for any sound and copy it."],
+      "ar": ["اجلسا أمام المرآة.", "أصدر فقاعات بالشفاه ودعه يرى الفمين.", "انتظر أي صوت وقلده."]
+    },
+    "tip": {"en": "Ten seconds is a good turn. Stop before your baby turns away.", "ar": "عشر ثوانٍ مدة جيدة للدور. توقّف قبل أن يلتفت طفلك بعيداً."}
+  },
+  {
+    "band": "b6_12", "goal": "sounds", "min": 3, "art": "teddy",
+    "title": {"en": "Growl like a bear", "ar": "زنّ مثل الدب"},
+    "why": {"en": "A long growl is an easy sound to hold, and holding a sound is how babbling starts.", "ar": "الزئير الطويل صوت سهل الإمساك به، والإمساك بالصوت هو كيف تبدأ المناغاة."},
+    "steps": {
+      "en": ["Hold the teddy and growl low and long.", "Move the teddy slowly toward your baby.", "Stop and wait for a sound back."],
+      "ar": ["أمسك الدمية وزنّ بصوت منخفض وطويل.", "حرّك الدمية ببطء نحو طفلك.", "توقّف وانتظر صوتاً منه."]
+    },
+    "tip": {"en": "Low sounds are easier to feel than high ones. Let them touch your chest.", "ar": "الأصوات المنخفضة أسهل في الإحساس من العالية. دعه يلمس صدرك."}
+  },
+  {
+    "band": "b6_12", "goal": "sounds", "min": 4, "art": "name-tag",
+    "title": {"en": "The first sound of their name", "ar": "أول صوت في اسمه"},
+    "why": {"en": "Their own name is the word a baby listens for longest.", "ar": "اسمه هو الكلمة التي يستمع إليها الطفل أطول وقت."},
+    "steps": {
+      "en": ["Say the first sound of their name, then the whole name.", "Repeat it at each diaper change.", "Pause and give them time to answer with a sound."],
+      "ar": ["قل أول صوت من اسمه ثم الاسم كاملاً.", "كرر ذلك عند كل تغيير حفاض.", "توقّف وامنحه وقتاً ليجيب بصوت."]
+    },
+    "tip": {"en": "Same sound every time. A changing sound is a new word to them.", "ar": "نفس الصوت في كل مرة. الصوت المتغير كلمة جديدة بالنسبة له."}
+  },
+  {
+    "band": "b0_6", "goal": "sounds", "min": 3, "art": "name-tag",
+    "title": {"en": "Sing their name on four notes", "ar": "غنِّ اسمه على أربع نغمات"},
+    "why": {"en": "A name sung in the same tune every day becomes a sound your baby knows.", "ar": "الاسم الذي يُغنّى بنفس اللحن كل يوم يصبح صوتاً يعرفه طفلك."},
+    "steps": {
+      "en": ["Sing their name on four notes, up and down.", "Do it at the same moment each day.", "Stop and look at them before the last note."],
+      "ar": ["غنِّ اسمه على أربع نغمات صعوداً ونزولاً.", "افعل ذلك في اللحظة نفسها كل يوم.", "توقّف وانظر إليه قبل النغمة الأخيرة."]
+    },
+    "tip": {"en": "One tune, one name, one time of day.", "ar": "لحن واحد واسم واحد ووقت واحد في اليوم."}
+  },
+  {
+    "band": "b0_6", "goal": "sounds", "min": 3, "art": "ear",
+    "title": {"en": "Whisper in the other ear", "ar": "اهمس في الأذن الأخرى"},
+    "why": {"en": "A new voice position makes your baby turn and search for the sound.", "ar": "موضع جديد للصوت يجعل طفلك يلتفت ويبحث عنه."},
+    "steps": {
+      "en": ["Whisper their name into one ear.", "Move to the other side and whisper again.", "Smile when they turn toward you."],
+      "ar": ["اهمس باسمه في أذن واحدة.", "انتقل إلى الجهة الأخرى واهمس مرة أخرى.", "ابتسم عندما يلتفت نحوك."]
+    },
+    "tip": {"en": "Soft, not silent. They need to hear it to turn.", "ar": "هامس لا صامت. يحتاج أن يسمعه ليلتفت."}
+  },
+  {
+    "band": "b0_6", "goal": "sounds", "min": 3, "art": "ball",
+    "title": {"en": "Rattle, then wait", "ar": "حرّك الخشخيشة ثم انتظر"},
+    "why": {"en": "Shaking and waiting teaches your baby that a sound starts and stops.", "ar": "التحريك ثم الانتظار يعلّم طفلك أن الصوت يبدأ ويتوقف."},
+    "steps": {
+      "en": ["Shake a soft rattle twice near their hand.", "Stop and hold it still.", "Wait for a kick or a sound, then shake again."],
+      "ar": ["حرّك خشخيشة ناعمة مرتين قرب يده.", "توقّف وأمسكها ساكنة.", "انتظر رفسة أو صوتاً ثم حرّكها مرة أخرى."]
+    },
+    "tip": {"en": "The wait is the lesson, so let it be a long one.", "ar": "الانتظار هو الدرس، فاجعله طويلاً."}
+  },
+  {
+    "band": "b0_6", "goal": "understanding", "min": 3, "art": "milk",
+    "title": {"en": "Here comes the milk", "ar": "ها هو الحليب"},
+    "why": {"en": "The same words before the same event let your baby predict and understand.", "ar": "نفس الكلمات قبل نفس الحدث تجعل طفلك يتوقع ويفهم."},
+    "steps": {
+      "en": ["Say here comes the milk before every feed.", "Hold the bottle where they can see it.", "Say the same words in the same order."],
+      "ar": ["قل ها هو الحليب قبل كل رضعة.", "أمسك الزجاجة حيث يراها.", "قل الكلمات نفسها بالترتيب نفسه."]
+    },
+    "tip": {"en": "Words first, bottle second. The order is what teaches.", "ar": "الكلمات أولاً والزجاجة بعدها. الترتيب هو ما يعلّم."}
+  },
+  {
+    "band": "b0_6", "goal": "understanding", "min": 3, "art": "stairs",
+    "title": {"en": "Up we go, down we go", "ar": "نطلع فوق، ننزل تحت"},
+    "why": {"en": "Two words said with two movements are the easiest pair to understand.", "ar": "كلمتان مع حركتين هما أسهل زوج يفهمه الطفل."},
+    "steps": {
+      "en": ["Lift your baby up and say up we go.", "Lower them slowly and say down we go.", "Repeat five times, then stop."],
+      "ar": ["ارفع طفلك وقل نطلع فوق.", "أنزله ببطء وقل ننزل تحت.", "كرر خمس مرات ثم توقّف."]
+    },
+    "tip": {"en": "Same voice, same speed. Surprise belongs in a later game.", "ar": "الصوت نفسه والسرعة نفسها. المفاجأة مكانها لعبة أخرى."}
+  },
+  {
+    "band": "b0_6", "goal": "understanding", "min": 4, "art": "moon",
+    "title": {"en": "Goodnight to the room", "ar": "تصبح على خير للغرفة"},
+    "why": {"en": "Saying goodnight to objects teaches that words stand for things that stay.", "ar": "قول تصبح على خير للأشياء يعلّم أن الكلمات تدل على أشياء تبقى."},
+    "steps": {
+      "en": ["Carry your baby around the room at bedtime.", "Say goodnight to three objects.", "Use the same three every night this week."],
+      "ar": ["احمل طفلك في الغرفة وقت النوم.", "قل تصبح على خير لثلاثة أشياء.", "استخدم الأشياء الثلاثة نفسها كل ليلة هذا الأسبوع."]
+    },
+    "tip": {"en": "Three objects, the same three. Repetition is the point.", "ar": "ثلاثة أشياء، ونفس الثلاثة. التكرار هو المقصود."}
+  }
+]

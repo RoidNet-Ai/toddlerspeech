@@ -314,6 +314,7 @@ class FocusPage extends StatelessWidget {
     this.icon,
     this.art,
     this.back,
+    this.center = true,
   });
   final String title;
 
@@ -324,6 +325,11 @@ class FocusPage extends StatelessWidget {
 
   /// A drawn picture for the header, used in place of the icon badge.
   final String? art;
+
+  /// Whether short content sits in the middle of the screen. True for the
+  /// paywall and the welcome card, false for a page of text that should start
+  /// where the page starts.
+  final bool center;
   final List<Widget> children;
   final List<Widget>? actions, headerActions;
   final VoidCallback? back;
@@ -334,7 +340,11 @@ class FocusPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: back == null ? null : BackButton(onPressed: back),
-        title: Text(barTitle ?? title, style: theme.textTheme.titleLarge),
+        // An empty barTitle means the page repeats its heading in the body, so
+        // the bar carries the back button and nothing else.
+        title: (barTitle ?? title).isEmpty
+            ? null
+            : Text(barTitle ?? title, style: theme.textTheme.titleLarge),
         actions: headerActions,
       ),
       body: SafeArea(
@@ -365,7 +375,9 @@ class FocusPage extends StatelessWidget {
                           minHeight: constraints.maxHeight - 40,
                         ),
                         child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisAlignment: center
+                              ? MainAxisAlignment.center
+                              : MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                       if (art != null)
@@ -540,7 +552,10 @@ class PolicyPage extends StatelessWidget {
     final l = context.l;
     return FocusPage(
       title: terms ? l.terms : l.privacy,
-      icon: terms ? Icons.description_outlined : Icons.lock_outline,
+      // The heading is in the body; repeating it in the bar read as a mistake.
+      barTitle: '',
+      art: terms ? 'book' : 'eye',
+      center: false,
       children: [
         Text(
           terms ? l.termsBody : l.privacyBody,
