@@ -21,6 +21,8 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import artkit as K  # noqa: E402
+import palette as P  # noqa: E402
+import palette as P  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COUNTS = json.load(open(f"{ROOT}/store/counts.json", encoding="utf-8"))
@@ -30,8 +32,11 @@ def fill(text):
     return text.format(**COUNTS) if isinstance(text, str) else text
 
 
-STORE = ((0xEC, 0xDE, 0xF2), (0xFD, 0xF6, 0xF3), (0x6D, 0x28, 0xD9),
-         (0x24, 0x1B, 0x33))
+# Every colour below is a constant in lib/app_config.dart: the warm cream the app
+# draws on, the burnt orange it uses for the one thing that matters, and its own
+# ink. Nothing typed here, so this sheet cannot wear another app's palette.
+STORE = P.store_palette(('surfaceLight', 'containerHighLight',
+                         'primaryLight', 'primaryLight', 'onSurfaceLight'))
 
 FRAMES = {
     'en': [
