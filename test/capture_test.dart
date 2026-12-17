@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toddlerspeech/l10n/app_localizations.dart';
+import 'package:toddlerspeech/ads/ad_config.dart';
 import 'package:toddlerspeech/main.dart';
 import 'package:toddlerspeech/pro.dart';
 import 'package:toddlerspeech/speech.dart';
@@ -19,6 +20,10 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
+    // Ads off for the golden run, pinned here rather than inherited from
+    // whether an AdMob id happens to exist: the store frames must be the same
+    // picture whether or not the app has a record.
+    AdConfig.forceAdsOff = true;
     await _loadFont('NotoLatin', ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf']);
     await _loadFont('Poppins', [
       'Poppins-Regular.ttf',
