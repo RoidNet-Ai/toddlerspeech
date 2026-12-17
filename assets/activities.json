@@ -265,7 +265,7 @@
         "en": "One book for a week, not five for a day.",
         "ar": "كتاب واحد لأسبوع، لا خمسة في يوم."
       },
-      "art": "book"
+      "art": "board-book"
     },
     {
       "id": "a018",
@@ -296,7 +296,7 @@
         "en": "Two voices, not five.",
         "ar": "صوتان لا خمسة."
       },
-      "art": "book"
+      "art": "talk"
     },
     {
       "band": "b0_6",
@@ -1108,7 +1108,7 @@
       "band": "b0_6",
       "goal": "firstwords",
       "min": 2,
-      "art": "talk",
+      "art": "name-tag",
       "title": {
         "en": "One name for each of us",
         "ar": "اسم لكل واحد منا"
@@ -1914,7 +1914,7 @@
       "band": "b0_6",
       "goal": "sounds",
       "min": 3,
-      "art": "ear",
+      "art": "whisper",
       "title": {
         "en": "Whisper in the other ear",
         "ar": "اهمس في الأذن الأخرى"
@@ -3520,7 +3520,7 @@
         "en": "Do not say it five times; wait instead.",
         "ar": "لا تكرّرها خمس مرات، بل انتظر."
       },
-      "art": "talk"
+      "art": "clock"
     },
     {
       "id": "a027",
@@ -5231,7 +5231,7 @@
       "band": "b12_18",
       "goal": "listening",
       "min": 3,
-      "art": "bug",
+      "art": "ant",
       "title": {
         "en": "Find the ant",
         "ar": "ابحث عن النملة"
@@ -5355,7 +5355,7 @@
       "band": "b12_18",
       "goal": "listening",
       "min": 3,
-      "art": "ear",
+      "art": "hand",
       "title": {
         "en": "Point to the sound",
         "ar": "أشر إلى الصوت"
@@ -6093,7 +6093,7 @@
         "en": "One sound for two days.",
         "ar": "صوت واحد ليومين."
       },
-      "art": "ear"
+      "art": "mouth"
     },
     {
       "id": "a048",
@@ -7339,7 +7339,7 @@
       "band": "b12_18",
       "goal": "bilingual",
       "min": 3,
-      "art": "book",
+      "art": "pot",
       "title": {
         "en": "Kitchen words in both languages",
         "ar": "كلمات المطبخ باللغتين"
@@ -7990,7 +7990,7 @@
       "band": "b18_24",
       "goal": "listening",
       "min": 4,
-      "art": "ear",
+      "art": "hand",
       "title": {
         "en": "Two sounds at once",
         "ar": "صوتان في الوقت نفسه"
@@ -8542,7 +8542,7 @@
         "en": "Add one word to what they already say.",
         "ar": "أضف كلمة واحدة لما يقوله بالفعل."
       },
-      "art": "talk"
+      "art": "milk"
     },
     {
       "id": "a064",
@@ -9782,7 +9782,7 @@
         "en": "Three lines, then stop.",
         "ar": "ثلاثة أسطر ثم توقّف."
       },
-      "art": "book"
+      "art": "footprints"
     },
     {
       "band": "b18_24",
@@ -9943,7 +9943,7 @@
       "band": "b18_24",
       "goal": "conversation",
       "min": 3,
-      "art": "doctor-bag",
+      "art": "school-bag",
       "title": {
         "en": "What is in the bag?",
         "ar": "ماذا في الحقيبة؟"
@@ -9974,7 +9974,7 @@
       "band": "b18_24",
       "goal": "conversation",
       "min": 3,
-      "art": "ear",
+      "art": "phone",
       "title": {
         "en": "Whose voice is that?",
         "ar": "صوت من هذا؟"
@@ -10253,7 +10253,7 @@
       "band": "b18_24",
       "goal": "bilingual",
       "min": 3,
-      "art": "book",
+      "art": "photo",
       "title": {
         "en": "The picture book in two languages",
         "ar": "كتاب الصور بلغتين"
@@ -10718,7 +10718,7 @@
       "band": "b2_3",
       "goal": "listening",
       "min": 4,
-      "art": "ear",
+      "art": "music",
       "title": {
         "en": "One word in a noisy room",
         "ar": "كلمة واحدة في غرفة مزدحمة"
@@ -10749,7 +10749,7 @@
       "band": "b2_3",
       "goal": "listening",
       "min": 4,
-      "art": "book",
+      "art": "drum",
       "title": {
         "en": "Tell me what you heard first",
         "ar": "قل لي ما سمعته أولاً"
@@ -11983,7 +11983,7 @@
         "en": "Two sounds, four items.",
         "ar": "صوتان وأربعة أشياء."
       },
-      "art": "ear"
+      "art": "basket"
     },
     {
       "id": "a094",
@@ -12572,7 +12572,7 @@
         "en": "Same four lines each time.",
         "ar": "نفس الأسطر الأربعة كل مرة."
       },
-      "art": "doctor-bag"
+      "art": "stethoscope"
     },
     {
       "id": "a107",
@@ -12665,7 +12665,7 @@
         "en": "Keep the phrase short.",
         "ar": "اجعل العبارة قصيرة."
       },
-      "art": "talk"
+      "art": "cup"
     },
     {
       "id": "a117",
@@ -12758,7 +12758,7 @@
         "en": "One phrase, many days.",
         "ar": "عبارة واحدة لأيام كثيرة."
       },
-      "art": "talk"
+      "art": "ball"
     },
     {
       "id": "a182",
@@ -13130,7 +13130,7 @@
         "en": "One topic per talk.",
         "ar": "موضوع واحد في كل حديث."
       },
-      "art": "talk"
+      "art": "clock"
     },
     {
       "id": "a119",
@@ -13502,7 +13502,7 @@
         "en": "Familiar story, new language.",
         "ar": "قصة مألوفة بلغة جديدة."
       },
-      "art": "book"
+      "art": "bubble"
     },
     {
       "band": "b2_3",
@@ -13781,7 +13781,7 @@
         "en": "Same story twice a week.",
         "ar": "القصة نفسها مرتين أسبوعياً."
       },
-      "art": "ear"
+      "art": "clock"
     },
     {
       "id": "a194",
@@ -15300,7 +15300,7 @@
         "en": "Exaggerate the sound, not the volume.",
         "ar": "شدّد الصوت لا ارتفاعه."
       },
-      "art": "ear"
+      "art": "shoe"
     },
     {
       "id": "a126",
@@ -15424,7 +15424,7 @@
         "en": "Three sounds per word.",
         "ar": "ثلاثة أصوات لكل كلمة."
       },
-      "art": "ear"
+      "art": "cat"
     },
     {
       "id": "a142",
@@ -16137,7 +16137,7 @@
         "en": "One detail at a time.",
         "ar": "تفصيل واحد في كل مرة."
       },
-      "art": "talk"
+      "art": "dog"
     },
     {
       "id": "a155",
@@ -16230,7 +16230,7 @@
         "en": "No blame, only order.",
         "ar": "بلا لوم، ترتيب فقط."
       },
-      "art": "talk"
+      "art": "cup"
     },
     {
       "id": "a181",
@@ -16602,7 +16602,7 @@
         "en": "Write it down and read it back.",
         "ar": "اكتبها واقرأها عليه."
       },
-      "art": "book"
+      "art": "family"
     },
     {
       "id": "a125",
@@ -16912,7 +16912,7 @@
         "en": "Be a real learner.",
         "ar": "كن متعلماً حقيقياً."
       },
-      "art": "talk"
+      "art": "cards"
     },
     {
       "id": "a183",
@@ -16974,7 +16974,7 @@
         "en": "Keep it light and quick.",
         "ar": "اجعله خفيفاً وسريعاً."
       },
-      "art": "book"
+      "art": "bubble"
     },
     {
       "id": "a186",
@@ -17228,7 +17228,7 @@
       "band": "b3_4",
       "goal": "conversation",
       "min": 5,
-      "art": "book",
+      "art": "board-book",
       "title": {
         "en": "What was the problem?",
         "ar": "ما المشكلة في القصة؟"

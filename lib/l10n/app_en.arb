@@ -51,7 +51,7 @@
   "bilingualHint": "Adds bilingual activities and advice",
   "startButton": "Start",
   "skipForNow": "Not now",
-  "homeEyebrow": "TODAY WITH {name}",
+  "homeEyebrow": "Today with {name}",
   "@homeEyebrow": {
     "placeholders": {
       "name": {
@@ -59,8 +59,8 @@
       }
     }
   },
-  "homeTitle": "Three things to do today",
-  "homeIntro": "Pick one now. Each takes a few minutes and fits into what you are already doing.",
+  "homeTitle": "Play together",
+  "homeIntro": "Pick a short activity.",
   "planEmpty": "No activities for this age band yet.",
   "planDone": "All three done today. Come back tomorrow.",
   "activityMinutes": "{n, plural, =1{1 min} other{{n} min}}",
@@ -313,6 +313,7 @@
   "privacyBody": "This app keeps everything on your phone. The child's name, birth date, the activities you check, the milestones you check and the words you log are stored in the app's own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google's own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.",
   "termsBody": "This app is a guide for parents and carers. It is not a medical device and it does not diagnose anything. Milestones are general guidance: children develop at different speeds, and only a qualified professional can assess a child.\n\nThe activities are suggestions for everyday play. You stay responsible for supervising your child, for the safety of the objects you use and for choosing activities that suit your child.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay. Nothing in this app is a promise of a particular result.",
   "watchAdUnlock": "Unlock the library for 24 hours",
+  "startActivity": "Start activity",
   "nextStep": "Next step",
   "todayPlanTitle": "Today's plan",
   "planProgress": "{done} of {total} done",

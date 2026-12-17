@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -22,6 +23,23 @@ void main() {
       );
     }
     await loader.load();
+  });
+
+  test('every activity has a valid explicit drawing in the generated map', () {
+    final content =
+        jsonDecode(File('assets/activities.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final activities = (content['activities'] as List)
+        .cast<Map<String, dynamic>>();
+    final ids = activities.map((a) => a['id'] as String).toSet();
+    expect(ids.length, activities.length);
+    expect(artByActivity.keys.toSet(), ids);
+    final subjects = artSubjects.toSet();
+    for (final a in activities) {
+      final id = a['id'] as String;
+      expect(subjects, contains(a['art']), reason: id);
+      expect(artByActivity[id], a['art'], reason: id);
+    }
   });
 
   testWidgets('drawing sheet', (tester) async {

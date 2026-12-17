@@ -131,15 +131,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String homeEyebrow(String name) {
-    return 'TODAY WITH $name';
+    return 'Today with $name';
   }
 
   @override
-  String get homeTitle => 'Three things to do today';
+  String get homeTitle => 'Play together';
 
   @override
-  String get homeIntro =>
-      'Pick one now. Each takes a few minutes and fits into what you are already doing.';
+  String get homeIntro => 'Pick a short activity.';
 
   @override
   String get planEmpty => 'No activities for this age band yet.';
@@ -703,6 +702,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get watchAdUnlock => 'Unlock the library for 24 hours';
+
+  @override
+  String get startActivity => 'Start activity';
 
   @override
   String get nextStep => 'Next step';

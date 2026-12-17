@@ -10,6 +10,9 @@ abstract final class AppConfig {
   static const seed = Color(0xFFC8502D);
   static const pageWidth = 590.0;
   static const pagePadding = 22.0;
+  static const pictureRadius = 16.0;
+  static const todayPictureSize = 168.0;
+  static const activityPictureSize = 72.0;
   static const localeKey = 'app.locale';
   static const appearanceKey = 'app.appearance';
   static const contactEmail = 'info@roidnet.com';

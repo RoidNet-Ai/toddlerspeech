@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toddlerspeech/l10n/app_localizations.dart';
+import 'package:toddlerspeech/art.dart';
 import 'package:toddlerspeech/ads/ad_config.dart';
 import 'package:toddlerspeech/main.dart';
 import 'package:toddlerspeech/pro.dart';
@@ -120,7 +121,11 @@ void main() {
             ],
             // A fresh key per shot, so each screen builds its own State
             // instead of the previous shot's Shell being reused.
-            child: _Frame(key: ValueKey('${name}_$locale'), locale: locale, child: screen),
+            child: _Frame(
+              key: ValueKey('${name}_$locale'),
+              locale: locale,
+              child: screen,
+            ),
           ),
         );
         // Two pumps: one for the async content provider, one to lay it out.
@@ -135,6 +140,45 @@ void main() {
 
       // Tear the tree down and let the ads SDK's init timeout expire, so no
       // timer outlives the test.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 30));
+    });
+  }
+
+  for (final locale in ['en', 'ar']) {
+    testWidgets('picture-led Today and library fit a small $locale phone', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final content = await Content.load(_FileBundle());
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            speechProvider.overrideWith(() => _Seeded(seedFor(locale))),
+            languageProvider.overrideWith(() => _FixedLanguage(locale)),
+            contentProvider.overrideWith((ref) async => content),
+          ],
+          child: _Frame(locale: locale, scaler: 1.4, child: const Shell()),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      final l = AppLocalizations.of(tester.element(find.byType(Shell)))!;
+      final start = find.widgetWithText(FilledButton, l.startActivity);
+      expect(start, findsOneWidget);
+      await tester.ensureVisible(start);
+      await tester.pump();
+      expect(start.hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text(l.activitiesTab).hitTestable());
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(ActivityArt).hitTestable(), findsWidgets);
+      // If the whole library is eagerly mounted, hundreds of art widgets would
+      // exist in the tree even though only a few cards fit the viewport.
+      expect(find.byType(ActivityArt).evaluate().length, lessThan(30));
+      expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 30));
     });
@@ -156,9 +200,15 @@ class _FixedLanguage extends AppLanguage {
 }
 
 class _Frame extends StatelessWidget {
-  const _Frame({super.key, required this.locale, required this.child});
+  const _Frame({
+    super.key,
+    required this.locale,
+    required this.child,
+    this.scaler,
+  });
   final String locale;
   final Widget child;
+  final double? scaler;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -167,6 +217,14 @@ class _Frame extends StatelessWidget {
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     theme: buildTheme(Brightness.light, arabic: locale == 'ar'),
+    builder: scaler == null
+        ? null
+        : (context, screen) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(scaler!)),
+            child: screen!,
+          ),
     home: child,
   );
 }

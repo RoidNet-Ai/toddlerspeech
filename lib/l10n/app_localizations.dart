@@ -320,19 +320,19 @@ abstract class AppLocalizations {
   /// No description provided for @homeEyebrow.
   ///
   /// In en, this message translates to:
-  /// **'TODAY WITH {name}'**
+  /// **'Today with {name}'**
   String homeEyebrow(String name);
 
   /// No description provided for @homeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Three things to do today'**
+  /// **'Play together'**
   String get homeTitle;
 
   /// No description provided for @homeIntro.
   ///
   /// In en, this message translates to:
-  /// **'Pick one now. Each takes a few minutes and fits into what you are already doing.'**
+  /// **'Pick a short activity.'**
   String get homeIntro;
 
   /// No description provided for @planEmpty.
@@ -1186,6 +1186,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unlock the library for 24 hours'**
   String get watchAdUnlock;
+
+  /// No description provided for @startActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Start activity'**
+  String get startActivity;
 
   /// No description provided for @nextStep.
   ///

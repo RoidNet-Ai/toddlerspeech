@@ -69,8 +69,8 @@ const artByActivity = <String, String>{
   'a005': 'book',
   'a007': 'ear',
   'a011': 'teddy',
-  'a015': 'book',
-  'a018': 'book',
+  'a015': 'board-book',
+  'a018': 'talk',
   'a203': 'bottle',
   'a204': 'sponge',
   'a207': 'whisper',
@@ -97,7 +97,7 @@ const artByActivity = <String, String>{
   'a217': 'name-tag',
   'a223': 'ball',
   'a231': 'milk',
-  'a400': 'talk',
+  'a400': 'name-tag',
   'a401': 'hand',
   'a402': 'teddy',
   'a403': 'duck',
@@ -123,7 +123,7 @@ const artByActivity = <String, String>{
   'a537': 'duck',
   'a538': 'spoon',
   'a564': 'name-tag',
-  'a565': 'ear',
+  'a565': 'whisper',
   'a566': 'ball',
   'a006': 'mirror',
   'a010': 'hand',
@@ -174,7 +174,7 @@ const artByActivity = <String, String>{
   'a256': 'zip',
   'a261': 'flower',
   'a265': 'egg',
-  'a022': 'talk',
+  'a022': 'clock',
   'a027': 'basket',
   'a031': 'cow',
   'a037': 'cup',
@@ -230,11 +230,11 @@ const artByActivity = <String, String>{
   'a049': 'pot',
   'a056': 'music',
   'a273': 'shop',
-  'a288': 'bug',
+  'a288': 'ant',
   'a397': 'drum',
   'a444': 'pot',
   'a464': 'clock',
-  'a546': 'ear',
+  'a546': 'hand',
   'a547': 'clap',
   'a548': 'music',
   'a549': 'door',
@@ -257,7 +257,7 @@ const artByActivity = <String, String>{
   'a295': 'slide',
   'a298': 'glasses',
   'a041': 'name-tag',
-  'a044': 'ear',
+  'a044': 'mouth',
   'a048': 'board-book',
   'a052': 'photo',
   'a057': 'calendar',
@@ -298,7 +298,7 @@ const artByActivity = <String, String>{
   'a289': 'calm-corner',
   'a297': 'phone',
   'a161': 'family',
-  'a275': 'book',
+  'a275': 'pot',
   'a290': 'shapes',
   'a398': 'spoon',
   'a419': 'tree',
@@ -319,7 +319,7 @@ const artByActivity = <String, String>{
   'a435': 'pot',
   'a446': 'cat',
   'a466': 'laundry',
-  'a552': 'ear',
+  'a552': 'hand',
   'a553': 'book',
   'a554': 'jar',
   'a555': 'home',
@@ -336,7 +336,7 @@ const artByActivity = <String, String>{
   'a317': 'hairbrush',
   'a321': 'broom',
   'a326': 'calendar',
-  'a061': 'talk',
+  'a061': 'milk',
   'a064': 'footprints',
   'a068': 'happy',
   'a072': 'home',
@@ -376,14 +376,14 @@ const artByActivity = <String, String>{
   'a067': 'phone',
   'a071': 'music',
   'a075': 'footprints',
-  'a080': 'book',
+  'a080': 'footprints',
   'a301': 'doll',
   'a306': 'home',
   'a312': 'angry',
   'a319': 'toy-car',
   'a320': 'swing',
-  'a325': 'doctor-bag',
-  'a328': 'ear',
+  'a325': 'school-bag',
+  'a328': 'phone',
   'a162': 'board-book',
   'a168': 'family',
   'a307': 'coin',
@@ -392,7 +392,7 @@ const artByActivity = <String, String>{
   'a422': 'hand',
   'a423': 'bus',
   'a445': 'plate',
-  'a465': 'book',
+  'a465': 'photo',
   'a480': 'coat',
   'a481': 'duck',
   'a495': 'shop',
@@ -407,8 +407,8 @@ const artByActivity = <String, String>{
   'a511': 'phone',
   'a512': 'music',
   'a556': 'basket',
-  'a557': 'ear',
-  'a558': 'book',
+  'a557': 'music',
+  'a558': 'drum',
   'a559': 'clock',
   'a085': 'bathtub',
   'a092': 'shapes',
@@ -447,7 +447,7 @@ const artByActivity = <String, String>{
   'a528': 'flower',
   'a529': 'bus',
   'a083': 'ear',
-  'a089': 'ear',
+  'a089': 'basket',
   'a094': 'mouth',
   'a100': 'whisper',
   'a106': 'music',
@@ -466,13 +466,13 @@ const artByActivity = <String, String>{
   'a095': 'pot',
   'a098': 'cards',
   'a101': 'basket',
-  'a104': 'doctor-bag',
+  'a104': 'stethoscope',
   'a107': 'book',
   'a110': 'book',
-  'a114': 'talk',
+  'a114': 'cup',
   'a117': 'photo',
   'a178': 'cloud-rain',
-  'a179': 'talk',
+  'a179': 'ball',
   'a182': 'ear',
   'a331': 'blocks',
   'a337': 'coat',
@@ -484,7 +484,7 @@ const artByActivity = <String, String>{
   'a097': 'phone',
   'a103': 'clock',
   'a109': 'dog',
-  'a113': 'talk',
+  'a113': 'clock',
   'a119': 'hand',
   'a185': 'bubble',
   'a187': 'wave',
@@ -496,7 +496,7 @@ const artByActivity = <String, String>{
   'a346': 'happy',
   'a163': 'pot',
   'a164': 'music',
-  'a169': 'book',
+  'a169': 'bubble',
   'a339': 'book',
   'a424': 'clock',
   'a436': 'basket',
@@ -505,7 +505,7 @@ const artByActivity = <String, String>{
   'a467': 'car-seat',
   'a498': 'socks',
   'a499': 'happy',
-  'a192': 'ear',
+  'a192': 'clock',
   'a194': 'cards',
   'a391': 'pot',
   'a392': 'ear',
@@ -554,11 +554,11 @@ const artByActivity = <String, String>{
   'a513': 'flower',
   'a514': 'bus',
   'a515': 'spoon',
-  'a122': 'ear',
+  'a122': 'shoe',
   'a126': 'clap',
   'a130': 'mouth',
   'a134': 'shop',
-  'a138': 'ear',
+  'a138': 'cat',
   'a142': 'talk',
   'a146': 'clap',
   'a150': 'music',
@@ -581,10 +581,10 @@ const artByActivity = <String, String>{
   'a139': 'shapes',
   'a143': 'phone',
   'a147': 'pot',
-  'a151': 'talk',
+  'a151': 'dog',
   'a155': 'calendar',
   'a159': 'map',
-  'a180': 'talk',
+  'a180': 'cup',
   'a181': 'talk',
   'a196': 'bubble',
   'a200': 'book',
@@ -596,7 +596,7 @@ const artByActivity = <String, String>{
   'a374': 'shirt',
   'a381': 'towel',
   'a385': 'cup',
-  'a121': 'book',
+  'a121': 'family',
   'a125': 'ball',
   'a129': 'bubble',
   'a132': 'talk',
@@ -606,9 +606,9 @@ const artByActivity = <String, String>{
   'a148': 'book',
   'a152': 'family',
   'a156': 'bubble',
-  'a160': 'talk',
+  'a160': 'cards',
   'a183': 'book',
-  'a184': 'book',
+  'a184': 'bubble',
   'a186': 'clock',
   'a197': 'happy',
   'a351': 'teddy',
@@ -617,7 +617,7 @@ const artByActivity = <String, String>{
   'a361': 'phone',
   'a364': 'sad',
   'a371': 'mirror',
-  'a375': 'book',
+  'a375': 'board-book',
   'a378': 'phone',
   'a383': 'happy',
   'a165': 'bubble',
@@ -1459,6 +1459,24 @@ void _sBug(_P p) {
   }
 }
 
+// The ant reads from its three body segments, bent antennae and six legs.
+void _sAnt(_P p) {
+  for (final side in [-1, 1]) {
+    for (final (y, knee, foot) in [(.42, .34, .31), (.48, .48, .50), (.53, .58, .69)]) {
+      p.line(.5, y, .5 + side * .20, knee);
+      p.line(.5 + side * .20, knee, .5 + side * .30, foot);
+    }
+    p.line(.5 + side * .06, .23, .5 + side * .13, .11);
+    p.line(.5 + side * .13, .11, .5 + side * .21, .10);
+  }
+  p.oval(.5, .67, .16, .21);
+  p.oval(.5, .46, .11, .13);
+  p.oval(.5, .29, .13, .12, fill: p.light);
+  p.inkDot(.45, .27, .023);
+  p.inkDot(.55, .27, .023);
+  p.arc(.5, .30, .047, 20, 160, w: 2.7);
+}
+
 // ---------------------------------------------------------------- medical ---
 
 void _sDoctorBag(_P p) {
@@ -2091,7 +2109,7 @@ const _subjects = <String, void Function(_P)>{
   'hair': _sHair, 'happy': _sHappy, 'sad': _sSad, 'angry': _sAngry,
   'calm-corner': _sCalmCorner, 'school-bag': _sSchoolBag, 'pencil': _sPencil, 'scissors': _sScissors,
   'star': _sStar, 'shapes': _sShapes, 'cards': _sCards, 'jar': _sJar,
-  'basket': _sBasket, 'box': _sBox,
+  'basket': _sBasket, 'box': _sBox, 'ant': _sAnt,
 };
 
 /// Every picture name, for the drawing sheet the tests render.
@@ -2120,7 +2138,7 @@ const artSubjects = <String>[
   'mouth', 'hand', 'foot', 'hair', 'happy',
   'sad', 'angry', 'calm-corner', 'school-bag', 'pencil',
   'scissors', 'star', 'shapes', 'cards', 'jar',
-  'basket', 'box',
+  'basket', 'box', 'ant',
 ];
 
 /// The words a title can carry, each mapped to the picture that shows it.

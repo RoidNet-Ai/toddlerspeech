@@ -139,11 +139,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeTitle => 'ثلاثة أشياء اليوم';
+  String get homeTitle => 'العبوا معاً';
 
   @override
-  String get homeIntro =>
-      'اختر واحداً الآن. كل واحد يحتاج بضع دقائق، ويتناسب مع ما تفعله أصلاً.';
+  String get homeIntro => 'اختر نشاطاً قصيراً.';
 
   @override
   String get planEmpty => 'لا توجد أنشطة لهذه المرحلة بعد.';
@@ -735,6 +734,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get watchAdUnlock => 'افتح المكتبة 24 ساعة';
+
+  @override
+  String get startActivity => 'ابدأ النشاط';
 
   @override
   String get nextStep => 'الخطوة التالية';

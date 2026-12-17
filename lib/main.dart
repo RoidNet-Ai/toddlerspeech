@@ -509,6 +509,8 @@ class TodayTab extends ConsumerWidget {
     final doneCount = plan.where((a) => state.doneToday(a.id, now)).length;
     final name = state.childName.isEmpty ? l.childNameLabel : state.childName;
 
+    final next = plan.where((a) => !state.doneToday(a.id, now)).firstOrNull;
+    final other = plan.where((a) => a.id != next?.id);
     return ListView(
       padding: const EdgeInsets.fromLTRB(
         AppConfig.pagePadding,
@@ -517,45 +519,72 @@ class TodayTab extends ConsumerWidget {
         24,
       ),
       children: [
-        Text(
-          l.homeEyebrow(name),
-          style: theme.textTheme.labelLarge!.copyWith(
-            color: theme.colorScheme.primary,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.6,
-          ),
-        ),
-        const SizedBox(height: 10),
-        ArtTitle(title: l.homeTitle, subject: 'sun'),
+        Text(l.homeEyebrow(name), style: theme.textTheme.labelLarge),
+        const SizedBox(height: 4),
+        Text(l.homeTitle, style: theme.textTheme.headlineMedium),
         const SizedBox(height: 8),
-        Text(
-          l.homeIntro,
-          style: theme.textTheme.bodyLarge!.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
+        Text(l.homeIntro, style: theme.textTheme.bodyMedium),
         const SizedBox(height: 16),
-        // Two blocks, not one: the ring counts today's three, the words count
-        // the week. Side by side they read as one contradicting number.
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Row(
+        if (next != null)
+          _TodayFeature(
+            activity: next,
+            onTap: () => context.push('/activity/${next.id}'),
+          )
+        else
+          SizedBox(
+            width: double.infinity,
+            child: Column(
               children: [
-                _Ring(done: doneCount, total: plan.length),
-                const SizedBox(width: 16),
+                ActivityArt(name: plan.isEmpty ? 'sun' : 'star', size: 112),
+                Text(
+                  plan.isEmpty ? l.planEmpty : l.planDone,
+                  style: theme.textTheme.titleMedium,
+                ),
+              ],
+            ),
+          ),
+        if (plan.isNotEmpty) ...[
+          const SizedBox(height: 20),
+          Wrap(
+            spacing: 12,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(l.todayPlanTitle, style: theme.textTheme.titleMedium),
+              Text(
+                l.planProgress(doneCount, plan.length),
+                style: theme.textTheme.bodyMedium,
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          for (final activity in other) ...[
+            _ActivityTile(
+              activity: activity,
+              done: state.doneToday(activity.id, now),
+              onTap: () => context.push('/activity/${activity.id}'),
+            ),
+            const SizedBox(height: 8),
+          ],
+        ],
+        const SizedBox(height: 16),
+        Card(
+          color: theme.colorScheme.secondaryContainer,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const ActivityArt(name: 'bubble', size: 56),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l.todayPlanTitle, style: theme.textTheme.titleMedium),
-                      const SizedBox(height: 4),
-                      Text(
-                        l.planProgress(doneCount, plan.length),
-                        style: theme.textTheme.bodyMedium!.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
+                      Text(l.wordsTitle, style: theme.textTheme.titleMedium),
+                      Text(l.wordsLogged(state.words.length)),
+                      Text(l.wordsThisWeek(state.wordsThisWeek(now))),
+                      Text(l.streakDays(state.streak)),
                     ],
                   ),
                 ),
@@ -563,84 +592,15 @@ class TodayTab extends ConsumerWidget {
             ),
           ),
         ),
-        const SizedBox(height: 12),
-        Card(
-          color: theme.colorScheme.secondaryContainer,
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l.wordsTitle,
-                  style: theme.textTheme.titleMedium!.copyWith(
-                    color: theme.colorScheme.onSecondaryContainer,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  l.wordsLogged(state.words.length),
-                  style: theme.textTheme.headlineSmall!.copyWith(
-                    color: theme.colorScheme.onSecondaryContainer,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  l.wordsThisWeek(state.wordsThisWeek(now)),
-                  style: theme.textTheme.bodyMedium!.copyWith(
-                    color: theme.colorScheme.onSecondaryContainer,
-                  ),
-                ),
-                Text(
-                  l.streakDays(state.streak),
-                  style: theme.textTheme.bodyMedium!.copyWith(
-                    color: theme.colorScheme.onSecondaryContainer,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
         const SizedBox(height: 16),
-        if (plan.isEmpty)
-          Text(l.planEmpty)
-        else if (doneCount == plan.length)
-          Card(
-            color: theme.colorScheme.secondaryContainer,
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Text(
-                l.planDone,
-                style: theme.textTheme.titleMedium!.copyWith(
-                  color: theme.colorScheme.onSecondaryContainer,
-                ),
-              ),
-            ),
-          )
-        else
-          for (final activity in plan) ...[
-            _ActivityTile(
-              activity: activity,
-              done: state.doneToday(activity.id, now),
-              onTap: () => context.push('/activity/${activity.id}'),
-            ),
-            const SizedBox(height: 10),
-          ],
-        const SizedBox(height: 8),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l.dayTipTitle, style: theme.textTheme.titleMedium),
-                const SizedBox(height: 6),
-                Text(l.dayTipBody),
-              ],
-            ),
-          ),
+        ArtTitle(
+          title: l.dayTipTitle,
+          subject: 'talk',
+          style: theme.textTheme.titleMedium,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
+        Text(l.dayTipBody),
+        const SizedBox(height: 16),
         OutlinedButton.icon(
           onPressed: () => context.push('/progress'),
           icon: const Icon(Icons.insights_outlined),
@@ -657,35 +617,59 @@ class TodayTab extends ConsumerWidget {
   }
 }
 
-class _Ring extends StatelessWidget {
-  const _Ring({required this.done, required this.total});
-  final int done, total;
+/// The next activity is laid out like the first page of a picture book.
+class _TodayFeature extends StatelessWidget {
+  const _TodayFeature({required this.activity, required this.onTap});
+  final Activity activity;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return SizedBox(
-      width: 74,
-      height: 74,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          SizedBox(
-            width: 74,
-            height: 74,
-            child: CircularProgressIndicator(
-              value: total == 0 ? 0 : done / total,
-              strokeWidth: 7,
-              backgroundColor: theme.colorScheme.surfaceContainerHigh,
+    final colors = theme.colorScheme;
+    final l = context.l;
+    final language = Localizations.localeOf(context).languageCode;
+    final name = artForActivity(
+      activity.title['en']!,
+      activity.goal,
+      id: activity.id,
+    );
+    return Material(
+      color: colors.tertiaryContainer,
+      clipBehavior: Clip.antiAlias,
+      borderRadius: BorderRadius.circular(AppConfig.pictureRadius),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: double.infinity,
+              child: Center(
+                child: ActivityArt(
+                  name: name,
+                  size: AppConfig.todayPictureSize,
+                ),
+              ),
             ),
-          ),
-          Text(
-            '$done/$total',
-            style: theme.textTheme.titleMedium!.copyWith(
-              fontWeight: FontWeight.w800,
+            const SizedBox(height: 8),
+            Text(
+              l.activityMinutes(activity.minutes),
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: colors.onTertiaryContainer,
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 4),
+            Text(
+              activity.titleIn(language),
+              style: theme.textTheme.headlineSmall?.copyWith(
+                color: colors.onTertiaryContainer,
+              ),
+            ),
+            const SizedBox(height: 12),
+            FilledButton(onPressed: onTap, child: Text(l.startActivity)),
+          ],
+        ),
       ),
     );
   }
@@ -693,6 +677,7 @@ class _Ring extends StatelessWidget {
 
 class _ActivityTile extends StatelessWidget {
   const _ActivityTile({
+    super.key,
     required this.activity,
     required this.done,
     required this.onTap,
@@ -709,7 +694,7 @@ class _ActivityTile extends StatelessWidget {
     final locale = Localizations.localeOf(context).languageCode;
     return Card(
       child: InkWell(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppConfig.pictureRadius),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -767,11 +752,11 @@ class _ArtBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Container(
-      width: 56,
-      height: 56,
+      width: AppConfig.activityPictureSize,
+      height: AppConfig.activityPictureSize,
       decoration: BoxDecoration(
         color: colors.primaryContainer,
-        borderRadius: BorderRadius.circular(17),
+        borderRadius: BorderRadius.circular(AppConfig.pictureRadius),
       ),
       clipBehavior: Clip.antiAlias,
       child: Center(
@@ -781,7 +766,7 @@ class _ArtBadge extends StatelessWidget {
             activity.goal,
             id: activity.id,
           ),
-          size: 48,
+          size: AppConfig.activityPictureSize - 8,
         ),
       ),
     );
@@ -834,13 +819,14 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
       for (final a in matching)
         if (a.band != childBand) a,
     ];
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(
-        AppConfig.pagePadding,
-        8,
-        AppConfig.pagePadding,
-        24,
-      ),
+    const padding = EdgeInsets.fromLTRB(
+      AppConfig.pagePadding,
+      8,
+      AppConfig.pagePadding,
+      24,
+    );
+    final header = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ArtTitle(title: l.activitiesTitle, subject: 'blocks'),
         const SizedBox(height: 8),
@@ -870,7 +856,8 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
                 value: _band,
                 options: [
                   ('', l.allAges),
-                  for (final band in bandOrder) (band, bandLabel(context, band)),
+                  for (final band in bandOrder)
+                    (band, bandLabel(context, band)),
                 ],
                 onPick: (v) => setState(() => _band = v),
               ),
@@ -898,25 +885,11 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
           ],
         ),
         const SizedBox(height: 12),
-        if (items.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 24),
-            child: Text(l.noResults),
-          )
-        else
-          for (final activity in items) ...[
-            _ActivityTile(
-              activity: activity,
-              done: state.doneToday(activity.id, now),
-              locked: !unlocked &&
-                  !todayIds.contains(activity.id) &&
-                  !freeIds.contains(activity.id),
-              onTap: () => context.push('/activity/${activity.id}'),
-            ),
-            const SizedBox(height: 10),
-          ],
-        if (!unlocked)
-          Card(
+      ],
+    );
+    final footer = unlocked
+        ? null
+        : Card(
             color: theme.colorScheme.tertiaryContainer,
             child: Padding(
               padding: const EdgeInsets.all(18),
@@ -939,8 +912,39 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
                 ],
               ),
             ),
+          );
+    return ListView.builder(
+      padding: padding,
+      itemCount:
+          1 + (items.isEmpty ? 1 : items.length) + (footer == null ? 0 : 1),
+      itemBuilder: (context, index) {
+        if (index == 0) return header;
+        if (items.isEmpty && index == 1) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: ArtTitle(
+              title: l.noResults,
+              subject: 'cards',
+              style: theme.textTheme.titleMedium,
+            ),
+          );
+        }
+        if (index > items.length) return footer!;
+        final activity = items[index - 1];
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: _ActivityTile(
+            key: ValueKey(activity.id),
+            activity: activity,
+            done: state.doneToday(activity.id, now),
+            locked:
+                !unlocked &&
+                !todayIds.contains(activity.id) &&
+                !freeIds.contains(activity.id),
+            onTap: () => context.push('/activity/${activity.id}'),
           ),
-      ],
+        );
+      },
     );
   }
 }
