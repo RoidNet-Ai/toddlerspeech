@@ -63,7 +63,10 @@ jobs:
             adb install -r build/app/outputs/flutter-apk/app-debug.apk
             adb logcat -c
             adb shell am start -n com.roidnet.toddlerspeech/com.roidnet.toddlerspeech.MainActivity || true
-            sleep 25
+            # A debug build of this app takes longer than 25s to draw its first
+            # frame on this emulator: at 25s the screencap was still the splash,
+            # so the tap landed on the splash and never pressed the button.
+            sleep 55
             adb shell dumpsys window | grep -m1 mCurrentFocus | tr -d '\r'
             adb exec-out screencap -p > build/ads-probe/01_app.png || true
             # The banner lives in the shell, which only exists after onboarding, so
