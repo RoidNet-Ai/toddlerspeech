@@ -330,26 +330,18 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get lockedTitle => 'المكتبة الكاملة مع برو';
+  String get lockedTitle => 'أنشطة أخرى مقفلة';
 
   @override
-  String lockedBody(num n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other:
-          '$n نشاطاً في هذه المرحلة، والباقي للأعمار الأكبر. افتحها، أو شاهد إعلاناً قصيراً لفتح المكتبة 24 ساعة.',
-      one:
-          'نشاط واحد في هذه المرحلة، والباقي للأعمار الأكبر. افتحه، أو شاهد إعلاناً قصيراً لفتح المكتبة 24 ساعة.',
-    );
-    return '$_temp0';
+  String lockedBody(num open, num total, num locked) {
+    return 'المفتوح \$open من \$total نشاطًا، والمقفل \$locked.';
   }
 
   @override
   String get unlockPro => 'افتح برو';
 
   @override
-  String get watchAd => 'شاهد إعلاناً لفتح 24 ساعة';
+  String get watchAd => 'شاهد إعلانًا وافتح 10 أنشطة إضافية';
 
   @override
   String get adLoading => 'جارٍ تحميل الإعلان';
@@ -364,15 +356,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rewardedConfirmTitle => 'تشاهد إعلاناً قصيراً؟';
 
   @override
-  String get rewardedConfirmBody =>
-      'تُفتح المكتبة الكاملة 24 ساعة على هذا الجهاز.';
+  String get rewardedConfirmBody => 'تُفتح 10 أنشطة مقفلة إضافية على هذا الجهاز وتبقى مفتوحة.';
 
   @override
   String get watchNow => 'شاهد';
 
   @override
-  String get proLockedNote =>
-      'خطتك تبقى مجانية: ثلاثة أنشطة يومياً وكل المهارات وسجل الكلمات.';
+  String get proLockedNote => 'الخطة المجانية: جزء من كل مرحلة عمرية، وكل المهارات، و30 كلمة. شاهد إعلانًا قصيرًا لفتح 10 أنشطة إضافية.';
 
   @override
   String get band0_6 => '0 إلى 6 أشهر';
@@ -520,7 +510,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proTitle => 'برو';
 
   @override
-  String get proBody => 'المكتبة الكاملة وأنشطة غير محدودة وتقرير أسبوعي.';
+  String get proBody => 'المكتبة الكاملة وكلمات بلا حد.';
 
   @override
   String get restore => 'استعادة المشتريات';
@@ -544,13 +534,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get planYearly => 'سنوي';
 
   @override
-  String get planYearlyDiscount => 'سنوي للسنة الأولى';
+  String get planYearlyDiscount => 'سنوي بسعر خاص';
 
   @override
   String get planLifetime => 'مدى الحياة';
 
   @override
-  String get planLifetimeDiscount => 'مدى الحياة بسعر الإطلاق';
+  String get planLifetimeDiscount => 'مدى الحياة بسعر خاص';
 
   @override
   String get planPerWeek => 'في الأسبوع';
@@ -570,7 +560,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get benefitWords => 'كلمات بلا حد وتقرير الكلمات';
+  String get benefitWords => 'كلمات بلا حد';
 
   @override
   String get benefitAds => 'إزالة كل الإعلانات';
@@ -699,8 +689,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get discountTitle => 'شيء أخير';
 
   @override
-  String get discountBody =>
-      'هذا السعر للسنة الأولى فقط، ويتجدد بالسعر السنوي العادي ما لم تُلغِ الاشتراك.';
+  String get discountBody => 'هذا سعر خاص أقل. الاشتراك يتجدد بالسعر العادي ما لم تُلغِه. ومدى الحياة دفعة واحدة ولا يتجدد أبدًا.';
 
   @override
   String get planAutoRenew => 'يتجدد تلقائياً';
@@ -725,15 +714,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rewardedFailed => 'لم يكتمل الإعلان ولم يُفتح شيء.';
 
   @override
-  String get privacyBody =>
-      'كل شيء في هذا التطبيق يبقى على هاتفك. اسم الطفل وتاريخ ميلاده والأنشطة التي تُعلّمها والمهارات والكلمات المسجلة تُخزَّن في مساحة التطبيق على هذا الجهاز. لا يوجد نظام حسابات ولا نستلم هذه البيانات.\n\nيعرض التطبيق إعلانات عبر Google AdMob، وقد تستخدم AdMob معرّفاً للجهاز لاختيار الإعلان وقياسه وفق سياسة خصوصية Google. شراء برو يزيل كل الإعلانات. التطبيق لا يطلب موقعك ولا جهات اتصالك ولا الكاميرا ولا الميكروفون.\n\nإذا راسلتنا نرى رسالتك فقط. حذف التطبيق يحذف كل ما خزّنه على الجهاز.';
+  String get privacyBody => 'كل شيء في هذا التطبيق يبقى على هاتفك. اسم الطفل وتاريخ ميلاده والأنشطة التي تُعلّمها والمهارات والكلمات المسجلة تُخزَّن في مساحة التطبيق على هذا الجهاز. لا يوجد نظام حسابات ولا نستلم هذه البيانات.
+
+يعرض التطبيق إعلانات عبر Google AdMob، وهي إعلانات غير مخصصة: التطبيق لا يتتبعك ولا يطلب إذن التتبع، ولا تستلم AdMob إلا ما تحتاجه لعرض إعلان غير مخصص وقياسه وفق سياسة خصوصية Google. شراء برو يزيل كل الإعلانات. التطبيق لا يطلب موقعك ولا جهات اتصالك ولا الكاميرا ولا الميكروفون.
+
+إذا راسلتنا نرى رسالتك فقط. حذف التطبيق يحذف كل ما خزّنه على الجهاز.';
 
   @override
   String get termsBody =>
       'هذا التطبيق دليل للوالدين ومقدمي الرعاية، وليس جهازاً طبياً ولا يشخّص أي حالة. المهارات إرشاد عام: الأطفال يتطورون بسرعات مختلفة، والتقييم الحقيقي يقوم به مختص مؤهل فقط.\n\nالأنشطة اقتراحات للعب اليومي، وتبقى مسؤولاً عن مراقبة طفلك وعن سلامة الأشياء المستخدمة وعن اختيار ما يناسب طفلك.\n\nيُباع برو عبر Google Play أو App Store. الاشتراكات تتجدد تلقائياً حتى الإلغاء، ويمكنك الإلغاء من حساب المتجر. الأسعار تظهر في المتجر قبل الدفع. لا شيء في هذا التطبيق وعد بنتيجة معينة.';
 
   @override
-  String get watchAdUnlock => 'افتح المكتبة 24 ساعة';
+  String get watchAdUnlock => 'شاهد إعلانًا لفتح 10 أنشطة إضافية';
 
   @override
   String get startActivity => 'ابدأ النشاط';
@@ -792,4 +784,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get upgradeTitle => 'ترقية';
+
+  @override
+  String freeCountLine(num open, num total, num locked) {
+    return 'المفتوح \$open من \$total · المقفل \$locked';
+  }
+
+  @override
+  String get rewardedWordsConfirmBody => 'يمكنك تسجيل 10 كلمات إضافية على هذا الجهاز وتبقى متاحة.';
+
+  @override
+  String get wordLimitTitle => 'قائمة الكلمات ممتلئة';
+
+  @override
+  String wordLimitBody(num limit) {
+    return 'الخطة المجانية تحفظ \$limit كلمة. اشترك في برو لكلمات بلا حد، أو شاهد إعلانًا قصيرًا لإضافة 10 كلمات.';
+  }
+
+  @override
+  String get editWord => 'تعديل';
+
+  @override
+  String get deleteWord => 'حذف';
+
+  @override
+  String get editWordTitle => 'تعديل الكلمة';
+
+  @override
+  String get deleteWordTitle => 'حذف هذه الكلمة؟';
+
+  @override
+  String deleteWordBody(String word) {
+    return 'ستُحذف «\$word» من القائمة.';
+  }
+
+  @override
+  String get wordsHint => 'يمكنك تعديل أي كلمة أو حذفها من زري «تعديل» و«حذف» تحتها.';
+
+  @override
+  String get gotIt => 'فهمت';
+
+  @override
+  String get privacyOptions => 'خيارات خصوصية الإعلانات';
+
+  @override
+  String get privacyOptionsHint => 'غيّر اختياراتك لموافقة الإعلانات';
 }

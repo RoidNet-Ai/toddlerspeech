@@ -115,7 +115,7 @@ class _BannerAdBarState extends State<BannerAdBar> {
       ),
     );
     _ad = ad;
-    debugPrint('${AdsInit.logTag}: banner requesting ${AdConfig.bannerUnitId}');
+    debugPrint('${AdsInit.logTag}: banner requesting');
     try {
       await ad.load();
     } catch (e) {

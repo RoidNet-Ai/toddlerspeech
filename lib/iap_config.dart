@@ -14,10 +14,12 @@ abstract final class IAPConfig {
   static const productId = 'pro_yearly_discount';
   static const entitlementId = 'pro';
 
-  /// Free tier: the daily plan (3 activities), every milestone, the red-flag
-  /// screen and up to 30 logged words. Pro opens the whole library of 200
-  /// activities and unlimited words.
+  /// Free tier: 202 of 569 activities (35% per age band, cap 100), the daily
+  /// plan (3 activities), every milestone, the red-flag screen and up to 30
+  /// logged words; a rewarded ad permanently opens 10 more activities.
+  /// Pro opens the whole 569-activity library, unlimited words, no ads.
   static const int freeWords = 30;
+  static const int rewardedUnlockSize = 10;
   static const int dailyPlanSize = 3;
   static const int freeMilestoneBands = 10;
 }

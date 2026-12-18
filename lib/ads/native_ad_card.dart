@@ -9,9 +9,13 @@ import '../upgrade/pro_store.dart';
 import 'ad_config.dart';
 import 'ads_init.dart';
 
-/// A native ad inside the rooms list, clearly labelled as an ad.
-/// Collapses to nothing until a creative has actually loaded, so no fill
-/// leaves no empty box or reserved space. Pro removes it entirely.
+/// A native ad inside the activities list, clearly labelled as an ad.
+/// Rendered by the app's own platform factory ("listTile", registered in
+/// MainActivity.kt and AppDelegate.swift) with a real MediaView for the
+/// main image/video asset, as Google requires; the factory layout also
+/// carries its own visible "Ad" badge. Collapses to nothing until a
+/// creative has actually loaded, so no fill leaves no empty box or
+/// reserved space. Pro removes it entirely.
 class NativeAdCard extends StatefulWidget {
   const NativeAdCard({super.key});
 
@@ -65,10 +69,9 @@ class _NativeAdCardState extends State<NativeAdCard> {
     _loading = true;
     final ad = NativeAd(
       adUnitId: AdConfig.nativeUnitId,
+      // The platform factory registered under this id on Android and iOS.
+      factoryId: 'listTile',
       request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
-      nativeTemplateStyle: NativeTemplateStyle(
-        templateType: TemplateType.medium,
-      ),
       listener: NativeAdListener(
         onAdLoaded: (_) {
           _loading = false;
@@ -95,7 +98,7 @@ class _NativeAdCardState extends State<NativeAdCard> {
       ),
     );
     _ad = ad;
-    debugPrint('${AdsInit.logTag}: native requesting ${AdConfig.nativeUnitId}');
+    debugPrint('${AdsInit.logTag}: native requesting');
     try {
       await ad.load();
     } catch (e) {
@@ -133,7 +136,7 @@ class _NativeAdCardState extends State<NativeAdCard> {
               ),
             ),
           ),
-          SizedBox(height: 320, child: AdWidget(ad: ad)),
+          SizedBox(height: 340, child: AdWidget(ad: ad)),
         ],
       ),
     );

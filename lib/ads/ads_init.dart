@@ -55,7 +55,6 @@ class AdsInit {
       _finish(AdsState.unconfigured);
       return state;
     }
-    AdConfig.nonPersonalized = defaultTargetPlatform == TargetPlatform.iOS;
     final check =
         canRequestAds ?? () => ConsentInformation.instance.canRequestAds();
     var allowed = false;
@@ -81,8 +80,12 @@ class AdsInit {
     }
     debugPrint('$logTag: canRequestAds=$allowed');
     try {
-      // Age/content targeting before initialize (ads.md section 6): general
-      // adult household audience, not child-directed, PG ceiling.
+      // Age/content targeting before initialize (ads.md section 6). This
+      // is a parent-facing app for adults (18+): NOT child-directed and
+      // NOT under-age-of-consent, so no child-directed or TFUA tags are
+      // set anywhere. As a precaution for a parenting audience the ad
+      // content ceiling is PG and every request is non-personalised
+      // (AdConfig.nonPersonalized), with no ATT prompt and no tracking.
       if (initialize == null) {
         await MobileAds.instance.updateRequestConfiguration(
         RequestConfiguration(maxAdContentRating: MaxAdContentRating.pg),
@@ -110,6 +113,7 @@ class AdsInit {
   static Future<void> _updateConsentInfo({required int retries}) async {
     final done = Completer<void>();
     ConsentInformation.instance.requestConsentInfoUpdate(
+      // No under-age-of-consent tag: the audience is parents (18+).
       ConsentRequestParameters(),
       () {
         if (!done.isCompleted) done.complete();

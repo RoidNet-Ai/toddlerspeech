@@ -46,3 +46,24 @@ not mean every branch of every guard has ever executed.
 - The English icon name. No frame we capture shows the launcher, so the name
   under the icon rests on the Android and iOS resource files and on
   test/app_name_test.dart holding them to the same words, not on a screenshot.
+
+## Store state (verified 2026-12-18, read-only API checks)
+
+- Version being prepared: 1.0.1+2 (Apple 1.0.1, build 2). Apple release
+  type MANUAL; Muhammad releases after approval.
+- Google Play: app exists, EN+AR listings present, six Pro products ACTIVE
+  at the target USD prices, one internal-track draft. No production
+  release, nothing sent for review.
+- App Store Connect: app exists structurally (name, subtitles, privacy
+  URL, part of the product set). No build attached or submitted, no review
+  submission.
+- RevenueCat: project exists with entitlement `pro`, both store apps and
+  the six products per platform.
+- Ads: free version carries all 5 AdMob formats, non-personalized, no
+  ATT/tracking; Pro removes them. AdMob ids are planted in code separately;
+  console linking/UMP state is not proven by anything in this repo.
+- Not proven here: store declarations read-back (Data Safety, target
+  audience, content rating, App Privacy), screenshot sets on the stores,
+  and any review outcome. Prepared answers live in
+  `docs/store/store-forms.md`; App Review Notes in
+  `docs/store/review_notes.txt`.

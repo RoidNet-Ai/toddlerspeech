@@ -21,6 +21,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
+    // Fixed date for the golden run: the daily plan rotates by day, the
+    // progress chart is drawn by weekday and the age label moves with the
+    // calendar, so goldens taken against the wall clock failed most days
+    // (Gates runs 50267630073 / 50244570161). Every screen reads "today"
+    // through appClock, pinned here; the seed below is relative to it.
+    appClock = () => DateTime(2026, 12, 18, 12);
     // Ads off for the golden run, pinned here rather than inherited from
     // whether an AdMob id happens to exist: the store frames must be the same
     // picture whether or not the app has a record.
@@ -48,26 +54,29 @@ void main() {
     'ar': ['ماما', 'بابا', 'ماء', 'حليب', 'لا', 'خلاص'],
   };
 
-  SpeechState seedFor(String locale) => SpeechState(
-    childName: 'Adam',
-    birth: DateTime.now().subtract(const Duration(days: 430)),
-    bilingual: true,
-    onboarded: true,
-    done: const {'a003', 'a011', 'a019'},
-    doneOn: {'a003': 3, 'a011': 2, 'a019': 1},
-    checked: const {'m0501', 'm0502', 'm0503'},
-    // Words spread across the last week, so the progress chart has bars.
-    words: [
-      for (var i = 0; i < 9; i++)
-        LoggedWord(
-          word: seedWords[locale]![i % 6],
-          day: dayNumber(DateTime.now()) - [0, 0, 1, 2, 2, 3, 4, 5, 6][i],
-        ),
-    ],
-    streak: 6,
-    lastDay: 3,
-    activitiesDone: 12,
-  );
+  SpeechState seedFor(String locale) {
+    final today = dayNumber(appClock());
+    return SpeechState(
+      childName: 'Adam',
+      birth: appClock().subtract(const Duration(days: 430)),
+      bilingual: true,
+      onboarded: true,
+      done: const {'a003', 'a011', 'a019'},
+      doneOn: {'a003': today, 'a011': today - 1, 'a019': today - 2},
+      checked: const {'m0501', 'm0502', 'm0503'},
+      // Words spread across the last week, so the progress chart has bars.
+      words: [
+        for (var i = 0; i < 9; i++)
+          LoggedWord(
+            word: seedWords[locale]![i % 6],
+            day: today - [0, 0, 1, 2, 2, 3, 4, 5, 6][i],
+          ),
+      ],
+      streak: 6,
+      lastDay: today,
+      activitiesDone: 12,
+    );
+  }
 
   for (final locale in ['en', 'ar']) {
     testWidgets('captures the app screens in $locale', (tester) async {
@@ -247,7 +256,9 @@ class _FileBundle extends CachingAssetBundle {
 /// An activity in the child's own band, so the detail screen shows the plan
 /// a family on the free tier actually sees.
 String _childActivity(Content content) {
-  final band = content.inBand('7-12m');
+  // The seeded child is about 14 months old; the first activity of that
+  // band is inside the free tier, so the detail screen is the open one.
+  final band = content.inBand('b12_18');
   return (band.isEmpty ? content.activities : band).first.id;
 }
 

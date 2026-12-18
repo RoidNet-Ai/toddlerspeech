@@ -13,7 +13,12 @@ s=AuthorizedSession(c)
 B=f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{pkg}'
 TARGETS={'pro_weekly':1.99,'pro_monthly':3.99,'pro_yearly':19.99,'pro_yearly_discount':12.99,'pro_lifetime':49.99,'pro_lifetime_discount':29.99}
 PERIODS={'pro_weekly':'P1W','pro_monthly':'P1M','pro_yearly':'P1Y','pro_yearly_discount':'P1Y'}
-TITLES={'pro_weekly':('Pro Weekly','Unlock every room and checklist for a week'),'pro_monthly':('Pro Monthly','Unlock every room and checklist for a month'),'pro_yearly':('Pro Yearly','Unlock every room and checklist for a year'),'pro_yearly_discount':('Pro Yearly Discount','Unlock every room and checklist for a year at a discount'),'pro_lifetime':('Pro Lifetime','Unlock every room and checklist forever'),'pro_lifetime_discount':('Pro Lifetime Discount','Unlock every room and checklist forever at a discount')}
+TITLES={'pro_weekly':('Pro Weekly','All 569 activities, unlimited words, no ads for a week'),'pro_monthly':('Pro Monthly','All 569 activities, unlimited words, no ads for a month'),'pro_yearly':('Pro Yearly','All 569 activities, unlimited words, no ads for a year'),'pro_yearly_discount':('Pro Yearly Discount','All 569 activities, unlimited words, no ads for a year at a discount'),'pro_lifetime':('Pro Lifetime','All 569 activities, unlimited words, no ads forever'),'pro_lifetime_discount':('Pro Lifetime Discount','All 569 activities, unlimited words, no ads forever at a discount')}
+
+TITLES_AR={'pro_weekly':('بريميوم أسبوعي','كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات لمدة أسبوع'),'pro_monthly':('بريميوم شهري','كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات لمدة شهر'),'pro_yearly':('بريميوم سنوي','كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات لمدة سنة'),'pro_yearly_discount':('بريميوم سنوي مخفض','كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات لمدة سنة بسعر مخفض'),'pro_lifetime':('بريميوم مدى الحياة','كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات للأبد'),'pro_lifetime_discount':('بريميوم مدى الحياة مخفض','كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات للأبد بسعر مخفض')}
+def listings(suf):
+    title,desc=TITLES[suf]; title_ar,desc_ar=TITLES_AR[suf]
+    return [{'languageCode':'en-US','title':title,'description':desc,'benefits':['All 569 activities, unlimited words, no ads']},{'languageCode':'ar','title':title_ar,'description':desc_ar,'benefits':['كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات']}]
 def money(v,cur='USD'):
     u=int(v); n=int(round((v-u)*1e9)); q={'currencyCode':cur,'units':str(u)}
     if n: q['nanos']=n
@@ -45,6 +50,8 @@ for suf in ('pro_weekly','pro_monthly','pro_yearly','pro_yearly_discount'):
     pid=suf
     if pid in subs:
         print(suf,'exists')
+        r=s.patch(f"{B}/subscriptions/{pid}",params={'updateMask':'listings','regionsVersion.version':'2026/01'},json={'productId':pid,'listings':listings(suf)})
+        print(' PATCH_LISTINGS',pid,r.status_code,r.text[:500]); ok=ok and r.ok
         for bp in subs[pid].get('basePlans',[]):
             if bp.get('state')!='ACTIVE':
                 r=s.post(f"{B}/subscriptions/{pid}/basePlans/{bp['basePlanId']}:activate",json={})
@@ -55,7 +62,7 @@ for suf in ('pro_weekly','pro_monthly','pro_yearly','pro_yearly_discount'):
     if not any(x['regionCode']=='US' for x in regional):
         regional.append({'regionCode':'US','newSubscriberAvailability':True,'price':money(TARGETS[suf])})
     title,desc=TITLES[suf]
-    body={'productId':pid,'listings':[{'languageCode':'en-US','title':title,'description':desc,'benefits':['Unlock every room and checklist']},{'languageCode':'ar','title':title,'description':desc,'benefits':['Unlock every room and checklist']}],'basePlans':[{'basePlanId':suf.replace('pro_','').replace('_','-'),'autoRenewingBasePlanType':{'billingPeriodDuration':PERIODS[suf],'gracePeriodDuration':'P3D','resubscribeState':'RESUBSCRIBE_STATE_ACTIVE'},'regionalConfigs':regional,'otherRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'newSubscriberAvailability':True}}]}
+    body={'productId':pid,'listings':listings(suf),'basePlans':[{'basePlanId':suf.replace('pro_','').replace('_','-'),'autoRenewingBasePlanType':{'billingPeriodDuration':PERIODS[suf],'gracePeriodDuration':'P3D','resubscribeState':'RESUBSCRIBE_STATE_ACTIVE'},'regionalConfigs':regional,'otherRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'newSubscriberAvailability':True}}]}
     r=s.post(B+'/subscriptions',params={'productId':pid,'regionsVersion.version':'2026/01'},json=body)
     print('CREATE_SUB',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
     if r.ok:
@@ -66,6 +73,8 @@ for suf in ('pro_lifetime','pro_lifetime_discount'):
     pid=suf
     if pid in otps:
         print(suf,'exists')
+        r=s.patch(f"{B}/onetimeproducts/{pid}",params={'updateMask':'listings','regionsVersion.version':'2026/01'},json={'packageName':pkg,'productId':pid,'listings':[{'languageCode':x['languageCode'],'title':x['title'],'description':x['description']} for x in listings(suf)]})
+        print(' PATCH_OTP_LISTINGS',pid,r.status_code,r.text[:500]); ok=ok and r.ok
         for po in otps[pid].get('purchaseOptions',[]):
             if po.get('state')!='ACTIVE':
                 r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':pid,'purchaseOptionId':po['purchaseOptionId']}}]})
@@ -76,7 +85,7 @@ for suf in ('pro_lifetime','pro_lifetime_discount'):
     if not any(x['regionCode']=='US' for x in regional):
         regional.append({'regionCode':'US','price':money(TARGETS[suf]),'availability':'AVAILABLE'})
     title,desc=TITLES[suf]
-    body={'packageName':pkg,'productId':pid,'listings':[{'languageCode':'en-US','title':title,'description':desc},{'languageCode':'ar','title':title,'description':desc}],'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'availability':'AVAILABLE'}}]}
+    body={'packageName':pkg,'productId':pid,'listings':[{'languageCode':x['languageCode'],'title':x['title'],'description':x['description']} for x in listings(suf)],'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'availability':'AVAILABLE'}}]}
     r=s.patch(f'{B}/onetimeproducts/{pid}',params={'allowMissing':'true','updateMask':'listings,purchaseOptions','regionsVersion.version':'2026/01'},json=body)
     print('CREATE_OTP',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
     if r.ok:

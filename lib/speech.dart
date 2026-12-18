@@ -5,6 +5,12 @@ import 'package:flutter/services.dart' show AssetBundle;
 /// The app's data and its pure rules. Nothing here touches a widget, so the
 /// whole of it is testable from `flutter test`.
 
+/// The app's clock. Screens read "today" through this instead of calling
+/// DateTime.now() directly, so the capture/golden tests can pin a fixed
+/// date: the daily plan rotates by day and the progress chart is drawn by
+/// weekday, so a golden taken against the wall clock fails most days.
+DateTime Function() appClock = DateTime.now;
+
 const _bands = <String>['b0_6', 'b6_12', 'b12_18', 'b18_24', 'b2_3', 'b3_4'];
 
 /// The age band a child belongs to, from their age in whole months.
@@ -216,21 +222,82 @@ List<Activity> todayPlan(
   ];
 }
 
-/// The activities anyone can open without the library: the first few of every
-/// age band, in the order the content authors them. A new install has
-/// something real to do in each band instead of a wall of padlocks, and the
-/// rest of the band is what Pro opens.
-Set<String> freeActivityIds(Content content, {int perBand = 6}) {
+/// Muhammad's free-tier rule (all lesson/question apps): 35% of every
+/// section is free, capped at 100 open items per section, rounded up.
+/// Here a section is an age band: 30 + 28 + 30 + 31 + 38 + 45 = 202 of
+/// the 569 activities are free, and the rest is what Pro (or a rewarded
+/// ad, 10 at a time) opens.
+int freeCountForBand(int bandSize) {
+  if (bandSize <= 0) return 0;
+  final share = (bandSize * 35 + 99) ~/ 100; // ceil(35% of the band)
+  return share > 100 ? 100 : share;
+}
+
+/// The free activities: the first [freeCountForBand] of every age band, in
+/// the order the content authors them.
+Set<String> freeActivityIds(Content content) {
+  final sizes = <String, int>{};
+  for (final a in content.activities) {
+    sizes[a.band] = (sizes[a.band] ?? 0) + 1;
+  }
   final seen = <String, int>{};
   final ids = <String>{};
   for (final a in content.activities) {
     final n = seen[a.band] ?? 0;
-    if (n < perBand) {
+    if (n < freeCountForBand(sizes[a.band] ?? 0)) {
       ids.add(a.id);
       seen[a.band] = n + 1;
     }
   }
   return ids;
+}
+
+/// The locked activities a rewarded-ad balance opens: [extra] activities
+/// beyond the free tier, taken round-robin across the age bands so one ad
+/// helps a parent of any age instead of only the youngest band. The order
+/// is fixed, so the same balance always opens the same activities and the
+/// unlocks are permanent (no expiry).
+Set<String> rewardedActivityIds(Content content, int extra) {
+  if (extra <= 0) return const {};
+  final free = freeActivityIds(content);
+  final lockedByBand = <String, List<String>>{
+    for (final band in bandOrder) band: [],
+  };
+  for (final a in content.activities) {
+    if (!free.contains(a.id)) {
+      lockedByBand.putIfAbsent(a.band, () => []).add(a.id);
+    }
+  }
+  final ids = <String>{};
+  var round = 0;
+  while (ids.length < extra) {
+    var tookAny = false;
+    for (final band in lockedByBand.keys) {
+      final locked = lockedByBand[band]!;
+      if (round < locked.length && ids.length < extra) {
+        ids.add(locked[round]);
+        tookAny = true;
+      }
+    }
+    if (!tookAny) break;
+    round++;
+  }
+  return ids;
+}
+
+/// Every activity this install may open: all of them for Pro, otherwise
+/// the free tier plus whatever rewarded ads have opened. Fail-closed by
+/// construction: an unknown entitlement is simply "not Pro".
+Set<String> openActivityIds(
+  Content content, {
+  required bool pro,
+  required int rewardedExtra,
+}) {
+  if (pro) return {for (final a in content.activities) a.id};
+  return {
+    ...freeActivityIds(content),
+    ...rewardedActivityIds(content, rewardedExtra),
+  };
 }
 
 class LoggedWord {
@@ -256,6 +323,7 @@ class SpeechState {
     this.streak = 0,
     this.lastDay = 0,
     this.activitiesDone = 0,
+    this.wordsHintSeen = false,
   });
 
   final String childName;
@@ -269,6 +337,9 @@ class SpeechState {
   final int streak;
   final int lastDay;
   final int activitiesDone;
+
+  /// The one-line "you can edit or delete a word" hint has been dismissed.
+  final bool wordsHintSeen;
 
   int months(DateTime now) =>
       birth == null ? 12 : monthsBetween(birth!, now);
@@ -303,6 +374,7 @@ class SpeechState {
     int? streak,
     int? lastDay,
     int? activitiesDone,
+    bool? wordsHintSeen,
   }) => SpeechState(
     childName: childName ?? this.childName,
     birth: birth ?? this.birth,
@@ -315,6 +387,7 @@ class SpeechState {
     streak: streak ?? this.streak,
     lastDay: lastDay ?? this.lastDay,
     activitiesDone: activitiesDone ?? this.activitiesDone,
+    wordsHintSeen: wordsHintSeen ?? this.wordsHintSeen,
   );
 
   String encode() => jsonEncode({
@@ -329,6 +402,7 @@ class SpeechState {
     'streak': streak,
     'lastDay': lastDay,
     'activitiesDone': activitiesDone,
+    'wordsHintSeen': wordsHintSeen,
   });
 
   factory SpeechState.decode(String raw) {
@@ -352,6 +426,7 @@ class SpeechState {
       streak: j['streak'] as int? ?? 0,
       lastDay: j['lastDay'] as int? ?? 0,
       activitiesDone: j['activitiesDone'] as int? ?? 0,
+      wordsHintSeen: j['wordsHintSeen'] as bool? ?? false,
     );
   }
 
@@ -377,6 +452,13 @@ class SpeechState {
 
   SpeechState withWord(String word, DateTime now) =>
       copyWith(words: [...words, LoggedWord(word: word.trim(), day: dayNumber(now))]);
+
+  /// Fix a logged word in place, keeping the day it was first said.
+  SpeechState withWordEdited(int index, String word) {
+    final next = [...words];
+    next[index] = LoggedWord(word: word.trim(), day: next[index].day);
+    return copyWith(words: next);
+  }
 }
 
 /// The band list, in the order the app shows it.

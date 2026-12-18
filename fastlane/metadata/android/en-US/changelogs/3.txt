@@ -1,1 +1,0 @@
-First release: 74 speech milestones, 200 play activities and a word tracker, in English and Arabic.

@@ -151,24 +151,30 @@
       }
     }
   },
-  "lockedTitle": "The full library is part of Pro",
-  "lockedBody": "{n, plural, =1{1 activity in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.} other{{n} activities in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.}}",
+  "lockedTitle": "More activities are locked",
+  "lockedBody": "{open} of {total} activities are open. {locked} are locked.",
   "@lockedBody": {
     "placeholders": {
-      "n": {
+      "open": {
+        "type": "num"
+      },
+      "total": {
+        "type": "num"
+      },
+      "locked": {
         "type": "num"
       }
     }
   },
   "unlockPro": "Open Pro",
-  "watchAd": "Watch an ad to open 24 hours",
+  "watchAd": "Watch an ad: open 10 more activities",
   "adLoading": "Loading the ad",
   "adFailed": "The ad is not ready. Try again in a minute.",
   "rewardedDismissed": "The ad was closed before it finished.",
   "rewardedConfirmTitle": "Watch a short ad?",
-  "rewardedConfirmBody": "The full library opens for 24 hours on this device.",
+  "rewardedConfirmBody": "10 more locked activities open on this device, and they stay open.",
   "watchNow": "Watch",
-  "proLockedNote": "Your plan stays free: three activities a day, all milestones and the word tracker.",
+  "proLockedNote": "Free plan: part of every age band, all milestones and 30 words. Watch a short ad to open 10 more activities.",
   "band0_6": "0 to 6 months",
   "band6_12": "6 to 12 months",
   "band12_18": "12 to 18 months",
@@ -226,7 +232,7 @@
   "reminderOff": "Reminder off",
   "reminderDenied": "Notifications are turned off for this app in the system settings.",
   "proTitle": "Pro",
-  "proBody": "The full activity library, unlimited words and the weekly report.",
+  "proBody": "The full activity library and unlimited words.",
   "restore": "Restore purchases",
   "restoreDone": "Purchases restored.",
   "restoreNone": "Nothing to restore on this account.",
@@ -234,9 +240,9 @@
   "planWeekly": "Weekly",
   "planMonthly": "Monthly",
   "planYearly": "Yearly",
-  "planYearlyDiscount": "Yearly, first year",
+  "planYearlyDiscount": "Yearly, special price",
   "planLifetime": "Lifetime",
-  "planLifetimeDiscount": "Lifetime, launch price",
+  "planLifetimeDiscount": "Lifetime, special price",
   "planPerWeek": "per week",
   "planPerMonth": "per month",
   "planPerYear": "per year",
@@ -249,7 +255,7 @@
       }
     }
   },
-  "benefitWords": "Unlimited words and the word report",
+  "benefitWords": "Unlimited words",
   "benefitAds": "Remove all ads",
   "benefitDevices": "Restore on your other devices",
   "termsNote": "Subscriptions renew automatically until cancelled. Manage or cancel in your store account.",
@@ -302,7 +308,7 @@
   "adLabel": "Ad",
   "continueFree": "Continue with the free plan",
   "discountTitle": "One more thing",
-  "discountBody": "This price is for the first year only. It renews at the regular yearly price unless you cancel.",
+  "discountBody": "This is a special lower price. A subscription still renews at the regular price unless you cancel. Lifetime is one payment and never renews.",
   "planAutoRenew": "Renews automatically",
   "planOneTime": "One payment",
   "proBilling": "Payment goes through your store account. Cancel any time in the store settings.",
@@ -310,9 +316,9 @@
   "proError": "The purchase did not go through. Try again in a moment.",
   "restorePurchases": "Restore purchases",
   "rewardedFailed": "The ad did not finish. Nothing was unlocked.",
-  "privacyBody": "This app keeps everything on your phone. The child's name, birth date, the activities you check, the milestones you check and the words you log are stored in the app's own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google's own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.",
+  "privacyBody": "This app keeps everything on your phone. The child's name, birth date, the activities you check, the milestones you check and the words you log are stored in the app's own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. The ads are not personalised: the app does not track you, does not ask for tracking permission, and AdMob receives only what it needs to show and measure a non-personalised ad, under Google's own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.",
   "termsBody": "This app is a guide for parents and carers. It is not a medical device and it does not diagnose anything. Milestones are general guidance: children develop at different speeds, and only a qualified professional can assess a child.\n\nThe activities are suggestions for everyday play. You stay responsible for supervising your child, for the safety of the objects you use and for choosing activities that suit your child.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay. Nothing in this app is a promise of a particular result.",
-  "watchAdUnlock": "Unlock the library for 24 hours",
+  "watchAdUnlock": "Watch an ad to open 10 more activities",
   "startActivity": "Start activity",
   "nextStep": "Next step",
   "todayPlanTitle": "Today's plan",
@@ -376,5 +382,45 @@
     "description": "single-letter weekday initial"
   },
   "milestonesSource": "Paraphrased from the CDC's \"Learn the Signs. Act Early.\" checklists, 2022 revision.",
-  "upgradeTitle": "Upgrade"
+  "upgradeTitle": "Upgrade",
+  "freeCountLine": "{open} of {total} open · {locked} locked",
+  "@freeCountLine": {
+    "placeholders": {
+      "open": {
+        "type": "num"
+      },
+      "total": {
+        "type": "num"
+      },
+      "locked": {
+        "type": "num"
+      }
+    }
+  },
+  "rewardedWordsConfirmBody": "You can log 10 more words on this device, and they stay available.",
+  "wordLimitTitle": "The word list is full",
+  "wordLimitBody": "The free plan holds {limit} words. Go Pro for unlimited words, or watch a short ad to add 10 more.",
+  "@wordLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "num"
+      }
+    }
+  },
+  "editWord": "Edit",
+  "deleteWord": "Delete",
+  "editWordTitle": "Edit word",
+  "deleteWordTitle": "Delete this word?",
+  "deleteWordBody": "\"{word}\" will be removed from the list.",
+  "@deleteWordBody": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsHint": "You can fix or remove any word with the Edit and Delete buttons under it.",
+  "gotIt": "Got it",
+  "privacyOptions": "Ad privacy choices",
+  "privacyOptionsHint": "Change your ad consent choices"
 }

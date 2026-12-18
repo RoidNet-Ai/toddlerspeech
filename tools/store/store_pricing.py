@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply decided US-base prices (2026-12-15 competitor study) to Play.
+"""Apply decided US-base prices (2026-12-18 competitor study, docs/competitor-study.md) to Play.
 weekly $1.99, monthly $3.99, yearly $19.99, yearly_discount $12.99, lifetime $49.99, lifetime_discount $29.99.
 Other Play regions scaled by USD ratio. Apple pricing is applied by
 tools/ios/asc_iap_align.py (USA price point + equalizations).

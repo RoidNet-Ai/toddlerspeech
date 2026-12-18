@@ -272,7 +272,7 @@ abstract class AppLocalizations {
   /// No description provided for @childNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Your child\'s name'**
+  /// **'Your child's name'**
   String get childNameLabel;
 
   /// No description provided for @childNameHint.
@@ -434,7 +434,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordListTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your child\'s words'**
+  /// **'Your child's words'**
   String get wordListTitle;
 
   /// No description provided for @wordEmpty.
@@ -560,7 +560,7 @@ abstract class AppLocalizations {
   /// No description provided for @redFlagsIntro.
   ///
   /// In en, this message translates to:
-  /// **'These signs are worth a check with a speech and language therapist or your child\'s doctor. Asking early is never wrong.'**
+  /// **'These signs are worth a check with a speech and language therapist or your child's doctor. Asking early is never wrong.'**
   String get redFlagsIntro;
 
   /// No description provided for @redFlagsFooter.
@@ -632,14 +632,14 @@ abstract class AppLocalizations {
   /// No description provided for @lockedTitle.
   ///
   /// In en, this message translates to:
-  /// **'The full library is part of Pro'**
+  /// **'More activities are locked'**
   String get lockedTitle;
 
   /// No description provided for @lockedBody.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{1 activity in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.} other{{n} activities in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.}}'**
-  String lockedBody(num n);
+  /// **'{open} of {total} activities are open. {locked} are locked.'**
+  String lockedBody(num open, num total, num locked);
 
   /// No description provided for @unlockPro.
   ///
@@ -650,7 +650,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchAd.
   ///
   /// In en, this message translates to:
-  /// **'Watch an ad to open 24 hours'**
+  /// **'Watch an ad: open 10 more activities'**
   String get watchAd;
 
   /// No description provided for @adLoading.
@@ -680,7 +680,7 @@ abstract class AppLocalizations {
   /// No description provided for @rewardedConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'The full library opens for 24 hours on this device.'**
+  /// **'10 more locked activities open on this device, and they stay open.'**
   String get rewardedConfirmBody;
 
   /// No description provided for @watchNow.
@@ -692,7 +692,7 @@ abstract class AppLocalizations {
   /// No description provided for @proLockedNote.
   ///
   /// In en, this message translates to:
-  /// **'Your plan stays free: three activities a day, all milestones and the word tracker.'**
+  /// **'Free plan: part of every age band, all milestones and 30 words. Watch a short ad to open 10 more activities.'**
   String get proLockedNote;
 
   /// No description provided for @band0_6.
@@ -836,7 +836,7 @@ abstract class AppLocalizations {
   /// No description provided for @proBody.
   ///
   /// In en, this message translates to:
-  /// **'The full activity library, unlimited words and the weekly report.'**
+  /// **'The full activity library and unlimited words.'**
   String get proBody;
 
   /// No description provided for @restore.
@@ -884,7 +884,7 @@ abstract class AppLocalizations {
   /// No description provided for @planYearlyDiscount.
   ///
   /// In en, this message translates to:
-  /// **'Yearly, first year'**
+  /// **'Yearly, special price'**
   String get planYearlyDiscount;
 
   /// No description provided for @planLifetime.
@@ -896,7 +896,7 @@ abstract class AppLocalizations {
   /// No description provided for @planLifetimeDiscount.
   ///
   /// In en, this message translates to:
-  /// **'Lifetime, launch price'**
+  /// **'Lifetime, special price'**
   String get planLifetimeDiscount;
 
   /// No description provided for @planPerWeek.
@@ -932,7 +932,7 @@ abstract class AppLocalizations {
   /// No description provided for @benefitWords.
   ///
   /// In en, this message translates to:
-  /// **'Unlimited words and the word report'**
+  /// **'Unlimited words'**
   String get benefitWords;
 
   /// No description provided for @benefitAds.
@@ -1124,7 +1124,7 @@ abstract class AppLocalizations {
   /// No description provided for @discountBody.
   ///
   /// In en, this message translates to:
-  /// **'This price is for the first year only. It renews at the regular yearly price unless you cancel.'**
+  /// **'This is a special lower price. A subscription still renews at the regular price unless you cancel. Lifetime is one payment and never renews.'**
   String get discountBody;
 
   /// No description provided for @planAutoRenew.
@@ -1172,7 +1172,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'This app keeps everything on your phone. The child\'s name, birth date, the activities you check, the milestones you check and the words you log are stored in the app\'s own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google\'s own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.'**
+  /// **'This app keeps everything on your phone. The child's name, birth date, the activities you check, the milestones you check and the words you log are stored in the app's own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. The ads are not personalised: the app does not track you, does not ask for tracking permission, and AdMob receives only what it needs to show and measure a non-personalised ad, under Google's own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.'**
   String get privacyBody;
 
   /// No description provided for @termsBody.
@@ -1184,7 +1184,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchAdUnlock.
   ///
   /// In en, this message translates to:
-  /// **'Unlock the library for 24 hours'**
+  /// **'Watch an ad to open 10 more activities'**
   String get watchAdUnlock;
 
   /// No description provided for @startActivity.
@@ -1202,7 +1202,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayPlanTitle.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s plan'**
+  /// **'Today's plan'**
   String get todayPlanTitle;
 
   /// No description provided for @planProgress.
@@ -1214,7 +1214,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your child\'s words'**
+  /// **'Your child's words'**
   String get wordsTitle;
 
   /// No description provided for @wordsDaysAgo.
@@ -1268,7 +1268,7 @@ abstract class AppLocalizations {
   /// No description provided for @milestonesSource.
   ///
   /// In en, this message translates to:
-  /// **'Paraphrased from the CDC\'s \"Learn the Signs. Act Early.\" checklists, 2022 revision.'**
+  /// **'Paraphrased from the CDC's "Learn the Signs. Act Early." checklists, 2022 revision.'**
   String get milestonesSource;
 
   /// No description provided for @upgradeTitle.
@@ -1310,4 +1310,82 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
     'that was used.',
   );
+
+  /// No description provided for @freeCountLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{open} of {total} open · {locked} locked'**
+  String freeCountLine(num open, num total, num locked);
+
+  /// No description provided for @rewardedWordsConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can log 10 more words on this device, and they stay available.'**
+  String get rewardedWordsConfirmBody;
+
+  /// No description provided for @wordLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The word list is full'**
+  String get wordLimitTitle;
+
+  /// No description provided for @wordLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The free plan holds {limit} words. Go Pro for unlimited words, or watch a short ad to add 10 more.'**
+  String wordLimitBody(num limit);
+
+  /// No description provided for @editWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editWord;
+
+  /// No description provided for @deleteWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteWord;
+
+  /// No description provided for @editWordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit word'**
+  String get editWordTitle;
+
+  /// No description provided for @deleteWordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this word?'**
+  String get deleteWordTitle;
+
+  /// No description provided for @deleteWordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'"{word}" will be removed from the list.'**
+  String deleteWordBody(String word);
+
+  /// No description provided for @wordsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can fix or remove any word with the Edit and Delete buttons under it.'**
+  String get wordsHint;
+
+  /// No description provided for @gotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get gotIt;
+
+  /// No description provided for @privacyOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy choices'**
+  String get privacyOptions;
+
+  /// No description provided for @privacyOptionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your ad consent choices'**
+  String get privacyOptionsHint;
 }

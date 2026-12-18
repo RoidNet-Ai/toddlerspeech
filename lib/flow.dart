@@ -20,6 +20,7 @@ class StepFlow extends StatelessWidget {
     this.isLast = false,
     this.finishLabel,
     this.fill = false,
+    this.onExit,
   });
 
   final String title;
@@ -38,12 +39,19 @@ class StepFlow extends StatelessWidget {
   /// above the picture and another under the why card.
   final bool fill;
 
+  /// Called when the parent leaves through the app-bar back button
+  /// (a natural break). Null keeps the default pop.
+  final VoidCallback? onExit;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final done = (index + 1).clamp(1, total);
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        title: Text(title),
+        leading: onExit == null ? null : BackButton(onPressed: onExit),
+      ),
       body: SafeArea(
         child: Column(
           children: [

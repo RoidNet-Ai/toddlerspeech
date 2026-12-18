@@ -85,7 +85,7 @@ for v in getall(f'/v1/apps/{app}/appStoreVersions',
           'releaseType=', a.get('releaseType'),
           'earliestReleaseDate=', a.get('earliestReleaseDate'),
           'createdDate=', a.get('createdDate'), v['id'])
-    if a.get('versionString') == '1.0':
+    if a.get('versionString') == '1.0.1':
         st, bd = call('GET', f"/v1/appStoreVersions/{v['id']}/build")
         b = bd.get('data') or {}
         print('BUILD attached', (b.get('attributes') or {}).get('version'),
@@ -114,7 +114,7 @@ av, avail, unavail = report(app, 'BEFORE')
 if MODE == 'apply':
     # Release after approval is Muhammad's decision: MANUAL, never AFTER_APPROVAL.
     for v in getall(f'/v1/apps/{app}/appStoreVersions', **{'filter[platform]': 'IOS', 'limit': 20}):
-        if v['attributes'].get('versionString') == '1.0' and v['attributes'].get('releaseType') != 'MANUAL':
+        if v['attributes'].get('versionString') == '1.0.1' and v['attributes'].get('releaseType') != 'MANUAL':
             st, d = call('PATCH', f"/v1/appStoreVersions/{v['id']}", {'data': {
                 'type': 'appStoreVersions', 'id': v['id'],
                 'attributes': {'releaseType': 'MANUAL', 'copyright': '2026 RoidNet'}}})

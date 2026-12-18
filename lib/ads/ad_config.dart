@@ -1,58 +1,58 @@
 import 'package:flutter/foundation.dart';
 
-/// The AdMob identifiers this app is wired to. Both app ids and every unit id
-/// are empty: this app has no AdMob record yet, so nothing here points at any
-/// record and the SDK is never initialised.
+/// The AdMob identifiers this app is wired to: this app's own record, both
+/// app ids and all five units per platform (banner, interstitial, rewarded,
+/// native, app-open). The ids were created for this app and transplanted
+/// here on 2026-12-18; they are committed rather than passed in at build
+/// time. The fleet's silent failure was a build that fell back to Google's
+/// test publisher: it looked wired, served nothing and earned nothing.
+/// There is no fallback here, and no borrowing another app's record either.
+/// [isConfigured] is the one thing the rest of the app reads, and an id that
+/// is missing, malformed or Google's test publisher turns ads off.
 ///
-/// They are committed here rather than passed in at build time. The fleet's
-/// silent failure was a build that fell back to Google's test publisher: it
-/// looked wired, served nothing and earned nothing. There is no fallback here,
-/// and no borrowing another app's record either: on 2026-12-17 the ids that sat
-/// here were found to be home.cleaning.rotation's and were removed.
-/// [isConfigured] is the one thing the rest of the app reads, and an id that is
-/// missing, malformed or Google's test publisher turns ads off.
+/// Audience: this is a parent-facing app for adults (18+), not a kids or
+/// Families app and not child-directed. Ads are non-personalised on both
+/// platforms with a PG content ceiling, no ATT prompt and no tracking.
 class AdConfig {
   AdConfig._();
 
   /// Google's test publisher. Nothing in this app may point at it.
   static const String testPublisher = 'ca-app-pub-3940256099942544';
 
-  /// No AdMob record exists for this app yet, so both ids are empty and
-  /// [isConfigured] is false: the SDK is never initialised, no ad is requested
-  /// and the app runs with ads off. The ids that used to sit here belonged to
-  /// another app (home.cleaning.rotation) and were removed on 2026-12-17 so this
-  /// app cannot serve into that app's AdMob account.
-  static const String androidAppId = '';
-  static const String iosAppId = '';
+  /// This app's own AdMob app ids. The same values live in
+  /// android/gradle.properties (ADMOB_APP_ID_ANDROID) and
+  /// ios/Flutter/AdMob.xcconfig (ADMOB_APP_ID) for the native manifests;
+  /// all three must stay identical.
+  static const String androidAppId = 'ca-app-pub-1953373847953177~4494541408';
+  static const String iosAppId = 'ca-app-pub-1953373847953177~8242214727';
 
-  /// Empty until this app has its own AdMob record. All five formats are wired
-  /// (banner, native, interstitial, app-open, rewarded) and stay off while the
-  /// ids are empty. The ids that used to sit here were another app's.
+  /// This app's own unit ids, one per format per platform.
   static const String androidBannerUnitId =
-      '';
+      'ca-app-pub-1953373847953177/1599262249';
   static const String iosBannerUnitId =
-      '';
+      'ca-app-pub-1953373847953177/4307159948';
   static const String androidInterstitialUnitId =
-      '';
+      'ca-app-pub-1953373847953177/7818708746';
   static const String iosInterstitialUnitId =
-      '';
+      'ca-app-pub-1953373847953177/4247129396';
   static const String androidRewardedUnitId =
-      '';
+      'ca-app-pub-1953373847953177/6933323289';
   static const String iosRewardedUnitId =
-      '';
+      'ca-app-pub-1953373847953177/7024647610';
   static const String androidNativeUnitId =
-      '';
+      'ca-app-pub-1953373847953177/4033853890';
   static const String iosNativeUnitId =
-      '';
+      'ca-app-pub-1953373847953177/1407690550';
   static const String androidAppOpenUnitId =
-      '';
+      'ca-app-pub-1953373847953177/5313954000';
   static const String iosAppOpenUnitId =
-      '';
+      'ca-app-pub-1953373847953177/8106483357';
 
-  /// Ads are non-personalised on iOS, always: no tracking permission is asked
-  /// for and no advertising identifier is used, so the app needs no prompt and
-  /// no tracking declaration.
-  static bool nonPersonalized = false;
+  /// Ads are non-personalised on BOTH platforms, always: no tracking
+  /// permission is asked for, no ATT prompt, and the privacy manifest
+  /// declares no tracking. A constant, not a switch, so no code path can
+  /// turn personalised ads back on.
+  static const bool nonPersonalized = true;
 
   /// Capture builds only: the store set is photographed on a device, and a
   /// live ad is not part of the app a buyer is looking at. The screenshot job

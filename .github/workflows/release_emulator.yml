@@ -45,8 +45,16 @@ jobs:
           apk=build/app/outputs/flutter-apk/app-release.apk
           aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort | tail -1)
           "$aapt2" dump badging "$apk" | grep -E "package:|application-label:|launchable-activity:" || true
-          "$aapt2" dump badging "$apk" | grep -q "versionName='1.1.1'" || { echo "::error::versionName is not 1.1.1"; exit 1; }
-          "$aapt2" dump badging "$apk" | grep -q "versionCode='5'" || { echo "::error::versionCode is not 5"; exit 1; }
+          # Expected version comes from pubspec.yaml, never hardcoded here:
+          # a stale literal in this file once checked for a version the
+          # app never shipped.
+          PUBSPEC_VERSION=$(sed -n 's/^version: *//p' pubspec.yaml | head -1)
+          EXPECTED_NAME=${PUBSPEC_VERSION%+*}
+          EXPECTED_CODE=${PUBSPEC_VERSION##*+}
+          echo "pubspec version: $PUBSPEC_VERSION (name=$EXPECTED_NAME code=$EXPECTED_CODE)"
+          test -n "$EXPECTED_NAME" && test -n "$EXPECTED_CODE" || { echo "::error::could not read version from pubspec.yaml"; exit 1; }
+          "$aapt2" dump badging "$apk" | grep -q "versionName='$EXPECTED_NAME'" || { echo "::error::versionName is not $EXPECTED_NAME"; exit 1; }
+          "$aapt2" dump badging "$apk" | grep -q "versionCode='$EXPECTED_CODE'" || { echo "::error::versionCode is not $EXPECTED_CODE"; exit 1; }
           "$aapt2" dump badging "$apk" > /tmp/badging.txt
           cat /tmp/badging.txt
           python3 - <<'PYEOF'

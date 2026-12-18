@@ -21,6 +21,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
+    // Same fixed date as the capture goldens, so the screens audited
+    // here are the same every day.
+    appClock = () => DateTime(2026, 12, 18, 12);
     await _loadFont('NotoLatin', ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf']);
     await _loadFont('Poppins', [
       'Poppins-Regular.ttf',
@@ -112,7 +115,7 @@ void main() {
 
 final _seed = SpeechState(
   childName: 'آدم',
-  birth: DateTime.now().subtract(const Duration(days: 430)),
+  birth: DateTime(2026, 12, 18, 12).subtract(const Duration(days: 430)),
   bilingual: true,
   onboarded: true,
   done: const {'a003', 'a011', 'a019'},
@@ -122,7 +125,7 @@ final _seed = SpeechState(
     for (var i = 0; i < 9; i++)
       LoggedWord(
         word: ['ماما', 'بابا', 'ماء', 'حليب', 'لا', 'خلاص'][i % 6],
-        day: dayNumber(DateTime.now()) - [0, 0, 1, 2, 2, 3, 4, 5, 6][i],
+        day: dayNumber(DateTime(2026, 12, 18, 12)) - [0, 0, 1, 2, 2, 3, 4, 5, 6][i],
       ),
   ],
   streak: 6,
@@ -131,7 +134,7 @@ final _seed = SpeechState(
 );
 
 String _childActivity(Content content) {
-  final band = content.inBand('7-12m');
+  final band = content.inBand('b12_18');
   return (band.isEmpty ? content.activities : band).first.id;
 }
 
