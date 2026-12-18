@@ -180,16 +180,27 @@ def apply(apps,products,entitlements,offering_packages):
         pro=data if status<300 else None
     if pro and wanted:
         write("attach products to entitlement pro","POST",f"/projects/{PROJECT}/entitlements/{pro['id']}/actions/attach_products",{"product_ids":sorted(set(wanted.values()))})
-    # Remove legacy empty $rc_annual package if present.
+    # Delete the two stray Apple discount products without the
+    # `.discount.` segment (detached above; app unpublished, they are
+    # not in any store and would shadow the real discount products).
+    for p in list(legacy):
+        if ios and p.get("app_id")==ios["id"] and p.get("store_identifier") in (f"{BUNDLE}.pro_yearly_discount", f"{BUNDLE}.pro_lifetime_discount"):
+            write(f"delete stray product {p.get('store_identifier')}","DELETE",f"/projects/{PROJECT}/products/{p['id']}",None)
+    # Remove duplicate legacy packages ($rc_annual, yearly_discount,
+    # lifetime_discount): the canonical six are $rc_weekly/$rc_monthly/
+    # $rc_yearly/$rc_yearly_discount/$rc_lifetime/$rc_lifetime_discount.
+    # Detach first so no product is lost, then delete the package.
     _d=offering_packages.get("default")
     if _d:
         _off,_pkgs=_d
         for _pkg in _pkgs:
-            if _pkg.get("lookup_key")=="$rc_annual":
+            if _pkg.get("lookup_key") in ("$rc_annual","yearly_discount","lifetime_discount"):
                 _att=list_all(f"/projects/{PROJECT}/packages/{_pkg['id']}/products")
-                if not _att:
-                    _st,_d=call("DELETE",f"/projects/{PROJECT}/packages/{_pkg['id']}")
-                    print("delete empty $rc_annual package ->",_st,json.dumps(_d)[:300] if _st>=300 else "")
+                if _att:
+                    write(f"detach all from duplicate pkg {_pkg.get('lookup_key')}","POST",f"/projects/{PROJECT}/packages/{_pkg['id']}/actions/detach_products",{"product_ids":[(x.get("product") or {}).get("id") or x.get("product_id") or x.get("id") for x in _att]})
+                _st,_dd=call("DELETE",f"/projects/{PROJECT}/packages/{_pkg['id']}")
+                print("delete duplicate package",_pkg.get("lookup_key"),"->",_st,json.dumps(_dd)[:300] if _st>=300 else "")
+                if _st>=300: FAILURES.append(f"delete package {_pkg.get('lookup_key')} {_st}")
     default=offering_packages.get("default")
     if not default:
         status,data=write("create offering default","POST",f"/projects/{PROJECT}/offerings",{"lookup_key":"default","display_name":"Default","is_current":True})

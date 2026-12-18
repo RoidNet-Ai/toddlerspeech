@@ -302,12 +302,18 @@ def main():
         if s < 300 and d.get('data'):
             av = getall(f"/v1/subscriptionAvailabilities/{d['data']['id']}/availableTerritories")
             if len(av) < len(territories):
-                s2, _ = call('PATCH', f"/v1/subscriptionAvailabilities/{d['data']['id']}", {'data': {
-                    'type': 'subscriptionAvailabilities', 'id': d['data']['id'],
+                # subscriptionAvailabilities allows CREATE/GET only
+                # (PATCH -> 403 FORBIDDEN_ERROR, verified 2026-12-18
+                # run 50356273408): creating a fresh availability for
+                # the subscription replaces the narrow one.
+                s2, d2 = call('POST', '/v1/subscriptionAvailabilities', {'data': {
+                    'type': 'subscriptionAvailabilities',
                     'attributes': {'availableInNewTerritories': True},
-                    'relationships': {'availableTerritories':
-                        {'data': [{'type': 'territories', 'id': t} for t in territories]}}}})
-                print(' ', pid, 'patch availability', len(av), '->', len(territories), s2)
+                    'relationships': {
+                        'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}},
+                        'availableTerritories': {'data': [{'type': 'territories', 'id': t} for t in territories]}}}})
+                print(' ', pid, 'recreate availability', len(av), '->', len(territories), s2,
+                      '' if s2 < 300 else json.dumps(d2)[:400])
         if s >= 300 or not d.get('data'):
             s, d = call('POST', '/v1/subscriptionAvailabilities', {'data': {
                 'type': 'subscriptionAvailabilities',
@@ -417,6 +423,18 @@ def main():
                                       {'data': {'type': 'inAppPurchasePricePoints', 'id': pp['id']}}}}]})
                 print(' ', pid, 'set USA price', price, '->', s)
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseAvailability")
+        if s < 300 and d.get('data'):
+            av = getall(f"/v1/inAppPurchaseAvailabilities/{d['data']['id']}/availableTerritories")
+            print(' ', pid, 'AVAILTERR count=', len(av))
+            if len(av) < len(territories):
+                s2, d2 = call('POST', '/v1/inAppPurchaseAvailabilities', {'data': {
+                    'type': 'inAppPurchaseAvailabilities',
+                    'attributes': {'availableInNewTerritories': True},
+                    'relationships': {
+                        'inAppPurchase': {'data': {'type': 'inAppPurchases', 'id': iap['id']}},
+                        'availableTerritories': {'data': [{'type': 'territories', 'id': t} for t in territories]}}}})
+                print(' ', pid, 'recreate availability', len(av), '->', len(territories), s2,
+                      '' if s2 < 300 else json.dumps(d2)[:400])
         if s >= 300 or not d.get('data'):
             s, d = call('POST', '/v1/inAppPurchaseAvailabilities', {'data': {
                 'type': 'inAppPurchaseAvailabilities',
