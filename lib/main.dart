@@ -1293,14 +1293,6 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
                         color: theme.colorScheme.onTertiaryContainer,
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Text(
-                      l.freeCountLine(openCount, total, lockedCount),
-                      style: TextStyle(
-                        color: theme.colorScheme.onTertiaryContainer,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
                     const SizedBox(height: 14),
                     FilledButton(
                       onPressed: () => openProOffer(context, ref),

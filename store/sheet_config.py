@@ -1,9 +1,16 @@
-"""This app's store sheet: its palette names, its copy, its captures.
+"""This app's store sheet: its palette names, its copy, its captures, its mark.
 
 The kit that renders it lives in RoidNet-Ai/roidnet-workflows under store-sheet,
-so the template, the sizes, the per-store limits and the four gates are shared
-rather than copied. Nothing in this file is a colour.
+so the template, the measured block, the device placement, the sizes, the
+per-store limits and the gates are shared rather than copied. Nothing in this
+file is a colour: the roles below are the names of this app's own theme
+constants, and the five extras the theme does not name are this app's own values.
+
+`template: {'layout': 'measured'}` is what selects the measured template: the
+copy is measured before the device is placed, and the iPad frames are composed
+around a real tablet render shown whole.
 """
+from mark import MARK_LIFT, MARK_SPAN, draw_mark
 
 CONFIG = {'palette': ('surfaceLight',
              'containerHighLight',
@@ -11,6 +18,30 @@ CONFIG = {'palette': ('surfaceLight',
              'primaryLight',
              'onSurfaceLight'),
  'captures': '{root}/test/goldens/{capture}.png',
+ 'template': {'layout': 'measured'},
+ 'lead': {'en': 1.16, 'ar': 1.34},
+ 'fonts': {('en', 'title'): 'Poppins-Bold.ttf',
+           ('en', 'pill'): 'Poppins-Bold.ttf',
+           ('en', 'sub'): 'NotoSans-Bold.ttf',
+           ('en', 'body'): 'NotoSans-Regular.ttf',
+           ('ar', 'title'): 'Almarai-ExtraBold.ttf',
+           ('ar', 'pill'): 'Almarai-ExtraBold.ttf',
+           ('ar', 'sub'): 'Almarai-Bold.ttf',
+           ('ar', 'body'): 'Almarai-Regular.ttf'},
+ # the twelve sheet colours: seven this app's theme names, five it does not
+ 'palette_roles': {'cream': 'surfaceLight',
+                   'cream_deep': 'containerHighLight',
+                   'terra': 'primaryLight',
+                   'ink': 'onSurfaceLight',
+                   'sage_deep': 'onSecondaryContainerLight',
+                   'sage_pale': 'secondaryContainerLight',
+                   'butter': 'tertiaryContainerLight'},
+ 'palette_extra': {'terra_dark': (143, 52, 24),
+                   'sub_ink': (72, 66, 60),
+                   'sage': (140, 175, 152),
+                   'peach': (255, 181, 155),
+                   'frame': (44, 38, 34)},
+ 'icon': {'glyph': draw_mark, 'span': MARK_SPAN, 'lift': MARK_LIFT},
  'frames': {'en': [{'capture': 'today_en',
                     'pill': 'DAILY PLAN',
                     'lines': [[('Three things to do', False)], [('today', True)]],
@@ -39,18 +70,18 @@ CONFIG = {'palette': ('surfaceLight',
                     'pill': 'PROGRESS',
                     'lines': [[('Watch the words add', False)], [('up', True)]],
                     'sub': "The week's words, the streak and the milestones you ticked."},
-                   {'capture': 'settings_en',
-                    'pill': 'YOUR CHILD',
-                    'lines': [[('Made for', False), (' your child', True)]],
-                    'sub': 'Age band, reminder and language in one place.'},
+{'capture': 'detail2_en',
+                    'pill': 'EVERY AGE',
+                    'lines': [[('What to do, and', False), (' why it works', True)]],
+                    'sub': 'Each activity carries its steps, the reason and one tip.'},
                    {'capture': 'welcome_en',
                     'pill': 'START HERE',
                     'lines': [[('Set up in', False), (' a minute', True)]],
                     'sub': 'A name and a birthday, and the plan is yours. No account.'},
-                   {'capture': 'terms_en',
-                    'pill': 'PRIVATE',
-                    'lines': [[('Stays on', False), (' your phone', True)]],
-                    'sub': 'No sign-up, no cloud, and the terms in plain words.'}],
+{'capture': 'activitieslocked_en',
+                    'pill': 'PRO',
+                    'lines': [[('Open the whole', False), (' library', True)]],
+                    'sub': 'Every activity in every age band, and unlimited words.'}],
             'ar': [{'capture': 'today_ar',
                     'pill': 'خطة اليوم',
                     'lines': [[('ثلاثة أشياء', False), (' اليوم', True)]],
@@ -79,24 +110,23 @@ CONFIG = {'palette': ('surfaceLight',
                     'pill': 'التقدم',
                     'lines': [[('شاهد الكلمات', False), (' تتراكم', True)]],
                     'sub': 'كلمات الأسبوع والأيام المتتابعة والمراحل التي أشّرتها.'},
-                   {'capture': 'settings_ar',
-                    'pill': 'طفلك',
-                    'lines': [[('مصمم', False), (' لطفلك', True)]],
-                    'sub': 'المرحلة والتذكير واللغة في مكان واحد.'},
+{'capture': 'detail2_ar',
+                    'pill': 'لكل عمر',
+                    'lines': [[('ماذا تفعل', False), (' ولماذا يفيد', True)]],
+                    'sub': 'كل نشاط بخطواته وسببه ونصيحة واحدة.'},
                    {'capture': 'welcome_ar',
                     'pill': 'ابدأ هنا',
                     'lines': [[('إعداد', False), (' في دقيقة', True)]],
                     'sub': 'اسم وتاريخ ميلاد، وتصبح الخطة لطفلك. بلا حساب.'},
-                   {'capture': 'terms_ar',
-                    'pill': 'خاص',
-                    'lines': [[('يبقى', False), (' على هاتفك', True)]],
-                    'sub': 'بلا تسجيل وبلا سحابة، والشروط بكلمات واضحة.'}]},
+{'capture': 'activitieslocked_ar',
+                    'pill': 'برو',
+                    'lines': [[('افتح', False), (' المكتبة كاملة', True)]],
+                    'sub': 'كل نشاط في كل مرحلة عمرية، وكلمات بلا حد.'}]},
  'brand': {'en': ('Toddler Speech: First Words',
                   'Words, on schedule',
                   ['{n} activities', '{m} milestones', 'Both languages']),
            'ar': ('كلام طفلي: أول الكلمات', 'الكلمات في وقتها', ['{n} نشاطًا', '{m} مرحلة', 'لغتان'])},
  'search': {'en': '{n} activities · {m} milestones · offline',
-            'ar': '{n} نشاط · {m} مرحلة · بلا إنترنت'},
- 'feature': {'en': 'Toddler Speech: First Words',
-             'ar': 'كلام طفلي: أول الكلمات'},
- 'feature_sub': {'en': '{n} activities · {m} milestones', 'ar': '{n} نشاط · {m} مرحلة'}}
+            'ar': '{n} نشاط · {m} مرحلة · بلا إنترنت'}}
+# The Play feature graphic carries the app's name and nothing else, so it has no
+# separate copy line here: one headline cannot disagree with the listing.

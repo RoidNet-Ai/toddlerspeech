@@ -64,12 +64,14 @@ void main() {
       done: const {'a003', 'a011', 'a019'},
       doneOn: {'a003': today, 'a011': today - 1, 'a019': today - 2},
       checked: const {'m0501', 'm0502', 'm0503'},
-      // Words spread across the last week, so the progress chart has bars.
+      // Nine words logged, five of them inside the last seven days, so the
+      // progress chart has bars and the weekly goal on Today reads as a goal
+      // being met rather than a count that overshoots it.
       words: [
         for (var i = 0; i < 9; i++)
           LoggedWord(
             word: seedWords[locale]![i % 6],
-            day: today - [0, 0, 1, 2, 2, 3, 4, 5, 6][i],
+            day: today - [0, 0, 1, 2, 3, 8, 9, 10, 11][i],
           ),
       ],
       streak: 6,
@@ -86,41 +88,7 @@ void main() {
 
       final content = await Content.load(_FileBundle());
 
-      final shots = <(String, Widget)>[
-        ('today', const Shell(tab: 0)),
-        ('activities', const Shell(tab: 1)),
-        ('milestones', const Shell(tab: 2)),
-        ('words', const Shell(tab: 3)),
-        ('settings', const Shell(tab: 4)),
-        ('flags', const RedFlagsPage()),
-        ('progress', const ProgressPage()),
-        ('welcome', const Onboarding()),
-        ('terms', const PolicyPage(terms: true)),
-        ('detail', ActivityPage(id: _childActivity(content))),
-        // The paywall is the other screen a parent reads before paying, so it
-        // is captured with real offers rather than left to be judged by eye.
-        (
-          'pro',
-          ProPage(
-            offers: [
-              StoreOffer(
-                id: 'pro_yearly',
-                price: r'$19.99',
-                benefits: const [],
-                openPurchase: () async {},
-              ),
-              StoreOffer(
-                id: 'pro_monthly',
-                price: r'$3.99',
-                benefits: const [],
-                openPurchase: () async {},
-              ),
-            ],
-          ),
-        ),
-      ];
-
-      for (final (name, screen) in shots) {
+      for (final (name, screen) in _shots(content)) {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
@@ -141,6 +109,22 @@ void main() {
         // No pumpAndSettle here: the ad bar keeps a retry timer alive.
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
+        final by = _scroll[name] ?? 0;
+        if (by > 0) {
+          // Scroll to the first row the free tier locks: a locked row is only
+          // worth a frame with real content around it, and the free set is the
+          // app's own computation, not a hand-picked id.
+          final open = openActivityIds(content, pro: false, rewardedExtra: 0);
+          final locked = content.activities.firstWhere(
+            (a) => !open.contains(a.id),
+          );
+          await tester.scrollUntilVisible(
+            find.text(locked.titleIn(locale)),
+            by,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pump();
+        }
         await expectLater(
           find.byType(MaterialApp),
           matchesGoldenFile('goldens/${name}_$locale.png'),
@@ -149,6 +133,64 @@ void main() {
 
       // Tear the tree down and let the ads SDK's init timeout expire, so no
       // timer outlives the test.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 30));
+    });
+  }
+
+  // The iPad store set has to show the app laid out for a tablet, not a phone
+  // capture enlarged. 2048x2732 at 2x is a 12.9" iPad's own 1024x1366 logical
+  // surface, so the widget tree lays itself out for that width and the frames
+  // are composed around a real tablet screen.
+  for (final locale in ['en', 'ar']) {
+    testWidgets('captures the app screens on a tablet in $locale', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(2048, 2732);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+
+      final content = await Content.load(_FileBundle());
+
+      for (final (name, screen) in _shots(content)) {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              speechProvider.overrideWith(() => _Seeded(seedFor(locale))),
+              languageProvider.overrideWith(() => _FixedLanguage(locale)),
+              contentProvider.overrideWith((ref) async => content),
+            ],
+            child: _Frame(
+              key: ValueKey('tablet_${name}_$locale'),
+              locale: locale,
+              child: screen,
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
+        final by = _scroll[name] ?? 0;
+        if (by > 0) {
+          // Scroll to the first row the free tier locks: a locked row is only
+          // worth a frame with real content around it, and the free set is the
+          // app's own computation, not a hand-picked id.
+          final open = openActivityIds(content, pro: false, rewardedExtra: 0);
+          final locked = content.activities.firstWhere(
+            (a) => !open.contains(a.id),
+          );
+          await tester.scrollUntilVisible(
+            find.text(locked.titleIn(locale)),
+            by,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pump();
+        }
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/tablet/${name}_$locale.png'),
+        );
+      }
+
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 30));
     });
@@ -253,6 +295,59 @@ class _FileBundle extends CachingAssetBundle {
       File(key).readAsStringSync();
 }
 
+/// The screens the store art shows, in the order the two stores display them.
+/// Phone and tablet captures render the same list, so a set cannot drift from
+/// the other by someone editing one of them.
+/// Shots that need the list scrolled before the frame is taken.
+const _scroll = {'activitieslocked': 300.0};
+
+List<(String, Widget)> _shots(Content content) => [
+  ('today', const Shell(tab: 0)),
+  ('activities', const Shell(tab: 1)),
+  // The same list further down, where a locked row sits among real ones: the
+  // free tier's own screen, with content under the lock rather than an empty
+  // page under a card.
+  ('activitieslocked', const Shell(tab: 1)),
+  ('milestones', const Shell(tab: 2)),
+  ('words', const Shell(tab: 3)),
+  ('settings', const Shell(tab: 4)),
+  ('flags', const RedFlagsPage()),
+  ('progress', const ProgressPage()),
+  ('welcome', const Onboarding()),
+  ('terms', const PolicyPage(terms: true)),
+  ('detail', ActivityPage(id: _childActivity(content))),
+  // The Pro-only side of the same screen: a family on the free tier reads the
+  // plan, the minutes and what Pro opens, which is the app's own paywall path
+  // without a price in it.
+  ('prodetail', ActivityPage(id: _lockedActivity(content))),
+  // The same screen for a later age band: the store set needs a frame that
+  // carries no developer name, and the settings footer and the terms button
+  // both print one, so the second detail frame shows the plan at 2-3 years
+  // instead of repeating the toddler's.
+  ('detail2', ActivityPage(id: _bandActivity(content, 'b2_3'))),
+  // The paywall is the other screen a parent reads before paying, so it is
+  // captured with real offers rather than left to be judged by eye.
+  (
+    'pro',
+    ProPage(
+      offers: [
+        StoreOffer(
+          id: 'pro_yearly',
+          price: r'$19.99',
+          benefits: const [],
+          openPurchase: () async {},
+        ),
+        StoreOffer(
+          id: 'pro_monthly',
+          price: r'$3.99',
+          benefits: const [],
+          openPurchase: () async {},
+        ),
+      ],
+    ),
+  ),
+];
+
 /// An activity in the child's own band, so the detail screen shows the plan
 /// a family on the free tier actually sees.
 String _childActivity(Content content) {
@@ -260,6 +355,23 @@ String _childActivity(Content content) {
   // band is inside the free tier, so the detail screen is the open one.
   final band = content.inBand('b12_18');
   return (band.isEmpty ? content.activities : band).first.id;
+}
+
+/// The first activity of a later age band, so the second detail frame shows a
+/// different plan rather than the toddler's own one twice.
+String _bandActivity(Content content, String band) {
+  final list = content.inBand(band);
+  return (list.isEmpty ? content.activities : list).first.id;
+}
+
+/// A Pro-only activity, so the detail screen shows the locked state rather
+/// than the free one the seeded child can open.
+String _lockedActivity(Content content) {
+  final open = openActivityIds(content, pro: false, rewardedExtra: 0);
+  final band = content.inBand('b12_18');
+  final pool = band.isEmpty ? content.activities : band;
+  return pool.firstWhere((a) => !open.contains(a.id),
+      orElse: () => content.activities.last).id;
 }
 
 Future<void> _loadFont(String family, List<String> files) async {
