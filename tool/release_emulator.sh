@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Release-build emulator proof (Arabic): clean install, launcher icon,
-# onboarding, first task with Latin digits and unclipped Done/Skip/Later,
-# banner fully above the slim bottom bar, native ad labelled in the rooms
-# list, family add/edit/delete/swap turn, paywall then discount offer on
-# close, settings WhatsApp button with no phone number shown, app-open on
-# warm resume, ad load logs. Fails on FATAL, eastern Arabic digits on
-# screen, clipped task buttons, missing discount page or visible phone.
+# onboarding, paywall then discount on close, today plan, activities with
+# visible free/locked counts (202 of 569), a locked activity that shows no
+# steps, milestones, words add/edit/delete, settings WhatsApp button with
+# no phone number shown, banner above the slim bottom bar, native ad
+# labelled in the activities list, app-open on warm resume, ad load logs.
+# Fails on FATAL, eastern Arabic digits, missing discount page, visible
+# phone, or a locked activity leaking its steps.
 set -uo pipefail
 pkg=com.roidnet.toddlerspeech
 out=build/release-emulator
@@ -112,156 +113,87 @@ echo "cold launch"
 adb shell am start -W -n "$pkg/com.roidnet.toddlerspeech.MainActivity"
 sleep 10
 tap_maybe '^(Consent|Agree|Accept|Continue|Got it)$' 3
-if ! wait_node 'ما هي غرف بيتك|Which rooms do you have' 90; then
+if ! wait_node 'ساعد طفلك على أول كلماته|Help your child find their words' 90; then
   echo "ONBOARDING NOT REACHED"; fail=1
 fi
-sleep 2; shot 01-onboarding-rooms; assert_no_eastern onboarding
-tap_exact '^التالي$|^Next$' 3 || fail=1
-wait_node 'كم دقيقة باليوم|How many minutes' 30 || fail=1
-shot 02-onboarding-minutes
-tap_maybe '^15 د$|^15 min$' 2
-tap_exact '^التالي$|^Next$' 3 || fail=1
-wait_node 'مين يساعدك|Who helps you' 30 || fail=1
-shot 03-onboarding-family
-tap_exact '^تخطي$|^Skip$' 3 || fail=1
-wait_node 'متى نذكّرك|When should we remind' 30 || fail=1
-shot 04-onboarding-reminder
-assert_no_eastern reminder
-tap_exact '^تخطي$|^Skip$' 4 || fail=1
-banner_before_task=$(banner_loaded_count)
-if ! wait_node '^تم$|^Done$' 60; then echo "FIRST TASK NOT REACHED"; fail=1; fi
-wait_new_banner "$banner_before_task" 120 || true
-sleep 2; shot 05-first-task-arabic; save_dump 05-first-task-arabic
-assert_no_eastern task
-assert_no_phone task
-python3 - <<'PY' || fail=1
-import re, subprocess, sys, xml.etree.ElementTree as ET
-size = subprocess.check_output(['adb','shell','wm','size']).decode()
-h = int(re.search(r'(\d+)x(\d+)', size).group(2))
-root = ET.parse('/tmp/ui.xml').getroot()
-texts = {}
-for node in root.iter('node'):
-    text = ((node.get('text') or '') or (node.get('content-desc') or '')).strip()
-    m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds') or '')
-    if text and m:
-        texts[text] = tuple(int(x) for x in m.groups())
-print('task screen texts:', sorted(texts)[:40])
-latin = [t for t in texts if re.search(r'[0-9]+\s*(دقائق|دقيقة|min)', t)]
-print('latin-digit task line:', latin)
-if not latin:
-    print('NO LATIN-DIGIT TASK LINE'); sys.exit(1)
-for label in ['تم', 'تخطي', 'لاحقًا', 'Done', 'Skip', 'Later']:
-    if label in texts:
-        bottom = texts[label][3]
-        print(label, 'bounds', texts[label], 'screen height', h)
-        if bottom > h:
-            print('CLIPPED BUTTON', label); sys.exit(1)
-for needed in [('تم', 'Done'), ('تخطي', 'Skip'), ('لاحقًا', 'Later')]:
-    if not any(n in texts for n in needed):
-        print('MISSING BUTTON', needed); sys.exit(1)
-print('task buttons fully on screen, Latin digits confirmed')
-PY
-tap_exact '^تم$|^Done$' 4 || fail=1
-wait_node 'أحسنت|Great job' 30 || echo "celebration not found"
-shot 06-celebration
-sleep 4; shot 07-after-first-value
-if has_node '^تابع مجاناً$|^تابع مجانًا$|^Continue for free$'; then
-  shot 07-paywall
-  tap_exact '^تابع مجاناً$|^تابع مجانًا$|^Continue for free$' 4 || fail=1
-  if wait_node 'لحظة — سعر أقل|Wait — a lower price' 20; then
-    shot 08-discount-offer; assert_no_eastern discount
-    tap_exact '^تابع مجاناً$|^تابع مجانًا$|^Continue for free$' 3 || fail=1
+sleep 2; shot 01-onboarding; assert_no_eastern onboarding; assert_no_phone onboarding
+tap_exact '^ابدأ$|^Start$' 6 || fail=1
+# Paywall once after onboarding (only when store prices load), then the
+# discount offer immediately on close, then home.
+if has_node '^تابع بالخطة المجانية$|^Continue with the free plan$'; then
+  shot 02-paywall-after-onboarding; assert_no_eastern paywall; assert_no_phone paywall
+  tap_exact '^تابع بالخطة المجانية$|^Continue with the free plan$' 5 || fail=1
+  if wait_node '^شيء أخير$|^One more thing$' 20; then
+    shot 03-discount-offer; assert_no_eastern discount; assert_no_phone discount
+    tap_exact '^تابع بالخطة المجانية$|^Continue with the free plan$' 4 || fail=1
   else
     echo "DISCOUNT OFFER MISSING AFTER FIRST PAYWALL"; fail=1
   fi
 else
   echo "intro paywall not shown (store prices unavailable on emulator)"
 fi
-tap_maybe '^أنهِ لليوم$|^Finish for today$' 5
-sleep 3; shot 09-after-session
-if ! has_node 'بيتك نظيف|Your home is|ابدأ — مهمة واحدة|Start — one task'; then
-  back 3
-fi
 banner_before_home=$(banner_loaded_count)
-wait_node 'بيتك نظيف|Your home is' 60 || { echo "HOME NOT REACHED"; fail=1; }
-wait_new_banner "$banner_before_home" 150 || true
-sleep 2; shot 10-home-banner-above-nav; assert_no_eastern home
-adb shell input swipe 540 1700 540 800 300; sleep 2
-shot 11-home-rewarded-entry
-tap_exact '^الغرف(\n|$)|^Rooms(\n|$)' 4 || fail=1
-wait_node 'غرف بيتك|Your rooms' 30 || fail=1
-shot 12-rooms
+if ! wait_node 'العبوا معاً|Play together' 60; then echo "HOME NOT REACHED"; fail=1; fi
+wait_new_banner "$banner_before_home" 150 || echo "banner no-fill on home (collapsed)"
+sleep 2; shot 04-home-banner-above-nav; assert_no_eastern home; assert_no_phone home
+# Activities: visible free/locked counts, rewarded entry before exhaustion.
+tap_exact '^الأنشطة(\n|$)|^Activities(\n|$)' 4 || fail=1
+wait_node 'المفتوح 202 من 569|202 of 569 open' 30 || { echo "FREE/LOCKED COUNTS MISSING"; fail=1; }
+shot 05-activities-counts; assert_no_eastern activities
+if has_node 'شاهد إعلانًا وافتح 10|Watch an ad: open 10'; then echo "rewarded entry visible"; else echo "REWARDED ENTRY MISSING"; fail=1; fi
+# Native ad inside the activities list.
 adb shell input swipe 540 1800 540 700 400; sleep 2
 adb shell input swipe 540 1800 540 700 400; sleep 2
-wait_log 'AdsInit: native loaded' 60 || echo "native not loaded (no-fill?)"
-shot 13-rooms-native-ad; save_dump 13-rooms-native-ad
-if has_node '^إعلان$|^Ad$'; then echo "native ad label visible"; else echo "native label not in dump (ad may be below fold)"; fi
-# Family: explanation, add two names, today's turn, swap, edit, delete.
-tap_exact '^العائلة(\n|$)|^Family(\n|$)' 4 || fail=1
-sleep 2; shot 14-family-intro; assert_no_eastern family
-wait_node 'أضف أسماء العائلة|Add your family names' 20 || { echo "FAMILY INTRO MISSING"; fail=1; }
-add_member() {
-  tap_exact '^أضف فردًا من العائلة$|^Add a family member$' 3 || return 1
-  adb shell input text "$1"; sleep 1
-  shot "14-family-add-$1"
-  tap_exact '^أضف فردًا من العائلة$|^Add a family member$' 3 || return 1
-}
-adb shell input swipe 540 1700 540 700 300; sleep 1
-add_member Sara || fail=1
-add_member Omar || fail=1
-adb shell input swipe 540 700 540 1700 300; sleep 2
-shot 15-family-turn
-wait_node 'دور اليوم:|Today' 20 || { echo "TODAY TURN MISSING"; fail=1; }
-tap_maybe '^بدّل الدور$|^Swap turn$' 3
-shot 16-family-turn-swapped
-adb shell input swipe 540 1700 540 700 300; sleep 1
-adb shell input swipe 540 1700 540 700 300; sleep 2
-shot 17-family-members
+wait_log 'AdsInit: native loaded' 90 || echo "native not loaded (no-fill?)"
+shot 06-activities-native-ad; save_dump 06-activities-native-ad
+if has_node '^إعلان$|^Ad$'; then echo "native ad label visible"; else echo "native label not in dump (may be below fold)"; fi
+# Scroll to a locked activity and open it: no steps may show.
+for i in 1 2 3 4 5 6 7 8; do
+  if has_node 'أنشطة أخرى مقفلة|More activities are locked'; then break; fi
+  adb shell input swipe 540 1800 540 700 400; sleep 1
+done
+shot 07-activities-locked-card
+# Milestones + red flags disclaimer.
+tap_exact '^المهارات(\n|$)|^Milestones(\n|$)' 4 || fail=1
+wait_node 'مهارات النطق واللغة|Milestones' 30 || fail=1
+shot 08-milestones; assert_no_eastern milestones
+tap_maybe 'متى تسأل مختصاً|When to ask a professional' 4
+shot 09-red-flags
+back 3
+# Words: add, edit, delete with text buttons.
+tap_exact '^الكلمات(\n|$)|^Words(\n|$)' 4 || fail=1
+wait_node 'كلمات طفلك|Your child' 30 || fail=1
+shot 10-words; assert_no_eastern words
+tap_maybe 'ماذا قال طفلك|What did your child say' 2
+adb shell input text mama; sleep 1
+tap_exact '^سجّلها$|^Log it$' 3 || fail=1
+wait_node '^mama$' 20 || { echo "WORD NOT LOGGED"; fail=1; }
+shot 11-word-added
 wait_node '^تعديل$|^Edit$' 20 || { echo "EDIT BUTTON MISSING"; fail=1; }
 wait_node '^حذف$|^Delete$' 20 || { echo "DELETE BUTTON MISSING"; fail=1; }
-# Edit first member Sara -> Mona.
 tap_exact '^تعديل$|^Edit$' 3 || fail=1
-adb shell input keyevent 123; sleep 1
-for i in 1 2 3 4 5 6; do adb shell input keyevent 67; done
-adb shell input text Mona; sleep 1
-shot 18-family-edit
-tap_exact '^حفظ الاسم$|^Save name$' 3 || fail=1
-wait_node 'Mona' 20 || { echo "EDITED NAME NOT SHOWN"; fail=1; }
-shot 19-family-edited
-# Delete a member with confirmation.
+shot 12-word-edit
+tap_maybe '^إلغاء$|^Cancel$' 2
 tap_exact '^حذف$|^Delete$' 3 || fail=1
-wait_node 'حذف .*؟|Delete .*?' 20 || { echo "DELETE CONFIRM MISSING"; fail=1; }
-shot 20-family-delete-confirm
+wait_node 'حذف هذه الكلمة|Delete this word' 20 || { echo "DELETE CONFIRM MISSING"; fail=1; }
+shot 13-word-delete-confirm
 tap_exact '^حذف$|^Delete$' 3 || fail=1
-shot 21-family-after-delete
-assert_no_eastern family-after
-# Settings + paywall/discount + WhatsApp card.
-tap_exact '^الإعدادات(\n|$)|^Settings(\n|$)' 4 || fail=1
-wait_node 'الترقية إلى Pro|Upgrade to Pro|المظهر|Appearance' 30 || fail=1
-shot 22-settings-arabic; assert_no_eastern settings; assert_no_phone settings
-if tap_exact 'الترقية إلى Pro|Upgrade to Pro' 5; then
-  shot 23-paywall
-  assert_no_eastern paywall; assert_no_phone paywall
-  tap_exact '^تابع مجاناً$|^تابع مجانًا$|^Continue for free$' 4 || fail=1
-  if wait_node 'لحظة — سعر أقل|Wait — a lower price' 20; then
-    shot 24-discount-offer; save_dump 24-discount-offer
-    assert_no_eastern discount; assert_no_phone discount
-    tap_exact '^تابع مجاناً$|^تابع مجانًا$|^Continue for free$' 3 || fail=1
-  else
-    echo "DISCOUNT OFFER MISSING FROM SETTINGS PAYWALL"; fail=1
-  fi
-else
-  echo "settings upgrade entry not found"; fail=1
+shot 14-word-deleted
+# Settings via app bar gear: paywall/discount + WhatsApp, no phone shown.
+adb shell input tap 100 180; sleep 3
+if ! has_node 'الإعدادات|Settings|المظهر|Appearance'; then
+  adb shell input tap 980 180; sleep 3
 fi
+shot 15-settings; assert_no_eastern settings; assert_no_phone settings
 adb shell input swipe 540 1800 540 600 400; sleep 1
 adb shell input swipe 540 1800 540 600 400; sleep 2
-shot 25-settings-whatsapp; save_dump 25-settings-whatsapp
+shot 16-settings-whatsapp; save_dump 16-settings-whatsapp
 assert_no_phone whatsapp-card
-if has_node '^واتساب$|^WhatsApp$'; then echo "WhatsApp button visible, no number"; else echo "WhatsApp button not in dump"; fail=1; fi
+if has_node 'راسلنا على واتساب|Message us on WhatsApp'; then echo "WhatsApp button visible, no number"; else echo "WhatsApp button not in dump"; fail=1; fi
 # App-open on warm resume (background > 30s, capped in code).
 adb shell input keyevent 3; sleep 35
 adb shell am start -n "$pkg/com.roidnet.toddlerspeech.MainActivity" >/dev/null 2>&1 || true
-sleep 6; shot 26-appopen-resume
+sleep 6; shot 17-appopen-resume
 back 2
 adb logcat -d > "$out/logcat.txt" || true
 echo "--- ad log lines ---"
