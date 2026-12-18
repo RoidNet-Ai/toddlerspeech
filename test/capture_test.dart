@@ -64,12 +64,14 @@ void main() {
       done: const {'a003', 'a011', 'a019'},
       doneOn: {'a003': today, 'a011': today - 1, 'a019': today - 2},
       checked: const {'m0501', 'm0502', 'm0503'},
-      // Words spread across the last week, so the progress chart has bars.
+      // Nine words logged, five of them inside the last seven days, so the
+      // progress chart has bars and the weekly goal on Today reads as a goal
+      // being met rather than a count that overshoots it.
       words: [
         for (var i = 0; i < 9; i++)
           LoggedWord(
             word: seedWords[locale]![i % 6],
-            day: today - [0, 0, 1, 2, 2, 3, 4, 5, 6][i],
+            day: today - [0, 0, 1, 2, 3, 8, 9, 10, 11][i],
           ),
       ],
       streak: 6,
@@ -86,41 +88,7 @@ void main() {
 
       final content = await Content.load(_FileBundle());
 
-      final shots = <(String, Widget)>[
-        ('today', const Shell(tab: 0)),
-        ('activities', const Shell(tab: 1)),
-        ('milestones', const Shell(tab: 2)),
-        ('words', const Shell(tab: 3)),
-        ('settings', const Shell(tab: 4)),
-        ('flags', const RedFlagsPage()),
-        ('progress', const ProgressPage()),
-        ('welcome', const Onboarding()),
-        ('terms', const PolicyPage(terms: true)),
-        ('detail', ActivityPage(id: _childActivity(content))),
-        // The paywall is the other screen a parent reads before paying, so it
-        // is captured with real offers rather than left to be judged by eye.
-        (
-          'pro',
-          ProPage(
-            offers: [
-              StoreOffer(
-                id: 'pro_yearly',
-                price: r'$19.99',
-                benefits: const [],
-                openPurchase: () async {},
-              ),
-              StoreOffer(
-                id: 'pro_monthly',
-                price: r'$3.99',
-                benefits: const [],
-                openPurchase: () async {},
-              ),
-            ],
-          ),
-        ),
-      ];
-
-      for (final (name, screen) in shots) {
+      for (final (name, screen) in _shots(content)) {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
@@ -149,6 +117,48 @@ void main() {
 
       // Tear the tree down and let the ads SDK's init timeout expire, so no
       // timer outlives the test.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 30));
+    });
+  }
+
+  // The iPad store set has to show the app laid out for a tablet, not a phone
+  // capture enlarged. 2048x2732 at 2x is a 12.9" iPad's own 1024x1366 logical
+  // surface, so the widget tree lays itself out for that width and the frames
+  // are composed around a real tablet screen.
+  for (final locale in ['en', 'ar']) {
+    testWidgets('captures the app screens on a tablet in $locale', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(2048, 2732);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+
+      final content = await Content.load(_FileBundle());
+
+      for (final (name, screen) in _shots(content)) {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              speechProvider.overrideWith(() => _Seeded(seedFor(locale))),
+              languageProvider.overrideWith(() => _FixedLanguage(locale)),
+              contentProvider.overrideWith((ref) async => content),
+            ],
+            child: _Frame(
+              key: ValueKey('tablet_${name}_$locale'),
+              locale: locale,
+              child: screen,
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/tablet/${name}_$locale.png'),
+        );
+      }
+
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 30));
     });
@@ -252,6 +262,43 @@ class _FileBundle extends CachingAssetBundle {
   Future<String> loadString(String key, {bool cache = true}) async =>
       File(key).readAsStringSync();
 }
+
+/// The screens the store art shows, in the order the two stores display them.
+/// Phone and tablet captures render the same list, so a set cannot drift from
+/// the other by someone editing one of them.
+List<(String, Widget)> _shots(Content content) => [
+  ('today', const Shell(tab: 0)),
+  ('activities', const Shell(tab: 1)),
+  ('milestones', const Shell(tab: 2)),
+  ('words', const Shell(tab: 3)),
+  ('settings', const Shell(tab: 4)),
+  ('flags', const RedFlagsPage()),
+  ('progress', const ProgressPage()),
+  ('welcome', const Onboarding()),
+  ('terms', const PolicyPage(terms: true)),
+  ('detail', ActivityPage(id: _childActivity(content))),
+  // The paywall is the other screen a parent reads before paying, so it is
+  // captured with real offers rather than left to be judged by eye.
+  (
+    'pro',
+    ProPage(
+      offers: [
+        StoreOffer(
+          id: 'pro_yearly',
+          price: r'$19.99',
+          benefits: const [],
+          openPurchase: () async {},
+        ),
+        StoreOffer(
+          id: 'pro_monthly',
+          price: r'$3.99',
+          benefits: const [],
+          openPurchase: () async {},
+        ),
+      ],
+    ),
+  ),
+];
 
 /// An activity in the child's own band, so the detail screen shows the plan
 /// a family on the free tier actually sees.

@@ -96,7 +96,6 @@ CONFIG = {'palette': ('surfaceLight',
                   ['{n} activities', '{m} milestones', 'Both languages']),
            'ar': ('كلام طفلي: أول الكلمات', 'الكلمات في وقتها', ['{n} نشاطًا', '{m} مرحلة', 'لغتان'])},
  'search': {'en': '{n} activities · {m} milestones · offline',
-            'ar': '{n} نشاط · {m} مرحلة · بلا إنترنت'},
- 'feature': {'en': 'Toddler Speech: First Words',
-             'ar': 'كلام طفلي: أول الكلمات'},
- 'feature_sub': {'en': '{n} activities · {m} milestones', 'ar': '{n} نشاط · {m} مرحلة'}}
+            'ar': '{n} نشاط · {m} مرحلة · بلا إنترنت'}}
+# The Play feature graphic carries the app's name and nothing else, so it has no
+# separate copy line here: one headline cannot disagree with the listing.
