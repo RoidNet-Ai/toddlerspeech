@@ -79,6 +79,15 @@ jobs:
             for i in $(seq 1 30); do adb shell dumpsys window | grep -q "mCurrentFocus.*com.roidnet.toddlerspeech" && break; sleep 2; done
             if ! adb shell dumpsys window | grep -q "mCurrentFocus.*com.roidnet.toddlerspeech"; then echo "::error::the app never came to the foreground"; exit 1; fi
             adb exec-out screencap -p > build/ads-shots/00_before.png
+            sleep 8
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+            adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+            python3 -c "import re,subprocess,xml.etree.ElementTree as ET; root=ET.parse('/tmp/ui.xml').getroot(); [subprocess.run(['adb','shell','input','tap',str((int(m.group(1))+int(m.group(3)))//2),str((int(m.group(2))+int(m.group(4)))//2)]) for n in root.iter('node') for m in [re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', n.get('bounds') or '')] if (n.get('text') or '') in ('Start','ابدأ') and m]" || true
+            sleep 5
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+            adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+            python3 -c "import re,subprocess,xml.etree.ElementTree as ET; root=ET.parse('/tmp/ui.xml').getroot(); [subprocess.run(['adb','shell','input','tap',str((int(m.group(1))+int(m.group(3)))//2),str((int(m.group(2))+int(m.group(4)))//2)]) for n in root.iter('node') for m in [re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', n.get('bounds') or '')] if (n.get('text') or '') in ('Continue with the free plan','تابع بالخطة المجانية') and m]" || true
+            sleep 5
             timeout 150 sh -c 'while ! adb logcat -d | grep -q "AdsInit: ready"; do sleep 3; done' || { echo "::error::the ads SDK never reached ready with the committed ids"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
             echo "the ads SDK reported ready"
             timeout 150 sh -c 'while ! adb logcat -d | grep -q "AdsInit: banner loaded"; do sleep 3; done' || { echo "::error::no creative was drawn: the banner never loaded"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
