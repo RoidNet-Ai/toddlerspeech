@@ -71,11 +71,15 @@ class SpeechNotifier extends Notifier<SpeechState> {
 
   void _save(SpeechState next) {
     state = next;
-    unawaited(
-      SharedPreferencesAsync().setString(storageKey, next.encode()).catchError(
-        (_) {},
-      ),
-    );
+    try {
+      unawaited(
+        SharedPreferencesAsync()
+            .setString(storageKey, next.encode())
+            .catchError((_) {}),
+      );
+    } catch (_) {
+      // Storage unavailable (e.g. in tests): keep the in-memory state.
+    }
   }
 
   void markDone(String id) => _save(state.withActivityDone(id, appClock()));
@@ -1205,7 +1209,8 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
         onBack: null,
         onExit: _leave,
         onNext: _leave,
-        child: Column(
+        child: SingleChildScrollView(
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Align(
@@ -1284,6 +1289,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
               ),
             ),
           ],
+          ),
         ),
       );
     }
