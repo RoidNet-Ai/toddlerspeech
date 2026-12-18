@@ -172,7 +172,7 @@ fi
 tap_exact '^الكلمات(\n|$)|^Words(\n|$)' 4 || fail=1
 wait_node 'كلمات طفلك|Your child' 30 || fail=1
 shot 10-words; assert_no_eastern words
-tap_maybe 'ماذا قال طفلك|What did your child say' 2
+adb shell input tap 670 865; sleep 2
 adb shell input text mama; sleep 1
 tap_exact '^سجّلها$|^Log it$' 3 || fail=1
 wait_node '^mama$' 20 || { echo "WORD NOT LOGGED"; fail=1; }

@@ -39,10 +39,9 @@ APPROVED_AR = (
     "السلام عليكم، أنا قادم من تطبيق ($appName) "
     "وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة."
 )
-APPROVED_EN = (
-    "Hello, I am coming from ($appName) app and I want to inquire "
-    "about custom app development services."
-)
+# Contact by market (Muhammad, 2026-12-18): Arabic WhatsApp keeps the
+# development-services message; English WhatsApp is secondary support only.
+APPROVED_EN = "Hello, I need help with the ($appName) app."
 
 failures = []
 
