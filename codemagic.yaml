@@ -1,9 +1,11 @@
 # Codemagic configuration for this app.
 #
 # One workflow: build a signed App Store archive and upload it to TestFlight.
-# The signing certificate and provisioning profile are created from the App
-# Store Connect API key on the first run and reused on every later run, so the
-# same three secrets serve every app in this fleet.
+# Signing is manual and pinned to the one existing distribution certificate
+# (Muhammad, 2026-12-16): this file never creates a certificate or a
+# provisioning profile. The profile "com.roidnet.toddlerspeech appstore ci"
+# and the pinned certificate must already exist in App Store Connect; if
+# they are absent the fetch step fails and the build stops.
 #
 # Required app-level environment variables (Codemagic UI, or the API):
 #   APP_STORE_CONNECT_PRIVATE_KEY     the .p8 contents
@@ -33,7 +35,7 @@ workflows:
       - name: Set up keychain
         script: keychain initialize
       - name: Fetch signing files
-        script: app_store_connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+        script: app_store_connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE
       - name: Set up signing certificate
         script: keychain add-certificates
       - name: Set up code signing settings on Xcode project

@@ -1,19 +1,31 @@
-# Google Play search terms
+# Google Play search terms: Toddler Speech: First Words
+
+Parent search intent only: a parent worried about talking searches the
+problem and the age, not the category. Terms below are candidates for the
+title, short description, description body and tags; they are not a list to
+paste or repeat. Lengths and repetition stay subordinate to
+[Google Play's metadata policy](https://support.google.com/googleplay/android-developer/answer/9898842).
 
 ## English (en-US)
 
-Primary: `Cleaning Schedule`
+Primary: `toddler speech`
 
-Related: room cleaning, cleaning routine, housework, chore checklist, timed cleaning, guest checklist, move-out cleaning, kitchen cleaning, bathroom cleaning.
+Related: first words, speech delay toddler, toddler not talking, language
+milestones, 18 month milestones, baby talk, late talker, speech activities
+at home, bilingual toddler, language development, 2 year old not talking,
+speech therapy activities for parents, baby first words, toddler language.
 
 ## Arabic (ar)
 
-Primary: `جدول تنظيف البيت`
+Primary: `كلام الطفل`
 
-Related: تنظيف الغرف، روتين التنظيف، أعمال المنزل، قائمة مهام، مدة التنظيف، استقبال الضيوف، تنظيف الانتقال، تنظيف المطبخ، تنظيف الحمام.
+Related: أول كلمات الطفل، تأخر النطق، طفل لا يتكلم، مراحل النمو اللغوي،
+نطق الأطفال، تطور اللغة عند الأطفال، أنشطة لغوية في البيت، كلمات الطفل
+الأولى، طفل عمره سنتين لا يتكلم، ثنائي اللغة، تنمية اللغة، مفردات الطفل.
 
-## Research basis
+## Basis
 
-Existing competitor note in `lib/iap_config.dart`, prior listing and current room/checklist catalog. The competitor note concerns purchase structure, not search traffic; the keywords are search-intent candidates with no verified volume.
-
-The primary phrase appears in the title, short description and opening paragraph for each locale. Related terms describe relevant search intent; they are not a checklist of words to repeat or a list to paste into a listing. Lengths and repetition are subordinate to [Google Play's metadata policy](https://support.google.com/googleplay/android-developer/answer/9898842).
+Competitor/keyword study in `docs/competitor-study.md` (updated 2026-12-18).
+"speech delay / تأخر النطق" is a search term parents use; the listing itself
+makes no diagnosis claim and says the app is a guide, not a medical device.
+No search-volume data is verified; these are intent candidates.

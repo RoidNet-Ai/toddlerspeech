@@ -57,6 +57,45 @@ void main() {
     }
   });
 
+  test('iOS signing stays manual and pinned, never automatic', () {
+    for (final rel in [
+      '.github/workflows/ios-build.yml',
+      '.github/workflows/ios_publish.yml',
+      'codemagic.yaml',
+      'ios/Runner.xcodeproj/project.pbxproj',
+    ]) {
+      final text = File(rel).readAsStringSync();
+      expect(text, isNot(contains('allowProvisioningUpdates')), reason: rel);
+      expect(text, isNot(contains('CODE_SIGN_STYLE = Automatic')), reason: rel);
+      for (final line in text.split('\n')) {
+        if (line.contains('fetch-signing-files')) {
+          expect(line, isNot(contains('--create')), reason: rel);
+        }
+      }
+    }
+    final build = File('.github/workflows/ios-build.yml').readAsStringSync();
+    expect(build, contains('ZJCMV85R8V'));
+    expect(build, contains('com.roidnet.toddlerspeech appstore ci'));
+  });
+
+  test('parent-facing 18+: no child-directed ad tags, no tracking', () {
+    for (final entity in Directory('lib').listSync(recursive: true)) {
+      if (entity is! File || !entity.path.endsWith('.dart')) continue;
+      final text = entity.readAsStringSync();
+      expect(text, isNot(contains('AgeRestrictedTreatment.child')),
+          reason: entity.path);
+      expect(text, isNot(contains('tagForChildDirectedTreatment: true')),
+          reason: entity.path);
+      expect(text, isNot(contains('tagForUnderAgeOfConsent: true')),
+          reason: entity.path);
+    }
+    final privacy =
+        File('ios/Runner/PrivacyInfo.xcprivacy').readAsStringSync();
+    expect(privacy, isNot(contains('NSPrivacyTrackingDomains')));
+    final tracking = privacy.split('<key>NSPrivacyTracking</key>')[1];
+    expect(tracking.split('<key>').first, contains('<false/>'));
+  });
+
   test('the approved WhatsApp message is the one in AppConfig', () {
     final source = File('lib/app_config.dart').readAsStringSync();
     expect(source, contains('أنا قادم من تطبيق'));

@@ -53,14 +53,28 @@ abstract final class Reminder {
   /// Schedule (or reschedule) the daily reminder. The wall-clock target is
   /// converted to UTC so no device-timezone database lookup is needed;
   /// matchDateTimeComponents.time then repeats daily at that UTC time.
-  static Future<void> scheduleDaily({
+  /// Whether the daily reminder is actually scheduled right now, read
+  /// back from the platform so Settings shows the real state after a
+  /// restart instead of always starting at "off".
+  static Future<bool> isScheduled() async {
+    await init();
+    if (!_ready) return false;
+    try {
+      final pending = await _plugin.pendingNotificationRequests();
+      return pending.any((n) => n.id == _id);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> scheduleDaily({
     required int hour,
     required int minute,
     required String title,
     required String body,
   }) async {
     await init();
-    if (!_ready) return;
+    if (!_ready) return false;
     try {
       final now = DateTime.now();
       var target = DateTime(now.year, now.month, now.day, hour, minute);
@@ -82,7 +96,7 @@ abstract final class Reminder {
           android: AndroidNotificationDetails(
             'daily_reminder',
             'Daily reminder',
-            channelDescription: 'One gentle cleaning reminder a day',
+            channelDescription: 'One gentle reminder a day to play and talk with your child',
             importance: Importance.defaultImportance,
             priority: Priority.defaultPriority,
           ),
@@ -92,8 +106,10 @@ abstract final class Reminder {
         matchDateTimeComponents: DateTimeComponents.time,
       );
       debugPrint('Reminder: scheduled $hour:$minute');
+      return true;
     } catch (e) {
       debugPrint('Reminder: schedule failed $e');
+      return false;
     }
   }
 

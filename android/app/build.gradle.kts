@@ -6,11 +6,10 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// The AdMob application id. Empty until this app has its own AdMob record:
-// with an empty id the manifest carries no usable publisher and AdConfig
-// reports isConfigured false, so the SDK is never initialised and the app runs
-// with ads off. A build never falls back to Google's test publisher and never
-// borrows another app's id.
+// The AdMob application id, from android/gradle.properties (this app's own
+// record, identical to AdConfig.androidAppId). The guard below still drops
+// an empty or test-publisher value so a misconfigured build runs with ads
+// off instead of serving into the wrong account.
 val admobAppId: String =
     (project.findProperty("ADMOB_APP_ID_ANDROID") as String?)
         ?.trim()

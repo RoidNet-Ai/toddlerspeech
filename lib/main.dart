@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -77,7 +78,7 @@ class SpeechNotifier extends Notifier<SpeechState> {
     );
   }
 
-  void markDone(String id) => _save(state.withActivityDone(id, DateTime.now()));
+  void markDone(String id) => _save(state.withActivityDone(id, appClock()));
 
   void setChild({String? name, DateTime? birth, bool? bilingual}) => _save(
     state.copyWith(
@@ -92,13 +93,27 @@ class SpeechNotifier extends Notifier<SpeechState> {
   void toggleMilestone(String id, bool value) =>
       _save(state.withMilestone(id, value));
 
-  bool addWord(String word) {
+  /// Add a word, enforcing the free limit here (not only in the UI):
+  /// [limit] is the free cap plus rewarded bonus, or null for Pro.
+  bool addWord(String word, {required int? limit}) {
     final clean = word.trim();
     if (clean.isEmpty) return false;
+    if (limit != null && state.words.length >= limit) return false;
     if (state.words.any((w) => w.word.toLowerCase() == clean.toLowerCase())) {
       return false;
     }
-    _save(state.withWord(clean, DateTime.now()));
+    _save(state.withWord(clean, appClock()));
+    return true;
+  }
+
+  bool editWord(int index, String word) {
+    final clean = word.trim();
+    if (clean.isEmpty) return false;
+    final duplicate = state.words.indexed.any(
+      (e) => e.$1 != index && e.$2.word.toLowerCase() == clean.toLowerCase(),
+    );
+    if (duplicate) return false;
+    _save(state.withWordEdited(index, clean));
     return true;
   }
 
@@ -106,18 +121,26 @@ class SpeechNotifier extends Notifier<SpeechState> {
     final next = [...state.words]..removeAt(index);
     _save(state.copyWith(words: next));
   }
+
+  void dismissWordsHint() => _save(state.copyWith(wordsHintSeen: true));
 }
 
-Future<bool> watchRewardedForLibrary(
+/// Ask first, then show one rewarded ad. An earned ad permanently opens
+/// 10 more locked activities, or 10 more word slots when [forWords].
+/// Returns true only when the reward was earned.
+Future<bool> watchRewarded(
   BuildContext context,
-  WidgetRef ref,
-) async {
+  WidgetRef ref, {
+  bool forWords = false,
+}) async {
   final l = context.l;
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
       title: Text(ctx.l.rewardedConfirmTitle),
-      content: Text(ctx.l.rewardedConfirmBody),
+      content: Text(
+        forWords ? ctx.l.rewardedWordsConfirmBody : ctx.l.rewardedConfirmBody,
+      ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
@@ -138,9 +161,12 @@ Future<bool> watchRewardedForLibrary(
   if (!context.mounted) return false;
   switch (outcome) {
     case RewardedOutcome.earned:
-      await ref.read(rewardedUnlocksProvider.notifier).unlock(
-        ProZones.library,
-      );
+      final notifier = ref.read(rewardedUnlocksProvider.notifier);
+      if (forWords) {
+        await notifier.unlockWords();
+      } else {
+        await notifier.unlockActivities();
+      }
       return true;
     case RewardedOutcome.dismissed:
       ScaffoldMessenger.of(
@@ -162,7 +188,8 @@ class SpeechApp extends ConsumerStatefulWidget {
   ConsumerState<SpeechApp> createState() => _AppState();
 }
 
-class _AppState extends ConsumerState<SpeechApp> {
+class _AppState extends ConsumerState<SpeechApp>
+    with WidgetsBindingObserver {
   late final GoRouter router = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (_, _) => const Shell()),
@@ -184,12 +211,37 @@ class _AppState extends ConsumerState<SpeechApp> {
   @override
   void initState() {
     super.initState();
+    // App-open ads on return from the background (warm start only; the
+    // caps and the first-launch/onboarding guards live in FullScreenAds).
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       ref.read(languageProvider.notifier).restore();
       ref.read(appearanceProvider.notifier).restore();
       ref.read(speechProvider.notifier).restore();
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.paused:
+        FullScreenAds.onPaused();
+      case AppLifecycleState.resumed:
+        unawaited(
+          FullScreenAds.onResumed(
+            onboardingDone: ref.read(speechProvider).onboarded,
+          ),
+        );
+      default:
+        break;
+    }
   }
 
   @override
@@ -287,6 +339,25 @@ class _ShellState extends ConsumerState<Shell> {
   late int _tab = widget.tab;
 
   @override
+  void initState() {
+    super.initState();
+    // The paywall shows once, right after onboarding, when a purchasable
+    // offer exists (PurchaseIntro.finish owns the once-only state and
+    // stays silent with no store prices). Offers load asynchronously, so
+    // try again when they arrive and when onboarding completes.
+    ref.listenManual(proOffersProvider, (_, _) => _maybeIntro());
+    ref.listenManual(speechProvider, (_, next) {
+      if (next.onboarded) _maybeIntro();
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeIntro());
+  }
+
+  void _maybeIntro() {
+    if (!mounted || !ref.read(speechProvider).onboarded) return;
+    unawaited(ref.read(purchaseIntroProvider).finish(context));
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l = context.l;
     final state = ref.watch(speechProvider);
@@ -311,7 +382,7 @@ class _ShellState extends ConsumerState<Shell> {
             ),
             const Spacer(),
             Text(
-              ageLabel(context, state.months(DateTime.now())),
+              ageLabel(context, state.months(appClock())),
               style: Theme.of(context).textTheme.labelLarge,
             ),
           ],
@@ -390,7 +461,7 @@ class _OnboardingState extends ConsumerState<Onboarding> {
   }
 
   Future<void> _pickBirth() async {
-    final now = DateTime.now();
+    final now = appClock();
     final picked = await showDatePicker(
       context: context,
       initialDate: _birth ?? now.subtract(const Duration(days: 365)),
@@ -500,9 +571,19 @@ class TodayTab extends ConsumerWidget {
     final l = context.l;
     final theme = Theme.of(context);
     final state = ref.watch(speechProvider);
-    final now = DateTime.now();
+    final now = appClock();
+    // The daily plan is drawn only from activities this install may
+    // open, so a locked activity never leaks in through the plan.
+    final openIds = openActivityIds(
+      content,
+      pro: ref.watch(proActiveProvider),
+      rewardedExtra: ref.watch(rewardedUnlocksProvider).activities,
+    );
     final plan = todayPlan(
-      content.inBand(state.band(now)),
+      [
+        for (final a in content.inBand(state.band(now)))
+          if (openIds.contains(a.id)) a,
+      ],
       day: dayNumber(now),
       size: IAPConfig.dailyPlanSize,
     );
@@ -791,16 +872,17 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     final state = ref.watch(speechProvider);
-    final unlocked = libraryOpen(ref);
-    final freeIds = freeActivityIds(widget.content);
-    final now = DateTime.now();
-    final todayIds = {
-      for (final a in todayPlan(
-        widget.content.inBand(state.band(now)),
-        day: dayNumber(now),
-      ))
-        a.id,
-    };
+    final pro = ref.watch(proActiveProvider);
+    final rewardedExtra = ref.watch(rewardedUnlocksProvider).activities;
+    final openIds = openActivityIds(
+      widget.content,
+      pro: pro,
+      rewardedExtra: rewardedExtra,
+    );
+    final total = widget.content.activities.length;
+    final openCount = openIds.length;
+    final lockedCount = total - openCount;
+    final now = appClock();
     final childBand = state.band(now);
     final matching = [
       for (final a in widget.content.activities)
@@ -819,6 +901,9 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
       for (final a in matching)
         if (a.band != childBand) a,
     ];
+    // One native ad inside the list, after the first few activities.
+    // It collapses to nothing when unfilled and Pro never sees it.
+    final nativeAt = (!pro && items.length > 6) ? 6 : -1;
     const padding = EdgeInsets.fromLTRB(
       AppConfig.pagePadding,
       8,
@@ -836,6 +921,25 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
+        const SizedBox(height: 8),
+        // Open/locked counts, always visible: a parent sees exactly what
+        // the free plan holds and what is still locked.
+        Text(
+          l.freeCountLine(openCount, total, lockedCount),
+          style: theme.textTheme.titleMedium!.copyWith(
+            color: theme.colorScheme.primary,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        // Rewarded entry, visible before the free tier runs out.
+        if (!pro && lockedCount > 0) ...[
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () => watchRewarded(context, ref),
+            icon: const Icon(Icons.play_circle_outline),
+            label: Text(l.watchAd),
+          ),
+        ],
         const SizedBox(height: 12),
         TextField(
           decoration: InputDecoration(
@@ -887,18 +991,25 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
         const SizedBox(height: 12),
       ],
     );
-    final footer = unlocked
+    final footer = (pro || lockedCount == 0)
         ? null
         : Card(
             color: theme.colorScheme.tertiaryContainer,
             child: Padding(
               padding: const EdgeInsets.all(18),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
                     l.lockedTitle,
                     style: theme.textTheme.titleMedium!.copyWith(
+                      color: theme.colorScheme.onTertiaryContainer,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    l.lockedBody(openCount, total, lockedCount),
+                    style: TextStyle(
                       color: theme.colorScheme.onTertiaryContainer,
                     ),
                   ),
@@ -909,14 +1020,25 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
                       color: theme.colorScheme.onTertiaryContainer,
                     ),
                   ),
+                  const SizedBox(height: 12),
+                  FilledButton(
+                    onPressed: () => openProOffer(context, ref),
+                    child: Text(l.unlockPro),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: () => watchRewarded(context, ref),
+                    icon: const Icon(Icons.play_circle_outline),
+                    label: Text(l.watchAd),
+                  ),
                 ],
               ),
             ),
           );
+    final itemSlots = items.isEmpty ? 1 : items.length + (nativeAt >= 0 ? 1 : 0);
     return ListView.builder(
       padding: padding,
-      itemCount:
-          1 + (items.isEmpty ? 1 : items.length) + (footer == null ? 0 : 1),
+      itemCount: 1 + itemSlots + (footer == null ? 0 : 1),
       itemBuilder: (context, index) {
         if (index == 0) return header;
         if (items.isEmpty && index == 1) {
@@ -929,18 +1051,20 @@ class _ActivitiesTabState extends ConsumerState<ActivitiesTab> {
             ),
           );
         }
-        if (index > items.length) return footer!;
-        final activity = items[index - 1];
+        var slot = index - 1;
+        if (slot >= itemSlots) return footer!;
+        if (nativeAt >= 0 && slot == nativeAt) {
+          return const NativeAdCard();
+        }
+        if (nativeAt >= 0 && slot > nativeAt) slot -= 1;
+        final activity = items[slot];
         return Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: _ActivityTile(
             key: ValueKey(activity.id),
             activity: activity,
             done: state.doneToday(activity.id, now),
-            locked:
-                !unlocked &&
-                !todayIds.contains(activity.id) &&
-                !freeIds.contains(activity.id),
+            locked: !openIds.contains(activity.id),
             onTap: () => context.push('/activity/${activity.id}'),
           ),
         );
@@ -1031,6 +1155,13 @@ class ActivityPage extends ConsumerStatefulWidget {
 class _ActivityPageState extends ConsumerState<ActivityPage> {
   int _step = 0;
 
+  /// Leave the activity: a natural break, so an interstitial may show
+  /// (the frequency caps live in FullScreenAds; Pro never sees one).
+  void _leave() {
+    Navigator.of(context).maybePop();
+    unawaited(FullScreenAds.maybeShowInterstitial());
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -1046,17 +1177,116 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
       return Scaffold(appBar: AppBar(), body: Center(child: Text(l.tryAgain)));
     }
     final state = ref.watch(speechProvider);
-    final now = DateTime.now();
-    final unlocked = libraryOpen(ref);
-    final freeIds = freeActivityIds(content);
-    final freeToday = todayPlan(
-      content.inBand(state.band(now)),
-      day: dayNumber(now),
-    ).any((a) => a.id == widget.id);
-    final locked =
-        !unlocked && !freeToday && !freeIds.contains(widget.id);
+    final now = appClock();
+    final openIds = openActivityIds(
+      content,
+      pro: ref.watch(proActiveProvider),
+      rewardedExtra: ref.watch(rewardedUnlocksProvider).activities,
+    );
+    final locked = !openIds.contains(widget.id);
+    final total = content.activities.length;
+    final openCount = openIds.length;
+    final lockedCount = total - openCount;
 
     final artName = artForActivity(activity.title['en']!, activity.goal, id: activity.id);
+
+    if (locked) {
+      // A locked activity is not readable: title, goal and minutes plus
+      // the lock card only. The why, the steps and the tip are not built
+      // at all, so nothing of the paid content reaches the screen.
+      return StepFlow(
+        title: goalLabel(context, activity.goal),
+        index: 0,
+        total: 1,
+        nextLabel: l.nextStep,
+        isLast: true,
+        fill: true,
+        finishLabel: l.done,
+        onBack: null,
+        onExit: _leave,
+        onNext: _leave,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ArtPanel(subject: 'bookshelf', size: 76),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              activity.titleIn(locale),
+              style: theme.textTheme.headlineMedium!.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              '${goalLabel(context, activity.goal)} · '
+              '${bandLabel(context, activity.band)} · '
+              '${l.activityMinutes(activity.minutes)}',
+              style: theme.textTheme.bodyMedium!.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Card(
+              color: theme.colorScheme.tertiaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.lock_outline,
+                          color: theme.colorScheme.onTertiaryContainer,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            l.lockedTitle,
+                            style: theme.textTheme.titleMedium!.copyWith(
+                              color: theme.colorScheme.onTertiaryContainer,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l.lockedBody(openCount, total, lockedCount),
+                      style: TextStyle(
+                        color: theme.colorScheme.onTertiaryContainer,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      l.freeCountLine(openCount, total, lockedCount),
+                      style: TextStyle(
+                        color: theme.colorScheme.onTertiaryContainer,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    FilledButton(
+                      onPressed: () => openProOffer(context, ref),
+                      child: Text(l.unlockPro),
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      onPressed: () => watchRewarded(context, ref),
+                      icon: const Icon(Icons.play_circle_outline),
+                      label: Text(l.watchAd),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
 
     final screens = <Widget>[
       // What the activity is: one column. The picture takes every pixel the
@@ -1134,19 +1364,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
         children: [
           _Section(title: l.activityTip, body: activity.tipIn(locale)),
           const SizedBox(height: 12),
-          if (locked) ...[
-            Text(l.lockedBody(content.inBand(activity.band).length)),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: () => openProOffer(context, ref),
-              child: Text(l.unlockPro),
-            ),
-            const SizedBox(height: 8),
-            OutlinedButton(
-              onPressed: () => watchRewardedForLibrary(context, ref),
-              child: Text(l.watchAd),
-            ),
-          ] else if (state.doneToday(widget.id, now))
+          if (state.doneToday(widget.id, now))
             Text(
               l.doneToday,
               style: theme.textTheme.bodyMedium!.copyWith(
@@ -1155,14 +1373,13 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
             ),
           const SizedBox(height: 12),
           Expanded(child: _PicturePanel(name: artName, artSide: .86)),
-          const NativeAdCard(),
         ],
       ),
     ];
 
     final i = _step.clamp(0, screens.length - 1);
     final last = i == screens.length - 1;
-    final finished = !locked && !state.doneToday(widget.id, now);
+    final finished = !state.doneToday(widget.id, now);
     return StepFlow(
       title: goalLabel(context, activity.goal),
       index: i,
@@ -1172,6 +1389,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
       fill: true,
       finishLabel: finished ? l.markDone : l.done,
       onBack: i == 0 ? null : () => setState(() => _step = i - 1),
+      onExit: _leave,
       onNext: () {
         if (!last) {
           setState(() => _step = i + 1);
@@ -1180,7 +1398,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
         if (finished) {
           ref.read(speechProvider.notifier).markDone(widget.id);
         }
-        Navigator.of(context).maybePop();
+        _leave();
       },
       child: screens[i],
     );
@@ -1418,13 +1636,126 @@ class _WordsTabState extends ConsumerState<WordsTab> {
     super.dispose();
   }
 
-  void _add(String word) {
+  /// The word cap for this install: null (unlimited) for Pro, otherwise
+  /// the free 30 plus whatever rewarded ads have added.
+  int? get _limit => ref.read(proActiveProvider)
+      ? null
+      : IAPConfig.freeWords + ref.read(rewardedUnlocksProvider).words;
+
+  Future<void> _add(String word) async {
     final l = context.l;
-    final messenger = ScaffoldMessenger.of(context);
-    final ok = ref.read(speechProvider.notifier).addWord(word);
-    messenger.showSnackBar(
+    final clean = word.trim();
+    if (clean.isEmpty) return;
+    final state = ref.read(speechProvider);
+    final limit = _limit;
+    final duplicate = state.words.any(
+      (w) => w.word.toLowerCase() == clean.toLowerCase(),
+    );
+    if (!duplicate && limit != null && state.words.length >= limit) {
+      // The free limit is real: say so plainly and offer Pro or a
+      // rewarded ad for 10 more slots.
+      await _showLimit(limit);
+      return;
+    }
+    final ok = ref
+        .read(speechProvider.notifier)
+        .addWord(clean, limit: limit);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(ok ? l.wordSaved : l.wordDuplicate)),
     );
+    if (ok) _controller.clear();
+  }
+
+  Future<void> _showLimit(int limit) async {
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.l.wordLimitTitle),
+        content: Text(ctx.l.wordLimitBody(limit)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(ctx.l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, 'rewarded'),
+            child: Text(ctx.l.watchAd),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, 'pro'),
+            child: Text(ctx.l.unlockPro),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (choice == 'pro') {
+      await openProOffer(context, ref);
+    } else if (choice == 'rewarded') {
+      await watchRewarded(context, ref, forWords: true);
+    }
+    // The typed word stays in the field either way, so nothing is lost.
+  }
+
+  Future<void> _edit(int index, String current) async {
+    final l = context.l;
+    final controller = TextEditingController(text: current);
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.l.editWordTitle),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(
+            hintText: ctx.l.wordHint,
+            border: const OutlineInputBorder(),
+          ),
+          onSubmitted: (_) => Navigator.pop(ctx, true),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ctx.l.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.l.save),
+          ),
+        ],
+      ),
+    );
+    final text = controller.text;
+    controller.dispose();
+    if (saved != true || !mounted) return;
+    final ok = ref.read(speechProvider.notifier).editWord(index, text);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? l.wordSaved : l.wordDuplicate)),
+    );
+  }
+
+  Future<void> _delete(int index, String word) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.l.deleteWordTitle),
+        content: Text(ctx.l.deleteWordBody(word)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ctx.l.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.l.deleteWord),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      ref.read(speechProvider.notifier).removeWord(index);
+    }
   }
 
   @override
@@ -1435,6 +1766,8 @@ class _WordsTabState extends ConsumerState<WordsTab> {
     final locale = Localizations.localeOf(context).languageCode;
     final content = ref.watch(contentProvider).asData?.value;
     final pro = ref.watch(proActiveProvider);
+    final limit =
+        IAPConfig.freeWords + ref.watch(rewardedUnlocksProvider).words;
     return ListView(
       padding: const EdgeInsets.fromLTRB(
         AppConfig.pagePadding,
@@ -1448,11 +1781,30 @@ class _WordsTabState extends ConsumerState<WordsTab> {
         Text(
           pro
               ? l.wordsLogged(state.words.length)
-              : l.wordCount(state.words.length, IAPConfig.freeWords),
+              : l.wordCount(state.words.length, limit),
           style: theme.textTheme.bodyLarge!.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
+        if (!state.wordsHintSeen) ...[
+          const SizedBox(height: 10),
+          Card(
+            color: theme.colorScheme.secondaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+              child: Row(
+                children: [
+                  Expanded(child: Text(l.wordsHint)),
+                  TextButton(
+                    onPressed: () =>
+                        ref.read(speechProvider.notifier).dismissWordsHint(),
+                    child: Text(l.gotIt),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
         Row(
           children: [
@@ -1463,18 +1815,12 @@ class _WordsTabState extends ConsumerState<WordsTab> {
                   hintText: l.wordHint,
                   border: const OutlineInputBorder(),
                 ),
-                onSubmitted: (v) {
-                  _add(v);
-                  _controller.clear();
-                },
+                onSubmitted: _add,
               ),
             ),
             const SizedBox(width: 8),
             FilledButton(
-              onPressed: () {
-                _add(_controller.text);
-                _controller.clear();
-              },
+              onPressed: () => _add(_controller.text),
               child: Text(l.addWordCta),
             ),
           ],
@@ -1486,23 +1832,43 @@ class _WordsTabState extends ConsumerState<WordsTab> {
             child: Text(l.wordEmpty),
           )
         else
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final (i, word) in state.words.indexed)
-                InputChip(
-                  label: Text(word.word),
-                  onDeleted: () =>
-                      ref.read(speechProvider.notifier).removeWord(i),
+          for (final (i, word) in state.words.indexed) ...[
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        word.word,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => _edit(i, word.word),
+                      child: Text(l.editWord),
+                    ),
+                    TextButton(
+                      onPressed: () => _delete(i, word.word),
+                      child: Text(l.deleteWord),
+                    ),
+                  ],
                 ),
-            ],
-          ),
-        if (!pro && state.words.length >= IAPConfig.freeWords) ...[
-          const SizedBox(height: 12),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+        if (!pro && state.words.length >= limit) ...[
+          const SizedBox(height: 4),
           FilledButton(
             onPressed: () => openProOffer(context, ref),
             child: Text(l.unlockPro),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => watchRewarded(context, ref, forWords: true),
+            icon: const Icon(Icons.play_circle_outline),
+            label: Text(l.watchAd),
           ),
         ],
         const SizedBox(height: 24),
@@ -1548,7 +1914,7 @@ class ProgressPage extends ConsumerWidget {
     final theme = Theme.of(context);
     final state = ref.watch(speechProvider);
     final content = ref.watch(contentProvider).asData?.value;
-    final now = DateTime.now();
+    final now = appClock();
     final week = state.weekCounts(now);
     var peak = 1;
     for (final n in week) {
@@ -1776,6 +2142,16 @@ class SettingsTab extends ConsumerStatefulWidget {
 
 class _SettingsTabState extends ConsumerState<SettingsTab> {
   bool _reminder = false;
+  late final Future<bool> _privacyOptions = AdsInit.privacyOptionsRequired();
+
+  @override
+  void initState() {
+    super.initState();
+    // Show the reminder's real scheduled state, not a fresh "off".
+    Reminder.isScheduled().then((scheduled) {
+      if (mounted) setState(() => _reminder = scheduled);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1803,7 +2179,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                 title: Text(l.childProfile),
                 subtitle: Text(
                   '${state.childName.isEmpty ? l.childNameLabel : state.childName} · '
-                  '${ageLabel(context, state.months(DateTime.now()))}',
+                  '${ageLabel(context, state.months(appClock()))}',
                 ),
                 trailing: forwardChevron(context),
                 onTap: _editChild,
@@ -1871,23 +2247,25 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                 leading: const Icon(Icons.share_outlined),
                 title: Text(l.ourApps),
                 onTap: () => SharePlus.instance.share(
-                  ShareParams(
-                    text: '${AppConfig.nameEn} ${AppConfig.playStore}',
-                  ),
+                  ShareParams(text: '${l.ourApps}: ${AppConfig.ourApps}'),
                 ),
               ),
-              ListTile(
-                leading: const Icon(Icons.star_outline),
-                title: Text(l.rateApp),
-                onTap: () async {
-                  final review = InAppReview.instance;
-                  if (await review.isAvailable()) {
-                    await review.openStoreListing(
-                      appStoreId: AppConfig.appStoreId,
-                    );
-                  }
-                },
-              ),
+              // No App Store id yet: on iOS this row would open nothing,
+              // so it is hidden there until the id exists.
+              if (defaultTargetPlatform != TargetPlatform.iOS ||
+                  AppConfig.appStoreId.isNotEmpty)
+                ListTile(
+                  leading: const Icon(Icons.star_outline),
+                  title: Text(l.rateApp),
+                  onTap: () async {
+                    final review = InAppReview.instance;
+                    if (await review.isAvailable()) {
+                      await review.openStoreListing(
+                        appStoreId: AppConfig.appStoreId,
+                      );
+                    }
+                  },
+                ),
               ListTile(
                 leading: const Icon(Icons.privacy_tip_outlined),
                 title: Text(l.privacy),
@@ -1906,6 +2284,23 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                   AppConfig.getWhatsappUrl(language),
                   mode: LaunchMode.externalApplication,
                 ),
+              ),
+              // UMP privacy options: only where consent law requires the
+              // entry (the SDK decides; elsewhere the row never appears).
+              FutureBuilder<bool>(
+                future: _privacyOptions,
+                builder: (context, snapshot) {
+                  if (snapshot.data != true) {
+                    return const SizedBox.shrink();
+                  }
+                  return ListTile(
+                    leading: const Icon(Icons.privacy_tip_outlined),
+                    title: Text(l.privacyOptions),
+                    subtitle: Text(l.privacyOptionsHint),
+                    trailing: forwardChevron(context),
+                    onTap: () => AdsInit.showPrivacyOptions(),
+                  );
+                },
               ),
             ],
           ),
@@ -1937,13 +2332,19 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
       messenger.showSnackBar(SnackBar(content: Text(l.reminderDenied)));
       return;
     }
-    await Reminder.scheduleDaily(
+    final scheduled = await Reminder.scheduleDaily(
       hour: 19,
       minute: 0,
-      title: AppConfig.nameEn,
+      title: Localizations.localeOf(context).languageCode == 'ar'
+          ? AppConfig.nameAr
+          : AppConfig.nameEn,
       body: l.reminderBody,
     );
-    if (mounted) setState(() => _reminder = true);
+    if (!mounted) return;
+    setState(() => _reminder = scheduled);
+    if (!scheduled) {
+      messenger.showSnackBar(SnackBar(content: Text(l.reminderDenied)));
+    }
   }
 
   Future<void> _editChild() async {
@@ -1967,7 +2368,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
               const SizedBox(height: 12),
               OutlinedButton(
                 onPressed: () async {
-                  final now = DateTime.now();
+                  final now = appClock();
                   final picked = await showDatePicker(
                     context: ctx,
                     initialDate:

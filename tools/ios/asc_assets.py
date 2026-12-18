@@ -37,7 +37,7 @@ def getall(path,**params):
 def app_version():
     app=getall('/v1/apps',**{'filter[bundleId]':BUNDLE})[0]
     vers=getall(f"/v1/apps/{app['id']}/appStoreVersions",**{'filter[platform]':'IOS','limit':20})
-    ver=next((v for v in vers if v['attributes'].get('versionString')=='1.0'),vers[0] if vers else None)
+    ver=next((v for v in vers if v['attributes'].get('versionString')=='1.0.1'),vers[0] if vers else None)
     print('APP',app['id'],'VERSION',ver['attributes'].get('versionString'),ver['attributes'].get('appStoreState'),'releaseType=',ver['attributes'].get('releaseType'))
     return app,ver
 def locs(ver):

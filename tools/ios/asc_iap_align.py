@@ -17,24 +17,24 @@ LIFETIME_ID = BUNDLE + '.pro_lifetime'
 YEARLY_DISCOUNT_ID = BUNDLE + '.pro_yearly_discount'
 LIFETIME_DISCOUNT_ID = BUNDLE + '.pro_lifetime_discount'
 SUB_PERIODS = {WEEKLY_ID: 'ONE_WEEK', MONTHLY_ID: 'ONE_MONTH', YEARLY_ID: 'ONE_YEAR', YEARLY_DISCOUNT_ID: 'ONE_YEAR'}
-# Pricing decision 2026-12-15 (competitor study): US base, Apple equalizes.
+# Pricing decision 2026-12-18 (docs/competitor-study.md): US base, Apple equalizes.
 TARGET_USD = {WEEKLY_ID: 1.99, MONTHLY_ID: 3.99, YEARLY_ID: 19.99, YEARLY_DISCOUNT_ID: 12.99, LIFETIME_ID: 49.99, LIFETIME_DISCOUNT_ID: 29.99}
 NAMES = {WEEKLY_ID: 'Pro Weekly', MONTHLY_ID: 'Pro Monthly', YEARLY_ID: 'Pro Yearly', YEARLY_DISCOUNT_ID: 'Pro Yearly Discount', LIFETIME_ID: 'Pro Lifetime', LIFETIME_DISCOUNT_ID: 'Pro Lifetime Discount'}
 # Display name (<=30) + description (<=45 for subs, <=55 IAP) per locale,
 # in ORDER sequence.
 LOC = {
-    'en-US': ('Pro Weekly', 'Every room and checklist, 1 week',
-              'Pro Monthly', 'Every room and checklist, 1 month',
-              'Pro Yearly', 'Every room and checklist, 1 year',
-              'Pro Yearly Discount', 'Every room and checklist, 1 year',
-              'Pro Lifetime', 'Every room and checklist forever',
-              'Pro Lifetime Discount', 'Every room and checklist forever'),
-    'ar-SA': ('Pro أسبوعي', 'كل الغرف والقوائم لأسبوع',
-              'Pro شهري', 'كل الغرف والقوائم لشهر',
-              'Pro سنوي', 'كل الغرف والقوائم لسنة',
-              'Pro سنوي مخفض', 'كل الغرف والقوائم لسنة',
-              'Pro مدى الحياة', 'كل الغرف والقوائم للأبد',
-              'Pro مدى الحياة مخفض', 'كل الغرف والقوائم للأبد'),
+    'en-US': ('Pro Weekly', 'All 569 activities, unlimited words, no ads',
+              'Pro Monthly', 'All 569 activities, unlimited words, no ads',
+              'Pro Yearly', 'All 569 activities, unlimited words, no ads',
+              'Pro Yearly Discount', 'All 569 activities, unlimited words, no ads',
+              'Pro Lifetime', 'All 569 activities, unlimited words, no ads',
+              'Pro Lifetime Discount', 'All 569 activities, unlimited words, no ads'),
+    'ar-SA': ('Pro أسبوعي', 'كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات',
+              'Pro شهري', 'كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات',
+              'Pro سنوي', 'كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات',
+              'Pro سنوي مخفض', 'كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات',
+              'Pro مدى الحياة', 'كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات',
+              'Pro مدى الحياة مخفض', 'كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات'),
 }
 ORDER = [WEEKLY_ID, MONTHLY_ID, YEARLY_ID, YEARLY_DISCOUNT_ID, LIFETIME_ID, LIFETIME_DISCOUNT_ID]
 SUB_IDS = set(SUB_PERIODS)

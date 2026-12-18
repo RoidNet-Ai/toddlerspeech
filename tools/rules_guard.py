@@ -12,6 +12,16 @@ Fails CI when any of these regress:
 
 Internal store-contact notes under docs/store are not user-visible and
 are deliberately out of scope.
+
+Also guarded (Muhammad's standing rules):
+  4. iOS signing is manual and pinned: no automatic/cloud signing and no
+     creating signing files in any workflow, codemagic or the Xcode
+     project. Automatic signing on ephemeral CI runners created a
+     development certificate per run and revocations followed.
+  5. This is a parent-facing app for adults (18+), not child-directed:
+     no child-directed / under-age ad tags in lib.
+  6. The iOS privacy manifest declares no tracking (non-personalised
+     ads, no ATT).
 """
 import pathlib
 import re
@@ -76,6 +86,62 @@ if "whatsappChat" in "".join(
     for p in (ROOT / "lib").rglob("*.dart")
 ):
     failures.append("lib: old whatsappChat helper/message must not return")
+
+# 4. Manual pinned iOS signing everywhere it could regress.
+SIGNING_FILES = [
+    ".github/workflows/ios-build.yml",
+    ".github/workflows/ios_publish.yml",
+    "codemagic.yaml",
+    "ios/Runner.xcodeproj/project.pbxproj",
+]
+BANNED_SIGNING = [
+    "allowProvisioningUpdates",
+    "CODE_SIGN_STYLE = Automatic",
+    "signingStyle</key><string>automatic",
+    "fetch-signing-files",
+]
+for rel in SIGNING_FILES:
+    path = ROOT / rel
+    if not path.is_file():
+        failures.append(f"{rel}: signing file missing")
+        continue
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    for banned in BANNED_SIGNING:
+        # fetch-signing-files may fetch existing files; creating is banned.
+        if banned == "fetch-signing-files":
+            for line in text.splitlines():
+                if banned in line and "--create" in line:
+                    failures.append(f"{rel}: creating signing files is forbidden")
+            continue
+        if banned in text:
+            failures.append(f"{rel}: automatic/cloud signing marker: {banned}")
+
+# 5. Parent-facing 18+: no child-directed ad treatment in lib.
+for path in sorted((ROOT / "lib").rglob("*.dart")):
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    for banned in (
+        "AgeRestrictedTreatment.child",
+        "tagForChildDirectedTreatment: true",
+        "tagForUnderAgeOfConsent: true",
+    ):
+        if banned in text:
+            failures.append(
+                f"{path.relative_to(ROOT).as_posix()}: child-directed tag {banned} "
+                "contradicts the parent-facing 18+ audience"
+            )
+
+# 6. Privacy manifest: no tracking, no tracking domains.
+privacy = ROOT / "ios/Runner/PrivacyInfo.xcprivacy"
+if privacy.is_file():
+    text = privacy.read_text(encoding="utf-8", errors="ignore")
+    if "<key>NSPrivacyTracking</key>" in text:
+        after = text.split("<key>NSPrivacyTracking</key>", 1)[1]
+        if "<false/>" not in after.split("<key>", 1)[0]:
+            failures.append("PrivacyInfo.xcprivacy: NSPrivacyTracking must be false")
+    if "NSPrivacyTrackingDomains" in text:
+        failures.append("PrivacyInfo.xcprivacy: tracking domains must be absent")
+else:
+    failures.append("ios/Runner/PrivacyInfo.xcprivacy missing")
 
 if failures:
     print("RULES GUARD FAILED")

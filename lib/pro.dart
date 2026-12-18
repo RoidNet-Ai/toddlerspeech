@@ -26,8 +26,10 @@ class StoreOffer {
   final Future<void> Function() openPurchase;
 }
 
-/// What the paid tier actually contains: the numbers are the ones in
-/// assets/checklists.json, so the sheet cannot drift from the content.
+/// What the paid tier actually contains. The activity count is read from
+/// the real content (proLibraryCountProvider), so the sheet cannot drift
+/// from the library. Nothing here sells what the free tier already has:
+/// the progress report is free for everyone and is not listed.
 List<StoreBenefit> _benefitsFor(int? activities) => <StoreBenefit>[
   StoreBenefit(
     en: activities == null
@@ -37,10 +39,7 @@ List<StoreBenefit> _benefitsFor(int? activities) => <StoreBenefit>[
         ? 'كل الأنشطة ولكل الأعمار'
         : 'كل الأنشطة ($activities) ولكل الأعمار',
   ),
-  StoreBenefit(
-    en: 'Unlimited words and the word report',
-    ar: 'كلمات بلا حد وتقرير الكلمات',
-  ),
+  StoreBenefit(en: 'Unlimited words', ar: 'كلمات بلا حد'),
   StoreBenefit(en: 'Remove all ads', ar: 'إزالة كل الإعلانات'),
   StoreBenefit(
     en: 'Restore on your other devices',
@@ -80,55 +79,85 @@ final proOffersProvider = FutureProvider<List<StoreOffer>>((ref) async {
   return offers;
 });
 
-/// Rewarded unlocks: one locked room/checklist for 24 hours per ad.
-/// Stored on device as zoneId -> expiry epoch millis.
+/// What rewarded ads have opened, permanently: each earned ad adds
+/// [IAPConfig.rewardedUnlockSize] locked activities, or that many extra
+/// word slots when the ad was watched from the word limit. There is no
+/// expiry and no whole-library window: the counts only grow, and the
+/// open/locked numbers on screen follow them. Stored on device; a
+/// broken cache fails closed (counts stay at what this session earned).
+class RewardedState {
+  const RewardedState({this.activities = 0, this.words = 0});
+  final int activities;
+  final int words;
+
+  RewardedState plusActivities(int n) =>
+      RewardedState(activities: activities + n, words: words);
+  RewardedState plusWords(int n) =>
+      RewardedState(activities: activities, words: words + n);
+
+  @override
+  bool operator ==(Object other) =>
+      other is RewardedState &&
+      other.activities == activities &&
+      other.words == words;
+
+  @override
+  int get hashCode => Object.hash(activities, words);
+}
+
 final rewardedUnlocksProvider =
-    NotifierProvider<RewardedUnlocksNotifier, Map<String, int>>(
+    NotifierProvider<RewardedUnlocksNotifier, RewardedState>(
       RewardedUnlocksNotifier.new,
     );
 
-class RewardedUnlocksNotifier extends Notifier<Map<String, int>> {
-  static const _key = 'roidnet.rewarded_unlocks.v1';
+class RewardedUnlocksNotifier extends Notifier<RewardedState> {
+  static const _key = 'roidnet.rewarded_counts.v2';
+  bool _earnedThisSession = false;
 
   @override
-  Map<String, int> build() {
+  RewardedState build() {
     _restore();
-    return const {};
+    return const RewardedState();
   }
 
   Future<void> _restore() async {
     try {
       final raw = await SharedPreferencesAsync().getString(_key);
-      if (raw == null || raw.isEmpty) return;
-      final now = DateTime.now().millisecondsSinceEpoch;
-      final map = <String, int>{};
-      for (final part in raw.split(',')) {
-        final kv = part.split(':');
-        if (kv.length != 2) continue;
-        final expiry = int.tryParse(kv[1]) ?? 0;
-        if (expiry > now) map[kv[0]] = expiry;
-      }
-      state = map;
+      if (raw == null || raw.isEmpty || _earnedThisSession) return;
+      final parts = raw.split(':');
+      if (parts.length != 2) return;
+      final activities = int.tryParse(parts[0]) ?? 0;
+      final words = int.tryParse(parts[1]) ?? 0;
+      if (activities < 0 || words < 0) return;
+      state = RewardedState(activities: activities, words: words);
     } catch (_) {
       // A broken cache must not unlock anything: fail closed.
     }
   }
 
-  bool isUnlocked(String zoneId) =>
-      (state[zoneId] ?? 0) > DateTime.now().millisecondsSinceEpoch;
-
-  Future<void> unlock(String zoneId) async {
-    final expiry =
-        DateTime.now().add(const Duration(hours: 24)).millisecondsSinceEpoch;
-    state = {...state, zoneId: expiry};
+  Future<void> _save() async {
     try {
       await SharedPreferencesAsync().setString(
         _key,
-        state.entries.map((e) => '${e.key}:${e.value}').join(','),
+        '${state.activities}:${state.words}',
       );
     } catch (_) {
-      // Session unlock still applies even if persistence fails.
+      // The session unlock still applies even if persistence fails.
     }
+  }
+
+  /// One earned rewarded ad from an activity surface: +10 activities.
+  Future<void> unlockActivities() async {
+    _earnedThisSession = true;
+    state = state.plusActivities(IAPConfig.rewardedUnlockSize);
+    await _save();
+  }
+
+  /// One earned rewarded ad from the word limit: +10 word slots.
+  Future<void> unlockWords() async {
+    _earnedThisSession = true;
+    state = state.plusWords(IAPConfig.rewardedUnlockSize);
+    await _save();
   }
 }
 
@@ -153,26 +182,7 @@ class ProActiveNotifier extends Notifier<bool> {
   }
 }
 
-/// Whether the whole activity library is open for this install: Pro opens
-/// everything, a rewarded ad opens it for 24 hours. Fail-closed: when
-/// RevenueCat is unreachable, the library stays locked.
-bool libraryOpen(WidgetRef ref) {
-  if (ref.watch(proActiveProvider)) return true;
-  return ref.watch(rewardedUnlocksProvider.notifier).isUnlocked(
-    ProZones.library,
-  );
-}
-
-/// The rewarded zones this app has.
-abstract final class ProZones {
-  static const library = 'library';
-}
-
-Future<void> openProOffer(
-  BuildContext context,
-  WidgetRef ref, {
-  String? zoneId,
-}) async {
+Future<void> openProOffer(BuildContext context, WidgetRef ref) async {
   final List<StoreOffer> offers =
       ref.read(proOffersProvider).asData?.value ??
       await ref.read(proOffersProvider.future);
@@ -180,7 +190,7 @@ Future<void> openProOffer(
   // Always open: a dead tap when the store has no prices yet (emulator, no
   // Play account) reads as a broken app. The page shows benefits, the
   // unavailable message, rewarded unlock and restore.
-  await _openPaywallThenDiscount(context, offers, zoneId: zoneId);
+  await _openPaywallThenDiscount(context, offers);
 }
 
 /// Muhammad's paywall rule (all apps): the first paywall shows the regular
@@ -189,9 +199,8 @@ Future<void> openProOffer(
 /// unlocking with a rewarded ad, skips the discount page.
 Future<void> _openPaywallThenDiscount(
   BuildContext context,
-  List<StoreOffer> offers, {
-  String? zoneId,
-}) async {
+  List<StoreOffer> offers,
+) async {
   final regular = offers
       .where((o) => !o.id.contains('discount'))
       .toList(growable: false);
@@ -201,13 +210,12 @@ Future<void> _openPaywallThenDiscount(
   final done = await _openOffer(
     context,
     regular.isEmpty ? offers : regular,
-    zoneId: zoneId,
   );
   if (done == true || !context.mounted || proActive()) return;
   // With no store prices at all the discount page still opens (benefits +
   // unavailable message) so the flow is the same everywhere; with prices
   // it carries only the real yearly_discount / lifetime_discount products.
-  await _openOffer(context, discounts, zoneId: zoneId, isDiscount: true);
+  await _openOffer(context, discounts, isDiscount: true);
 }
 
 StoreOffer? purchasableOffer(List<StoreOffer>? offers) => offers
@@ -268,14 +276,12 @@ class PurchaseIntro {
 Future<bool?> _openOffer(
   BuildContext context,
   List<StoreOffer> offers, {
-  String? zoneId,
   bool isDiscount = false,
 }) async {
   ScaffoldMessenger.maybeOf(context)?.removeCurrentSnackBar();
   return Navigator.of(context).push<bool>(
     MaterialPageRoute<bool>(
-      builder: (_) =>
-          ProPage(offers: offers, zoneId: zoneId, isDiscount: isDiscount),
+      builder: (_) => ProPage(offers: offers, isDiscount: isDiscount),
     ),
   );
 }
@@ -333,14 +339,8 @@ String planLabel(BuildContext context, String id) {
 bool isSubscription(String id) => !id.contains('lifetime');
 
 class ProPage extends ConsumerStatefulWidget {
-  const ProPage({
-    super.key,
-    required this.offers,
-    this.zoneId,
-    this.isDiscount = false,
-  });
+  const ProPage({super.key, required this.offers, this.isDiscount = false});
   final List<StoreOffer> offers;
-  final String? zoneId;
   final bool isDiscount;
   @override
   ConsumerState<ProPage> createState() => _ProPageState();
@@ -391,16 +391,17 @@ class _ProPageState extends ConsumerState<ProPage> {
     }
   }
 
+  /// The rewarded entry on the paywall always works: one earned ad
+  /// permanently opens 10 more locked activities, then the page closes
+  /// (no discount page after a completed unlock).
   Future<void> _watchRewarded() async {
-    final zoneId = widget.zoneId;
-    if (zoneId == null) return;
     setState(() => opening = true);
     final outcome = await FullScreenAds.showRewarded();
     if (!mounted) return;
     setState(() => opening = false);
     switch (outcome) {
       case RewardedOutcome.earned:
-        await ref.read(rewardedUnlocksProvider.notifier).unlock(zoneId);
+        await ref.read(rewardedUnlocksProvider.notifier).unlockActivities();
         if (mounted) Navigator.of(context).pop(true);
       case RewardedOutcome.dismissed:
         ScaffoldMessenger.of(
@@ -476,14 +477,12 @@ class _ProPageState extends ConsumerState<ProPage> {
               : () => _buy(selected),
           child: Text(l.proBuy),
         ),
-        if (widget.zoneId != null) ...[
-          const SizedBox(height: 10),
-          OutlinedButton.icon(
-            onPressed: opening ? null : _watchRewarded,
-            icon: const Icon(Icons.play_circle_outline),
-            label: Text(l.watchAdUnlock),
-          ),
-        ],
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          onPressed: opening ? null : _watchRewarded,
+          icon: const Icon(Icons.play_circle_outline),
+          label: Text(l.watchAdUnlock),
+        ),
         const SizedBox(height: 10),
         TextButton(
           onPressed: opening ? null : _restore,

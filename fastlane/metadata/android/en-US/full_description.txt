@@ -17,14 +17,21 @@ A first-word tracker
 Log every new word the moment you hear it, from 192 starter words in 11 categories or in your own words. See this week's new words and the streak you are keeping.
 
 Two languages at home
-A full Arabic interface and Arabic content, and 73 activities written for bilingual homes: two languages at diaper time, one line of the lullaby in each, the same animal with two names, one feeling named in both so a child can explain it to both families.
+A full Arabic interface and Arabic content, and 75 activities written for bilingual homes: two languages at diaper time, one line of the lullaby in each, the same animal with two names, one feeling named in both so a child can explain it to both families.
 
 HOW IT WORKS
 
-Open the app, get three activities for today, do one. Mark it done and come back tomorrow. The first six activities of every age band are free, so you can use the app properly before deciding anything.
+Open the app, get three activities for today, do one. Mark it done and come back tomorrow.
 
-The app works offline, keeps everything on your phone, and asks for no account.
+FREE AND PRO
+
+Free forever, no card and no trial: 202 of the 569 activities (35% of every age band), the daily plan of 3 activities, all 115 milestones, the 12-sign list, and 30 logged words. Watching a rewarded ad opens 10 more activities for good. Pro opens all 569 activities and unlimited words, with no ads. The free version shows ads.
+
+The app works offline and asks for no account. Your child's name, birth date, progress and words stay on your phone.
 
 Built for parents, not clinics. If your child needs a speech and language therapist, this app helps you notice sooner and describe it better, and it says so.
 
 This app is a guide, not a medical device. Only a qualified professional can assess a child.
+
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html

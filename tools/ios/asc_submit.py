@@ -7,7 +7,7 @@ PATCH submitted=true. Prints store errors verbatim."""
 import os, sys, time, json
 import jwt, requests
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'inspect'
-VERSION = sys.argv[2] if len(sys.argv) > 2 else '1.0'
+VERSION = sys.argv[2] if len(sys.argv) > 2 else '1.0.1'
 API = 'https://api.appstoreconnect.apple.com'
 BUNDLE = os.environ['BUNDLE_ID']
 def token():
@@ -87,10 +87,6 @@ print('SCREENSHOT_PROBLEMS', shot_problems if shot_problems else 'none')
 items = [('appStoreVersion', 'appStoreVersions', ver['id'], VERSION)]
 for iap in getall(f'/v1/apps/{app}/inAppPurchasesV2'):
     pid = iap['attributes']['productId']
-    if pid == 'cleaning_plus_lifetime':
-        # Legacy detached product: never submit it with the six real ones.
-        print('SKIP legacy IAP', pid)
-        continue
     print('IAP', pid, iap['attributes'].get('state'))
     for iv in getall(f"/v2/inAppPurchases/{iap['id']}/versions"):
         print(' IAPVERSION', iv['id'], iv['attributes'])
@@ -125,7 +121,7 @@ st, d = call('PATCH', f"/v1/appStoreVersions/{ver['id']}", {'data': {
     'type': 'appStoreVersions', 'id': ver['id'],
     'attributes': {'releaseType': 'MANUAL'}}})
 print('RELEASE_TYPE MANUAL', st)
-# Original questions: no third-party content (Apple required attribute).
+# Original content: no third-party content (Apple required attribute).
 st, d = call('PATCH', f'/v1/apps/{app}', {'data': {
     'type': 'apps', 'id': app,
     'attributes': {'contentRightsDeclaration':

@@ -7,6 +7,8 @@ name: iOS publish (App Store)
 # finds the artifact and hands over the credentials.
 #
 # It never submits for review. Submission is a decision, not a build step.
+# No signing happens here: the .ipa arrives signed by ios-build.yml
+# (manual signing pinned to the existing distribution certificate).
 #
 # Re-running is safe: a build number App Store Connect already has is not uploaded
 # again, and metadata that already matches is not written.
@@ -28,13 +30,13 @@ on:
         required: false
         default: false
       short_version:
-        description: 'App Store version the build attaches to (pubspec is 1.0.0+3, ASC version is 1.0)'
+        description: 'App Store version the build attaches to (pubspec is 1.0.1+2; ASC version must match)'
         required: false
-        default: '1.0'
+        default: '1.0.1'
       build_number:
         description: 'Build number inside the .ipa'
         required: false
-        default: '3'
+        default: '2'
 
 permissions:
   contents: read

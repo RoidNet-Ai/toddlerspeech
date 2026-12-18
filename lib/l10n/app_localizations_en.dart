@@ -320,26 +320,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get lockedTitle => 'The full library is part of Pro';
+  String get lockedTitle => 'More activities are locked';
 
   @override
-  String lockedBody(num n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other:
-          '$n activities in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.',
-      one:
-          '1 activity in this band, plus the ones for older ages. Unlock them, or watch a short ad to open the library for 24 hours.',
-    );
-    return '$_temp0';
+  String lockedBody(num open, num total, num locked) {
+    return '\$open of \$total activities are open. \$locked are locked.';
   }
 
   @override
   String get unlockPro => 'Open Pro';
 
   @override
-  String get watchAd => 'Watch an ad to open 24 hours';
+  String get watchAd => 'Watch an ad: open 10 more activities';
 
   @override
   String get adLoading => 'Loading the ad';
@@ -354,15 +346,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rewardedConfirmTitle => 'Watch a short ad?';
 
   @override
-  String get rewardedConfirmBody =>
-      'The full library opens for 24 hours on this device.';
+  String get rewardedConfirmBody => '10 more locked activities open on this device, and they stay open.';
 
   @override
   String get watchNow => 'Watch';
 
   @override
-  String get proLockedNote =>
-      'Your plan stays free: three activities a day, all milestones and the word tracker.';
+  String get proLockedNote => 'Free plan: part of every age band, all milestones and 30 words. Watch a short ad to open 10 more activities.';
 
   @override
   String get band0_6 => '0 to 6 months';
@@ -492,8 +482,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proTitle => 'Pro';
 
   @override
-  String get proBody =>
-      'The full activity library, unlimited words and the weekly report.';
+  String get proBody => 'The full activity library and unlimited words.';
 
   @override
   String get restore => 'Restore purchases';
@@ -517,13 +506,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planYearly => 'Yearly';
 
   @override
-  String get planYearlyDiscount => 'Yearly, first year';
+  String get planYearlyDiscount => 'Yearly, special price';
 
   @override
   String get planLifetime => 'Lifetime';
 
   @override
-  String get planLifetimeDiscount => 'Lifetime, launch price';
+  String get planLifetimeDiscount => 'Lifetime, special price';
 
   @override
   String get planPerWeek => 'per week';
@@ -543,7 +532,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get benefitWords => 'Unlimited words and the word report';
+  String get benefitWords => 'Unlimited words';
 
   @override
   String get benefitAds => 'Remove all ads';
@@ -666,8 +655,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discountTitle => 'One more thing';
 
   @override
-  String get discountBody =>
-      'This price is for the first year only. It renews at the regular yearly price unless you cancel.';
+  String get discountBody => 'This is a special lower price. A subscription still renews at the regular price unless you cancel. Lifetime is one payment and never renews.';
 
   @override
   String get planAutoRenew => 'Renews automatically';
@@ -693,15 +681,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rewardedFailed => 'The ad did not finish. Nothing was unlocked.';
 
   @override
-  String get privacyBody =>
-      'This app keeps everything on your phone. The child\'s name, birth date, the activities you check, the milestones you check and the words you log are stored in the app\'s own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google\'s own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.';
+  String get privacyBody => 'This app keeps everything on your phone. The child\'s name, birth date, the activities you check, the milestones you check and the words you log are stored in the app\'s own storage on this device. We do not have an account system and we never receive that data.
+
+The app shows ads through Google AdMob. The ads are not personalised: the app does not track you, does not ask for tracking permission, and AdMob receives only what it needs to show and measure a non-personalised ad, under Google\'s own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.
+
+If you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.';
 
   @override
   String get termsBody =>
       'This app is a guide for parents and carers. It is not a medical device and it does not diagnose anything. Milestones are general guidance: children develop at different speeds, and only a qualified professional can assess a child.\n\nThe activities are suggestions for everyday play. You stay responsible for supervising your child, for the safety of the objects you use and for choosing activities that suit your child.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay. Nothing in this app is a promise of a particular result.';
 
   @override
-  String get watchAdUnlock => 'Unlock the library for 24 hours';
+  String get watchAdUnlock => 'Watch an ad to open 10 more activities';
 
   @override
   String get startActivity => 'Start activity';
@@ -759,4 +750,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get upgradeTitle => 'Upgrade';
+
+  @override
+  String freeCountLine(num open, num total, num locked) {
+    return '\$open of \$total open · \$locked locked';
+  }
+
+  @override
+  String get rewardedWordsConfirmBody => 'You can log 10 more words on this device, and they stay available.';
+
+  @override
+  String get wordLimitTitle => 'The word list is full';
+
+  @override
+  String wordLimitBody(num limit) {
+    return 'The free plan holds \$limit words. Go Pro for unlimited words, or watch a short ad to add 10 more.';
+  }
+
+  @override
+  String get editWord => 'Edit';
+
+  @override
+  String get deleteWord => 'Delete';
+
+  @override
+  String get editWordTitle => 'Edit word';
+
+  @override
+  String get deleteWordTitle => 'Delete this word?';
+
+  @override
+  String deleteWordBody(String word) {
+    return '"\$word" will be removed from the list.';
+  }
+
+  @override
+  String get wordsHint => 'You can fix or remove any word with the Edit and Delete buttons under it.';
+
+  @override
+  String get gotIt => 'Got it';
+
+  @override
+  String get privacyOptions => 'Ad privacy choices';
+
+  @override
+  String get privacyOptionsHint => 'Change your ad consent choices';
 }
