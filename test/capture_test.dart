@@ -109,6 +109,11 @@ void main() {
         // No pumpAndSettle here: the ad bar keeps a retry timer alive.
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
+        // The questions screen reads assets/qa.json through rootBundle, and a
+        // bundle read is real I/O that a pump() does not advance, so the frame
+        // came out as the loading spinner. runAsync lets that read finish, and
+        // the pump after it draws the list. Only this shot needs it: the rest
+        // build from providers that are already resolved.
         await expectLater(
           find.byType(MaterialApp),
           matchesGoldenFile('goldens/${name}_$locale.png'),
@@ -153,6 +158,11 @@ void main() {
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
+        // The questions screen reads assets/qa.json through rootBundle, and a
+        // bundle read is real I/O that a pump() does not advance, so the frame
+        // came out as the loading spinner. runAsync lets that read finish, and
+        // the pump after it draws the list. Only this shot needs it: the rest
+        // build from providers that are already resolved.
         await expectLater(
           find.byType(MaterialApp),
           matchesGoldenFile('goldens/tablet/${name}_$locale.png'),
@@ -277,6 +287,15 @@ List<(String, Widget)> _shots(Content content) => [
   ('welcome', const Onboarding()),
   ('terms', const PolicyPage(terms: true)),
   ('detail', ActivityPage(id: _childActivity(content))),
+  // The Pro-only side of the same screen: a family on the free tier reads the
+  // plan, the minutes and what Pro opens, which is the app's own paywall path
+  // without a price in it.
+  ('prodetail', ActivityPage(id: _lockedActivity(content))),
+  // The same screen for a later age band: the store set needs a frame that
+  // carries no developer name, and the settings footer and the terms button
+  // both print one, so the second detail frame shows the plan at 2-3 years
+  // instead of repeating the toddler's.
+  ('detail2', ActivityPage(id: _bandActivity(content, 'b2_3'))),
   // The paywall is the other screen a parent reads before paying, so it is
   // captured with real offers rather than left to be judged by eye.
   (
@@ -307,6 +326,23 @@ String _childActivity(Content content) {
   // band is inside the free tier, so the detail screen is the open one.
   final band = content.inBand('b12_18');
   return (band.isEmpty ? content.activities : band).first.id;
+}
+
+/// The first activity of a later age band, so the second detail frame shows a
+/// different plan rather than the toddler's own one twice.
+String _bandActivity(Content content, String band) {
+  final list = content.inBand(band);
+  return (list.isEmpty ? content.activities : list).first.id;
+}
+
+/// A Pro-only activity, so the detail screen shows the locked state rather
+/// than the free one the seeded child can open.
+String _lockedActivity(Content content) {
+  final open = openActivityIds(content, pro: false, rewardedExtra: 0);
+  final band = content.inBand('b12_18');
+  final pool = band.isEmpty ? content.activities : band;
+  return pool.firstWhere((a) => !open.contains(a.id),
+      orElse: () => content.activities.last).id;
 }
 
 Future<void> _loadFont(String family, List<String> files) async {
