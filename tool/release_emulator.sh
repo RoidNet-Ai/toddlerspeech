@@ -157,9 +157,16 @@ shot 07-activities-locked-card
 tap_exact '^المهارات(\n|$)|^Milestones(\n|$)' 4 || fail=1
 wait_node 'مهارات النطق واللغة|Milestones' 30 || fail=1
 shot 08-milestones; assert_no_eastern milestones
-tap_maybe 'متى تسأل مختصاً|When to ask a professional' 4
-shot 09-red-flags
-back 3
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  if has_node 'متى تسأل مختصاً|When to ask a professional'; then break; fi
+  adb shell input swipe 540 1800 540 700 400; sleep 1
+done
+if tap_maybe 'متى تسأل مختصاً|When to ask a professional' 4; then
+  shot 09-red-flags
+  back 3
+else
+  echo "RED FLAGS ENTRY NOT FOUND"; shot 09-red-flags; fail=1
+fi
 # Words: add, edit, delete with text buttons.
 tap_exact '^الكلمات(\n|$)|^Words(\n|$)' 4 || fail=1
 wait_node 'كلمات طفلك|Your child' 30 || fail=1
