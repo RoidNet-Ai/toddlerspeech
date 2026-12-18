@@ -1,9 +1,16 @@
-"""This app's store sheet: its palette names, its copy, its captures.
+"""This app's store sheet: its palette names, its copy, its captures, its mark.
 
 The kit that renders it lives in RoidNet-Ai/roidnet-workflows under store-sheet,
-so the template, the sizes, the per-store limits and the four gates are shared
-rather than copied. Nothing in this file is a colour.
+so the template, the measured block, the device placement, the sizes, the
+per-store limits and the gates are shared rather than copied. Nothing in this
+file is a colour: the roles below are the names of this app's own theme
+constants, and the five extras the theme does not name are this app's own values.
+
+`template: {'layout': 'measured'}` is what selects the measured template: the
+copy is measured before the device is placed, and the iPad frames are composed
+around a real tablet render shown whole.
 """
+from mark import MARK_LIFT, MARK_SPAN, draw_mark
 
 CONFIG = {'palette': ('surfaceLight',
              'containerHighLight',
@@ -11,6 +18,30 @@ CONFIG = {'palette': ('surfaceLight',
              'primaryLight',
              'onSurfaceLight'),
  'captures': '{root}/test/goldens/{capture}.png',
+ 'template': {'layout': 'measured'},
+ 'lead': {'en': 1.16, 'ar': 1.34},
+ 'fonts': {('en', 'title'): 'Poppins-Bold.ttf',
+           ('en', 'pill'): 'Poppins-Bold.ttf',
+           ('en', 'sub'): 'NotoSans-Bold.ttf',
+           ('en', 'body'): 'NotoSans-Regular.ttf',
+           ('ar', 'title'): 'Almarai-ExtraBold.ttf',
+           ('ar', 'pill'): 'Almarai-ExtraBold.ttf',
+           ('ar', 'sub'): 'Almarai-Bold.ttf',
+           ('ar', 'body'): 'Almarai-Regular.ttf'},
+ # the twelve sheet colours: seven this app's theme names, five it does not
+ 'palette_roles': {'cream': 'surfaceLight',
+                   'cream_deep': 'containerHighLight',
+                   'terra': 'primaryLight',
+                   'ink': 'onSurfaceLight',
+                   'sage_deep': 'onSecondaryContainerLight',
+                   'sage_pale': 'secondaryContainerLight',
+                   'butter': 'tertiaryContainerLight'},
+ 'palette_extra': {'terra_dark': (143, 52, 24),
+                   'sub_ink': (72, 66, 60),
+                   'sage': (140, 175, 152),
+                   'peach': (255, 181, 155),
+                   'frame': (44, 38, 34)},
+ 'icon': {'glyph': draw_mark, 'span': MARK_SPAN, 'lift': MARK_LIFT},
  'frames': {'en': [{'capture': 'today_en',
                     'pill': 'DAILY PLAN',
                     'lines': [[('Three things to do', False)], [('today', True)]],
