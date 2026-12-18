@@ -157,11 +157,12 @@ shot 07-activities-locked-card
 tap_exact '^المهارات(\n|$)|^Milestones(\n|$)' 4 || fail=1
 wait_node 'مهارات النطق واللغة|Milestones' 30 || fail=1
 shot 08-milestones; assert_no_eastern milestones
-for i in 1 2 3 4 5 6 7 8 9 10; do
+tap_exact '^اليوم(\n|$)|^Today(\n|$)' 4 || fail=1
+for i in 1 2 3 4 5 6 7 8; do
   if has_node 'متى تسأل مختصاً|When to ask a professional'; then break; fi
   adb shell input swipe 540 1800 540 700 400; sleep 1
 done
-if tap_maybe 'متى تسأل مختصاً|When to ask a professional' 4; then
+if tap_maybe 'متى تسأل مختصاً|When to ask a professional' 4 && has_node 'تحدث مع مختص إذا|Talk to a professional if'; then
   shot 09-red-flags
   back 3
 else
