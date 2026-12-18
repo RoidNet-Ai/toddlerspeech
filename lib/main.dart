@@ -2,11 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
@@ -23,6 +21,7 @@ import 'flow.dart';
 import 'iap_config.dart';
 import 'l10n/app_localizations.dart';
 import 'pro.dart';
+import 'review_prompt.dart';
 import 'services/reminder.dart';
 import 'speech.dart';
 import 'tts.dart';
@@ -637,6 +636,8 @@ class TodayTab extends ConsumerWidget {
               ],
             ),
           ),
+        if (plan.isNotEmpty && next == null)
+          const ValueMomentReviewTrigger(),
         if (plan.isNotEmpty) ...[
           const SizedBox(height: 20),
           Wrap(
@@ -1429,6 +1430,28 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
           return;
         }
         if (finished) {
+          // Value moment for the rating prompt: finishing this activity
+          // completes today's whole plan (plan as drawn before marking).
+          final plan = smartTodayPlan(
+            [
+              for (final a in content.inBand(state.band(now)))
+                if (openIds.contains(a.id)) a,
+            ],
+            day: dayNumber(now),
+            doneIds: state.done,
+            milestonesCheckedShare: content.milestones.isEmpty
+                ? 0
+                : state.checked.length / content.milestones.length,
+            wordsLogged: state.words.length,
+            bilingual: state.bilingual,
+            size: IAPConfig.dailyPlanSize,
+          );
+          if (plan.isNotEmpty &&
+              plan.every(
+                (a) => a.id == widget.id || state.doneToday(a.id, now),
+              )) {
+            planCompletedThisSession = true;
+          }
           ref.read(speechProvider.notifier).markDone(widget.id);
         }
         _leave();
@@ -2361,22 +2384,14 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                   ShareParams(text: '${l.ourApps}: ${AppConfig.ourApps}'),
                 ),
               ),
-              // No App Store id yet: on iOS this row would open nothing,
-              // so it is hidden there until the id exists.
-              if (defaultTargetPlatform != TargetPlatform.iOS ||
-                  AppConfig.appStoreId.isNotEmpty)
-                ListTile(
-                  leading: const Icon(Icons.star_outline),
-                  title: Text(l.rateApp),
-                  onTap: () async {
-                    final review = InAppReview.instance;
-                    if (await review.isAvailable()) {
-                      await review.openStoreListing(
-                        appStoreId: AppConfig.appStoreId,
-                      );
-                    }
-                  },
-                ),
+              // Every press responds (Muhammad, 2026-12-18): official
+              // review UI once per session with a 3-second timeout,
+              // then the store page on failure or a repeat press.
+              ListTile(
+                leading: const Icon(Icons.star_outline),
+                title: Text(l.rateApp),
+                onTap: openRateApp,
+              ),
               ListTile(
                 leading: const Icon(Icons.privacy_tip_outlined),
                 title: Text(l.privacy),

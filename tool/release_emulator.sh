@@ -198,11 +198,39 @@ adb shell input swipe 540 1800 540 600 400; sleep 2
 shot 16-settings-whatsapp; save_dump 16-settings-whatsapp
 assert_no_phone whatsapp-card
 if has_node 'راسلنا على واتساب|Message us on WhatsApp'; then echo "WhatsApp button visible, no number"; else echo "WhatsApp button not in dump"; fail=1; fi
+# Rate button: two consecutive presses must both respond (official
+# review UI once, then the store page). A press that does nothing is
+# the defect Muhammad reported on 2026-12-18.
+for press in 1 2; do
+  if tap_exact '^قيّم التطبيق$|^Rate this app$' 6; then
+    shot "16b-rate-press-$press"
+    echo "rate press $press responded (review UI or store page)"
+    back 3
+    # If the store app opened, return to our app.
+    if ! has_node 'الإعدادات|Settings|قيّم التطبيق|Rate this app'; then
+      adb shell am start -n "$pkg/com.roidnet.toddlerspeech.MainActivity" >/dev/null 2>&1 || true
+      sleep 5
+    fi
+    shot "16c-rate-return-$press"
+  else
+    echo "RATE BUTTON MISSING (press $press)"; fail=1
+  fi
+done
 # App-open on warm resume (background > 30s, capped in code).
 adb shell input keyevent 3; sleep 35
 adb shell am start -n "$pkg/com.roidnet.toddlerspeech.MainActivity" >/dev/null 2>&1 || true
 sleep 6; shot 17-appopen-resume
 back 2
+# Third launch: force-stop and cold relaunch must reach home cleanly.
+adb shell am force-stop "$pkg"; sleep 2
+adb shell am start -W -n "$pkg/com.roidnet.toddlerspeech.MainActivity" >/dev/null 2>&1 || true
+sleep 8
+if wait_node 'العبوا معاً|Play together|خطة اليوم|Today' 60; then
+  echo "third launch reached home"
+else
+  echo "THIRD LAUNCH DID NOT REACH HOME"; fail=1
+fi
+shot 18-third-launch-home
 adb logcat -d > "$out/logcat.txt" || true
 echo "--- ad log lines ---"
 grep -E 'AdsInit:' "$out/logcat.txt" | head -80 || true

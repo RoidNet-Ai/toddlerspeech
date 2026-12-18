@@ -19,7 +19,9 @@ abstract final class AppConfig {
   // The owner's Syrian WhatsApp number. Never shown as text in the app: the
   // only contact entry is a WhatsApp button that opens a chat.
   static const whatsappNumber = '+963933025098';
-  static const appStoreId = '';
+  // Live App Store Connect app id (verified 2026-12-18, asc_state run
+  // 50355470308); the iOS rate button needs it to open the store page.
+  static const appStoreId = '6848825122';
 
   // Palette. Warm cream paper, terracotta for what a parent can act on, deep
   // slate ink for reading, sage for progress and sun for what is locked. One

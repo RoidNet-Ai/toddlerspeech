@@ -48,7 +48,7 @@ Updated 2026-12-18. Copy-ready answers for every store field; API-fillable field
 
 ## Apple declarations
 - Primary category Education, secondary Lifestyle. Not made for kids (`isOrEverWasMadeForKids` = false).
-- Age rating: 4+ (all questionnaire items None/No; no unrestricted web access, no UGC, no gambling).
+- Age rating: 12+ (live App Store Connect, verified 2026-12-18: advertising = Yes, health/wellness topics = Yes, medical/treatment information = infrequent/mild; everything else None/No, no unrestricted web access, no UGC, no gambling). The app carries ads and parent health guidance, so 4+ would be untrue; 12+ is the honest rating and matches the dashboard.
 - App Privacy (no API; prepared answers for the questionnaire):
   - Device ID: collected, **not linked** to the user, **not used for tracking**; purpose: third-party advertising (AdMob non-personalized ads).
   - Coarse Location: collected, **not linked** to the user, **not used for tracking**; purpose: third-party advertising (AdMob).

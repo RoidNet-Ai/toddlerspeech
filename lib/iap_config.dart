@@ -1,5 +1,12 @@
 abstract final class IAPConfig {
   /// Fleet product set, matched in code, Google Play, Apple and RevenueCat.
+  /// Live ids (verified 2026-12-18): Play uses these bare ids
+  /// (pro_weekly ... pro_lifetime_discount, ACTIVE); Apple prefixes the
+  /// bundle id and the two discount products carry an extra `.discount.`
+  /// segment (com.roidnet.toddlerspeech.discount.pro_yearly_discount,
+  /// com.roidnet.toddlerspeech.discount.pro_lifetime_discount);
+  /// RevenueCat carries both sets. Code matches by suffix, so both
+  /// shapes resolve to the same plan.
   /// Prices are set from the competitor study (docs/competitor-study.md):
   /// weekly 1.99, monthly 3.99, yearly 19.99, yearly_discount 12.99,
   /// lifetime 49.99, lifetime_discount 29.99 USD.
