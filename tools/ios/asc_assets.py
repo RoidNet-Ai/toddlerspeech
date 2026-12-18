@@ -146,8 +146,8 @@ def apply_metadata(app,ver):
         st,d=call('GET',f"/v1/appInfos/{inf['id']}/ageRatingDeclaration")
         decl=d.get('data')
         if decl:
-            want={'advertising':True,'healthOrWellnessTopics':True,'medicalOrTreatmentInformation':'INFREQUENT_OR_MILD','ageAssurance':False,'gambling':False,'lootBox':False,'messagingAndChat':False,'parentalControls':False,'sharedLocation':False,'socialMedia':False,'socialMediaAgeRestricted':False,'unrestrictedWebAccess':False,'userGeneratedContent':False}
-            for k in ('alcoholTobaccoOrDrugUseOrReferences','contests','datingAndRelationships','gamblingSimulated','gunsOrOtherWeapons','horrorOrFearThemes','matureOrSuggestiveThemes','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','violenceCartoonOrFantasy','violenceRealistic','violenceRealisticProlongedGraphicOrSadistic'):
+            want={'advertising':True,'healthOrWellnessTopics':True,'medicalOrTreatmentInformation':'INFREQUENT_OR_MILD','ageAssurance':False,'gambling':False,'lootBox':False,'messagingAndChat':False,'parentalControls':False,'sharedLocation':False,'socialMedia':False,'socialMediaAgeRestricted':False,'unrestrictedWebAccess':False,'userGeneratedContent':False,'datingAndRelationships':False}
+            for k in ('alcoholTobaccoOrDrugUseOrReferences','contests','gamblingSimulated','gunsOrOtherWeapons','horrorOrFearThemes','matureOrSuggestiveThemes','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','violenceCartoonOrFantasy','violenceRealistic','violenceRealisticProlongedGraphicOrSadistic'):
                 want[k]='NONE'
             attrs={k:v for k,v in want.items() if k in decl['attributes']}
             st,d=call('PATCH',f"/v1/ageRatingDeclarations/{decl['id']}",{'data':{'type':'ageRatingDeclarations','id':decl['id'],'attributes':attrs}})

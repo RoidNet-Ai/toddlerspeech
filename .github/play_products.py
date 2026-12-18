@@ -18,7 +18,7 @@ TITLES={'pro_weekly':('Pro Weekly','All 569 activities, unlimited words, no ads 
 TITLES_AR={'pro_weekly':('بريميوم أسبوعي','كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات لمدة أسبوع'),'pro_monthly':('بريميوم شهري','كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات لمدة شهر'),'pro_yearly':('بريميوم سنوي','كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات لمدة سنة'),'pro_yearly_discount':('بريميوم سنوي مخفض','كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات لمدة سنة بسعر مخفض'),'pro_lifetime':('بريميوم مدى الحياة','كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات للأبد'),'pro_lifetime_discount':('بريميوم مدى الحياة مخفض','كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات للأبد بسعر مخفض')}
 def listings(suf):
     title,desc=TITLES[suf]; title_ar,desc_ar=TITLES_AR[suf]
-    return [{'languageCode':'en-US','title':title,'description':desc,'benefits':['All 569 activities, unlimited words, no ads']},{'languageCode':'ar','title':title_ar,'description':desc_ar,'benefits':['كل الأنشطة 569 وكلمات بلا حد وبلا إعلانات']}]
+    return [{'languageCode':'en-US','title':title,'description':desc,'benefits':['All 569 activities, no ads']},{'languageCode':'ar','title':title_ar,'description':desc_ar,'benefits':['كل الأنشطة 569 وبلا إعلانات']}]
 def money(v,cur='USD'):
     u=int(v); n=int(round((v-u)*1e9)); q={'currencyCode':cur,'units':str(u)}
     if n: q['nanos']=n
