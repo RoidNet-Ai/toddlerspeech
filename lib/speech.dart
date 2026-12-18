@@ -222,6 +222,69 @@ List<Activity> todayPlan(
   ];
 }
 
+/// The daily plan, chosen for this child instead of blind rotation:
+/// goals tied to milestones not yet ticked come first, a low word count
+/// boosts first-words activities, bilingual homes always see a bilingual
+/// activity in the mix, and finished activities rest. Same three all day,
+/// a different mix tomorrow (day seeds the order inside each goal).
+List<Activity> smartTodayPlan(
+  List<Activity> bandActivities, {
+  required int day,
+  required Set<String> doneIds,
+  required double milestonesCheckedShare,
+  required int wordsLogged,
+  required bool bilingual,
+  int size = 3,
+}) {
+  if (bandActivities.isEmpty) return const [];
+  // Weakest area first: few milestones ticked -> listening/understanding;
+  // few words logged -> first words and sounds; otherwise phrases and
+  // conversation stretch the child.
+  final goalRank = <String, int>{};
+  void rank(List<String> goals) {
+    for (var i = 0; i < goals.length; i++) {
+      goalRank[goals[i]] = i;
+    }
+  }
+
+  if (milestonesCheckedShare < 0.4) {
+    rank(['listening', 'understanding', 'sounds', 'firstwords', 'phrases', 'conversation', 'bilingual']);
+  } else if (wordsLogged < 10) {
+    rank(['firstwords', 'sounds', 'understanding', 'listening', 'phrases', 'conversation', 'bilingual']);
+  } else {
+    rank(['phrases', 'conversation', 'firstwords', 'understanding', 'sounds', 'listening', 'bilingual']);
+  }
+  if (bilingual) goalRank['bilingual'] = 1;
+  final sorted = [...bandActivities]..sort((a, b) {
+      final doneA = doneIds.contains(a.id) ? 1 : 0;
+      final doneB = doneIds.contains(b.id) ? 1 : 0;
+      if (doneA != doneB) return doneA - doneB;
+      final rankA = goalRank[a.goal] ?? 9;
+      final rankB = goalRank[b.goal] ?? 9;
+      if (rankA != rankB) return rankA - rankB;
+      return a.id.compareTo(b.id);
+    });
+  // Rotate inside the shortlist by day so tomorrow differs, then take one
+  // per goal first for variety.
+  final shortlist = sorted.take(size * 6).toList();
+  if (shortlist.isNotEmpty) {
+    final shift = day % shortlist.length;
+    final rotated = [...shortlist.sublist(shift), ...shortlist.sublist(0, shift)];
+    final picked = <Activity>[];
+    final usedGoals = <String>{};
+    for (final a in rotated) {
+      if (picked.length >= size) break;
+      if (usedGoals.add(a.goal)) picked.add(a);
+    }
+    for (final a in rotated) {
+      if (picked.length >= size) break;
+      if (!picked.contains(a)) picked.add(a);
+    }
+    return picked;
+  }
+  return const [];
+}
+
 /// Muhammad's free-tier rule (all lesson/question apps): 35% of every
 /// section is free, capped at 100 open items per section, rounded up.
 /// Here a section is an age band: 30 + 28 + 30 + 31 + 38 + 45 = 202 of

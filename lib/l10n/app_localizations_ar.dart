@@ -88,6 +88,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get emailCta => 'راسلنا بالبريد';
+  @override
+  String weeklyGoal(int done, int goal) => 'هذا الأسبوع: $done من $goal كلمات جديدة';
+  @override
+  String get qaTitle => 'أسئلة الأهل';
+  @override
+  String get qaIntro => 'إجابات قصيرة عن أكثر ما يسأله الأهل.';
+  @override
+  String get reportTitle => 'تقرير الشهر';
+  @override
+  String get shareReport => 'شاركوا التقرير مع العائلة أو الطبيب';
+  @override
+  String get hearWord => 'اسمعوا الكلمة';
+
 
   @override
   String version(String v) {

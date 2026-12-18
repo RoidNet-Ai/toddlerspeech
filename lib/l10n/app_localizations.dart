@@ -256,6 +256,13 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Email support'**
   String get emailCta;
+  String weeklyGoal(int done, int goal);
+  String get qaTitle;
+  String get qaIntro;
+  String get reportTitle;
+  String get shareReport;
+  String get hearWord;
+
 
   /// No description provided for @version.
   ///

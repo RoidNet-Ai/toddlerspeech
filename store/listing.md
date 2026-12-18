@@ -2,7 +2,7 @@
 
 Default language English (US); Arabic full listing (Play `ar`, Apple `ar-SA`).
 Copy lives in `fastlane/metadata/` (the only copy in the repo).
-Version 1.0.1+2 (Apple 1.0.1 build 2), release MANUAL.
+Version 1.1.0+3 (Apple 1.1.0 build 3), release MANUAL.
 
 - Play title en-US: `Toddler Speech: First Words` (27 characters); ar: `كلام طفلي: أول الكلمات` (22)
 - Apple name en-US: `Toddler Speech: First Words` (27); subtitle: `Speech milestones and word log` (30); ar name `كلام طفلي: أول الكلمات`, subtitle `مراحل الكلام وسجل الكلمات`

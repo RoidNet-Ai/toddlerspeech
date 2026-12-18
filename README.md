@@ -36,7 +36,7 @@ python3 tools/l10n_content_gate.py
 
 ## State
 
-Version 1.0.1+2 (Apple 1.0.1 build 2), release MANUAL. Verified 2026-12-18:
+Version 1.1.0+3 (Apple 1.1.0 build 3), release MANUAL. Verified 2026-12-18:
 the Google Play app exists with EN+AR listings, six ACTIVE Pro products and
 an internal-track draft (no production release); the App Store Connect app
 exists structurally with name/subtitles/privacy URL and part of the product
