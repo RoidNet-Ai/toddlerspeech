@@ -146,9 +146,18 @@ def apply(apps,products,entitlements,offering_packages):
             for p in products:
                 if p.get("app_id")==app["id"] and suffix_of(p.get("store_identifier",""))==suf and (app is not ios or not suf.endswith("_discount") or p.get("store_identifier")==store_id):
                     existing=p; break
+            # Wrong RC type (iOS subs registered non_consumable by Omar):
+            # type is immutable, so delete and recreate. App unpublished,
+            # no subscribers to break; reattached below via wanted.
+            expected=TYPES[suf] if app is ios else ("subscription" if TYPES[suf]=="subscription" else "one_time")
+            if existing and existing.get("type")!=expected:
+                print("WRONG TYPE",app.get("type"),existing.get("store_identifier"),existing.get("type"),"expected",expected,existing["id"])
+                status,data=write(f"delete wrong-type product {existing.get('store_identifier')}","DELETE",f"/projects/{PROJECT}/products/{existing['id']}",None)
+                if status<300:
+                    products.remove(existing); existing=None
             if existing:
                 wanted[(app["id"],suf)]=existing["id"]
-                print("product exists",app.get("type"),existing.get("store_identifier"),existing["id"])
+                print("product exists",app.get("type"),existing.get("store_identifier"),existing.get("type"),existing["id"])
             else:
                 status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":(suf+"_apple" if app is ios and suf.endswith("_discount") else suf)})
                 if status<300 and data.get("id"): wanted[(app["id"],suf)]=data["id"]
