@@ -19,6 +19,7 @@ abstract final class IAPConfig {
   /// logged words; a rewarded ad permanently opens 10 more activities.
   /// Pro opens the whole 569-activity library, unlimited words, no ads.
   static const int freeWords = 30;
+  static const int rewardedUnlockSize = 10;
   static const int dailyPlanSize = 3;
   static const int freeMilestoneBands = 10;
 }
