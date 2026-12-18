@@ -87,22 +87,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whatsappCta => 'راسلنا على واتساب';
 
   @override
-  String get emailCta => 'راسلنا بالبريد';
-  @override
-  String weeklyGoal(int done, int goal) => 'هذا الأسبوع: $done من $goal كلمات جديدة';
-  @override
-  String get qaTitle => 'أسئلة الأهل';
-  @override
-  String get qaIntro => 'إجابات قصيرة عن أكثر ما يسأله الأهل.';
-  @override
-  String get reportTitle => 'تقرير الشهر';
-  @override
-  String get shareReport => 'شاركوا التقرير مع العائلة أو الطبيب';
-  @override
-  String get hearWord => 'اسمعوا الكلمة';
-
-
-  @override
   String version(String v) {
     return 'الإصدار $v';
   }
@@ -350,7 +334,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String lockedBody(num open, num total, num locked) {
-    return 'المفتوح \$open من \$total نشاطًا، والمقفل \$locked.';
+    return 'المفتوح $open من $total نشاطًا، والمقفل $locked.';
   }
 
   @override
@@ -372,13 +356,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rewardedConfirmTitle => 'تشاهد إعلاناً قصيراً؟';
 
   @override
-  String get rewardedConfirmBody => 'تُفتح 10 أنشطة مقفلة إضافية على هذا الجهاز وتبقى مفتوحة.';
+  String get rewardedConfirmBody =>
+      'تُفتح 10 أنشطة مقفلة إضافية على هذا الجهاز وتبقى مفتوحة.';
 
   @override
   String get watchNow => 'شاهد';
 
   @override
-  String get proLockedNote => 'الخطة المجانية: جزء من كل مرحلة عمرية، وكل المهارات، و30 كلمة. شاهد إعلانًا قصيرًا لفتح 10 أنشطة إضافية.';
+  String get proLockedNote =>
+      'الخطة المجانية: جزء من كل مرحلة عمرية، وكل المهارات، و30 كلمة. شاهد إعلانًا قصيرًا لفتح 10 أنشطة إضافية.';
 
   @override
   String get band0_6 => '0 إلى 6 أشهر';
@@ -705,7 +691,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get discountTitle => 'شيء أخير';
 
   @override
-  String get discountBody => 'هذا سعر خاص أقل. الاشتراك يتجدد بالسعر العادي ما لم تُلغِه. ومدى الحياة دفعة واحدة ولا يتجدد أبدًا.';
+  String get discountBody =>
+      'هذا سعر خاص أقل. الاشتراك يتجدد بالسعر العادي ما لم تُلغِه. ومدى الحياة دفعة واحدة ولا يتجدد أبدًا.';
 
   @override
   String get planAutoRenew => 'يتجدد تلقائياً';
@@ -730,11 +717,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rewardedFailed => 'لم يكتمل الإعلان ولم يُفتح شيء.';
 
   @override
-  String get privacyBody => 'كل شيء في هذا التطبيق يبقى على هاتفك. اسم الطفل وتاريخ ميلاده والأنشطة التي تُعلّمها والمهارات والكلمات المسجلة تُخزَّن في مساحة التطبيق على هذا الجهاز. لا يوجد نظام حسابات ولا نستلم هذه البيانات.
-
-يعرض التطبيق إعلانات عبر Google AdMob، وهي إعلانات غير مخصصة: التطبيق لا يتتبعك ولا يطلب إذن التتبع، ولا تستلم AdMob إلا ما تحتاجه لعرض إعلان غير مخصص وقياسه وفق سياسة خصوصية Google. شراء برو يزيل كل الإعلانات. التطبيق لا يطلب موقعك ولا جهات اتصالك ولا الكاميرا ولا الميكروفون.
-
-إذا راسلتنا نرى رسالتك فقط. حذف التطبيق يحذف كل ما خزّنه على الجهاز.';
+  String get privacyBody =>
+      'كل شيء في هذا التطبيق يبقى على هاتفك. اسم الطفل وتاريخ ميلاده والأنشطة التي تُعلّمها والمهارات والكلمات المسجلة تُخزَّن في مساحة التطبيق على هذا الجهاز. لا يوجد نظام حسابات ولا نستلم هذه البيانات.\n\nيعرض التطبيق إعلانات عبر Google AdMob، وهي إعلانات غير مخصصة: التطبيق لا يتتبعك ولا يطلب إذن التتبع، ولا تستلم AdMob إلا ما تحتاجه لعرض إعلان غير مخصص وقياسه وفق سياسة خصوصية Google. شراء برو يزيل كل الإعلانات. التطبيق لا يطلب موقعك ولا جهات اتصالك ولا الكاميرا ولا الميكروفون.\n\nإذا راسلتنا نرى رسالتك فقط. حذف التطبيق يحذف كل ما خزّنه على الجهاز.';
 
   @override
   String get termsBody =>
@@ -803,18 +787,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String freeCountLine(num open, num total, num locked) {
-    return 'المفتوح \$open من \$total · المقفل \$locked';
+    return 'المفتوح $open من $total · المقفل $locked';
   }
 
   @override
-  String get rewardedWordsConfirmBody => 'يمكنك تسجيل 10 كلمات إضافية على هذا الجهاز وتبقى متاحة.';
+  String get rewardedWordsConfirmBody =>
+      'يمكنك تسجيل 10 كلمات إضافية على هذا الجهاز وتبقى متاحة.';
 
   @override
   String get wordLimitTitle => 'قائمة الكلمات ممتلئة';
 
   @override
   String wordLimitBody(num limit) {
-    return 'الخطة المجانية تحفظ \$limit كلمة. اشترك في برو لكلمات بلا حد، أو شاهد إعلانًا قصيرًا لإضافة 10 كلمات.';
+    return 'الخطة المجانية تحفظ $limit كلمة. اشترك في برو لكلمات بلا حد، أو شاهد إعلانًا قصيرًا لإضافة 10 كلمات.';
   }
 
   @override
@@ -831,11 +816,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String deleteWordBody(String word) {
-    return 'ستُحذف «\$word» من القائمة.';
+    return 'ستُحذف «$word» من القائمة.';
   }
 
   @override
-  String get wordsHint => 'يمكنك تعديل أي كلمة أو حذفها من زري «تعديل» و«حذف» تحتها.';
+  String get wordsHint =>
+      'يمكنك تعديل أي كلمة أو حذفها من زري «تعديل» و«حذف» تحتها.';
 
   @override
   String get gotIt => 'فهمت';
@@ -845,4 +831,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyOptionsHint => 'غيّر اختياراتك لموافقة الإعلانات';
+
+  @override
+  String get emailCta => 'راسلنا بالبريد';
+
+  @override
+  String weeklyGoal(int done, int goal) {
+    return 'هذا الأسبوع: $done من $goal كلمات جديدة';
+  }
+
+  @override
+  String get qaTitle => 'أسئلة الأهل';
+
+  @override
+  String get qaIntro => 'إجابات قصيرة عن أكثر ما يسأله الأهل.';
+
+  @override
+  String get reportTitle => 'تقرير الشهر';
+
+  @override
+  String get shareReport => 'شاركوا التقرير مع العائلة أو الطبيب';
+
+  @override
+  String get hearWord => 'اسمعوا الكلمة';
 }

@@ -87,22 +87,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsappCta => 'Message us on WhatsApp';
 
   @override
-  String get emailCta => 'Email support';
-  @override
-  String weeklyGoal(int done, int goal) => 'This week: $done of $goal new words';
-  @override
-  String get qaTitle => 'Parents ask';
-  @override
-  String get qaIntro => 'Short answers to the questions parents ask most.';
-  @override
-  String get reportTitle => 'Monthly report';
-  @override
-  String get shareReport => 'Share report for family or doctor';
-  @override
-  String get hearWord => 'Hear the word';
-
-
-  @override
   String version(String v) {
     return 'Version $v';
   }
@@ -340,7 +324,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String lockedBody(num open, num total, num locked) {
-    return '\$open of \$total activities are open. \$locked are locked.';
+    return '$open of $total activities are open. $locked are locked.';
   }
 
   @override
@@ -362,13 +346,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rewardedConfirmTitle => 'Watch a short ad?';
 
   @override
-  String get rewardedConfirmBody => '10 more locked activities open on this device, and they stay open.';
+  String get rewardedConfirmBody =>
+      '10 more locked activities open on this device, and they stay open.';
 
   @override
   String get watchNow => 'Watch';
 
   @override
-  String get proLockedNote => 'Free plan: part of every age band, all milestones and 30 words. Watch a short ad to open 10 more activities.';
+  String get proLockedNote =>
+      'Free plan: part of every age band, all milestones and 30 words. Watch a short ad to open 10 more activities.';
 
   @override
   String get band0_6 => '0 to 6 months';
@@ -671,7 +657,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discountTitle => 'One more thing';
 
   @override
-  String get discountBody => 'This is a special lower price. A subscription still renews at the regular price unless you cancel. Lifetime is one payment and never renews.';
+  String get discountBody =>
+      'This is a special lower price. A subscription still renews at the regular price unless you cancel. Lifetime is one payment and never renews.';
 
   @override
   String get planAutoRenew => 'Renews automatically';
@@ -697,11 +684,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rewardedFailed => 'The ad did not finish. Nothing was unlocked.';
 
   @override
-  String get privacyBody => 'This app keeps everything on your phone. The child\'s name, birth date, the activities you check, the milestones you check and the words you log are stored in the app\'s own storage on this device. We do not have an account system and we never receive that data.
-
-The app shows ads through Google AdMob. The ads are not personalised: the app does not track you, does not ask for tracking permission, and AdMob receives only what it needs to show and measure a non-personalised ad, under Google\'s own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.
-
-If you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.';
+  String get privacyBody =>
+      'This app keeps everything on your phone. The child\'s name, birth date, the activities you check, the milestones you check and the words you log are stored in the app\'s own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. The ads are not personalised: the app does not track you, does not ask for tracking permission, and AdMob receives only what it needs to show and measure a non-personalised ad, under Google\'s own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.';
 
   @override
   String get termsBody =>
@@ -769,18 +753,19 @@ If you write to us, we see the message you send and nothing else. Deleting the a
 
   @override
   String freeCountLine(num open, num total, num locked) {
-    return '\$open of \$total open · \$locked locked';
+    return '$open of $total open · $locked locked';
   }
 
   @override
-  String get rewardedWordsConfirmBody => 'You can log 10 more words on this device, and they stay available.';
+  String get rewardedWordsConfirmBody =>
+      'You can log 10 more words on this device, and they stay available.';
 
   @override
   String get wordLimitTitle => 'The word list is full';
 
   @override
   String wordLimitBody(num limit) {
-    return 'The free plan holds \$limit words. Go Pro for unlimited words, or watch a short ad to add 10 more.';
+    return 'The free plan holds $limit words. Go Pro for unlimited words, or watch a short ad to add 10 more.';
   }
 
   @override
@@ -797,11 +782,12 @@ If you write to us, we see the message you send and nothing else. Deleting the a
 
   @override
   String deleteWordBody(String word) {
-    return '"\$word" will be removed from the list.';
+    return '\"$word\" will be removed from the list.';
   }
 
   @override
-  String get wordsHint => 'You can fix or remove any word with the Edit and Delete buttons under it.';
+  String get wordsHint =>
+      'You can fix or remove any word with the Edit and Delete buttons under it.';
 
   @override
   String get gotIt => 'Got it';
@@ -811,4 +797,27 @@ If you write to us, we see the message you send and nothing else. Deleting the a
 
   @override
   String get privacyOptionsHint => 'Change your ad consent choices';
+
+  @override
+  String get emailCta => 'Email support';
+
+  @override
+  String weeklyGoal(int done, int goal) {
+    return 'This week: $done of $goal new words';
+  }
+
+  @override
+  String get qaTitle => 'Parents ask';
+
+  @override
+  String get qaIntro => 'Short answers to the questions parents ask most.';
+
+  @override
+  String get reportTitle => 'Monthly report';
+
+  @override
+  String get shareReport => 'Share report for family or doctor';
+
+  @override
+  String get hearWord => 'Hear the word';
 }
