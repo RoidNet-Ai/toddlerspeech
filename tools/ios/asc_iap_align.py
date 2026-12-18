@@ -14,12 +14,12 @@ WEEKLY_ID = BUNDLE + '.pro_weekly'
 MONTHLY_ID = BUNDLE + '.pro_monthly'
 YEARLY_ID = BUNDLE + '.pro_yearly'
 LIFETIME_ID = BUNDLE + '.pro_lifetime'
-YEARLY_DISCOUNT_ID = BUNDLE + '.pro_yearly_discount'
-LIFETIME_DISCOUNT_ID = BUNDLE + '.pro_lifetime_discount'
+YEARLY_DISCOUNT_ID = BUNDLE + '.discount.pro_yearly_discount'  # plain id already used in ASC (409 duplicate)
+LIFETIME_DISCOUNT_ID = BUNDLE + '.discount.pro_lifetime_discount'  # plain id already used in ASC (409 duplicate)
 SUB_PERIODS = {WEEKLY_ID: 'ONE_WEEK', MONTHLY_ID: 'ONE_MONTH', YEARLY_ID: 'ONE_YEAR', YEARLY_DISCOUNT_ID: 'ONE_YEAR'}
 # Pricing decision 2026-12-18 (docs/competitor-study.md): US base, Apple equalizes.
 TARGET_USD = {WEEKLY_ID: 1.99, MONTHLY_ID: 3.99, YEARLY_ID: 19.99, YEARLY_DISCOUNT_ID: 12.99, LIFETIME_ID: 49.99, LIFETIME_DISCOUNT_ID: 29.99}
-NAMES = {WEEKLY_ID: 'Pro Weekly', MONTHLY_ID: 'Pro Monthly', YEARLY_ID: 'Pro Yearly', YEARLY_DISCOUNT_ID: 'Pro Yearly Discount', LIFETIME_ID: 'Pro Lifetime', LIFETIME_DISCOUNT_ID: 'Pro Lifetime Discount'}
+NAMES = {WEEKLY_ID: 'Pro Weekly', MONTHLY_ID: 'Pro Monthly', YEARLY_ID: 'Pro Yearly', YEARLY_DISCOUNT_ID: 'Pro Yearly Special', LIFETIME_ID: 'Pro Lifetime', LIFETIME_DISCOUNT_ID: 'Pro Lifetime Special'}
 # Display name (<=30) + description (<=45 for subs, <=55 IAP) per locale,
 # in ORDER sequence.
 LOC = {
@@ -260,7 +260,7 @@ def main():
             s, d = call('POST', '/v1/subscriptions', {'data': {
                 'type': 'subscriptions',
                 'attributes': {'name': NAMES[pid], 'productId': pid,
-                               'subscriptionPeriod': period, 'familySharable': False},
+                               'subscriptionPeriod': period, 'familySharable': False, 'groupLevel': 2 if pid == YEARLY_DISCOUNT_ID else 1},
                 'relationships': {'group': {'data': {'type': 'subscriptionGroups', 'id': group['id']}}}}})
             print('CREATE_SUB', pid, s, '' if s < 300 else json.dumps(d)[:800])
             if s < 300:

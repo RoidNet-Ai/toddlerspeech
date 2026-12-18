@@ -139,11 +139,12 @@ def apply(apps,products,entitlements,offering_packages):
     wanted={}  # (app_id, suffix) -> rc product id
     for suf in SUFFIXES:
         play_id=suf if "lifetime" in suf else f"{suf}:{suf[4:].replace(chr(95),chr(45))}"
-        for app,store_id in ((ios,f"{BUNDLE}.{suf}"),(play,play_id)):
+        ios_id=f"{BUNDLE}.discount.{suf}" if suf.endswith("_discount") else f"{BUNDLE}.{suf}"
+        for app,store_id in ((ios,ios_id),(play,play_id)):
             if not app: continue
             existing=None
             for p in products:
-                if p.get("app_id")==app["id"] and suffix_of(p.get("store_identifier",""))==suf:
+                if p.get("app_id")==app["id"] and suffix_of(p.get("store_identifier",""))==suf and (app is not ios or not suf.endswith("_discount") or p.get("store_identifier")==store_id):
                     existing=p; break
             if existing:
                 wanted[(app["id"],suf)]=existing["id"]
@@ -152,7 +153,7 @@ def apply(apps,products,entitlements,offering_packages):
                 status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":suf})
                 if status<300 and data.get("id"): wanted[(app["id"],suf)]=data["id"]
     # Detach legacy sec_* Play products (wrong ids, superseded by pro_*).
-    legacy=[p for p in products if suffix_of(p.get("store_identifier") or "") is None]
+    legacy=[p for p in products if suffix_of(p.get("store_identifier") or "") is None or (ios and p.get("app_id")==ios["id"] and p.get("store_identifier") in (f"{BUNDLE}.pro_yearly_discount", f"{BUNDLE}.pro_lifetime_discount"))]
     pro=next((e for e in entitlements if e.get("lookup_key")=="pro"),None)
     if pro and legacy:
         write("detach legacy products from entitlement pro","POST",f"/projects/{PROJECT}/entitlements/{pro['id']}/actions/detach_products",{"product_ids":[p["id"] for p in legacy]})
