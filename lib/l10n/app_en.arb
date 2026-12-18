@@ -422,5 +422,6 @@
   "wordsHint": "You can fix or remove any word with the Edit and Delete buttons under it.",
   "gotIt": "Got it",
   "privacyOptions": "Ad privacy choices",
-  "privacyOptionsHint": "Change your ad consent choices"
+  "privacyOptionsHint": "Change your ad consent choices",
+  "emailCta": "Email support"
 }

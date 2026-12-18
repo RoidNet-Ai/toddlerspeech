@@ -251,6 +251,12 @@ abstract class AppLocalizations {
   /// **'Message us on WhatsApp'**
   String get whatsappCta;
 
+  /// No description provided for @emailCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Email support'**
+  String get emailCta;
+
   /// No description provided for @version.
   ///
   /// In en, this message translates to:

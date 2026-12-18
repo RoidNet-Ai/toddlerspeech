@@ -99,6 +99,6 @@ void main() {
   test('the approved WhatsApp message is the one in AppConfig', () {
     final source = File('lib/app_config.dart').readAsStringSync();
     expect(source, contains('أنا قادم من تطبيق'));
-    expect(source, contains('custom app development services'));
+    expect(source, contains('I need help with the'));
   });
 }

@@ -1898,7 +1898,11 @@ class _WordsTabState extends ConsumerState<WordsTab> {
               children: [
                 for (final word in content.words.where((w) => w.cat == cat))
                   ActionChip(
-                    label: Text(word.text(locale)),
+                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                    label: Text(
+                      word.text(locale),
+                      style: TextStyle(color: theme.colorScheme.onSurface),
+                    ),
                     onPressed: () => _add(word.text(locale)),
                   ),
               ],
@@ -2282,15 +2286,46 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                 title: Text(l.terms),
                 onTap: () => context.push('/terms'),
               ),
-              ListTile(
-                leading: const Icon(Icons.chat_outlined),
-                title: Text(l.contact),
-                subtitle: Text(l.whatsappCta),
-                onTap: () => launchUrl(
-                  AppConfig.getWhatsappUrl(language),
-                  mode: LaunchMode.externalApplication,
+              // Contact by market (Muhammad, 2026-12-18): Arabic UI leads
+              // with WhatsApp; English UI leads with support email and
+              // keeps WhatsApp secondary with an app-support message.
+              if (language == 'ar') ...[
+                ListTile(
+                  leading: const Icon(Icons.chat_outlined),
+                  title: Text(l.contact),
+                  subtitle: Text(l.whatsappCta),
+                  onTap: () => launchUrl(
+                    AppConfig.getWhatsappUrl(language),
+                    mode: LaunchMode.externalApplication,
+                  ),
                 ),
-              ),
+                ListTile(
+                  leading: const Icon(Icons.mail_outline),
+                  title: Text(l.emailCta),
+                  onTap: () => launchUrl(
+                    Uri.parse('mailto:${AppConfig.contactEmail}'),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                ),
+              ] else ...[
+                ListTile(
+                  leading: const Icon(Icons.mail_outline),
+                  title: Text(l.contact),
+                  subtitle: Text(l.emailCta),
+                  onTap: () => launchUrl(
+                    Uri.parse('mailto:${AppConfig.contactEmail}'),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.chat_outlined),
+                  title: Text(l.whatsappCta),
+                  onTap: () => launchUrl(
+                    AppConfig.getWhatsappUrl(language),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                ),
+              ],
               // UMP privacy options: only where consent law requires the
               // entry (the SDK decides; elsewhere the row never appears).
               FutureBuilder<bool>(
