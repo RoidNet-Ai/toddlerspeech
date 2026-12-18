@@ -423,5 +423,21 @@
   "gotIt": "Got it",
   "privacyOptions": "Ad privacy choices",
   "privacyOptionsHint": "Change your ad consent choices",
-  "emailCta": "Email support"
+  "emailCta": "Email support",
+  "weeklyGoal": "This week: {done} of {goal} new words",
+  "qaTitle": "Parents ask",
+  "qaIntro": "Short answers to the questions parents ask most.",
+  "reportTitle": "Monthly report",
+  "shareReport": "Share report for family or doctor",
+  "hearWord": "Hear the word",
+  "@weeklyGoal": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  }
 }

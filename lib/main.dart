@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -24,6 +25,7 @@ import 'l10n/app_localizations.dart';
 import 'pro.dart';
 import 'services/reminder.dart';
 import 'speech.dart';
+import 'tts.dart';
 import 'ui_shared.dart';
 import 'upgrade/pro_store.dart';
 
@@ -209,6 +211,7 @@ class _AppState extends ConsumerState<SpeechApp>
       ),
       GoRoute(path: '/redflags', builder: (_, _) => const RedFlagsPage()),
       GoRoute(path: '/progress', builder: (_, _) => const ProgressPage()),
+      GoRoute(path: '/qa', builder: (_, _) => const QaPage()),
     ],
   );
 
@@ -583,12 +586,18 @@ class TodayTab extends ConsumerWidget {
       pro: ref.watch(proActiveProvider),
       rewardedExtra: ref.watch(rewardedUnlocksProvider).activities,
     );
-    final plan = todayPlan(
+    final totalMilestones = content.milestones.length;
+    final plan = smartTodayPlan(
       [
         for (final a in content.inBand(state.band(now)))
           if (openIds.contains(a.id)) a,
       ],
       day: dayNumber(now),
+      doneIds: state.done,
+      milestonesCheckedShare:
+          totalMilestones == 0 ? 0 : state.checked.length / totalMilestones,
+      wordsLogged: state.words.length,
+      bilingual: state.bilingual,
       size: IAPConfig.dailyPlanSize,
     );
     final doneCount = plan.where((a) => state.doneToday(a.id, now)).length;
@@ -652,6 +661,24 @@ class TodayTab extends ConsumerWidget {
             const SizedBox(height: 8),
           ],
         ],
+        const SizedBox(height: 16),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.flag_outlined),
+            title: Text(
+              l.weeklyGoal(
+                state.weekCounts(now).fold(0, (a, b) => a + b),
+                5,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () => context.push('/qa'),
+          icon: const Icon(Icons.question_answer_outlined),
+          label: Text(l.qaTitle),
+        ),
         const SizedBox(height: 16),
         Card(
           color: theme.colorScheme.secondaryContainer,
@@ -1850,6 +1877,11 @@ class _WordsTabState extends ConsumerState<WordsTab> {
                         style: theme.textTheme.titleMedium,
                       ),
                     ),
+                    IconButton(
+                      tooltip: l.hearWord,
+                      icon: const Icon(Icons.volume_up_outlined),
+                      onPressed: () => WordSpeaker.speak(word.word, locale),
+                    ),
                     TextButton(
                       onPressed: () => _edit(i, word.word),
                       child: Text(l.editWord),
@@ -1898,6 +1930,12 @@ class _WordsTabState extends ConsumerState<WordsTab> {
               children: [
                 for (final word in content.words.where((w) => w.cat == cat))
                   ActionChip(
+                    avatar: IconButton(
+                      tooltip: l.hearWord,
+                      icon: const Icon(Icons.volume_up_outlined, size: 18),
+                      onPressed: () =>
+                          WordSpeaker.speak(word.text(locale), locale),
+                    ),
                     backgroundColor: theme.colorScheme.surfaceContainerHighest,
                     label: Text(
                       word.text(locale),
@@ -2107,12 +2145,75 @@ class ProgressPage extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: () {
+              final locale = Localizations.localeOf(context).languageCode;
+              final recent = state.words.reversed.take(20).map((w) => w.word).join(', ');
+              final report = locale == 'ar'
+                  ? '${l.reportTitle}\nالعمر: ${state.months(now)} شهراً\nكلمات مسجلة: ${state.words.length}\nأحدث الكلمات: $recent\nمهارات محققة: ${state.checked.length} من $total\nأنشطة منجزة: ${state.activitiesDone}\nأيام متتالية: ${state.streak}'
+                  : '${l.reportTitle}\nAge: ${state.months(now)} months\nWords logged: ${state.words.length}\nLatest words: $recent\nMilestones ticked: ${state.checked.length} of $total\nActivities done: ${state.activitiesDone}\nDay streak: ${state.streak}';
+              SharePlus.instance.share(ShareParams(text: report));
+            },
+            icon: const Icon(Icons.share_outlined),
+            label: Text(l.shareReport),
+          ),
+          const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: () => context.push('/redflags'),
             icon: const Icon(Icons.medical_information_outlined),
             label: Text(l.redFlagsCta),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Parent questions: short, warm answers written for home life, loaded
+/// from assets/qa.json so content updates never need code changes.
+class QaPage extends StatelessWidget {
+  const QaPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final locale = Localizations.localeOf(context).languageCode;
+    return Scaffold(
+      appBar: AppBar(title: Text(l.qaTitle)),
+      body: FutureBuilder<String>(
+        future: rootBundle.loadString('assets/qa.json'),
+        builder: (context, snapshot) {
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final items = (jsonDecode(snapshot.data!) as List)
+              .cast<Map<String, dynamic>>();
+          return ListView(
+            padding: const EdgeInsets.all(AppConfig.pagePadding),
+            children: [
+              Text(l.qaIntro, style: Theme.of(context).textTheme.bodyLarge),
+              const SizedBox(height: 12),
+              for (final item in items)
+                Card(
+                  child: ExpansionTile(
+                    title: Text(
+                      (item['q'] as Map)[locale] as String,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text((item['a'] as Map)[locale] as String),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          );
+        },
       ),
     );
   }

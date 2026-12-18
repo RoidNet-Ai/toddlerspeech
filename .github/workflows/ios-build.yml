@@ -8,8 +8,8 @@ name: iOS build
 #   * AdMob ids are committed in lib/ads/ad_config.dart and
 #     ios/Flutter/AdMob.xcconfig (real ids, no test fallback), so no AdMob
 #     dart-defines / xcconfig injection are needed here.
-#   * Marketing version matches pubspec (1.0.1+2): --build-name/--build-number
-#     pin CFBundleShortVersionString=1.0.1 and CFBundleVersion=2 in the IPA.
+#   * Marketing version matches pubspec (1.1.0+3): --build-name/--build-number
+#     pin CFBundleShortVersionString=1.1.0 and CFBundleVersion=3 in the IPA.
 #     The App Store Connect version must be 1.0.1 before publishing.
 #   * If the pinned certificate or the IOS_KEY_A/B secrets are absent the
 #     build stops. Nothing here creates or revokes a certificate.
@@ -20,7 +20,7 @@ on:
       build_name:
         description: 'CFBundleShortVersionString (App Store version)'
         required: false
-        default: '1.0.1'
+        default: '1.1.0'
       build_number:
         description: 'CFBundleVersion (build number)'
         required: false

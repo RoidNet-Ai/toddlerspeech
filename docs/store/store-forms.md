@@ -4,7 +4,7 @@ Updated 2026-12-18. Copy-ready answers for every store field; API-fillable field
 
 ## Identity
 - Package/bundle: `com.roidnet.toddlerspeech`
-- Version: 1.0.1+2 (Apple version 1.0.1, build 2)
+- Version: 1.1.0+3 (Apple version 1.1.0, build 3)
 - Names: en-US `Toddler Speech: First Words`; ar `كلام طفلي: أول الكلمات`
 - Audience: parents (adults 18+). Parent-facing guide about a child aged 0-4; not a kids app, not directed at children, no Apple Kids category, no Google Play Families program.
 - Category: Google Play **Parenting**; Apple primary **Education**, secondary **Lifestyle**.

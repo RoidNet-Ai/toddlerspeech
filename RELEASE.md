@@ -49,7 +49,7 @@ not mean every branch of every guard has ever executed.
 
 ## Store state (verified 2026-12-18, read-only API checks)
 
-- Version being prepared: 1.0.1+2 (Apple 1.0.1, build 2). Apple release
+- Version being prepared: 1.1.0+3 (Apple 1.0.1, build 2). Apple release
   type MANUAL; Muhammad releases after approval.
 - Google Play: app exists, EN+AR listings present, six Pro products ACTIVE
   at the target USD prices, one internal-track draft. No production

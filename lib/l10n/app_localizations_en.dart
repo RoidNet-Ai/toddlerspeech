@@ -88,6 +88,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emailCta => 'Email support';
+  @override
+  String weeklyGoal(int done, int goal) => 'This week: $done of $goal new words';
+  @override
+  String get qaTitle => 'Parents ask';
+  @override
+  String get qaIntro => 'Short answers to the questions parents ask most.';
+  @override
+  String get reportTitle => 'Monthly report';
+  @override
+  String get shareReport => 'Share report for family or doctor';
+  @override
+  String get hearWord => 'Hear the word';
+
 
   @override
   String version(String v) {

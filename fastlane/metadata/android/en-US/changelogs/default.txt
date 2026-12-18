@@ -1,8 +1,1 @@
-🎉 Our First Release
-
-✅ 569 play activities with a goal, three steps, one tip and a drawn picture
-✅ 115 speech milestones in ten age bands, from the first coo to sentences
-✅ A word tracker that keeps the words your child says
-✅ An Arabic interface and Arabic content written, not translated
-✅ Filter by age, or by what you want to grow: sounds, words, sentences
-⭐ Enjoying the app? Your rating helps us grow!
+Warmer, clearer activities with ready sentences to say, word pronunciation, a daily plan picked for your child, parents' questions, and a shareable monthly report.
