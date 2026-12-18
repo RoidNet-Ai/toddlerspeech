@@ -262,6 +262,7 @@ def main():
                 'attributes': {'name': NAMES[pid], 'productId': pid,
                                'subscriptionPeriod': period, 'familySharable': False},
                 'relationships': {'group': {'data': {'type': 'subscriptionGroups', 'id': group['id']}}}}})
+            print('CREATE_SUB', pid, s, '' if s < 300 else json.dumps(d)[:800])
             if s < 300:
                 subs[pid] = (group, d['data']); print('created sub', pid, d['data']['id'])
     for pid in (LIFETIME_ID, LIFETIME_DISCOUNT_ID):
@@ -271,6 +272,7 @@ def main():
                 'attributes': {'name': NAMES[pid], 'productId': pid,
                                'inAppPurchaseType': 'NON_CONSUMABLE', 'familySharable': False},
                 'relationships': {'app': {'data': {'type': 'apps', 'id': app['id']}}}}})
+            print('CREATE_IAP', pid, s, '' if s < 300 else json.dumps(d)[:800])
             if s < 300:
                 iaps[pid] = d['data']; print('created iap', pid, d['data']['id'])
 
