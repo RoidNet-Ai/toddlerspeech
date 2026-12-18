@@ -150,7 +150,7 @@ def apply(apps,products,entitlements,offering_packages):
                 wanted[(app["id"],suf)]=existing["id"]
                 print("product exists",app.get("type"),existing.get("store_identifier"),existing["id"])
             else:
-                status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":suf})
+                status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":(suf+"_apple" if app is ios and suf.endswith("_discount") else suf)})
                 if status<300 and data.get("id"): wanted[(app["id"],suf)]=data["id"]
     # Detach legacy sec_* Play products (wrong ids, superseded by pro_*).
     legacy=[p for p in products if suffix_of(p.get("store_identifier") or "") is None or (ios and p.get("app_id")==ios["id"] and p.get("store_identifier") in (f"{BUNDLE}.pro_yearly_discount", f"{BUNDLE}.pro_lifetime_discount"))]
@@ -192,7 +192,7 @@ def apply(apps,products,entitlements,offering_packages):
             pkg=by_lookup.get(lookup)
             if not pkg:
                 # Reuse a package whose attached products match this suffix.
-                status,data=write(f"create package {lookup}","POST",f"/projects/{PROJECT}/offerings/{offering['id']}/packages",{"lookup_key":lookup,"display_name":suf})
+                status,data=write(f"create package {lookup}","POST",f"/projects/{PROJECT}/offerings/{offering['id']}/packages",{"lookup_key":lookup,"display_name":(suf+"_apple" if app is ios and suf.endswith("_discount") else suf)})
                 if status<300: pkg=data
             if not pkg: continue
             ids=[wanted[(a["id"],suf)] for a in (ios,play) if a and (a["id"],suf) in wanted]
