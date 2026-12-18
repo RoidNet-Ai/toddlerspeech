@@ -37,7 +37,7 @@ def getall(path,**params):
 def app_version():
     app=getall('/v1/apps',**{'filter[bundleId]':BUNDLE})[0]
     vers=getall(f"/v1/apps/{app['id']}/appStoreVersions",**{'filter[platform]':'IOS','limit':20})
-    ver=next((v for v in vers if v['attributes'].get('versionString')=='1.0.1'),vers[0] if vers else None)
+    ver=next((v for v in vers if v['attributes'].get('versionString')=='1.1.0'),vers[0] if vers else None)
     print('APP',app['id'],'VERSION',ver['attributes'].get('versionString'),ver['attributes'].get('appStoreState'),'releaseType=',ver['attributes'].get('releaseType'))
     return app,ver
 def locs(ver):
@@ -136,7 +136,7 @@ def apply_footer(app,ver):
 def apply_metadata(app,ver):
     ok=True
     # Copyright + manual release on the version itself.
-    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'copyright':'2026 RoidNet','releaseType':'MANUAL','versionString':'1.0.1'}}})
+    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'copyright':'2026 RoidNet','releaseType':'MANUAL','versionString':'1.1.0'}}})
     print('VERSION_COPYRIGHT_MANUAL',st); ok=ok and st<300
     st,d=call('PATCH',f"/v1/apps/{app['id']}",{'data':{'type':'apps','id':app['id'],'attributes':{'contentRightsDeclaration':'DOES_NOT_USE_THIRD_PARTY_CONTENT'}}})
     print('CONTENT_RIGHTS',st); ok=ok and st<300
