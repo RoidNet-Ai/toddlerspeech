@@ -109,11 +109,22 @@ void main() {
         // No pumpAndSettle here: the ad bar keeps a retry timer alive.
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
-        // The questions screen reads assets/qa.json through rootBundle, and a
-        // bundle read is real I/O that a pump() does not advance, so the frame
-        // came out as the loading spinner. runAsync lets that read finish, and
-        // the pump after it draws the list. Only this shot needs it: the rest
-        // build from providers that are already resolved.
+        final by = _scroll[name] ?? 0;
+        if (by > 0) {
+          // Scroll to the first row the free tier locks: a locked row is only
+          // worth a frame with real content around it, and the free set is the
+          // app's own computation, not a hand-picked id.
+          final open = openActivityIds(content, pro: false, rewardedExtra: 0);
+          final locked = content.activities.firstWhere(
+            (a) => !open.contains(a.id),
+          );
+          await tester.scrollUntilVisible(
+            find.text(locked.titleIn(locale)),
+            by,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pump();
+        }
         await expectLater(
           find.byType(MaterialApp),
           matchesGoldenFile('goldens/${name}_$locale.png'),
@@ -158,11 +169,22 @@ void main() {
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
-        // The questions screen reads assets/qa.json through rootBundle, and a
-        // bundle read is real I/O that a pump() does not advance, so the frame
-        // came out as the loading spinner. runAsync lets that read finish, and
-        // the pump after it draws the list. Only this shot needs it: the rest
-        // build from providers that are already resolved.
+        final by = _scroll[name] ?? 0;
+        if (by > 0) {
+          // Scroll to the first row the free tier locks: a locked row is only
+          // worth a frame with real content around it, and the free set is the
+          // app's own computation, not a hand-picked id.
+          final open = openActivityIds(content, pro: false, rewardedExtra: 0);
+          final locked = content.activities.firstWhere(
+            (a) => !open.contains(a.id),
+          );
+          await tester.scrollUntilVisible(
+            find.text(locked.titleIn(locale)),
+            by,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pump();
+        }
         await expectLater(
           find.byType(MaterialApp),
           matchesGoldenFile('goldens/tablet/${name}_$locale.png'),
@@ -276,9 +298,16 @@ class _FileBundle extends CachingAssetBundle {
 /// The screens the store art shows, in the order the two stores display them.
 /// Phone and tablet captures render the same list, so a set cannot drift from
 /// the other by someone editing one of them.
+/// Shots that need the list scrolled before the frame is taken.
+const _scroll = {'activitieslocked': 300.0};
+
 List<(String, Widget)> _shots(Content content) => [
   ('today', const Shell(tab: 0)),
   ('activities', const Shell(tab: 1)),
+  // The same list further down, where a locked row sits among real ones: the
+  // free tier's own screen, with content under the lock rather than an empty
+  // page under a card.
+  ('activitieslocked', const Shell(tab: 1)),
   ('milestones', const Shell(tab: 2)),
   ('words', const Shell(tab: 3)),
   ('settings', const Shell(tab: 4)),
