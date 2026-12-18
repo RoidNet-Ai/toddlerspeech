@@ -8,8 +8,8 @@ name: iOS build
 #   * AdMob ids are committed in lib/ads/ad_config.dart and
 #     ios/Flutter/AdMob.xcconfig (real ids, no test fallback), so no AdMob
 #     dart-defines / xcconfig injection are needed here.
-#   * Marketing version matches pubspec (1.1.0+3): --build-name/--build-number
-#     pin CFBundleShortVersionString=1.1.0 and CFBundleVersion=3 in the IPA.
+#   * Marketing version matches pubspec (1.1.0+4): --build-name/--build-number
+#     pin CFBundleShortVersionString=1.1.0 and CFBundleVersion=4 in the IPA.
 #     The App Store Connect version must be 1.0.1 before publishing.
 #   * If the pinned certificate or the IOS_KEY_A/B secrets are absent the
 #     build stops. Nothing here creates or revokes a certificate.
@@ -24,7 +24,7 @@ on:
       build_number:
         description: 'CFBundleVersion (build number)'
         required: false
-        default: '2'
+        default: '4'
 
 permissions:
   contents: read
@@ -54,9 +54,17 @@ jobs:
           RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
         run: |
           test -n "$ASC_KEY_P8" || { echo "::error::ASC_KEY_P8 secret is empty for this repo"; exit 1; }
-          test -n "$RC_IOS_KEY" || { echo "::error::RC_IOS_KEY secret is empty for this repo"; exit 1; }
-          case "$RC_IOS_KEY" in appl_*) ;; *) echo "::error::RC_IOS_KEY does not look like an Apple RevenueCat key"; exit 1;; esac
-          echo "ASC_KEY_P8 present (len ${#ASC_KEY_P8}), RC_IOS_KEY present (appl_*)"
+          # The RevenueCat public SDK key is built into
+          # lib/upgrade/pro_store.dart (public key, made to ship); the
+          # RC_IOS_KEY secret only overrides it when set. An empty
+          # secret must not fail the build or blank the key.
+          if [ -n "$RC_IOS_KEY" ]; then
+            case "$RC_IOS_KEY" in appl_*) ;; *) echo "::error::RC_IOS_KEY does not look like an Apple RevenueCat key"; exit 1;; esac
+            echo "ASC_KEY_P8 present (len ${#ASC_KEY_P8}), RC_IOS_KEY secret present (appl_*)"
+          else
+            grep -qE "_iosBuiltIn[[:space:]]*=[[:space:]]*'appl_" lib/upgrade/pro_store.dart || { echo "::error::no RC_IOS_KEY secret and no built-in appl_ key in pro_store.dart"; exit 1; }
+            echo "ASC_KEY_P8 present (len ${#ASC_KEY_P8}), RevenueCat key built into pro_store.dart"
+          fi
           # The API key file lives only in RUNNER_TEMP, never in the workspace.
           umask 077
           python3 - <<'PY'
