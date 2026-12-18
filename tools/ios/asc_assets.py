@@ -136,8 +136,22 @@ def apply_footer(app,ver):
 def apply_metadata(app,ver):
     ok=True
     # Copyright + manual release on the version itself.
-    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'copyright':'2026 RoidNet','releaseType':'MANUAL'}}})
+    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'copyright':'2026 RoidNet','releaseType':'MANUAL','versionString':'1.0.1'}}})
     print('VERSION_COPYRIGHT_MANUAL',st); ok=ok and st<300
+    st,d=call('PATCH',f"/v1/apps/{app['id']}",{'data':{'type':'apps','id':app['id'],'attributes':{'contentRightsDeclaration':'DOES_NOT_USE_THIRD_PARTY_CONTENT'}}})
+    print('CONTENT_RIGHTS',st); ok=ok and st<300
+    for inf in getall(f"/v1/apps/{app['id']}/appInfos"):
+        st,d=call('PATCH',f"/v1/appInfos/{inf['id']}",{'data':{'type':'appInfos','id':inf['id'],'relationships':{'primaryCategory':{'data':{'type':'appCategories','id':'EDUCATION'}},'secondaryCategory':{'data':{'type':'appCategories','id':'LIFESTYLE'}}}}})
+        print('CATEGORIES EDUCATION/LIFESTYLE',st); ok=ok and st<300
+        st,d=call('GET',f"/v1/appInfos/{inf['id']}/ageRatingDeclaration")
+        decl=d.get('data')
+        if decl:
+            want={'advertising':True,'healthOrWellnessTopics':True,'medicalOrTreatmentInformation':'INFREQUENT_OR_MILD','ageAssurance':False,'gambling':False,'lootBox':False,'messagingAndChat':False,'parentalControls':False,'sharedLocation':False,'socialMedia':False,'socialMediaAgeRestricted':False,'unrestrictedWebAccess':False,'userGeneratedContent':False}
+            for k in ('alcoholTobaccoOrDrugUseOrReferences','contests','datingAndRelationships','gamblingSimulated','gunsOrOtherWeapons','horrorOrFearThemes','matureOrSuggestiveThemes','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','violenceCartoonOrFantasy','violenceRealistic','violenceRealisticProlongedGraphicOrSadistic'):
+                want[k]='NONE'
+            attrs={k:v for k,v in want.items() if k in decl['attributes']}
+            st,d=call('PATCH',f"/v1/ageRatingDeclarations/{decl['id']}",{'data':{'type':'ageRatingDeclarations','id':decl['id'],'attributes':attrs}})
+            print('AGE_RATING',st,attrs); ok=ok and st<300
     infos=getall(f"/v1/apps/{app['id']}/appInfos")
     ilocs={}
     if infos:
