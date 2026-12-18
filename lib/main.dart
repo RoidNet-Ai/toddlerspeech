@@ -2327,6 +2327,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
       if (mounted) setState(() => _reminder = false);
       return;
     }
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final allowed = await Reminder.requestPermission();
     if (!allowed) {
       messenger.showSnackBar(SnackBar(content: Text(l.reminderDenied)));
@@ -2335,9 +2336,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
     final scheduled = await Reminder.scheduleDaily(
       hour: 19,
       minute: 0,
-      title: Localizations.localeOf(context).languageCode == 'ar'
-          ? AppConfig.nameAr
-          : AppConfig.nameEn,
+      title: isArabic ? AppConfig.nameAr : AppConfig.nameEn,
       body: l.reminderBody,
     );
     if (!mounted) return;
