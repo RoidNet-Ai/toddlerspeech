@@ -87,22 +87,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whatsappCta => 'راسلنا على واتساب';
 
   @override
-  String get emailCta => 'راسلنا بالبريد';
-  @override
-  String weeklyGoal(int done, int goal) => 'هذا الأسبوع: $done من $goal كلمات جديدة';
-  @override
-  String get qaTitle => 'أسئلة الأهل';
-  @override
-  String get qaIntro => 'إجابات قصيرة عن أكثر ما يسأله الأهل.';
-  @override
-  String get reportTitle => 'تقرير الشهر';
-  @override
-  String get shareReport => 'شاركوا التقرير مع العائلة أو الطبيب';
-  @override
-  String get hearWord => 'اسمعوا الكلمة';
-
-
-  @override
   String version(String v) {
     return 'الإصدار $v';
   }
@@ -290,8 +274,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get milestonesTitle => 'مهارات النطق واللغة';
 
   @override
-  String get milestonesIntro =>
-      'حدِّد ما يفعله طفلك بالفعل. كل طفل مختلف، وتأخر مهارة ليس تشخيصاً.';
+  String get milestonesIntro => 'حدِّد ما يفعله طفلك بالفعل. كل طفل مختلف، وتأخر مهارة ليس تشخيصاً.';
 
   @override
   String milestonesProgress(String done, String total) {
@@ -305,19 +288,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get redFlagsTitle => 'تحدث مع مختص إذا';
 
   @override
-  String get redFlagsIntro =>
-      'هذه العلامات تستحق مراجعة أخصائي نطق ولغة أو طبيب طفلك. السؤال المبكر لا يضر أبداً.';
+  String get redFlagsIntro => 'هذه العلامات تستحق مراجعة أخصائي نطق ولغة أو طبيب طفلك. السؤال المبكر لا يضر أبداً.';
 
   @override
-  String get redFlagsFooter =>
-      'هذا التطبيق دليل للوالدين لا أداة طبية. التقييم الحقيقي يقوم به مختص مؤهل فقط.';
+  String get redFlagsFooter => 'هذا التطبيق دليل للوالدين لا أداة طبية. التقييم الحقيقي يقوم به مختص مؤهل فقط.';
 
   @override
   String get activitiesTitle => 'الأنشطة';
 
   @override
-  String get activitiesIntro =>
-      'لعب يومي مبني على ما تفعله أصلاً. صفِّ حسب العمر أو حسب المهارة التي تريد تنميتها.';
+  String get activitiesIntro => 'لعب يومي مبني على ما تفعله أصلاً. صفِّ حسب العمر أو حسب المهارة التي تريد تنميتها.';
 
   @override
   String get filterAge => 'العمر';
@@ -350,7 +330,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String lockedBody(num open, num total, num locked) {
-    return 'المفتوح \$open من \$total نشاطًا، والمقفل \$locked.';
+    return 'المفتوح $open من $total نشاطًا، والمقفل $locked.';
   }
 
   @override
@@ -519,8 +499,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reminderOff => 'التذكير متوقف';
 
   @override
-  String get reminderDenied =>
-      'الإشعارات مغلقة لهذا التطبيق في إعدادات النظام.';
+  String get reminderDenied => 'الإشعارات مغلقة لهذا التطبيق في إعدادات النظام.';
 
   @override
   String get proTitle => 'برو';
@@ -585,8 +564,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get benefitDevices => 'الاستعادة على أجهزتك الأخرى';
 
   @override
-  String get termsNote =>
-      'تتجدد الاشتراكات تلقائياً حتى الإلغاء. يمكنك الإدارة أو الإلغاء من حساب المتجر.';
+  String get termsNote => 'تتجدد الاشتراكات تلقائياً حتى الإلغاء. يمكنك الإدارة أو الإلغاء من حساب المتجر.';
 
   @override
   String get homeTab => 'اليوم';
@@ -604,8 +582,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dayTipTitle => 'نصيحة اليوم';
 
   @override
-  String get dayTipBody =>
-      'احكِ ما تفعله بجمل قصيرة. طفلك يحتاج أن يسمع الكلمات أثناء حدوث الفعل.';
+  String get dayTipBody => 'احكِ ما تفعله بجمل قصيرة. طفلك يحتاج أن يسمع الكلمات أثناء حدوث الفعل.';
 
   @override
   String get addWordCta => 'سجّلها';
@@ -689,8 +666,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get firstYearNote =>
-      'تاريخ الميلاد يُستخدم فقط لاختيار المرحلة العمرية ويبقى على هذا الجهاز.';
+  String get firstYearNote => 'تاريخ الميلاد يُستخدم فقط لاختيار المرحلة العمرية ويبقى على هذا الجهاز.';
 
   @override
   String get rateApp => 'قيّم التطبيق';
@@ -714,8 +690,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get planOneTime => 'دفعة واحدة';
 
   @override
-  String get proBilling =>
-      'الدفع يتم عبر حساب المتجر. يمكنك الإلغاء في أي وقت من إعدادات المتجر.';
+  String get proBilling => 'الدفع يتم عبر حساب المتجر. يمكنك الإلغاء في أي وقت من إعدادات المتجر.';
 
   @override
   String get proBuy => 'متابعة';
@@ -730,15 +705,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rewardedFailed => 'لم يكتمل الإعلان ولم يُفتح شيء.';
 
   @override
-  String get privacyBody => 'كل شيء في هذا التطبيق يبقى على هاتفك. اسم الطفل وتاريخ ميلاده والأنشطة التي تُعلّمها والمهارات والكلمات المسجلة تُخزَّن في مساحة التطبيق على هذا الجهاز. لا يوجد نظام حسابات ولا نستلم هذه البيانات.
-
-يعرض التطبيق إعلانات عبر Google AdMob، وهي إعلانات غير مخصصة: التطبيق لا يتتبعك ولا يطلب إذن التتبع، ولا تستلم AdMob إلا ما تحتاجه لعرض إعلان غير مخصص وقياسه وفق سياسة خصوصية Google. شراء برو يزيل كل الإعلانات. التطبيق لا يطلب موقعك ولا جهات اتصالك ولا الكاميرا ولا الميكروفون.
-
-إذا راسلتنا نرى رسالتك فقط. حذف التطبيق يحذف كل ما خزّنه على الجهاز.';
+  String get privacyBody => 'كل شيء في هذا التطبيق يبقى على هاتفك. اسم الطفل وتاريخ ميلاده والأنشطة التي تُعلّمها والمهارات والكلمات المسجلة تُخزَّن في مساحة التطبيق على هذا الجهاز. لا يوجد نظام حسابات ولا نستلم هذه البيانات.\n\nيعرض التطبيق إعلانات عبر Google AdMob، وهي إعلانات غير مخصصة: التطبيق لا يتتبعك ولا يطلب إذن التتبع، ولا تستلم AdMob إلا ما تحتاجه لعرض إعلان غير مخصص وقياسه وفق سياسة خصوصية Google. شراء برو يزيل كل الإعلانات. التطبيق لا يطلب موقعك ولا جهات اتصالك ولا الكاميرا ولا الميكروفون.\n\nإذا راسلتنا نرى رسالتك فقط. حذف التطبيق يحذف كل ما خزّنه على الجهاز.';
 
   @override
-  String get termsBody =>
-      'هذا التطبيق دليل للوالدين ومقدمي الرعاية، وليس جهازاً طبياً ولا يشخّص أي حالة. المهارات إرشاد عام: الأطفال يتطورون بسرعات مختلفة، والتقييم الحقيقي يقوم به مختص مؤهل فقط.\n\nالأنشطة اقتراحات للعب اليومي، وتبقى مسؤولاً عن مراقبة طفلك وعن سلامة الأشياء المستخدمة وعن اختيار ما يناسب طفلك.\n\nيُباع برو عبر Google Play أو App Store. الاشتراكات تتجدد تلقائياً حتى الإلغاء، ويمكنك الإلغاء من حساب المتجر. الأسعار تظهر في المتجر قبل الدفع. لا شيء في هذا التطبيق وعد بنتيجة معينة.';
+  String get termsBody => 'هذا التطبيق دليل للوالدين ومقدمي الرعاية، وليس جهازاً طبياً ولا يشخّص أي حالة. المهارات إرشاد عام: الأطفال يتطورون بسرعات مختلفة، والتقييم الحقيقي يقوم به مختص مؤهل فقط.\n\nالأنشطة اقتراحات للعب اليومي، وتبقى مسؤولاً عن مراقبة طفلك وعن سلامة الأشياء المستخدمة وعن اختيار ما يناسب طفلك.\n\nيُباع برو عبر Google Play أو App Store. الاشتراكات تتجدد تلقائياً حتى الإلغاء، ويمكنك الإلغاء من حساب المتجر. الأسعار تظهر في المتجر قبل الدفع. لا شيء في هذا التطبيق وعد بنتيجة معينة.';
 
   @override
   String get watchAdUnlock => 'شاهد إعلانًا لفتح 10 أنشطة إضافية';
@@ -803,7 +773,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String freeCountLine(num open, num total, num locked) {
-    return 'المفتوح \$open من \$total · المقفل \$locked';
+    return 'المفتوح $open من $total · المقفل $locked';
   }
 
   @override
@@ -814,7 +784,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wordLimitBody(num limit) {
-    return 'الخطة المجانية تحفظ \$limit كلمة. اشترك في برو لكلمات بلا حد، أو شاهد إعلانًا قصيرًا لإضافة 10 كلمات.';
+    return 'الخطة المجانية تحفظ $limit كلمة. اشترك في برو لكلمات بلا حد، أو شاهد إعلانًا قصيرًا لإضافة 10 كلمات.';
   }
 
   @override
@@ -831,7 +801,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String deleteWordBody(String word) {
-    return 'ستُحذف «\$word» من القائمة.';
+    return 'ستُحذف «$word» من القائمة.';
   }
 
   @override
@@ -845,4 +815,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyOptionsHint => 'غيّر اختياراتك لموافقة الإعلانات';
+
+  @override
+  String get emailCta => 'راسلنا بالبريد';
+
+  @override
+  String weeklyGoal(int done, int goal) {
+    return 'هذا الأسبوع: $done من $goal كلمات جديدة';
+  }
+
+  @override
+  String get qaTitle => 'أسئلة الأهل';
+
+  @override
+  String get qaIntro => 'إجابات قصيرة عن أكثر ما يسأله الأهل.';
+
+  @override
+  String get reportTitle => 'تقرير الشهر';
+
+  @override
+  String get shareReport => 'شاركوا التقرير مع العائلة أو الطبيب';
+
+  @override
+  String get hearWord => 'اسمعوا الكلمة';
 }

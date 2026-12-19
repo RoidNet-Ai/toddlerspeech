@@ -87,22 +87,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsappCta => 'Message us on WhatsApp';
 
   @override
-  String get emailCta => 'Email support';
-  @override
-  String weeklyGoal(int done, int goal) => 'This week: $done of $goal new words';
-  @override
-  String get qaTitle => 'Parents ask';
-  @override
-  String get qaIntro => 'Short answers to the questions parents ask most.';
-  @override
-  String get reportTitle => 'Monthly report';
-  @override
-  String get shareReport => 'Share report for family or doctor';
-  @override
-  String get hearWord => 'Hear the word';
-
-
-  @override
   String version(String v) {
     return 'Version $v';
   }
@@ -280,8 +264,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get milestonesTitle => 'Milestones';
 
   @override
-  String get milestonesIntro =>
-      'Check what your child does already. Every child is different, and a late skill is not a diagnosis.';
+  String get milestonesIntro => 'Check what your child does already. Every child is different, and a late skill is not a diagnosis.';
 
   @override
   String milestonesProgress(String done, String total) {
@@ -295,19 +278,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get redFlagsTitle => 'Talk to a professional if';
 
   @override
-  String get redFlagsIntro =>
-      'These signs are worth a check with a speech and language therapist or your child\'s doctor. Asking early is never wrong.';
+  String get redFlagsIntro => 'These signs are worth a check with a speech and language therapist or your child\'s doctor. Asking early is never wrong.';
 
   @override
-  String get redFlagsFooter =>
-      'This app is a guide for parents, not a medical tool. Only a qualified professional can assess a child.';
+  String get redFlagsFooter => 'This app is a guide for parents, not a medical tool. Only a qualified professional can assess a child.';
 
   @override
   String get activitiesTitle => 'Activities';
 
   @override
-  String get activitiesIntro =>
-      'Everyday play, built around what you already do. Filter by age or by what you want to grow.';
+  String get activitiesIntro => 'Everyday play, built around what you already do. Filter by age or by what you want to grow.';
 
   @override
   String get filterAge => 'Age';
@@ -340,7 +320,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String lockedBody(num open, num total, num locked) {
-    return '\$open of \$total activities are open. \$locked are locked.';
+    return '$open of $total activities are open. $locked are locked.';
   }
 
   @override
@@ -479,8 +459,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderTitle => 'Daily reminder';
 
   @override
-  String get reminderBody =>
-      'One short nudge to do one activity with your child.';
+  String get reminderBody => 'One short nudge to do one activity with your child.';
 
   @override
   String reminderOn(String time) {
@@ -491,8 +470,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderOff => 'Reminder off';
 
   @override
-  String get reminderDenied =>
-      'Notifications are turned off for this app in the system settings.';
+  String get reminderDenied => 'Notifications are turned off for this app in the system settings.';
 
   @override
   String get proTitle => 'Pro';
@@ -557,8 +535,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get benefitDevices => 'Restore on your other devices';
 
   @override
-  String get termsNote =>
-      'Subscriptions renew automatically until cancelled. Manage or cancel in your store account.';
+  String get termsNote => 'Subscriptions renew automatically until cancelled. Manage or cancel in your store account.';
 
   @override
   String get homeTab => 'Today';
@@ -576,8 +553,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dayTipTitle => 'Talk tip';
 
   @override
-  String get dayTipBody =>
-      'Narrate what you are doing in short sentences. Your child needs to hear the words while the action happens.';
+  String get dayTipBody => 'Narrate what you are doing in short sentences. Your child needs to hear the words while the action happens.';
 
   @override
   String get addWordCta => 'Log it';
@@ -655,8 +631,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get firstYearNote =>
-      'Birth date is used only to choose age bands and stays on this device.';
+  String get firstYearNote => 'Birth date is used only to choose age bands and stays on this device.';
 
   @override
   String get rateApp => 'Rate this app';
@@ -680,15 +655,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planOneTime => 'One payment';
 
   @override
-  String get proBilling =>
-      'Payment goes through your store account. Cancel any time in the store settings.';
+  String get proBilling => 'Payment goes through your store account. Cancel any time in the store settings.';
 
   @override
   String get proBuy => 'Continue';
 
   @override
-  String get proError =>
-      'The purchase did not go through. Try again in a moment.';
+  String get proError => 'The purchase did not go through. Try again in a moment.';
 
   @override
   String get restorePurchases => 'Restore purchases';
@@ -697,15 +670,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rewardedFailed => 'The ad did not finish. Nothing was unlocked.';
 
   @override
-  String get privacyBody => 'This app keeps everything on your phone. The child\'s name, birth date, the activities you check, the milestones you check and the words you log are stored in the app\'s own storage on this device. We do not have an account system and we never receive that data.
-
-The app shows ads through Google AdMob. The ads are not personalised: the app does not track you, does not ask for tracking permission, and AdMob receives only what it needs to show and measure a non-personalised ad, under Google\'s own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.
-
-If you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.';
+  String get privacyBody => 'This app keeps everything on your phone. The child\'s name, birth date, the activities you check, the milestones you check and the words you log are stored in the app\'s own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. The ads are not personalised: the app does not track you, does not ask for tracking permission, and AdMob receives only what it needs to show and measure a non-personalised ad, under Google\'s own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.';
 
   @override
-  String get termsBody =>
-      'This app is a guide for parents and carers. It is not a medical device and it does not diagnose anything. Milestones are general guidance: children develop at different speeds, and only a qualified professional can assess a child.\n\nThe activities are suggestions for everyday play. You stay responsible for supervising your child, for the safety of the objects you use and for choosing activities that suit your child.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay. Nothing in this app is a promise of a particular result.';
+  String get termsBody => 'This app is a guide for parents and carers. It is not a medical device and it does not diagnose anything. Milestones are general guidance: children develop at different speeds, and only a qualified professional can assess a child.\n\nThe activities are suggestions for everyday play. You stay responsible for supervising your child, for the safety of the objects you use and for choosing activities that suit your child.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay. Nothing in this app is a promise of a particular result.';
 
   @override
   String get watchAdUnlock => 'Watch an ad to open 10 more activities';
@@ -761,15 +729,14 @@ If you write to us, we see the message you send and nothing else. Deleting the a
   String get wdSat => 'Sat';
 
   @override
-  String get milestonesSource =>
-      'Paraphrased from the CDC\'s \"Learn the Signs. Act Early.\" checklists, 2022 revision.';
+  String get milestonesSource => 'Paraphrased from the CDC\'s \"Learn the Signs. Act Early.\" checklists, 2022 revision.';
 
   @override
   String get upgradeTitle => 'Upgrade';
 
   @override
   String freeCountLine(num open, num total, num locked) {
-    return '\$open of \$total open · \$locked locked';
+    return '$open of $total open · $locked locked';
   }
 
   @override
@@ -780,7 +747,7 @@ If you write to us, we see the message you send and nothing else. Deleting the a
 
   @override
   String wordLimitBody(num limit) {
-    return 'The free plan holds \$limit words. Go Pro for unlimited words, or watch a short ad to add 10 more.';
+    return 'The free plan holds $limit words. Go Pro for unlimited words, or watch a short ad to add 10 more.';
   }
 
   @override
@@ -797,7 +764,7 @@ If you write to us, we see the message you send and nothing else. Deleting the a
 
   @override
   String deleteWordBody(String word) {
-    return '"\$word" will be removed from the list.';
+    return '\"$word\" will be removed from the list.';
   }
 
   @override
@@ -811,4 +778,27 @@ If you write to us, we see the message you send and nothing else. Deleting the a
 
   @override
   String get privacyOptionsHint => 'Change your ad consent choices';
+
+  @override
+  String get emailCta => 'Email support';
+
+  @override
+  String weeklyGoal(int done, int goal) {
+    return 'This week: $done of $goal new words';
+  }
+
+  @override
+  String get qaTitle => 'Parents ask';
+
+  @override
+  String get qaIntro => 'Short answers to the questions parents ask most.';
+
+  @override
+  String get reportTitle => 'Monthly report';
+
+  @override
+  String get shareReport => 'Share report for family or doctor';
+
+  @override
+  String get hearWord => 'Hear the word';
 }

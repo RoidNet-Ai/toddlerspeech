@@ -62,8 +62,7 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,16 +81,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
-    Locale('en'),
+    Locale('en')
   ];
 
   /// No description provided for @appName.
@@ -251,19 +248,6 @@ abstract class AppLocalizations {
   /// **'Message us on WhatsApp'**
   String get whatsappCta;
 
-  /// No description provided for @emailCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Email support'**
-  String get emailCta;
-  String weeklyGoal(int done, int goal);
-  String get qaTitle;
-  String get qaIntro;
-  String get reportTitle;
-  String get shareReport;
-  String get hearWord;
-
-
   /// No description provided for @version.
   ///
   /// In en, this message translates to:
@@ -285,7 +269,7 @@ abstract class AppLocalizations {
   /// No description provided for @childNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Your child's name'**
+  /// **'Your child\'s name'**
   String get childNameLabel;
 
   /// No description provided for @childNameHint.
@@ -447,7 +431,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordListTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your child's words'**
+  /// **'Your child\'s words'**
   String get wordListTitle;
 
   /// No description provided for @wordEmpty.
@@ -573,7 +557,7 @@ abstract class AppLocalizations {
   /// No description provided for @redFlagsIntro.
   ///
   /// In en, this message translates to:
-  /// **'These signs are worth a check with a speech and language therapist or your child's doctor. Asking early is never wrong.'**
+  /// **'These signs are worth a check with a speech and language therapist or your child\'s doctor. Asking early is never wrong.'**
   String get redFlagsIntro;
 
   /// No description provided for @redFlagsFooter.
@@ -1185,7 +1169,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'This app keeps everything on your phone. The child's name, birth date, the activities you check, the milestones you check and the words you log are stored in the app's own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. The ads are not personalised: the app does not track you, does not ask for tracking permission, and AdMob receives only what it needs to show and measure a non-personalised ad, under Google's own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.'**
+  /// **'This app keeps everything on your phone. The child\'s name, birth date, the activities you check, the milestones you check and the words you log are stored in the app\'s own storage on this device. We do not have an account system and we never receive that data.\n\nThe app shows ads through Google AdMob. The ads are not personalised: the app does not track you, does not ask for tracking permission, and AdMob receives only what it needs to show and measure a non-personalised ad, under Google\'s own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored on the device.'**
   String get privacyBody;
 
   /// No description provided for @termsBody.
@@ -1215,7 +1199,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayPlanTitle.
   ///
   /// In en, this message translates to:
-  /// **'Today's plan'**
+  /// **'Today\'s plan'**
   String get todayPlanTitle;
 
   /// No description provided for @planProgress.
@@ -1227,7 +1211,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your child's words'**
+  /// **'Your child\'s words'**
   String get wordsTitle;
 
   /// No description provided for @wordsDaysAgo.
@@ -1281,7 +1265,7 @@ abstract class AppLocalizations {
   /// No description provided for @milestonesSource.
   ///
   /// In en, this message translates to:
-  /// **'Paraphrased from the CDC's "Learn the Signs. Act Early." checklists, 2022 revision.'**
+  /// **'Paraphrased from the CDC\'s \"Learn the Signs. Act Early.\" checklists, 2022 revision.'**
   String get milestonesSource;
 
   /// No description provided for @upgradeTitle.
@@ -1289,40 +1273,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upgrade'**
   String get upgradeTitle;
-}
-
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
-  const _AppLocalizationsDelegate();
-
-  @override
-  Future<AppLocalizations> load(Locale locale) {
-    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
-  }
-
-  @override
-  bool isSupported(Locale locale) =>
-      <String>['ar', 'en'].contains(locale.languageCode);
-
-  @override
-  bool shouldReload(_AppLocalizationsDelegate old) => false;
-}
-
-AppLocalizations lookupAppLocalizations(Locale locale) {
-  // Lookup logic when only language code is specified.
-  switch (locale.languageCode) {
-    case 'ar':
-      return AppLocalizationsAr();
-    case 'en':
-      return AppLocalizationsEn();
-  }
-
-  throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
-  );
 
   /// No description provided for @freeCountLine.
   ///
@@ -1375,7 +1325,7 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// No description provided for @deleteWordBody.
   ///
   /// In en, this message translates to:
-  /// **'"{word}" will be removed from the list.'**
+  /// **'\"{word}\" will be removed from the list.'**
   String deleteWordBody(String word);
 
   /// No description provided for @wordsHint.
@@ -1401,4 +1351,78 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// In en, this message translates to:
   /// **'Change your ad consent choices'**
   String get privacyOptionsHint;
+
+  /// No description provided for @emailCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Email support'**
+  String get emailCta;
+
+  /// No description provided for @weeklyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'This week: {done} of {goal} new words'**
+  String weeklyGoal(int done, int goal);
+
+  /// No description provided for @qaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents ask'**
+  String get qaTitle;
+
+  /// No description provided for @qaIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Short answers to the questions parents ask most.'**
+  String get qaIntro;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly report'**
+  String get reportTitle;
+
+  /// No description provided for @shareReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Share report for family or doctor'**
+  String get shareReport;
+
+  /// No description provided for @hearWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear the word'**
+  String get hearWord;
+}
+
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>['ar', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar': return AppLocalizationsAr();
+    case 'en': return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.'
+  );
 }
