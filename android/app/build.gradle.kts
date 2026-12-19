@@ -35,6 +35,34 @@ if (admobAppId.isEmpty()) {
     logger.lifecycle("ADMOB: application id $admobAppId")
 }
 
+val keyParts = listOf("storePassword", "keyAlias", "storeFile")
+val missingKeyParts = keyParts.filter { keystoreProperties.getProperty(it).isNullOrBlank() }
+val hasReleaseKey = keystorePropertiesFile.exists() && missingKeyParts.isEmpty()
+
+// A debug-signed bundle is only ever a local convenience. A bundle built on CI is
+// the only kind that can reach a store, so a CI release build with no complete
+// key is a build that must fail here, in words that say what to set, rather than
+// produce an artifact that is quietly signed with the debug certificate and then
+// rejected at upload - or worse, accepted once and pinned to that certificate.
+val isCi: Boolean =
+    System.getenv("CI") == "true" || System.getenv("GITHUB_ACTIONS") == "true"
+val releaseRequested: Boolean =
+    gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+if (isCi && releaseRequested && !hasReleaseKey) {
+    throw GradleException(
+        listOf(
+            "SIGNING: a CI release build has no complete signing key.",
+            "  android/key.properties is " +
+                (if (keystorePropertiesFile.exists()) "present" else "missing") +
+                " and lacks: " + (missingKeyParts.joinToString(", ").ifEmpty { "nothing" }),
+            "  A CI-built bundle cannot be signed with the debug certificate.",
+            "  Set the keystore secrets (storePassword, keyAlias, keyPassword, storeFile)",
+            "  so the release workflow writes a complete android/key.properties.",
+            "  A local release build still falls back to the debug key.",
+        ).joinToString("\n"),
+    )
+}
+
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
@@ -86,8 +114,10 @@ android {
 
     buildTypes {
         release {
-            // Release key comes from CI secrets only; falls back to debug signing for test builds.
-            signingConfig = if (keystorePropertiesFile.exists()) {
+            // Release key comes from CI secrets only; a local build with no
+            // complete key still falls back to debug signing, and a CI release
+            // build with no complete key fails above instead of getting here.
+            signingConfig = if (hasReleaseKey) {
                 signingConfigs.getByName("release")
             } else {
                 signingConfigs.getByName("debug")
