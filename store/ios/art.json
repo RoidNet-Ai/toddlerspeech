@@ -42,7 +42,9 @@
     }
   },
   "shot": {
-    "en": "fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
-    "ar": "fastlane/metadata/android/ar/images/phoneScreenshots/02.png"
-  }
+    "en": "test/goldens/activities_en.png",
+    "ar": "test/goldens/activities_ar.png"
+  },
+  "shot_start": 0.36,
+  "shot_keep": 0.6
 }
