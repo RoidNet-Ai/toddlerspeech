@@ -48,3 +48,11 @@ in full, and the flagged activity strings.
 
 None. The register is settled; the remaining formal strings in the activities
 file, if any, follow the same rule.
+
+## How much was looked at
+
+3,265 pairs were extracted and compared against their English, out of
+4,912 Arabic strings in this repo - about 66%. Everything outside the
+pair set was not read at all. Inside it, the strings in the sections above are
+the ones that failed a check; the rest passed a comparison against their
+English, which is not the same as a full review by a reader.
