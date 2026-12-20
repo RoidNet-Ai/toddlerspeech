@@ -1,0 +1,48 @@
+{
+  "name": {
+    "en": "Toddler Speech: First Words",
+    "ar": "Toddler Speech: First Words"
+  },
+  "tagline": {
+    "en": "First words, activities, and the red flags worth raising",
+    "ar": "الكلمات الأولى والأنشطة وعلامات تستحق العرض على الطبيب"
+  },
+  "claims": {
+    "en": [
+      "192 first words",
+      "569 activities",
+      "12 red flags to raise"
+    ],
+    "ar": [
+      "192 كلمة أولى",
+      "569 نشاطاً",
+      "12 علامة تستحق العرض على الطبيب"
+    ]
+  },
+  "langs": [
+    "en",
+    "ar"
+  ],
+  "bg": [
+    "#C8502D",
+    "#8E2F16"
+  ],
+  "arc": "#FBEBDD",
+  "accent": "#FBEBDD",
+  "tagline_colour": "#FFEFE2",
+  "icon": null,
+  "fonts": {
+    "bold": {
+      "en": "assets/fonts/Poppins-Bold.ttf",
+      "ar": "assets/fonts/Almarai-ExtraBold.ttf"
+    },
+    "regular": {
+      "en": "assets/fonts/Poppins-Regular.ttf",
+      "ar": "assets/fonts/Almarai-Regular.ttf"
+    }
+  },
+  "shot": {
+    "en": "fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
+    "ar": "fastlane/metadata/android/ar/images/phoneScreenshots/02.png"
+  }
+}
