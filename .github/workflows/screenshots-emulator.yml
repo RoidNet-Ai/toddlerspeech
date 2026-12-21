@@ -25,6 +25,17 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      # Re-record the widget-test captures on the runner, which has the SDK the
+      # sandbox does not, and upload them before the emulator work starts. The
+      # store art is composed from these files, so they come first.
+      - name: Re-record the capture goldens
+        run: flutter test --update-goldens test/capture_test.dart || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture-goldens
+          path: test/goldens/
+          if-no-files-found: error
       - name: flutter build apk --debug
         run: |
           if ! flutter build apk --debug --dart-define=CAPTURE_MODE=true --dart-define=CAPTURE_LOCALE=${{ github.event.inputs.locale || 'en' }}; then
