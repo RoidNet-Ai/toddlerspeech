@@ -3,10 +3,9 @@
 Modes: inspect | apply-iphone | apply-ipad | apply-footer | apply-metadata | apply-all
 inspect: screenshot sets per locale (read-only).
 apply-iphone: upload 10 designed iPhone screenshots per locale (en/ar).
-apply-ipad: if APP_IPAD_PRO_3GEN_129 set missing/short per locale, generate
-  2048x2732 framed images from the locale designed iPhone set (en/ar),
+apply-ipad: upload the real ipad13 set (2064x2752) per locale as-is,
   upload 10. TARGETED_DEVICE_FAMILY is 1,2 so iPad set required.
-apply-metadata: version/appInfo localizations, copyright, MANUAL release.
+apply-metadata: version/appInfo localizations, copyright, automatic release.
 apply-footer: append labeled Terms of Use (EULA)+Privacy footer to every
   version localization description missing it (EULA rejection lesson).
 Never submits for review."""
@@ -100,9 +99,8 @@ def apply_iphone(app,ver):
 
 def apply_ipad(app,ver):
     from PIL import Image
-    src={'en-US':sorted(glob.glob('fastlane/screenshots/en-US/designed/*.png')),
-         'ar-SA':sorted(glob.glob('fastlane/screenshots/ar-SA/designed/*.png'))}
-    # designed dirs also contain header/search; keep numbered only
+    src={'en-US':sorted(glob.glob('fastlane/screenshots/en-US/ipad13/*.png')),
+         'ar-SA':sorted(glob.glob('fastlane/screenshots/ar-SA/ipad13/*.png'))}
     for k in src: src[k]=[f for f in src[k] if os.path.basename(f)[0].isdigit()][:10]
     ok=True
     for locale,loc in sorted(locs(ver).items()):
@@ -114,14 +112,9 @@ def apply_ipad(app,ver):
         sset,shots=ensure_set(loc['id'],'APP_IPAD_PRO_3GEN_129')
         if sset is None: ok=False; continue
         for f in files[cur:10]:
-            im=Image.open(f).convert('RGB')
-            canvas=Image.new('RGB',(2048,2732),(13,27,42))
-            scale=min(1500/im.width,2400/im.height)
-            im2=im.resize((int(im.width*scale),int(im.height*scale)))
-            canvas.paste(im2,((2048-im2.width)//2,(2732-im2.height)//2))
-            buf=io.BytesIO(); canvas.save(buf,format='PNG')
-            print(' IPAD_UPLOAD',locale,f,buf.tell())
-            ok=upload_shot(sset['id'],'ipad-'+os.path.basename(f),buf.getvalue()) and ok
+            data=open(f,'rb').read()
+            print(' IPAD_UPLOAD',locale,f,len(data))
+            ok=upload_shot(sset['id'],'ipad-'+os.path.basename(f),data) and ok
     inspect(app,ver)
     return 0 if ok else 1
 def apply_footer(app,ver):
@@ -135,9 +128,9 @@ def apply_footer(app,ver):
     return 0 if ok else 1
 def apply_metadata(app,ver):
     ok=True
-    # Copyright + manual release on the version itself.
-    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'copyright':'2026 RoidNet','releaseType':'MANUAL','versionString':'1.1.0'}}})
-    print('VERSION_COPYRIGHT_MANUAL',st); ok=ok and st<300
+    # Copyright + automatic release (Muhammad 2026-12-21) on the version itself.
+    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'copyright':'2026 RoidNet','releaseType':'AFTER_APPROVAL','versionString':'1.1.0'}}})
+    print('VERSION_COPYRIGHT_AUTO',st); ok=ok and st<300
     st,d=call('PATCH',f"/v1/apps/{app['id']}",{'data':{'type':'apps','id':app['id'],'attributes':{'contentRightsDeclaration':'DOES_NOT_USE_THIRD_PARTY_CONTENT'}}})
     print('CONTENT_RIGHTS',st); ok=ok and st<300
     for inf in getall(f"/v1/apps/{app['id']}/appInfos"):
