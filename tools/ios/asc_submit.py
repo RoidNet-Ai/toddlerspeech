@@ -116,11 +116,11 @@ if MODE != 'submit':
     sys.exit(1 if shot_problems else 0)
 if shot_problems:
     print('BLOCKER screenshots incomplete, not submitting'); sys.exit(1)
-# Manual release: Muhammad releases after approval himself.
+# Automatic release after approval (Muhammad, 2026-12-21): never manual-release.
 st, d = call('PATCH', f"/v1/appStoreVersions/{ver['id']}", {'data': {
     'type': 'appStoreVersions', 'id': ver['id'],
-    'attributes': {'releaseType': 'MANUAL'}}})
-print('RELEASE_TYPE MANUAL', st)
+    'attributes': {'releaseType': 'AFTER_APPROVAL'}}})
+print('RELEASE_TYPE AFTER_APPROVAL', st)
 # Original content: no third-party content (Apple required attribute).
 st, d = call('PATCH', f'/v1/apps/{app}', {'data': {
     'type': 'apps', 'id': app,
