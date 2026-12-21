@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:toddlerspeech/l10n/app_localizations.dart';
 import 'package:toddlerspeech/art.dart';
 import 'package:toddlerspeech/ads/ad_config.dart';
+import 'package:toddlerspeech/iap_config.dart';
 import 'package:toddlerspeech/main.dart';
 import 'package:toddlerspeech/pro.dart';
 import 'package:toddlerspeech/speech.dart';
@@ -50,14 +51,17 @@ void main() {
   // capture's language: an Arabic parent should not see English words on the
   // progress screen. The app itself starts with no words at all.
   const seedWords = {
-    'en': ['mama', 'ball', 'more', 'dog', 'up', 'water'],
-    'ar': ['ماما', 'بابا', 'ماء', 'حليب', 'لا', 'خلاص'],
+    'en': ['mama', 'ball', 'more', 'dog', 'up', 'water', 'book', 'duck', 'bubble'],
+    'ar': ['ماما', 'بابا', 'ماء', 'حليب', 'لا', 'خلاص', 'كتاب', 'بطة', 'كرة'],
   };
 
-  SpeechState seedFor(String locale) {
+  SpeechState seedFor(String locale, Content content) {
     final today = dayNumber(appClock());
-    return SpeechState(
-      childName: 'Adam',
+    // A name in the frame's own script: an Arabic page must not carry a Latin
+    // name, and a Latin page must not carry an Arabic one.
+    final child = locale == 'ar' ? 'آدم' : 'Adam';
+    final base = SpeechState(
+      childName: child,
       birth: appClock().subtract(const Duration(days: 430)),
       bilingual: true,
       onboarded: true,
@@ -70,14 +74,16 @@ void main() {
       words: [
         for (var i = 0; i < 9; i++)
           LoggedWord(
-            word: seedWords[locale]![i % 6],
+            word: seedWords[locale]![i],
             day: today - [0, 0, 1, 2, 3, 8, 9, 10, 11][i],
           ),
       ],
+      wordsHintSeen: true,
       streak: 6,
       lastDay: today,
       activitiesDone: 12,
     );
+    return base;
   }
 
   for (final locale in ['en', 'ar']) {
@@ -91,10 +97,18 @@ void main() {
       for (final (name, screen) in _shots(content)) {
         await tester.pumpWidget(
           ProviderScope(
+            // A fresh scope per shot: a provider's state survives an override
+            // that only changes its build, so the words shot would keep the
+            // free-tier answer the shot before it computed.
+            key: ValueKey('scope_${name}_$locale'),
             overrides: [
-              speechProvider.overrideWith(() => _Seeded(seedFor(locale))),
+              speechProvider.overrideWith(() => _Seeded(seedFor(locale, content))),
               languageProvider.overrideWith(() => _FixedLanguage(locale)),
               contentProvider.overrideWith((ref) async => content),
+              // The word list is the one screen whose header counts a free
+              // allowance, and a store frame may not carry the word "free".
+              // Pro for that shot only: the library keeps its locked rows.
+              proActiveProvider.overrideWith(() => _FixedPro(name == 'words')),
             ],
             // A fresh key per shot, so each screen builds its own State
             // instead of the previous shot's Shell being reused.
@@ -155,10 +169,18 @@ void main() {
       for (final (name, screen) in _shots(content)) {
         await tester.pumpWidget(
           ProviderScope(
+            // A fresh scope per shot: a provider's state survives an override
+            // that only changes its build, so the words shot would keep the
+            // free-tier answer the shot before it computed.
+            key: ValueKey('scope_${name}_$locale'),
             overrides: [
-              speechProvider.overrideWith(() => _Seeded(seedFor(locale))),
+              speechProvider.overrideWith(() => _Seeded(seedFor(locale, content))),
               languageProvider.overrideWith(() => _FixedLanguage(locale)),
               contentProvider.overrideWith((ref) async => content),
+              // The word list is the one screen whose header counts a free
+              // allowance, and a store frame may not carry the word "free".
+              // Pro for that shot only: the library keeps its locked rows.
+              proActiveProvider.overrideWith(() => _FixedPro(name == 'words')),
             ],
             child: _Frame(
               key: ValueKey('tablet_${name}_$locale'),
@@ -207,7 +229,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            speechProvider.overrideWith(() => _Seeded(seedFor(locale))),
+            speechProvider.overrideWith(() => _Seeded(seedFor(locale, content))),
             languageProvider.overrideWith(() => _FixedLanguage(locale)),
             contentProvider.overrideWith((ref) async => content),
           ],
@@ -241,6 +263,13 @@ class _Seeded extends SpeechNotifier {
   final SpeechState seed;
   @override
   SpeechState build() => seed;
+}
+
+class _FixedPro extends ProActiveNotifier {
+  _FixedPro(this.active);
+  final bool active;
+  @override
+  bool build() => active;
 }
 
 class _FixedLanguage extends AppLanguage {
