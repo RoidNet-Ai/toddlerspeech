@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:toddlerspeech/l10n/app_localizations.dart';
 import 'package:toddlerspeech/art.dart';
 import 'package:toddlerspeech/ads/ad_config.dart';
+import 'package:toddlerspeech/iap_config.dart';
 import 'package:toddlerspeech/main.dart';
 import 'package:toddlerspeech/pro.dart';
 import 'package:toddlerspeech/speech.dart';
@@ -54,10 +55,13 @@ void main() {
     'ar': ['ماما', 'بابا', 'ماء', 'حليب', 'لا', 'خلاص', 'كتاب', 'بطة', 'كرة'],
   };
 
-  SpeechState seedFor(String locale) {
+  SpeechState seedFor(String locale, Content content) {
     final today = dayNumber(appClock());
-    return SpeechState(
-      childName: 'Adam',
+    // A name in the frame's own script: an Arabic page must not carry a Latin
+    // name, and a Latin page must not carry an Arabic one.
+    final child = locale == 'ar' ? 'آدم' : 'Adam';
+    final base = SpeechState(
+      childName: child,
       birth: appClock().subtract(const Duration(days: 430)),
       bilingual: true,
       onboarded: true,
@@ -79,6 +83,46 @@ void main() {
       lastDay: today,
       activitiesDone: 12,
     );
+    // One activity of today's own plan already done, so the Today frame does
+    // not read "0 of 3 done" over three untouched activities: a parent with
+    // nine words logged and nothing done today is a state the product does not
+    // have. The plan rests what is done, so the candidate is checked against
+    // the plan it produces rather than assumed to stay in it.
+    final band = base.band(appClock());
+    final open = openActivityIds(content, pro: false, rewardedExtra: 0);
+    final pool = [
+      for (final a in content.inBand(band))
+        if (open.contains(a.id)) a,
+    ];
+    SpeechState withDone(String id) => SpeechState(
+      childName: base.childName,
+      birth: base.birth,
+      bilingual: base.bilingual,
+      onboarded: base.onboarded,
+      done: {...base.done, id},
+      doneOn: {...base.doneOn, id: today},
+      checked: base.checked,
+      words: base.words,
+      streak: base.streak,
+      lastDay: base.lastDay,
+      activitiesDone: base.activitiesDone,
+      wordsHintSeen: base.wordsHintSeen,
+    );
+    List<Activity> planOf(SpeechState s) => smartTodayPlan(
+      pool,
+      day: today,
+      doneIds: s.done,
+      milestonesCheckedShare:
+          content.milestones.isEmpty ? 0 : s.checked.length / content.milestones.length,
+      wordsLogged: s.words.length,
+      bilingual: s.bilingual,
+      size: IAPConfig.dailyPlanSize,
+    );
+    for (final a in pool) {
+      final candidate = withDone(a.id);
+      if (planOf(candidate).any((p) => p.id == a.id)) return candidate;
+    }
+    return base;
   }
 
   for (final locale in ['en', 'ar']) {
@@ -93,7 +137,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
-              speechProvider.overrideWith(() => _Seeded(seedFor(locale))),
+              speechProvider.overrideWith(() => _Seeded(seedFor(locale, content))),
               languageProvider.overrideWith(() => _FixedLanguage(locale)),
               contentProvider.overrideWith((ref) async => content),
               // The word list is the one screen whose header counts a free
@@ -162,7 +206,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
-              speechProvider.overrideWith(() => _Seeded(seedFor(locale))),
+              speechProvider.overrideWith(() => _Seeded(seedFor(locale, content))),
               languageProvider.overrideWith(() => _FixedLanguage(locale)),
               contentProvider.overrideWith((ref) async => content),
               // The word list is the one screen whose header counts a free
@@ -218,7 +262,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            speechProvider.overrideWith(() => _Seeded(seedFor(locale))),
+            speechProvider.overrideWith(() => _Seeded(seedFor(locale, content))),
             languageProvider.overrideWith(() => _FixedLanguage(locale)),
             contentProvider.overrideWith((ref) async => content),
           ],
