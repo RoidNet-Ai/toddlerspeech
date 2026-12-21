@@ -50,8 +50,8 @@ void main() {
   // capture's language: an Arabic parent should not see English words on the
   // progress screen. The app itself starts with no words at all.
   const seedWords = {
-    'en': ['mama', 'ball', 'more', 'dog', 'up', 'water'],
-    'ar': ['ماما', 'بابا', 'ماء', 'حليب', 'لا', 'خلاص'],
+    'en': ['mama', 'ball', 'more', 'dog', 'up', 'water', 'book', 'duck', 'bubble'],
+    'ar': ['ماما', 'بابا', 'ماء', 'حليب', 'لا', 'خلاص', 'كتاب', 'بطة', 'كرة'],
   };
 
   SpeechState seedFor(String locale) {
@@ -70,10 +70,11 @@ void main() {
       words: [
         for (var i = 0; i < 9; i++)
           LoggedWord(
-            word: seedWords[locale]![i % 6],
+            word: seedWords[locale]![i],
             day: today - [0, 0, 1, 2, 3, 8, 9, 10, 11][i],
           ),
       ],
+      wordsHintSeen: true,
       streak: 6,
       lastDay: today,
       activitiesDone: 12,
@@ -95,6 +96,11 @@ void main() {
               speechProvider.overrideWith(() => _Seeded(seedFor(locale))),
               languageProvider.overrideWith(() => _FixedLanguage(locale)),
               contentProvider.overrideWith((ref) async => content),
+              // The word list is the one screen whose header counts a free
+              // allowance, and a store frame may not carry the word "free".
+              // Pro for that shot only: the library keeps its locked rows.
+              if (name == 'words')
+                proActiveProvider.overrideWith(_FixedPro.new),
             ],
             // A fresh key per shot, so each screen builds its own State
             // instead of the previous shot's Shell being reused.
@@ -159,6 +165,11 @@ void main() {
               speechProvider.overrideWith(() => _Seeded(seedFor(locale))),
               languageProvider.overrideWith(() => _FixedLanguage(locale)),
               contentProvider.overrideWith((ref) async => content),
+              // The word list is the one screen whose header counts a free
+              // allowance, and a store frame may not carry the word "free".
+              // Pro for that shot only: the library keeps its locked rows.
+              if (name == 'words')
+                proActiveProvider.overrideWith(_FixedPro.new),
             ],
             child: _Frame(
               key: ValueKey('tablet_${name}_$locale'),
@@ -241,6 +252,11 @@ class _Seeded extends SpeechNotifier {
   final SpeechState seed;
   @override
   SpeechState build() => seed;
+}
+
+class _FixedPro extends ProActiveNotifier {
+  @override
+  bool build() => true;
 }
 
 class _FixedLanguage extends AppLanguage {
