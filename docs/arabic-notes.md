@@ -92,3 +92,24 @@ Not read by this pass: `assets/activities.json`, 4,015 Arabic strings. The
 section above records 3,265 pairs extracted and every failing string read; what
 this pass adds is that the three small files are now read whole, by a reader, in
 both languages.
+
+## activities.json, batch one (12 of 569 activities), 23 December 2026
+
+Read in both languages, whole activity by whole activity - title, why, all four
+steps and the tip: a001, a002, a003, a005, a006, a007, a011, a015, a018, a203,
+a204, a207, a212. That is 84 Arabic strings of the 4,015 in this file.
+
+ONE DEFECT, and it is the kind this app cannot afford: "tummy time" was rendered
+as «النوم على البطن» - sleeping on the stomach - in two places, a011's title
+(«سولفوا وقت النوم على البطن» for "Chat during tummy time") and a006's tip
+(«مرآة صغار آمنة على الأرض وقت النوم على البطن» for "A safe baby mirror on the
+floor during tummy time"). Sleeping prone is the practice parents are told to
+avoid; tummy time is supervised, awake floor play. The Arabic told a parent to
+chat during the one position the advice is against. Both now read «وقت التمرين
+على البطن», and the phrase was grepped across the file before moving on: 0 left.
+
+Everything else in the twelve tracks its English, including the pauses the
+activities are built on (the gap in the song, the wait after a sound, the missing
+last word) - the part a translator drops most easily.
+
+Remaining in this file: 557 activities, 3,931 Arabic strings.
