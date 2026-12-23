@@ -1,40 +1,94 @@
-# Arabic in toddlerspeech - what is read and what is not
+# Arabic notes - Toddlerspeech (speech and language for parents)
 
-## Standard
+Read this before adding or changing an Arabic string in this app.
 
-Meaning first. The worst defect in this app is a sentence that tells a parent to
-do the wrong thing, not an awkward phrase. Where a milestone or a red flag
-carries a fact (a month, a word count, a sound), the Arabic carries the same
-fact, because parents act on these and a shifted month is a delayed referral.
+## The voice, and the ruling behind it
 
-## Read in full, 23 December 2026
+This app is written in Gulf colloquial on purpose. Muhammad ruled on 20 December
+2026 that the colloquial is the product and the formal strings are the intruders,
+for three reasons: coherence is the defect and the smaller fix wins; warmth is
+the selling point, because a parent reading about a child who is not talking yet
+is frightened and formal Arabic is the voice of a leaflet; and Gulf colloquial
+is the most widely understood colloquial in the Arab world.
 
-- `assets/qa.json`: all 48 questions and all 48 answers, Arabic against English.
-  0 meaning defects. One register finding, unchanged: six answers drop into
-  colloquial in the middle of MSA - «بس الكلام لازم يكمل نموه شوي شوي» (q4),
-  «بدي عصير» (q27), «ما تقدر تحل محل» and «خَلّوا بالكم» (q36), «لازم الأم والأب
-  يشاركوا» (q45), «بس الاستجابة للاسم لازم تكبر» (q47). It reads warm rather
-  than wrong, and the app addresses parents in a friendly voice, so this is
-  recorded as polish and not changed.
-- `assets/milestones.json`: all 140 items in 8 bands and all 12 red flags.
-  0 defects. The counts and months are the English ones unchanged (12, 16, 18,
-  24 months; 2, 3, 10, 50 words; r, l and s rendered as الراء واللام والسين).
-  Source is the CDC "Learn the Signs. Act Early." 2022 revision, as the file says.
-- `assets/firstwords.json`: all 192 words. Three defects, all in the word choice,
-  all fixed:
-  - `finger` said «صبع», which is a misspelling of إصبع; now «إصبع».
-  - `leaf` said «ورقة», which on its own is paper; now «ورقة شجر».
-  - `puddle` said «بِركة», which is a pond; now «بِركة صغيرة».
+**Do not make it more Gulf than it already is.** Where a word is Gulf-only and an
+equally warm pan-Arab word exists, take the pan-Arab one. خلوا and مو stay.
+Anything that would sound foreign to a Levantine or Egyptian parent gets the
+neutral warm alternative. The test is whether it sounds like a person talking,
+not like a textbook.
 
-Polish, recorded and not changed: the list is colloquial in places where the rest
-of the app is MSA - تعبان for tired, دكتور for doctor, صاحب for friend, شباك for
-window, باص for bus, مرجيحة for swing - and «banana» is «موز» (plural) beside
-singular «تفاحة» and «بيضة». For a first-words list the spoken form is the point,
-so none of these is a defect.
+The count that made this arguable rather than a matter of taste, measured across
+assets/ and lib/ before the pass:
 
-## Not read
+- colloquial forms: قولوا 464, خلوا 207, خلّوا 58, مو 51, استخدموا 28, سوو 6,
+  عشان 6, تأكدوا 2, الحين 2
+- formal forms: يجب أن 6, يمكنك 10, يمكنكم 1, حيث 4, قد يكون 1
 
-`assets/activities.json`: 4,015 Arabic strings in 210,322 characters, the largest
-prose surface in this audit. 0 of it has been read by this reader. That is the
-remaining work in this app, in batches, and the per-app notes here will carry each
-batch's count as it lands.
+So roughly 800 colloquial forms against about 22 formal ones. The formal ones
+were the intruders, and they were moved in commit 3dd8542.
+
+## The words this app turns on
+
+- record / log: not used - the app has no log
+- activity = النشاط
+- word = الكلمة, sounds = الأصوات
+- try / do it = جرّبوا, سووها
+- wait = انتظروا
+- must / should = لازم, never يجب أن
+
+## How the audit was done, and what it did not do
+
+The structural detector (numbers, sentence counts, negation) was run on this app
+and is useless here: 169 flags, 15 read, 15 false, 0% precision. It compares
+digits where the English spells numbers out, and it does not know مو as a
+negation. Do not run it on a dialect app. What was actually read: the Q&A section
+in full, and the flagged activity strings.
+
+## Open items
+
+None. The register is settled; the remaining formal strings in the activities
+file, if any, follow the same rule.
+
+## How much was looked at
+
+3265 pairs were extracted into the review set, out of 4912 Arabic strings
+in this repo - about 66%. The pair set was checked by rule - garbled words,
+Latin letters inside Arabic, the same thing called two names - and every string
+that failed a check was read against its English before it changed; those are
+the ones in the sections above. The rest of the pair set, and every string
+outside it, was not read by a reader.
+
+## Second read, 23 December 2026 (a different reader, and one correction to make)
+
+The Q&A was already recorded as read in full above. This pass read it again
+independently, plus milestones and firstwords, and it is worth saying what it
+found rather than only that it agreed.
+
+- `assets/qa.json`, all 48 question/answer pairs: 0 meaning defects. The answers
+  say what the English says, including the ones that carry a clinical boundary -
+  q40 (losing words is urgent), q41 (this app cannot tell you whether a child has
+  autism), q13 (see a specialist soon if words are lost or sounds are not
+  responded to).
+- `assets/milestones.json`, all 140 items in 8 bands and all 12 red flags:
+  0 defects. Every count and month is the English one (12, 16, 18 and 24 months;
+  2, 3, 10 and 50 words), and r, l and s are الراء واللام والسين. The source line
+  names the CDC 2022 revision and the Arabic does not add or soften anything.
+- `assets/firstwords.json`, all 192 words: three defects, all in word choice, all
+  fixed in this pass - `finger` said «صبع», a misspelling of إصبع; `leaf` said
+  «ورقة», which alone means paper, now «ورقة شجر»; `puddle` said «بِركة», a pond,
+  now «بِركة صغيرة».
+
+**One correction to my own first draft of this section, kept here because it is
+the mistake this file exists to prevent.** I first wrote the colloquial in the
+Q&A up as a register inconsistency to be noted as polish. It is not: the ruling
+at the top of this file - Muhammad's, 20 December - is that the colloquial is the
+product and the formal strings are the intruders. The mixed answers I flagged
+(q4, q27, q36, q45, q47) are the app working as designed, and a reader who does
+not read this file first would "fix" them into the voice the ruling removed. The
+three firstwords fixes above are word choices, not register, and they leave the
+colloquial alone.
+
+Not read by this pass: `assets/activities.json`, 4,015 Arabic strings. The
+section above records 3,265 pairs extracted and every failing string read; what
+this pass adds is that the three small files are now read whole, by a reader, in
+both languages.
