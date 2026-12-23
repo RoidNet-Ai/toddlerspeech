@@ -7,3 +7,5 @@ build/
 store/__pycache__/
 __pycache__/
 *.pyc
+
+test/failures/
