@@ -144,3 +144,37 @@ off. Now «قبعة نلبس، قبعة نشيل» and «لبس وشيل» in th
 Everything else in the twelve tracks: the bib before the feed, the sleep words
 kept identical for naps and night, the everyday name rather than the formal one,
 the reach caught in the moment.
+
+## activities.json, title sweep of all 569 + batch four, 24 December 2026
+
+Read every activity's title in both languages (569/569), because the practice is
+named in the title and a wrongly named practice is the defect class here - the
+tummy-time one was a title. Then read whole the four that the titles put in doubt.
+
+ONE MEANING DEFECT, a562. "Growl like a friendly bear" was «زنّوا مثل دبّ ودود».
+زنّ is to buzz, the sound of a bee; a bear does not buzz, and a parent reading the
+title and step one would hum, not growl, even though the step prints «غررر» as the
+sound to make. Now «هرّوا» and «الهرير» in the title, the why, steps one, three and
+four. S3 and S4 also came over from MSA into the app's own register while I was
+there; the ruling of 20 December is that the colloquial is the product and formal
+strings are the intruders, so that part is polish, not the defect.
+
+Two adaptations, recorded as decisions rather than defects, because Arabic cannot
+teach the English pair:
+- a395 "The p and the b" teaches «الباء والميم». Arabic has no /p/, so the pair
+  becomes b and m, which are made with the same lips and are mixed up the same
+  way. Step four and the why follow the new pair throughout. But its step three
+  is a different fallback from the English step three (English: hold a tissue so
+  the puff moves it; Arabic: touch your lips and watch them move). The tissue
+  survives in the tip, so the parent still gets it; polish, not a defect.
+- a342 "B is for bug and bee" uses «بطة وبقرة» for the same reason, and step two
+  keeps the bee («ولا يطنّ مثل النحلة؟»), so nothing is lost.
+
+a323 "Kite up high" says «الطيارة الورق», which in this dialect is also a paper
+plane. Every step and the tip (a scarf on a string) make it a kite, so it reads
+correctly in context; left as is, noted.
+
+Also noted for later passes, not defects: the file mixes Gulf colloquial and MSA
+from activity to activity, sometimes inside one activity. Under the 20 December
+ruling the MSA is the intruder, so this is polish and it is worth one sweep of its
+own at the end rather than fixing it activity by activity as I read.
