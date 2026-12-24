@@ -525,3 +525,22 @@ Meaning check: four steps each side in all ten; every quote intact («غررر..
 «مفاتيح! رنين رنين»، «إيد الملصق هي اليسرى...»، «فوق فوق. شايفين وجهك الحلو!»،
 «آآآآه. آه!»، «هز هز... وقف!»، «بعد؟»، «بعد! أيوه!»); the counts hold (3 things in
 a032 and a248, two shakes in a536).
+
+## Register sweep, batch 8 (fifteen activities)
+
+a028, a029, a033, a034, a039, a235, a249, a250, a252, a255, a264, a460, a491,
+a560, a563. 93 strings changed, no meaning defect. Read in three groups of five
+and pushed as one batch.
+
+New patterns:
+- «ما الذي / أين ذهبت / أين» in titles → «شو / وين راحت / وين»
+- «عندما ينجح الأمر» → «إذا صار يمشي» throughout; «ثم» → «وعقب»; «معاً» → «مع بعض»
+- «دعوهم / دعوا» → «خلّوهم / خلّوا»; «أعطوهم / قدّموها» → «عطوهم»
+- «يعلّم أن» → «يعلّم إن»; «التي/الذي» → «اللي»; «ما زالت» → «بعدها»
+- a250's title «الماء يفتح، الماء يُغلق» was not just formal but wrong for a tap:
+  now «الماء ينزل، الماء يوقف», matching the steps.
+
+Meaning check: four steps each side in all fifteen; every quote intact (banana,
+clap, bear, water on/off, stir/stop, peekaboo, ring ring, cup/table, inside,
+1-2-3, teddy, milk, ba-ba, Mmm... Maya, clap clap); the counts hold (1-2-3 in
+a249, three stirs in a255, 3 repeats in a560, two claps in a028).
