@@ -506,3 +506,22 @@ Meaning check: four steps each side in all six; quotes intact («السحّاب 
 «دافئة»، «باردة! بررر»، «انفخوا...»، «بوم!»، «بيب بيب!»، «قف... امش!»،
 «قفز! نقيق»، «مرحبا يا ضفدع!»، «بررر، بررر!»); numbers: a561's "ten seconds"
 stays 10, a035's "about ten bubbles" stays 10.
+
+## Register sweep, batch 7 (a011, a024, a032, a227, a242, a248, a374, a536, a562, a566)
+
+46 strings changed, no meaning defect. Ten activities, because batch 6 was clean.
+
+- «أين هي؟» / «أين التك تك؟» → «وين هي؟» / «وين التك تك؟»; the question word is the
+  loudest register marker in this file and it was in four titles.
+- راقبوا + هل → شوفوا + plain alternatives, in all ten
+- عندما ينجح الأمر → إذا صار يمشي; ثم → وعقب; معاً → مع بعض; أيضاً → بعد
+- «اجعلوا / دعوه» → «خلّوه»; «ضعوا / أخرجوا» → «حطوا / طلّعوا»
+- passive and pseudo-verbs: تُحسّ، يعلم → تنحس، يعلّم; «المنخفض» → «الواطي»
+- «بكرة» → «باجر» (consistent with باجر in batch 6); «حتى يلتفت» → «عشان يلتفت»
+- a032's «كلمة «خلصنا» تستحق التعليم مبكراً» → «تستاهل تتعلمونها بدري»
+
+Meaning check: four steps each side in all ten; every quote intact («غررر...»،
+«وين هي؟»، «هنا!»، «ماء... صابون... منشفة»، «خلصنا!»، «تك تك، تك تك. اسمعوا»،
+«مفاتيح! رنين رنين»، «إيد الملصق هي اليسرى...»، «فوق فوق. شايفين وجهك الحلو!»،
+«آآآآه. آه!»، «هز هز... وقف!»، «بعد؟»، «بعد! أيوه!»); the counts hold (3 things in
+a032 and a248, two shakes in a536).
