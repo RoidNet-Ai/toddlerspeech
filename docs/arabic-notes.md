@@ -125,3 +125,22 @@ bounce that stops on the same word, the picture that comes back), and every
 safety line is in place where the English puts it - a safe spot on a blanket, the
 baby kept away from anything hot or sharp, the head and neck supported during
 bouncing, no gentle "no" winning more of the day than "yes".
+
+## activities.json, batch three (36 of 569), 24 December 2026
+
+Read whole: a215, a220, a225, a229, a567, a568, a569, a217, a223, a231, a400,
+a401. 84 more strings, 252 of 4,015.
+
+ONE MEANING DEFECT, a220 ("Hat on, hat off"). The English teaches the pair on and
+off - the title, the why ("the clearest way to teach on and off") and step one
+("Hat on! ... Hat off!"). The Arabic taught فوق وتحت instead: «قبعة فوق!» and
+«قبعة تحت!», and its why said «لتعليم فوق وتحت». Two problems with that, and the
+second is why it counts as a defect rather than a preference: it teaches the
+wrong pair of words, and up/down is already the subject of a568 ("Up we go, down
+we go"), so the app had two activities teaching one pair and none teaching on and
+off. Now «قبعة نلبس، قبعة نشيل» and «لبس وشيل» in the why. Step two stays «فوق
+وتحت» because that is what the English step two says.
+
+Everything else in the twelve tracks: the bib before the feed, the sleep words
+kept identical for naps and night, the everyday name rather than the formal one,
+the reach caught in the moment.
