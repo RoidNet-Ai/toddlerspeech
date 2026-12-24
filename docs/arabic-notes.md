@@ -274,3 +274,21 @@ Safety held where it matters: a320 and a448 keep the swing and the jumping gentl
 a428 moves the stirring to a cold bowl when the pot is hot and warns «سخن» before
 touching, a348 has the child hand over the money rather than the adult, a527 names
 the bed parts in the morning rather than at sleepy bedtime.
+
+## activities.json, batches seventeen and eighteen (456 of 569), 24 December 2026
+
+Read whole: indices 384-455, 72 activities, 504 strings, 3,192 of 4,015.
+0 meaning defects, 1 polish note.
+
+Polish note, a437 ("Count steps in both languages"): the English shows the second
+language's numbers in its example ("One, two... uno, dos!"). The Arabic example
+says «واحد، اثنين... وبعدين بالثانية!» - the meta instruction ended up inside the
+line the parent says aloud, and the second language's numbers are not shown. The
+step still tells the parent to count five in each language, so this is a broken
+example rather than a wrong instruction. Left for the polish pass.
+
+Register, for the sweep list: from a192 onward the voice turns formal and stays
+there for long stretches - «اجلسوا قريبين», «لاحظوا», «إذا نجحت», «اسألوا» - while
+the block before it is Gulf colloquial («شو عم يصنع», «هلق», «بده»). Two long
+stretches of the same file were written in different registers. This is the biggest
+single item on the sweep list and it is a decision, not a hundred edits.
