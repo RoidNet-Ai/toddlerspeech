@@ -390,3 +390,25 @@ its Arabic step, all four quoted lines match, no number or instruction lost.
 Meaning check after the batch: 3 activities, 13 strings, all four a253 quotes,
 the a008 "Agoo? Agoo!" and the a565 "Hello, hello." intact, no instruction or
 number lost. 0 meaning defects; register only.
+
+## Register sweep, batch 3 (a025, a036, a533)
+
+19 strings changed. New patterns from this batch:
+- يُري / تُري (the pseudo-verb that only exists in formal) → يورّيك / يورّي
+- التي / الذي → اللي; هي أفضل → هي أحسن
+- مدّوا أيديكم ... قريباً → مدّوا أيديكم ... قريب
+- ضعوا → حطوا; قدّموه → عطوه; أضيفوا → زيدوا
+- بدلاً من ذلك → بدال; أصدره في وقت سابق → طلعه قبل
+- توقّفوا (narration) → وقّفوا; توقّفوا لإجابة → وقّفوا عشان يجاوب
+
+Meaning check after the batch: 3 activities, 19 strings, all six quoted lines
+intact («أعطوني الكرة، من فضلكم»، «الآن ضعوها في الصندوق»، «ما، ما، ما»،
+«با، با، با»، «ألو! نعم... حسناً»، «دوركم»), four steps each side, no number or
+instruction lost. 0 meaning defects; register only.
+
+### Open question for the owner
+
+Three of the quoted lines are still formal: «من فضلكم», «حسناً», «الآن ضعوها في
+الصندوق». Rule 2 says quoted lines are never rewritten for register, so they were
+left. If the owner wants the words a parent says to a child to be colloquial too,
+that is a decision about rule 2, not a batch fix, and it changes six lines so far.
