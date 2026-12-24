@@ -330,3 +330,36 @@ the file is written in the register his 20 December decision calls the intruder.
 That is a decision for him, not a hundred edits from me: converting 304 activities
 to Gulf colloquial is a rewrite of most of the app's prose, and it is polish, not a
 defect. Left alone until he says which way the sweep goes.
+
+## Register sweep, 24 Dec, batch 1 (a021, a261, a530)
+
+The ruling stands: the Gulf colloquial is the product, the formal strings are the
+intruders. This is the first conversion batch, chosen as the three activities
+whose Arabic carried the most formal markers, and every one was re-read against
+its English after conversion.
+
+Method: a marker count over all 569 activities (Gulf markers such as شو، اللي،
+عقب، ما صار، ـوا imperatives; formal markers such as هل، عندما، أيضاً، إنّ،
+يُفعل passive, idafa-heavy clauses). The count is rough and should be quoted as
+rough: two different marker lists gave 362/145/62 and 127/304/138, which is
+enough to say a large minority of activities are formal-leaning and not enough
+to say how many.
+
+What changed, by pattern (kept for the next batches):
+- هل + verb question → شوفوا: ...؟ / طالعوا ...
+- عندما ينجح الأمر → إذا صار يمشي
+- ثم / فـ connectives → وعقب / لأن / مو
+- قدّموها، استعملوا → عطوها، استخدموا
+- passive تُنفخ جيداً أيضاً → تنفخ نفس الشي
+- لا ... لا ... → ما ... مو ...
+- أن الكلمات → إن الكلمات; وهذه → وهاي; أيضاً → هم بعد
+- لما يرونه → للشي اللي يشوفونه
+
+Not changed, deliberately: the plural imperative voice (شمّوا، قولوا، راقبوا)
+is the app's own address to parents and stays; the quoted lines the parent says
+to the child («شمّوا... ممم، حلوة»، «انفخوا!»، «كوب... ملعقة») are unchanged,
+because a parent repeats those verbatim.
+
+Meaning check after the batch: 3 activities, 20 strings, every English step has
+its Arabic step, all four quoted lines match, no number or instruction lost.
+0 meaning defects found in these three; this pass was register only.
