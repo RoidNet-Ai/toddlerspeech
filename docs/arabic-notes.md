@@ -204,3 +204,28 @@ them in one pass rather than sentence by sentence.
 
 Word choice, not a defect: banana is «موزة» in a439 and «موز» in a029 and a246.
 Both correct Arabic; worth making one in the register sweep.
+
+## activities.json, batches nine to twelve (240 of 569), 24 December 2026
+
+Read whole, both languages: indices 132-239, 108 activities, 756 strings, 1,680 of
+4,015.
+
+0 meaning defects. Two things worth recording:
+- The safety and pacing lines hold throughout: «يدكم والدرابزين، كل مرة. السلامة
+  أولاً والكلمات ثانياً» on the stairs, «استنوا فوق كل مرة، حتى الكلمة تحافظ على
+  معناها» on the slide, «نظارة شمسية أو إطاراً فاضياً، مو نظارتكم اللي تحتاجوها»,
+  «مي بس لنفخ الفقاعات», «أبداً مو عقاب وأبداً مو لوحده» on the quiet corner,
+  «أبداً لا تعرضوا ما رح ترفضوه» on choices.
+- The rhyme pair in a056 is adapted, not translated: English "Cat… hat" becomes
+  «باب… كتاب». That is the right call, because the lesson is the shared ending and
+  the English pair has no Arabic rhyme. Recorded as a decision.
+
+Method for the rest: whole activities in blocks of 24 to 36, titles already read for
+all 569, register left alone until the sweep. Parent ruled on 24 December that
+register is not to be converted activity by activity: 569 local judgements about
+voice would leave the file with neither his colloquial nor a consistent formal
+register. Noted inconsistencies go in the sweep list instead.
+
+Order after this app, per the same message: the health apps first - pregnancy,
+ibsdiary, migraine, anxiety, medication, menstrual, pelvic - before learnarabic and
+mealplangrocerylist. A wrong word there is a safety issue, not a quality one.
