@@ -412,3 +412,41 @@ Three of the quoted lines are still formal: «من فضلكم», «حسناً»,
 الصندوق». Rule 2 says quoted lines are never rewritten for register, so they were
 left. If the owner wants the words a parent says to a child to be colloquial too,
 that is a decision about rule 2, not a batch fix, and it changes six lines so far.
+
+### Rule 2, amended 24 Dec (owner's ruling)
+
+A quote has two jobs and they are separable:
+
+- **Social framing** - the parent's manner of speaking: «من فضلكم»، «حسناً»،
+  «الآن ضعوها في الصندوق». It belongs to the app's voice, so converting it
+  makes the app more itself.
+- **The thing being taught** - the word, the sound, the action the exercise is
+  built on: «شمّوا... ممم، حلوة»، «أغو؟ أغو!»، «كوب... ملعقة». Converting it
+  changes what the child is asked to do, so it never moves.
+
+**The test, for the next forty quotes** (use the test, not the category, because
+the category will not survive contact with them): ask what the child has to do
+after hearing the line. If converting the line leaves that unchanged, it is
+framing and may move. If it changes it, it is content and stops there.
+
+Applied to the three open quotes: «من فضلكم» → «لو سمحتوا» (the child still hands
+over the ball), «حسناً» → «زين», «الآن ضعوها في الصندوق» → «الحين حطوها في
+الصندوق». The activity's target - the polite request - is unchanged in all three.
+
+## Register sweep, batch 4 (a470, a489, a504)
+
+11 strings changed, plus the three framing quotes above. One **meaning defect**
+found, the first in this sweep:
+
+- **a504 S2**: English "Watch if they copy the sound, the sweeping, or both."
+  Arabic said «أو التنين» - "or the dragon". الاثنين (both) had lost its alef and
+  become a dragon. Now «أو الاثنين».
+- a504 S3 «وكم فتاتة» → «وكم فتات» (a crumb, not a crumb-unit).
+
+Register changes: يُلعب بها / فيُستعمل passive → يلعبون بها / فينستعمل; راقبوا in
+narration → شوفوا; عند عودتها → ولما ترجع; ثم → وعقب; دون استثناء → بلا استثناء;
+أيضاً → بعد; «اسما اليدين» → «اسمين اليدين».
+
+Meaning check after the batch: all quotes intact («كرة!»، «Ball!»، «ششش...»،
+«خلصنا! ما عاد في ششش.»، «يد. Hand.»، «يد. Hand. مسكناها!»), four steps each side,
+no instruction lost.
