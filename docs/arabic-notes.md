@@ -583,3 +583,16 @@ to watch something, which rule 1 keeps).
 
 Meaning check: four steps each side, quotes intact («يد. يدك.»، «بطة. كواك كواك،
 بطة.»، «بطة!»، «يد... كرة!»، «الكرة جاية... كرة!»، «كرة؟»).
+
+## Register sweep, batch 11 (a214, a222, a232, a486, a537, a538)
+
+17 strings changed, no meaning defect. Six activities, because batch 10 was clean.
+- راقبوا in narration → شوفوا, all six
+- «بدلاً منها/منه» → «بدالها/بداله»; «تعلم» → «تعلّم»; «أيضاً» → «بعد»;
+  «بدون أي» → «بلا أي»; «أنه مسموع» → «إنه مسموع»; «ثم» → «وعقب»
+- a537's «تسبيب صوت اكتشاف كبير» (a verbal noun for "causing") → «إنك تسوّي صوت
+  اكتشاف كبير», which is what a parent would say
+
+Class grep before closing: التنين 0. «بدلاً» still 18 in the file, all in
+activities not yet swept - a shape to look for as the sweep proceeds, not a
+defect count.
