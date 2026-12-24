@@ -239,3 +239,22 @@ One thing outside the Arabic, for whoever owns the English: a435's title is "Lid
 lid off", but its steps and tip are about banging a pot, loud and quiet, and a
 wooden spoon. The Arabic follows the steps, so the Arabic is right and the English
 title is the odd one. Not touched.
+
+## activities.json, batch fourteen (312 of 569), 24 December 2026
+
+Read whole: indices 276-311, 36 activities, 252 strings, 2,184 of 4,015.
+
+ONE MEANING DEFECT, a073 ("Clap the syllables"). The English claps twice for a
+two-part word and three times for a three-part word: "Ap-ple!" twice, then
+"ba-na-na" three times. The Arabic said «صفّقوا مرتين وقولوا: «تف-فا-حة!» بعدين
+صفّقوا لـ«مو-زة» مرتين» - which asks for two claps on a word it splits into three
+parts, and then two claps on a two-part word, so the count teaches nothing and
+contradicts the hyphenation printed next to it. Now «صفّقوا مرتين وقولوا:
+«بط-طة!» بعدين صفّقوا ثلاث مرات لـ«تف-فا-حة»» - two parts then three, which is what
+the activity is for. Grepped the file for the other clapping instructions (a028,
+a547, a475, a358) and their counts match their words.
+
+Also checked in this batch, since the same class of error lives there: a065 and
+a505 adapt the beginning-sound basket to Arabic letters (ط for طابة and طيارة)
+instead of translating the English b words, which is the only way the activity
+works in Arabic; a503, a504, a310, a323 fine.
