@@ -544,3 +544,31 @@ Meaning check: four steps each side in all fifteen; every quote intact (banana,
 clap, bear, water on/off, stir/stop, peekaboo, ring ring, cup/table, inside,
 1-2-3, teddy, milk, ba-ba, Mmm... Maya, clap clap); the counts hold (1-2-3 in
 a249, three stirs in a255, 3 repeats in a560, two claps in a028).
+
+## THE DRAGON, fleet-wide in this file: 16 places (24 Dec)
+
+a504's «التنين» was not a one-off. A grep for it after fixing that batch found
+fifteen more: a074, a078, a162, a202, a303 (twice), a304, a309, a395, a422,
+a435, a445, a503, a508 (twice), a545. Every one of them renders the English
+"both" - «لما يعرف التنين» for "when they know both", «إذا قال كمان أو حليب أو
+التنين» for "if they said more, or milk, or both".
+
+The English in this file never mentions a dragon: 0 activities. So all sixteen
+were الاثنين missing its alef, and the file has been telling parents about a
+dragon in sixteen places. All fixed; grep for التنين now returns 0.
+
+This is the case for grepping a class, not just fixing the instance: one typo,
+sixteen sentences, and only one of them was in the batch where it was found.
+
+## Register sweep, batch 9 (a009, a012, a040, a259, a410, a435, a440, a568)
+
+Eight activities, not fifteen: the batch found meaning defects, so it shrank.
+35 strings changed in the register pass, plus the 16 dragon fixes.
+- a435's title said «الغطا فوق، الغطا تحت» for "Lid on, lid off" - "the lid above,
+  the lid below". Off is not under. Now «الغطا ينحط، الغطا ينشال».
+- راقبوا + هل → شوفوا; عندما ينجح الأمر → إذا صار يمشي; ثم → وعقب; دائماً → دايماً;
+  «دون أي جهد إضافي» → «بلا أي جهد زيادة»; «هذه قدمك» → «هذي قدمك»;
+  «يقوم بالعمل» → «يسوّي الشغل»
+
+Meaning check: four steps each side in all eight, quotes intact, counts hold
+(3 things at bedtime, 3 kitchen objects, 3 hand-wash lessons, 4 body parts).
