@@ -258,3 +258,19 @@ Also checked in this batch, since the same class of error lives there: a065 and
 a505 adapt the beginning-sound basket to Arabic letters (ط for طابة and طيارة)
 instead of translating the English b words, which is the only way the activity
 works in Arabic; a503, a504, a310, a323 fine.
+
+## activities.json, batches fifteen and sixteen (384 of 569), 24 December 2026
+
+Read whole: indices 312-383, 72 activities, 504 strings, 2,688 of 4,015.
+0 meaning defects.
+
+Where the counting and ordering activities live (a092, a096, a102, a108, a118,
+a189, a195, a329, a336, a340, a344, a344, a500, a520, a523), the numbers and the
+orders match their words after the a073 fix. a344 stops at five, a307 at three,
+a102 at three pairs - the small-number discipline is consistent with the tips that
+argue for it.
+
+Safety held where it matters: a320 and a448 keep the swing and the jumping gentle,
+a428 moves the stirring to a cold bowl when the pot is hot and warns «سخن» before
+touching, a348 has the child hand over the money rather than the adult, a527 names
+the bed parts in the morning rather than at sleepy bedtime.
