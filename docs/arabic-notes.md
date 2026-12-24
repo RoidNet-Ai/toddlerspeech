@@ -292,3 +292,41 @@ there for long stretches - «اجلسوا قريبين», «لاحظوا», «إ
 the block before it is Gulf colloquial («شو عم يصنع», «هلق», «بده»). Two long
 stretches of the same file were written in different registers. This is the biggest
 single item on the sweep list and it is a decision, not a hundred edits.
+
+## activities.json closed: 569 of 569 read whole, 24 December 2026
+
+Batches nineteen and twenty: indices 456-568, 77 activities, 539 strings. The file
+is read end to end in both languages, all 4,015 strings.
+
+0 meaning defects in these last two batches. The bilingual block adapts direction
+rather than translating it - a165, a170, a425, a449 and a501 give the first version
+in Arabic and the second in English, which is the reverse of the English source and
+the right way round for this family. The wordplay blocks adapt their sound pairs
+(س/ش, ر/ل, ب) instead of carrying English ones, which is the only way they work.
+
+### activities.json, the app in one place
+
+569 activities, 4,015 Arabic strings, read whole.
+Meaning defects: 4, in 5 places.
+1. a011 title and a006 tip: tummy time as «النوم على البطن» (sleeping on the
+   stomach) for supervised awake floor play. Fixed to «وقت التمرين على البطن».
+2. a220 "Hat on, hat off": taught فوق وتحت, a568's pair, so the app had two up/down
+   activities and none for on/off. Now لبس وشيل.
+3. a562 "Growl like a friendly bear": «زنّوا», a bee's buzz. Now «هرّوا»/«الهرير».
+4. a073 "Clap the syllables": two claps asked for a three-part word and two for a
+   two-part word. Now two parts then three.
+Polish, not counted as defects: a031 and a037 dropped one rationale sentence each,
+a437 lost the second language's numbers from its example, a323 says «الطيارة الورق»
+where a kite and a paper plane share a name.
+
+### The register question, with a number
+
+The file is not one voice. Counting activities whose steps lean Gulf (شو، هلق، بدك،
+عم، منيح، هلأ) against those that lean formal (لاحظوا، اسألوا، انتبهوا، إذا نجح،
+أجلسوا): 127 lean Gulf, 304 lean formal, 138 mixed or neutral. Rough count, since
+several markers appear in both registers, but the direction is not in doubt: most of
+the file is written in the register his 20 December decision calls the intruder.
+
+That is a decision for him, not a hundred edits from me: converting 304 activities
+to Gulf colloquial is a rewrite of most of the app's prose, and it is polish, not a
+defect. Left alone until he says which way the sweep goes.
