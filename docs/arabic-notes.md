@@ -485,3 +485,24 @@ Meaning check: 4 steps each side in all three, quotes intact («1، 2، 3، 4!»
 «اسمعوا... الريح. ششش»، «حذاء!»، «القدم داخل...»، «خلص!»), and a475's counts still
 agree with the English words: four slow beats = 4, clap three times = 3, "eight
 loses them; four invites more" = 8 and 4.
+
+## Register sweep, batch 6 (a035, a254, a256, a260, a265, a561)
+
+18 strings changed, no meaning defect. Batch grew to six because batch 5 was
+clean, per the sizing rule.
+- راقبوا + هل question → شوفوا + plain alternatives, in all six
+- عندما ينجح الأمر → إذا صار يمشي; ثم → وعقب; معاً → مع بعض
+- إذا كانت / إذا كان → إذا صارت / إذا صار
+- passive and pseudo-verbs: تُتعلّم، تُتذكّر، يصدر صوتاً، المحسوسة → تنتعلم،
+  تنتذكر، يطلع صوت، اللي تحسونها
+- «لا يهرب» → «ما يهرب»; «غداً يمكن أن يكون» → «باجر ممكن يكون»
+- «ضفدعاً لعبة / اجعلوا ... يقفز» → «ضفدع لعبة / خلّوه يقفز»
+- «حافظوا على الإيقاع ثابتاً» → «خلّوا الإيقاع ثابت»
+
+Orthography note: باچر with a Persian che is common in Gulf texting but the file
+uses no other che, so it is written باجر here.
+
+Meaning check: four steps each side in all six; quotes intact («السحّاب يصعد...»،
+«دافئة»، «باردة! بررر»، «انفخوا...»، «بوم!»، «بيب بيب!»، «قف... امش!»،
+«قفز! نقيق»، «مرحبا يا ضفدع!»، «بررر، بررر!»); numbers: a561's "ten seconds"
+stays 10, a035's "about ten bubbles" stays 10.
