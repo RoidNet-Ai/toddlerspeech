@@ -572,3 +572,14 @@ Eight activities, not fifteen: the batch found meaning defects, so it shrank.
 
 Meaning check: four steps each side in all eight, quotes intact, counts hold
 (3 things at bedtime, 3 kitchen objects, 3 hand-wash lessons, 4 body parts).
+
+## Register sweep, batch 10 (a401, a403, a404)
+
+Three activities, because batch 9 found defects. 8 strings changed, no meaning
+defect. Class grep run before closing, as the new step requires: التنين 0,
+«راقبوا» in narration 286 remaining across the file (that is the size of the
+work left, not a defect count - many are inside steps that instruct the parent
+to watch something, which rule 1 keeps).
+
+Meaning check: four steps each side, quotes intact («يد. يدك.»، «بطة. كواك كواك،
+بطة.»، «بطة!»، «يد... كرة!»، «الكرة جاية... كرة!»، «كرة؟»).
