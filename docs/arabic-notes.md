@@ -178,3 +178,29 @@ Also noted for later passes, not defects: the file mixes Gulf colloquial and MSA
 from activity to activity, sometimes inside one activity. Under the 20 December
 ruling the MSA is the intruder, so this is polish and it is worth one sweep of its
 own at the end rather than fixing it activity by activity as I read.
+
+## activities.json, batches five to eight (132 of 569), 24 December 2026
+
+Read whole, both languages: indices 36-131, that is a402 a403 a404 a439 a454
+a455 a471 a472 a488 a539 a540 a008 a013 a017 a206 a214 a221 a227 a232 a456 a536
+a537 a538 a564 a565 a566 a006 a010 a014 a019 a208 a213 a218 a222 a228 a233 a234
+a210 a224 a413 a414 a415 a438 a452 a453 a469 a470 a486 a487 a023 a029 a034 a039
+a237 a243 a250 a255 a264 a460 a475 a534 a535 a021 a025 a030 a033 a038 a235 a239
+a244 a249 a251 a256 a261 a265 a022 a027 a031 a037 a236 a240 a246 a252 a257 a262
+a441 a459 a491 a026 a035 a241 a247 a254 a260 a266 a530. 672 strings, 924 of 4,015.
+
+0 meaning defects. What the block does well, worth recording so later passes do not
+"fix" it: the safety lines are all in place where the English has them (the egg is
+«دافئة لا ساخنة أبداً», the bin holds soft objects only, the splash lands near the
+hand and not on it, the drum becomes a cushion when it is too loud, the car game
+starts only «بعد ربط الحزام بأمان»), and the pauses survive as pauses.
+
+Two dropped rationale tails, polish not defects: a031 and a037 each carry an extra
+sentence in English that the Arabic does not ("They are also easy to repeat during
+play, bath time, and book time together." / "That small control makes meals calmer
+and happier for everyone at the table."). The activity still does what its English
+says; what is missing is one sentence of why. If I collect more of these I will do
+them in one pass rather than sentence by sentence.
+
+Word choice, not a defect: banana is «موزة» in a439 and «موز» in a029 and a246.
+Both correct Arabic; worth making one in the register sweep.
