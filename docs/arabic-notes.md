@@ -363,3 +363,30 @@ because a parent repeats those verbatim.
 Meaning check after the batch: 3 activities, 20 strings, every English step has
 its Arabic step, all four quoted lines match, no number or instruction lost.
 0 meaning defects found in these three; this pass was register only.
+
+## Rules for the register sweep (standing, not per-batch decisions)
+
+1. **The plural imperative is voice, not register.** شمّوا، قولوا، راقبوا is the
+   app addressing a parent. Converting it would change who the app is talking
+   to. It stays in every batch.
+2. **The quoted lines are the parent's words to the child.** «شمّوا... ممم،
+   حلوة»، «انفخوا!»، «أغو؟ أغو!»، «كوب... ملعقة» are repeated verbatim by a
+   parent during the activity, so they are part of the exercise, not the
+   narration. They are never rewritten for register, and every batch checks that
+   each English quote still has its Arabic quote.
+3. The register sweep changes narration only: how the app describes, explains
+   and instructs. If a change would make the text more consistent and the
+   activity harder to run, it is wrong.
+
+## Register sweep, batch 2 (a008, a253, a565)
+
+13 strings changed. What moved:
+- راقبوا in narration → شوفوا. Still a plural imperative, so the addressee is
+  unchanged; rule 1 is about who the app talks to, not about which verb.
+- ثم / عندما / إذا كانت → وعقب / إذا صار / إذا صارت
+- بدلاً منها → بدالها; حتى يريد → عشان يبي; بصمت → بسكوت
+- أن هذه → إن هذي; واحدة → وحدة; ما زالت ممتعة → بعدها ممتعة
+
+Meaning check after the batch: 3 activities, 13 strings, all four a253 quotes,
+the a008 "Agoo? Agoo!" and the a565 "Hello, hello." intact, no instruction or
+number lost. 0 meaning defects; register only.
