@@ -450,3 +450,38 @@ narration → شوفوا; عند عودتها → ولما ترجع; ثم → و
 Meaning check after the batch: all quotes intact («كرة!»، «Ball!»، «ششش...»،
 «خلصنا! ما عاد في ششش.»، «يد. Hand.»، «يد. Hand. مسكناها!»), four steps each side,
 no instruction lost.
+
+## The example that names this class: a504 said "or the dragon"
+
+Keep this in front of you when judging a batch. English: "Watch if they copy the
+sound, the sweeping, or both." Arabic: «أو التنين» - "or the dragon". الاثنين
+("both") lost its alef and became التنين ("the dragon").
+
+Nothing about that sentence is broken. The grammar is right, the sentence reads
+fluently, and it tells a parent to watch for something that does not exist. No
+check for missing content finds it, because nothing is missing; no grammar pass
+finds it, because nothing is ungrammatical. It is only visible when the Arabic is
+read against the English for what it says. That is the argument for this whole
+audit in one line, and it is why a register sweep is also a meaning pass.
+
+## Batch sizing for the rest of the sweep
+
+Adaptive: grow the batch while batches come back with no meaning defect
+(3 → 6 → 10 → 15) and drop straight back to 3 the moment one is found, because a
+defect means the pattern list is missing something and the next batch needs
+closer reading, not more throughput. Batch 4 found one, so batch 5 stayed at 3.
+
+## Register sweep, batch 5 (a239, a475, a535)
+
+12 strings changed, no meaning defect.
+- ثم انتظروا → وعقب انتظروا; عندما ينجح الأمر → إذا صار يمشي; وتوقّفوا → ووقّفوا
+- راقبوا (narration) → شوفوا; هل ... أو ...؟ → plain alternatives
+- أدخلوا القدم → دخّلوا القدم; «بالكلمات القليلة نفسها» → «بنفس الكلمات القليلة»
+- «صوت هادئ في الخارج ... لا العالية فقط» → «صوت هادي من برا ... مو بس العالية»
+- «إذا لم تأتِ ريح» → «إذا ما جاء ريح»; «غصناً منخفضاً» → «غصن واطي»
+- «إن استطعتم» → «إذا تقدرون»; «تعلّم أفضل» → «تعلّم أكثر»
+
+Meaning check: 4 steps each side in all three, quotes intact («1، 2، 3، 4!»،
+«اسمعوا... الريح. ششش»، «حذاء!»، «القدم داخل...»، «خلص!»), and a475's counts still
+agree with the English words: four slow beats = 4, clap three times = 3, "eight
+loses them; four invites more" = 8 and 4.
