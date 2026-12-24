@@ -113,3 +113,15 @@ activities are built on (the gap in the song, the wait after a sound, the missin
 last word) - the part a translator drops most easily.
 
 Remaining in this file: 557 activities, 3,931 Arabic strings.
+
+## activities.json, batch two (24 of 569), 24 December 2026
+
+Read whole in both languages: a216, a219, a226, a230, a004, a009, a012, a016,
+a020, a205, a209, a211. 84 more strings, 168 of 4,015 in total.
+
+0 meaning defects, 0 polish. What this batch shows is what the file is like when
+it is right: the built-in pauses survive (the puppet's two-word sentences, the
+bounce that stops on the same word, the picture that comes back), and every
+safety line is in place where the English puts it - a safe spot on a blanket, the
+baby kept away from anything hot or sharp, the head and neck supported during
+bouncing, no gentle "no" winning more of the day than "yes".
