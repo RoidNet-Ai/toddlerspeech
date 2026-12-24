@@ -229,3 +229,13 @@ register. Noted inconsistencies go in the sweep list instead.
 Order after this app, per the same message: the health apps first - pregnancy,
 ibsdiary, migraine, anxiety, medication, menstrual, pelvic - before learnarabic and
 mealplangrocerylist. A wrong word there is a safety issue, not a quality one.
+
+## activities.json, batch thirteen (276 of 569), 24 December 2026
+
+Read whole, both languages: indices 240-275, 36 activities, 252 strings, 1,932 of
+4,015. 0 meaning defects.
+
+One thing outside the Arabic, for whoever owns the English: a435's title is "Lid on,
+lid off", but its steps and tip are about banging a pot, loud and quiet, and a
+wooden spoon. The Arabic follows the steps, so the Arabic is right and the English
+title is the odd one. Not touched.
