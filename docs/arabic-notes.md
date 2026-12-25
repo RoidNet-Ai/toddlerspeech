@@ -631,3 +631,17 @@ Deliberate localisations kept: a026's English "Sss... ssspoon. Sssock." is «س�
 «ممم» مع ماما for the same reason.
 
 Class grep: التنين 0. Meaning check: four steps each side in all six, all quotes intact.
+
+## Register sweep, batch 14 (a241, a247, a531)
+
+19 strings changed, **1 meaning defect found and fixed**:
+- **a247's sheep said «ماء ماء»** for "baa baa". ماء is water: an Arabic reader - and a child
+  learning first words - hears "water water", not a bleat. The Arabic sheep says ماع, so the
+  line now reads «خروف. ماع ماع!». Same class as the dragon: a word that exists, in the wrong
+  place, invisible to any check that only looks for missing text.
+
+Register changes: راقبوا → شوفوا in all three; عندما ينجح الأمر → إذا صار يمشي; ثم → وعقب;
+«إلى الخارج» → «برا»; «أفضل» → «أحسن»; «طوال الأسبوع» → «طول الأسبوع».
+
+Class grep after: «ماء ماء» 0, التنين 0. Meaning check: four steps each side in all three,
+quotes intact («اسمعوا... عصفور. زقزقة»، «خروف. ماع ماع!»، «مرحباً!»، «مرحبا...»).
