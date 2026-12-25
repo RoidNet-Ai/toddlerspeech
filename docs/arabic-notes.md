@@ -789,3 +789,42 @@ for وعقب, صوب, الحين, انطروا, يبي, زين - not after the b
 - The rest is scaffolding: راقبوا → شوفوا (8 places), عندما ينجح الأمر → «لما تنجح», «ما هذا
   الصوت؟» → «شو هذا الصوت؟», «أين الجزر؟» → «وين الجزر؟», «أثناء حركته» → «وهو يتحرك»,
   «بدلاً عنه» → «بداله», «تُسمّى» → «تنسمّى».
+
+## Register sweep closed, 25 December - the last 46 activities in one pass
+
+The scaffolding was the whole remaining work, and it was mechanical enough to do as a pass
+rather than a batch: راقبوا → شوفوا (236), «راقبوا: هل» → «شوفوا:» with the هل dropped,
+عندما ينجح الأمر → لما تنجح (6), ثم → وبعدين (26), لكن → بس (2), أيضاً → كمان (3),
+أين → وين (3), التي/الذي → اللي (8, with the verbs beside them moved to colloquial:
+«تُسمع» → «تنسمّى»/«تنسمع», «هو الذي يعلّم» → «هو اللي يعلّم»), «إذا لم» → «إذا ما» (2),
+«أشروا» → «أشّروا» (7), «حيث يراها» → «بمكان يشوفها».
+
+The formal markers now read zero across assets/activities.json: راقبوا 0, عندما ينجح 0,
+هل as a question word 0, التي 0, الذي 0, ثم 0, لكن 0, أيضاً 0, يجب أن 0, يمكنك 0, حيث 0.
+The 68 remaining «هل» are inside أسهل and على مهل; they are not question words.
+
+Read back after the pass, six activities picked at random with both languages side by side,
+to check the mechanical swaps did not leave a sentence that reads like neither dialect.
+Nothing did. Step counts still match English on all 569.
+
+### What is left, named rather than hidden
+
+38 MSA-shaped passives remain (يُسمّى 13, تُغلق and its family 25). They are the last formal
+layer in the file. I left them: a passive is not the leaflet voice the ruling was about, most
+of them sit inside Levantine sentences that already read as speech, and rewriting 38 verbs
+would be churn with a real chance of moving a meaning for no gain in how the app sounds. If
+they are to go, they go as their own pass with the same class-grep discipline, not folded into
+this one.
+
+### The number this lane reports
+
+Three kinds of finding, kept apart:
+- meaning defects in app text: 21 places - dragon for الاثنين 16, water for baa 3,
+  lid-off rendered as lid-under 1, a dropped operative sentence 1
+- store-listing defects: 15 (9 on live pages, 6 in staged copy), of which 2 were on the
+  English side
+- the dialect correction: 73 Gulf-only words that the sweep itself had introduced, found by
+  re-reading its own diff, and 9 more in batches 15-16 before that
+
+They are not added together. A meaning defect is a defect, a listing defect is a defect on a
+different surface, and the dialect correction is the sweep grading its own work.
