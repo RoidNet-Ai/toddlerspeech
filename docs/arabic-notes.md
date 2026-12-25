@@ -645,3 +645,7 @@ Register changes: راقبوا → شوفوا in all three; عندما ينجح 
 
 Class grep after: «ماء ماء» 0, التنين 0. Meaning check: four steps each side in all three,
 quotes intact («اسمعوا... عصفور. زقزقة»، «خروف. ماع ماع!»، «مرحباً!»، «مرحبا...»).
+
+The class grep earned its keep again: after fixing a247, «ماء ماء» still returned 1, in a503
+("The sheep and the duck"), the same bleat in another activity. Fixed there too - «ماع ماع» -
+and the grep now returns 0. One instance would have shipped.
