@@ -754,3 +754,18 @@ formal scaffolding: راقبوا, هل in front of every observation question, �
 Checked against the dialect rule, not only the census: no وعقب, صوب, الحين, انطروا or يبي went
 in. Three strings I wrote and then corrected before committing because they used انظروا to mean
 "wait for" - انتظروا is the app's word for that.
+
+## Register sweep, batch 18 (a038, a206, a238, a251, a266)
+
+31 strings changed, no meaning defect, no dialect added.
+- راقبوا → شوفوا and the هل dropped, as in batch 17.
+- عندما ينجح الأمر → «لما تنجح».
+- «ضعوا قليلاً من الماء» → «حطوا شوي ماء»; «أنزلوهما» → «نزّلوهم»; «إسقاط الأشياء» →
+  «رمي الأشياء»; «في أوعية» → «في سلات», which is the word the activity itself uses.
+- a251's title was the formal imperative «ضعوها في السلة!» for "post it in the bin" - now
+  «حطوها في السلة!», the verb a parent actually says.
+- a206's «مشاهدة فمكم يتحرك» → «مشاهدة فمكم يتحرك» kept, but «توريهم كيف ... يصنعون» →
+  «يطلعون»; «وراقبوا العيون تتبع» → «وشوفوا العيون تتبع».
+- a038: «أين الكرة الكبيرة؟» → «وين الكرة الكبيرة؟», the app's own word for where.
+
+Dialect check after: وعقب 0, صوب 0, الحين 0, انطروا 0, يبي unchanged at 10 (all original).
