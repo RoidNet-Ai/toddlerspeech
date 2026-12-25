@@ -679,3 +679,28 @@ and one phrase activity (a545).
   queue unexamined. Adding a Levantine check to the census.
 
 Class grep after: التنين 0, «ماء ماء» 0.
+
+## Correction, 25 December - I over-applied the Gulf direction
+
+Batches 15 and 16 pushed several strings further toward Gulf than the ruling above allows.
+The ruling says do not make it more Gulf than it already is: a Gulf-only word takes the
+equally warm pan-Arab alternative. What I wrote instead:
+
+- «منو هذا؟» for "who is this" - منو is Gulf and Iraqi; a Levantine or Egyptian parent
+  reads مين. Changed to «مين هذا؟» in a263's title and two steps.
+- «مال صوبكم» in a258 - صوب is Gulf; back to «مال نحوكم», which is what the English
+  ("leaned toward you") says in neutral words.
+- «إذا يباها» and «إذا يبا يفتّش» in a457 and a490 - يبا is Gulf-only; changed to
+  «إذا طلبها» and «إذا حب يفتّش».
+- «وعقب» in a532 and a490 - Gulf sequential marker; changed to «وبعدين», which the app
+  already uses.
+- a245 «تنقولونهم» was not Arabic anyone speaks; changed to «تقولونهم».
+
+Checked and kept as they are: هلا (understood Gulf and Levant), يزبطون, تورّيك, ببلاش,
+الغطا, الحين, خلوا, مو, ما في, تاني, هلأ, منيح - all already in the file or neutral enough
+to stay under the rule. The count of Gulf-only markers the sweeps added is now zero: منو 0,
+صوب 0 in the strings I touched.
+
+The lesson to carry: the register census measures formal-versus-colloquial, and colloquial
+is not the same as Gulf. A string can pass the census and still be the wrong colloquial.
+Read every changed string against the rule before committing, not just against the census.
