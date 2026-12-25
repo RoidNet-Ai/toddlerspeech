@@ -769,3 +769,23 @@ in. Three strings I wrote and then corrected before committing because they used
 - a038: «أين الكرة الكبيرة؟» → «وين الكرة الكبيرة؟», the app's own word for where.
 
 Dialect check after: وعقب 0, صوب 0, الحين 0, انطروا 0, يبي unchanged at 10 (all original).
+
+## Why the dialect check runs before every commit
+
+Because it is the one class no census can catch. The formal-versus-colloquial count measures a
+direction the app already chose; it cannot see a second drift happening inside the colloquial,
+a few words at a time, in a direction nobody chose. Batches 1 to 16 added 73 Gulf-only words
+(وعقب 40, صوب 12, الحين 3, زين 3, انطروا 1, سوّوا 1, يبي 1) and every one of them passed the
+census as "already colloquial". The only way they were found was reading the sweep's own diff
+against the rule. So the check is: before each commit, diff the Arabic that changed and read it
+for وعقب, صوب, الحين, انطروا, يبي, زين - not after the batch, not at the end of the sweep.
+
+## Register sweep, batch 19 (a023, a441, a453, a459, a469, a481, a503, a509, a540, a564)
+
+44 strings changed, one meaning defect found and fixed.
+- a503 asked «مين بيقول ماء؟» for "Who says baa?" - water again, the same class as the two
+  fixed in batches 12 and 14. Now «مين بيقول ماع؟». The animal-sound class has now been grepped
+  for the third time; no sheep, duck or cow sound anywhere in the file names a liquid.
+- The rest is scaffolding: راقبوا → شوفوا (8 places), عندما ينجح الأمر → «لما تنجح», «ما هذا
+  الصوت؟» → «شو هذا الصوت؟», «أين الجزر؟» → «وين الجزر؟», «أثناء حركته» → «وهو يتحرك»,
+  «بدلاً عنه» → «بداله», «تُسمّى» → «تنسمّى».
