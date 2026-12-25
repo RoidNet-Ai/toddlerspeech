@@ -662,3 +662,20 @@ Class grep: التنين 0, «ماء ماء» 0. Animal-sound audit across the f
 pointed at): sheep ماع, duck كواك, cow مو مو, dog عو عو, cat مياو, bird زقزقة - all the Arabic
 conventions. The remaining «ماء» quotes are water in the bath and soap activities, which is
 what they should be.
+
+## Register sweep, batch 16 (a245, a416, a418, a457, a490, a545)
+
+42 strings changed, no meaning defect. Five bilingual activities (a245 a416 a418 a457 a490)
+and one phrase activity (a545).
+- The bilingual pair stays exactly as it is - «كوب... cup», «تفاحة... apple» - only the Arabic
+  around it moved to Gulf.
+- راقبوا → شوفوا; «هل ينظر» → «يطالع»; عندما ينجح الأمر → إذا صار يمشي; ودعوه → وخلوه
+- a416: «مرحباً» → «هلا» in the greeting itself, not only in the frame. The greeting is the
+  string the child hears, so it is the one that has to sound like home.
+- a490: سلة المهملات → سلة الزبالة (the title names the object the child will hear).
+- a545 arrived in Levantine, not MSA: «بيزبطوا», «بتحوّل», «رغم هيك», «بمكان شايفها». Moved to
+  Gulf (يزبطون, تحوّل, بالآخر, بمكان يشوفها). Worth noting because the register census only
+  counted MSA markers, so a Levantine string scored as already-colloquial and sat in the
+  queue unexamined. Adding a Levantine check to the census.
+
+Class grep after: التنين 0, «ماء ماء» 0.
