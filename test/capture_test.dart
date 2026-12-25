@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:toddlerspeech/l10n/app_localizations.dart';
 import 'package:toddlerspeech/art.dart';
 import 'package:toddlerspeech/ads/ad_config.dart';
-import 'package:toddlerspeech/iap_config.dart';
 import 'package:toddlerspeech/main.dart';
 import 'package:toddlerspeech/pro.dart';
 import 'package:toddlerspeech/speech.dart';
