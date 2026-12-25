@@ -596,3 +596,19 @@ Meaning check: four steps each side, quotes intact («يد. يدك.»، «بطة
 Class grep before closing: التنين 0. «بدلاً» still 18 in the file, all in
 activities not yet swept - a shape to look for as the sweep proceeds, not a
 defect count.
+
+## Register sweep, batch 12 (a030, a237, a534)
+
+16 strings changed, no meaning defect. Three activities: the last sweep batch found the
+dragon, so this stayed small.
+- «يعلّمان أن» → «يعلّمون إن»; «راقبوا + هل» → «شوفوا» + plain alternatives
+- «عندما ينجح الأمر» → «إذا صار يمشي»; «ثم» → «وعقب»; «معاً» → «مع بعض»
+- «اقترب الكلب؟» kept - it is already colloquial; «ما هذا؟» → «شو هذا؟»
+- a030's «كلمات المكان تُفهم مبكراً وتُستعمل» → «تنفهم بدري وتنستعمل»
+
+One addition found and left: a030's why has a second sentence the English does not, «وهي
+لعبة يحبّها الأطفال كثيراً». It is not a claim and it fits the register, so it stays - but it
+is an addition, and worth knowing the Arabic occasionally says one more sentence than the
+English rather than one fewer.
+
+Class grep: التنين 0. Meaning check: four steps each side, all quotes intact.
