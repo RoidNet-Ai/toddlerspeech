@@ -649,3 +649,16 @@ quotes intact («اسمعوا... عصفور. زقزقة»، «خروف. ماع �
 The class grep earned its keep again: after fixing a247, «ماء ماء» still returned 1, in a503
 ("The sheep and the duck"), the same bleat in another activity. Fixed there too - «ماع ماع» -
 and the grep now returns 0. One instance would have shipped.
+
+## Register sweep, batch 15 (a258, a263, a532)
+
+19 strings changed, no meaning defect.
+- راقبوا → شوفوا; عندما ينجح الأمر → إذا صار يمشي; ثم → وعقب; «تُري» → «تورّيك»
+- «شيئان» → «شيّين»; «كلمة واحدة» → «كلمة وحدة»; «دائماً» → «دايماً»; «لاحقاً» → «بعدين»
+- a263's question word: «من هذا؟» → «منو هذا؟» in the title and steps - Gulf uses منو for who,
+  and the title is where it matters most.
+
+Class grep: التنين 0, «ماء ماء» 0. Animal-sound audit across the file (a class the water find
+pointed at): sheep ماع, duck كواك, cow مو مو, dog عو عو, cat مياو, bird زقزقة - all the Arabic
+conventions. The remaining «ماء» quotes are water in the bath and soap activities, which is
+what they should be.
