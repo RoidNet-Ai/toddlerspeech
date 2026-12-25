@@ -704,3 +704,36 @@ to stay under the rule. The count of Gulf-only markers the sweeps added is now z
 The lesson to carry: the register census measures formal-versus-colloquial, and colloquial
 is not the same as Gulf. A string can pass the census and still be the wrong colloquial.
 Read every changed string against the rule before committing, not just against the census.
+
+## Re-read of batches 1 to 14 against the corrected reading, 25 December
+
+The same wrong reading that produced the batch 15-16 corrections had been running since batch 1,
+so the whole sweep was checked for words it added that are Gulf-only. Counts, base commit
+f3e4b09 against the file before this commit:
+
+| marker | before sweep | after | what it is |
+| وعقب | 0 | 40 | Gulf "and then" |
+| صوب | 0 | 12 | Gulf "toward" |
+| الحين | 2 | 5 | Gulf "now" |
+| زين | 11 | 14 | Gulf "good/ok" |
+| انطروا | 14 | 15 | Gulf "wait" - the app's own word list says انتظروا |
+| سوّوا | 0 | 1 | Gulf form beside the app's سووا |
+| يبي | 10 | 11 | Gulf "he wants" |
+
+Fixed in one commit: وعقب → وبعدين (40), صوب/صوبكم/صوبها → ناحية/ناحيتكم/ناحيتها (12),
+الحين → الآن (all 5, the two older ones too, so the app says one word for "now"),
+زين → صح or طيب depending on the sentence (3), انطروا → انتظروا (15, all of them, for the
+same one-word reason), سوّوا → سوا (1), يبي → يحب (1).
+
+Why الآن and not هلأ: there is no pan-Arab colloquial for "now" - هلأ is Levantine, الحين is
+Gulf, هسه is Iraqi - and الآن is what every parent reads without noticing. This is the one
+place where the neutral word is the slightly formal one, and the note is here so it does not
+get "fixed" back to a dialect later.
+
+Kept, and why: شوفوا (17 → 102) is colloquial in every dialect and replaced the formal راقبوا;
+عطو, خلوا, مو, ما في, هلا, ببلاش, يزبطون, تورّيك are either already the app's words or
+understood from the Levant to the Gulf.
+
+Meaning check on the replacements: عقب/وبعدين, صوب/ناحية, انطروا/انتظروا, يبي/يحب are the same
+word in a different dialect, so no meaning moved. Step counts still match English on all 569
+activities, guard clean.
