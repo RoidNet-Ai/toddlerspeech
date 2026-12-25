@@ -612,3 +612,22 @@ is an addition, and worth knowing the Arabic occasionally says one more sentence
 English rather than one fewer.
 
 Class grep: التنين 0. Meaning check: four steps each side, all quotes intact.
+
+## Register sweep, batch 13 (a022, a026, a027, a031, a236, a244)
+
+34 strings changed, **1 meaning defect found and fixed**:
+- **a031's why had dropped the English's second sentence**: "They are also easy to repeat
+  during play, bath time, and book time together." The Arabic stopped at "often first word
+  tries". That second sentence is the actionable half of the tip - where to use the sounds -
+  so it is a dropped fact, not framing. Restored as «وسهل تكررونها وقت اللعب والحمام والكتاب
+  مع بعض».
+
+Register changes: «راقبوا» → «شوفوا» in all six; «عندما ينجح الأمر» → «إذا صار يمشي»;
+«ثم» → «وعقب»; «بدلاً منه» → «بدال»; «أفضل» → «أحسن»; «طوال الأسبوع» → «طول الأسبوع»;
+a022's «كلمة مع توقّف ودود» → «وقفة ودودة».
+
+Deliberate localisations kept: a026's English "Sss... ssspoon. Sssock." is «سسسمكة. سسساعة»
+(fish, clock) because the game needs Arabic words starting with س, and its "mmm for milk" is
+«ممم» مع ماما for the same reason.
+
+Class grep: التنين 0. Meaning check: four steps each side in all six, all quotes intact.
