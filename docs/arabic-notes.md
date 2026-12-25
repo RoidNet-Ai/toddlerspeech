@@ -737,3 +737,20 @@ understood from the Levant to the Gulf.
 Meaning check on the replacements: عقب/وبعدين, صوب/ناحية, انطروا/انتظروا, يبي/يحب are the same
 word in a different dialect, so no meaning moved. Step counts still match English on all 569
 activities, guard clean.
+
+## Register sweep, batch 17 (a399, a417, a458, a473, a474)
+
+35 strings changed, no meaning defect, no dialect added. The five that still carried the most
+formal scaffolding: راقبوا, هل in front of every observation question, عندما ينجح الأمر,
+يُلبس/يُخلع in the passive, استعملوا, ودعوا, اكتفوا.
+
+- راقبوا → شوفوا, and the هل dropped: «شوفوا: يطالع الوعاء أو يمدّ إيده نحوه؟» - the question
+  mark carries the question, the هل was the leaflet.
+- عندما ينجح الأمر → «لما تنجح».
+- Passive «يُلبس الحذاء ويُخلع» → «الحذاء ينلبس وينخلع».
+- ودعوا → وخلوا, اكتفوا بزوج → خلوا زوج واحد بس, وأشيروا → وأشّروا.
+- Bilingual pairs untouched: «وعاء... Bowl», «قطة... cat. ميو», «ماء... water».
+
+Checked against the dialect rule, not only the census: no وعقب, صوب, الحين, انطروا or يبي went
+in. Three strings I wrote and then corrected before committing because they used انظروا to mean
+"wait for" - انتظروا is the app's word for that.
