@@ -828,3 +828,11 @@ Three kinds of finding, kept apart:
 
 They are not added together. A meaning defect is a defect, a listing defect is a defect on a
 different surface, and the dialect correction is the sweep grading its own work.
+
+## 26 Dec: the English word keeps its place inside the Arabic quote
+
+22 activity lines carried an English word with "!" inside an Arabic quote («اليوم ممطر، rainy!»). In
+an RTL paragraph the run moved to the front of the quote - «rainy! اليوم ممطر» - and a line with
+three names came out as «!Grandma تيتا، !Dad بابا، !Mum ماما،». Each English run is now wrapped in
+U+2066 ... U+2069, which keeps it where the Arabic sentence puts it. No wording changed; guard
+clean before and after; assets/activities.json still parses.
