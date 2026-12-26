@@ -29,7 +29,12 @@ jobs:
       # sandbox does not, and upload them before the emulator work starts. The
       # store art is composed from these files, so they come first.
       - name: Re-record the capture goldens
-        run: flutter test --update-goldens test/capture_test.dart || true
+        # No `|| true` here. With it, a test that died halfway left the committed
+        # goldens in place, the artifact upload found them (they always exist in
+        # the repo), and the store art below was composed from last time's frames
+        # while the step reported success. A recorder that cannot finish must say
+        # so, and the frames it did write are not a set.
+        run: flutter test --update-goldens test/capture_test.dart
       - uses: actions/upload-artifact@v4
         if: always()
         with:
