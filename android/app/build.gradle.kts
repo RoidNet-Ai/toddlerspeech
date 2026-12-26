@@ -41,6 +41,12 @@ if (admobAppId.isEmpty()) {
     logger.lifecycle("ADMOB: application id $admobAppId")
 }
 
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+}
+
 val keyParts = listOf("storePassword", "keyAlias", "storeFile")
 val missingKeyParts = keyParts.filter { keystoreProperties.getProperty(it).isNullOrBlank() }
 val hasReleaseKey = keystorePropertiesFile.exists() && missingKeyParts.isEmpty()
@@ -67,12 +73,6 @@ if (isCi && releaseRequested && !hasReleaseKey) {
             "  A local release build still falls back to the debug key.",
         ).joinToString("\n"),
     )
-}
-
-val keystoreProperties = Properties()
-val keystorePropertiesFile = rootProject.file("key.properties")
-if (keystorePropertiesFile.exists()) {
-    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
 android {
